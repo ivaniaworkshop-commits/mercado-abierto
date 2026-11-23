@@ -30,6 +30,9 @@ jobs:
       - name: Render and verify exact-main UI
         run: |
           python workflow/tools/r048c_capture_ui.py source-main
+      - name: Render public login and signup UI from exact main
+        run: |
+          python workflow/tools/r048c_capture_public_signup.py source-main
       - name: Upload UI screenshots and provenance receipt
         uses: actions/upload-artifact@v4
         with:
