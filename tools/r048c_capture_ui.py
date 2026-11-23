@@ -118,8 +118,8 @@ def main():
             "document.documentElement.dataset.sessionReady === 'true'",
             timeout=15000,
         )
-        page.wait_for_selector("#suppliers tbody tr", timeout=15000)
-        page.wait_for_selector("#basket tbody tr", timeout=15000)
+        page.wait_for_selector("#suppliers tr", timeout=15000)
+        page.wait_for_selector("#basket tr", timeout=15000)
         page.locator("#run-mc").click()
         page.wait_for_selector("#monte-chart .bar-head", timeout=15000)
         checks = page.evaluate("""() => ({
@@ -129,8 +129,8 @@ def main():
           ama_surface: document.documentElement.dataset.amaSurface || null,
           data_class: globalThis.RIO_BOOTSTRAP?.scenario?.data_class || null,
           engine_ready: typeof globalThis.RIO_ENGINE?.calc === 'function',
-          supplier_rows: document.querySelectorAll('#suppliers tbody tr').length,
-          basket_rows: document.querySelectorAll('#basket tbody tr').length,
+          supplier_rows: document.querySelectorAll('#suppliers tr').length,
+          basket_rows: document.querySelectorAll('#basket tr').length,
           creative_cards: document.querySelectorAll('#creative-results .candidate').length,
           guard_rows: document.querySelectorAll('#guard-list .guard-item').length,
           monte_carlo_bars: document.querySelectorAll('#monte-chart .bar-head').length,
@@ -156,7 +156,7 @@ def main():
         mobile.route("**/*", restrict_network)
         mobile.goto("http://127.0.0.1:8765/static/unificada/mercado/index.html", wait_until="networkidle", timeout=45000)
         mobile.wait_for_function("document.documentElement.dataset.sessionReady === 'true'", timeout=15000)
-        mobile.wait_for_selector("#basket tbody tr", timeout=15000)
+        mobile.wait_for_selector("#basket tr", timeout=15000)
         mobile.locator("#run-mc").click()
         mobile.wait_for_selector("#monte-chart .bar-head", timeout=15000)
         mobile.screenshot(path=str(out / "mercado-abierto-main-ac6fc896-mobile.png"), full_page=True)
