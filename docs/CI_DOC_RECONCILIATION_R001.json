@@ -1,0 +1,41 @@
+{
+  "schema": "DOC_COMMAND_RECONCILIATION_R001",
+  "source_commit": "ac6fc896e072aae2d86439c88d10fa06a2655288",
+  "source_doc_blob": "855419479f4a8deb93ecc87adc3bb2341bb9a5fe",
+  "workflow_blob": "722f41afa21a44188c4cac9c64ddca9fe611d6a2",
+  "merged_pr": 4,
+  "results": {
+    "before": {
+      "status": "HOLD",
+      "declared": 0,
+      "matched": 0,
+      "missing": [],
+      "undocumented": [
+        "source/app/tests/self_signup_ui.cjs",
+        "source/app/tests/auth_verification_client.test.cjs",
+        "source/app/tests/rio_help_dock_static.cjs"
+      ],
+      "holds": [
+        "NO_DECLARED_CONTRACTS",
+        "UNDOCUMENTED_COMMAND"
+      ],
+      "scope": "EXPLICIT_STANDALONE_NODE_COMMANDS_ONLY",
+      "workflow_executed": false,
+      "functional_tests_executed": false
+    },
+    "after": {
+      "status": "PASS_STATIC",
+      "declared": 3,
+      "matched": 3,
+      "missing": [],
+      "undocumented": [],
+      "holds": [],
+      "scope": "EXPLICIT_STANDALONE_NODE_COMMANDS_ONLY",
+      "workflow_executed": false,
+      "functional_tests_executed": false
+    }
+  },
+  "execution": "PURE_FUNCTION_ON_CONNECTOR_RECOVERED_TEXT",
+  "remote_ci_executed": false,
+  "production_observed": false
+}
