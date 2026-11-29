@@ -17,7 +17,7 @@
 | Flujo HTTP en localhost | `test_http_operational_flow.py` | servidor HTTP local real, registro, QR no pagable, conciliación no bancaria y reinicio |
 | Gateway y conciliación | `test_gateway.py`, `test_reconciliation.py` | rechazo de operaciones inseguras, exactitud de importes y clasificación de conciliación |
 | JavaScript Caja y puente | `cash_ui.test.cjs`, `puente.test.cjs` | redondeo en centavos, ventas de efectivo, aislamiento, transferencia Mercado→Caja |
-| JavaScript verificación y centro de ayuda | `auth_verification_client.test.cjs`, `rio_help_dock_static.cjs` | contratos de DOM y seguridad de cliente; no sustituyen pruebas reales de navegador |
+| JavaScript alta, verificación y centro de ayuda | `self_signup_ui.cjs`, `auth_verification_client.test.cjs`, `rio_help_dock_static.cjs` | contratos de DOM y seguridad de cliente; no sustituyen pruebas reales de navegador |
 
 ## Semántica de los resultados
 - `PASS` sólo puede afirmarse tras observar una ejecución de Actions completada satisfactoriamente.
@@ -32,6 +32,14 @@
 3. Si falla, mantener `FAIL` y separar defecto de producto de problema de publicación/fixture; no ocultar ni desactivar una prueba que falle sin justificarlo.
 4. No promover a `PRODUCTION_READY`, `BANK_SETTLEMENT_OBSERVED` ni `E2E_PRODUCTION_PASS` a partir de este CI.
 
-## Deuda detectada durante la activación
-- El test legado `tests/self_signup_ui.cjs` falló inicialmente con un `ReferenceError` en su entorno VM y, después de corregir esa simulación del navegador, volvió a fallar al asumir que el registro estaba disponible tras una respuesta `401`. En el producto actual, `boot()` redirige a login ante `401`. Por ello **no se considera prueba superada ni se incorpora al gate** hasta reescribir su fixture. El test original permanece intacto.
+## Historial y reconciliación de deuda detectada durante la activación
+- **Histórico, supersedido por PR #4 (fusionado el 2026-11-18):** el test legado `tests/self_signup_ui.cjs` fallaba por el fixture y por una expectativa de registro después de `401`. El PR #4 reescribió el fixture para distinguir sesión autenticada de redirección a login y lo incorporó al workflow `ui-contracts`. Esta inclusión no acredita una nueva ejecución del CI ni una prueba de navegador real.
+- **Estado vigente:** `self_signup_ui.cjs` está incluido en el workflow; el alcance sigue siendo contrato JavaScript/DOM local.
+<!-- ci-contract: source/app/tests/self_signup_ui.cjs -->
+<!-- ci-contract: source/app/tests/auth_verification_client.test.cjs -->
+<!-- ci-contract: source/app/tests/rio_help_dock_static.cjs -->
 - El alta y la verificación de cuentas sí están cubiertas en el job Python mediante llamadas a la aplicación FastAPI con SQLite local.
+
+## Gate local de consistencia documental
+- `node scripts/check_ci_doc_sync.cjs` comprueba los contratos de comandos explícitamente marcados en esta página contra el workflow local. Es un chequeo estático acotado a comandos Node individuales (líneas `node archivo.cjs` y `run: node archivo.cjs`), no es un parser YAML general, no ejecuta el workflow y no sustituye pruebas funcionales.
+- El estado de inclusión se distingue del estado de ejecución y de producción. Para trabajo nuevo, ejecutar primero las verificaciones estáticas y locales que correspondan; cualquier ejecución remota requiere su autorización y evidencia separada.
