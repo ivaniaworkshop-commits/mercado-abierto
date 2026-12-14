@@ -1,0 +1,16 @@
+6360500922bb5ceee3face9652720db6e218dcbd9049f2651f2c1c157e16fe5d  docs/hack-qr-2/DIAG_INT_01_integracion_publicacion.mmd
+814ee63ab36814dac056ef230fd1147752dfb67f909dacecde583387ac266d20  docs/hack-qr-2/ESTADO.md
+bcd3ecd2b9631c167e67c31168156572c7906fbc8174a47fbe31ec252f004a78  docs/hack-qr-2/README.md
+8b8952fc74ac357616b546820d4a2d26d08ad57d716243ea165ee12ffef76162  projects/rio-caja-qr/rio-caja-qr/includes/class-rio-caja-fixture.php
+20bdfaa22bf08ecc980827b6f40d13c7f853b804446832b37a67147d318e82a9  projects/rio-caja-qr/rio-caja-qr/includes/class-rio-caja-gateway.php
+eab411c95826a1a39689c55fd1de8366c41e7c6e4a61965c7a01ab6e640fd599  projects/rio-caja-qr/rio-caja-qr/includes/class-rio-caja-intents.php
+843b93291b51f4fd16079889d0b98fbf5ee1930e8582f5089cae16b98e8f4b58  projects/rio-caja-qr/rio-caja-qr/README.md
+c06dfe2b2034368ea58ab144f6b6b13676bd278ad7f90b2b026ed860f30fef71  projects/rio-caja-qr/rio-caja-qr/rio-caja-qr.php
+47ef8f8bcc2519cdbe1196f50efb546d31042efc608c41b27dcaf92d11949536  projects/rio-caja-qr/rio-caja-qr/tests/bootstrap.php
+98208273fc32d7f28f34c28e05681d6c110980c0d4b271784c2484470c5e73a3  projects/rio-caja-qr/rio-caja-qr/tests/run-tests.php
+cfa49f973aa5defc24c990aedd61e2fd0727b64e362d787760ca83affca65a47  projects/rio-deseos/extensions/deseos/assets/deseo.css
+29461f58953ef40bafdde6a7ae42276c2eefb8a9d8bcc158e33e8d5419d8a56d  projects/rio-deseos/extensions/deseos/assets/deseo.js
+4631e065ff6e0fda686e5f07246d11b3137bfedc43c0533ca5688fb671957bc9  projects/rio-deseos/extensions/deseos/blocks/deseo.liquid
+53f9a4d7ce443da4d1d6a827156ba16e9fe460f578d007fffcf7d3a47e52dca5  projects/rio-deseos/extensions/deseos/shopify.extension.toml
+5b4f8e0b80c32cdaab850908bffb99b1cb0b7b21bedf02defddb29afff22c50f  projects/rio-deseos/README_DES_01.md
+49c1ed4536527731e720ab56fc99126496c61a06bb8d8a4bf2de7fea14f0c0c3  projects/rio-deseos/tests/test_deseo.mjs

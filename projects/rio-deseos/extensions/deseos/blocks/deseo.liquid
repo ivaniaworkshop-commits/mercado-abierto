@@ -1,0 +1,129 @@
+{%- comment -%}
+  RÍO Deseos · DEV-DES-01 · bloque de app (theme app extension).
+  Añade variantes a una lista de deseos LOCAL (borrador en el navegador).
+  No usa el carrito nativo, el checkout, enlaces de cobro ni QR. No procesa pagos.
+  Toda salida de texto va con | escape; los números (IDs, precio en centavos) se imprimen tal cual.
+  Ver README_DES_01.md.
+{%- endcomment -%}
+{%- liquid
+  assign rio_product = product
+  if rio_product == blank and block.settings.product != blank
+    assign rio_product = block.settings.product
+  endif
+-%}
+{%- if rio_product != blank -%}
+  {{ 'deseo.css' | asset_url | stylesheet_tag }}
+  <div
+    class="rio-deseo"
+    data-rio-deseo
+    data-block-id="{{ block.id }}"
+    data-product-id="{{ rio_product.id }}"
+    data-currency="{{ cart.currency.iso_code | escape }}"
+    data-fixture-demo="{{ block.settings.fixture_demo }}"
+    {{ block.shopify_attributes }}
+  >
+    <h2 class="rio-deseo__title" id="rio-deseo-title-{{ block.id }}">{{ block.settings.heading | escape }}</h2>
+
+    <form class="rio-deseo__form" data-rio-deseo-form novalidate>
+      <div class="rio-deseo__field"{% if rio_product.has_only_default_variant %} hidden{% endif %}>
+        <label class="rio-deseo__label" for="rio-deseo-variant-{{ block.id }}">Variante</label>
+        <select class="rio-deseo__select" id="rio-deseo-variant-{{ block.id }}" data-rio-deseo-variant>
+          {%- for variant in rio_product.variants -%}
+            {%- if rio_product.has_only_default_variant -%}
+              {%- assign rio_label = rio_product.title -%}
+            {%- else -%}
+              {%- assign rio_label = rio_product.title | append: ' — ' | append: variant.title -%}
+            {%- endif -%}
+            {%- assign rio_image = variant.featured_image | default: rio_product.featured_image -%}
+            <option
+              value="{{ variant.id }}"
+              data-label="{{ rio_label | escape }}"
+              data-price-minor="{{ variant.price }}"
+              data-available="{{ variant.available }}"
+              data-image="{% if rio_image != blank %}{{ rio_image | image_url: width: 160 | escape }}{% endif %}"
+              {% if variant.id == rio_product.selected_or_first_available_variant.id %}selected{% endif %}
+            >{{ variant.title | escape }}{% unless variant.available %} (agotado){% endunless %}</option>
+          {%- endfor -%}
+        </select>
+      </div>
+
+      <div class="rio-deseo__field">
+        <label class="rio-deseo__label" for="rio-deseo-qty-{{ block.id }}">Cantidad</label>
+        <input
+          class="rio-deseo__qty"
+          id="rio-deseo-qty-{{ block.id }}"
+          type="number"
+          inputmode="numeric"
+          min="1"
+          max="99"
+          step="1"
+          value="1"
+          required
+          data-rio-deseo-qty
+        >
+      </div>
+
+      <button class="rio-deseo__add" type="submit" data-rio-deseo-add>{{ block.settings.add_label | escape }}</button>
+    </form>
+
+    <p class="rio-deseo__status" role="status" aria-live="polite" data-rio-deseo-status></p>
+
+    <section class="rio-deseo__draft" aria-labelledby="rio-deseo-draft-{{ block.id }}">
+      <h3 class="rio-deseo__subtitle" id="rio-deseo-draft-{{ block.id }}">Mi lista (borrador)</h3>
+      <p class="rio-deseo__count" data-rio-deseo-count></p>
+      <ul class="rio-deseo__lines" data-rio-deseo-list></ul>
+      <p class="rio-deseo__total" data-rio-deseo-total></p>
+      <p class="rio-deseo__note">Los precios son orientativos en pesos mexicanos (MXN). No son una cotización, no reservan inventario y no generan ningún cobro.</p>
+    </section>
+
+    {%- if block.settings.fixture_demo -%}
+      <fieldset class="rio-deseo__fixture" data-rio-deseo-fixture>
+        <legend class="rio-deseo__legend">Envío a revisión · SIMULACIÓN (fixture)</legend>
+        <p class="rio-deseo__note">Demostración local: no se envía nada a ningún servidor.</p>
+        <label class="rio-deseo__consent">
+          <input type="checkbox" data-rio-deseo-consent>
+          Acepto que mi lista sea revisada (consentimiento de prueba).
+        </label>
+        <button class="rio-deseo__submit" type="button" data-rio-deseo-submit disabled>Enviar a revisión (simulación)</button>
+        <div class="rio-deseo__summary" aria-live="polite" data-rio-deseo-summary></div>
+      </fieldset>
+    {%- endif -%}
+
+    <noscript><p class="rio-deseo__note">Activa JavaScript para usar la lista de deseos.</p></noscript>
+  </div>
+  <script src="{{ 'deseo.js' | asset_url }}" defer></script>
+{%- elsif request.design_mode -%}
+  <p class="rio-deseo__note">Lista de deseos RÍO: coloca este bloque en una plantilla de producto o elige un producto en la configuración.</p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Lista de deseos RÍO",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Lista de deseos"
+    },
+    {
+      "type": "text",
+      "id": "add_label",
+      "label": "Texto del botón",
+      "default": "Añadir a mi lista de deseos"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Producto (si el bloque no está en una página de producto)"
+    },
+    {
+      "type": "checkbox",
+      "id": "fixture_demo",
+      "label": "Mostrar envío a revisión SIMULADO (no envía nada)",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

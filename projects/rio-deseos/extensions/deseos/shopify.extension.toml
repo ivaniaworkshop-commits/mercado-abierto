@@ -1,0 +1,6 @@
+# RÍO Deseos · DEV-DES-01 · theme app extension
+# Formato documentado en shopify.dev (Configure theme app extensions):
+#   name = nombre de la extensión; type = "theme" para theme app extensions.
+# No se ha ejecutado `shopify app dev`, `build` ni `deploy`. No desplegar ni instalar sin autorización específica.
+name = "rio-deseos"
+type = "theme"
