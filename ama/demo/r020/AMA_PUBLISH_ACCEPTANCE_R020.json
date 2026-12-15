@@ -1,0 +1,108 @@
+{
+  "schema": "AMA_PUBLISH_ACCEPTANCE_R020/4",
+  "base_commit": "abd541e5aa57d7a76d520650f457a28eb2e76a60",
+  "source": "ama/demo/r019/index.html",
+  "scope": "local CART.EDIT.PUBLISH only; synthetic examples",
+  "previous_contract": "ama/demo/r019/reproducibility_v4/AMA_PUBLISH_ACCEPTANCE_R020.json",
+  "inherits_all_previous_requirements": true,
+  "rules": [
+    "Normalize only a transient inspection string (NFKC, Unicode decimal digits to ASCII, common dash and slash variants, whitespace); preserve original draft and publication bytes except existing trim semantics.",
+    "Reject email and CURP-like patterns independently of numeric exceptions.",
+    "Reject national 10-digit telephone-shaped tokens and 12-digit tokens beginning 52, with or without +; recognize compact, spaces, points, slashes, dashes, parentheses and grouped pairs. Also inspect contiguous subgroups in numeric runs.",
+    "An explicit contact/telephone label adjacent to a folio or numeric candidate overrides the folio exception. A folio masks one contiguous numeric token or letter-containing hyphenated identifier only, never a spaced telephone or a later number.",
+    "ISBN label masks only immediately following ISBN-10/13 shape; dates mask ISO and DD/MM/YYYY tokens. Prices mask only explicit currency-marked amounts (currency symbol or suffix pesos/MXN). Do not exempt contact-labelled numbers.",
+    "Five two-digit groups with no context are ambiguous and rejected; explicit 'Cantidades:' with five two-digit groups or individually unit-labelled numbers is allowed. A ten-digit currency-marked price is allowed; another telephone in the field remains rejected.",
+    "Preview and confirmation independently inspect title, effective story and every selected public note. On failure clear token, remove preview and report field/category only; preserve draft, prior public snapshot, inventory, contributions and orders. Never scan private notes.",
+    "No claim of comprehensive PII absence, authenticated identity, production moderation, or external publication. Unknown and obfuscated formats remain a heuristic limitation."
+  ],
+  "additional_cases": [
+    {
+      "expect": "reject",
+      "name": "contact_before_folio",
+      "synthetic": "Contacto: Folio 0012345678.",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "contact_after_folio",
+      "synthetic": "Folio 0012345678 (contacto).",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "folio_spaced_phone",
+      "synthetic": "Folio 01 2345 6789.",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "country_without_plus",
+      "synthetic": "52 01 2345 6789",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "country_without_plus_compact",
+      "synthetic": "520123456789",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "slash",
+      "synthetic": "00/1234/5678",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "em_dash",
+      "synthetic": "00—1234—5678",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "fullwidth_digits",
+      "synthetic": "００１２３４５６７８",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "arabic_indic_digits",
+      "synthetic": "٠٠١٢٣٤٥٦٧٨",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "unlabelled_five_pairs",
+      "synthetic": "01 23 45 67 89",
+      "category": "telephone"
+    },
+    {
+      "expect": "accept",
+      "name": "labelled_five_quantities",
+      "synthetic": "Cantidades: 12 34 56 78 90",
+      "category": ""
+    },
+    {
+      "expect": "accept",
+      "name": "five_quantities_with_units",
+      "synthetic": "12 piezas 34 cajas 56 bolsas 78 paquetes 90 unidades",
+      "category": ""
+    },
+    {
+      "expect": "accept",
+      "name": "ten_digit_price",
+      "synthetic": "Precio $1234567890 MXN.",
+      "category": ""
+    },
+    {
+      "expect": "reject",
+      "name": "price_then_phone",
+      "synthetic": "Precio $1234567890 MXN. 00/1234/5678",
+      "category": "telephone"
+    }
+  ],
+  "previous_cases": 144,
+  "additional_browser_cases": 56,
+  "total_browser_cases": 200,
+  "closure": "all browser privacy cases + 447 prior checks independently pass on exact HTML; no external requests or errors; readback; no promotion until all inherited gates satisfied"
+}
