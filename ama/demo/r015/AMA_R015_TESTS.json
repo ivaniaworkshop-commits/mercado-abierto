@@ -1,0 +1,158 @@
+{
+  "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+  "tests": [
+    {
+      "name": "RED old buyer lab visible and seller edit absent",
+      "pass": true
+    },
+    {
+      "name": "GREEN new normal buyer lab absent and seller edit functional",
+      "pass": true
+    },
+    {
+      "name": "normal buyer lab hidden",
+      "pass": true
+    },
+    {
+      "name": "forged lab action denied",
+      "pass": true
+    },
+    {
+      "name": "buyer cannot activate seller outside seller workspace",
+      "pass": true
+    },
+    {
+      "name": "new seller offer published with stable ownership",
+      "pass": true
+    },
+    {
+      "name": "foreign seed offer not editable",
+      "pass": true
+    },
+    {
+      "name": "foreign edit action denied",
+      "pass": true
+    },
+    {
+      "name": "price and stock edited in exact minor units",
+      "pass": true
+    },
+    {
+      "name": "history and revision recorded",
+      "pass": true
+    },
+    {
+      "name": "same stable offer identity",
+      "pass": true
+    },
+    {
+      "name": "unchanged save idempotent",
+      "pass": true
+    },
+    {
+      "name": "fractional cent rejected",
+      "pass": true
+    },
+    {
+      "name": "fractional stock rejected",
+      "pass": true
+    },
+    {
+      "name": "stale edit token rejects mutation",
+      "pass": true
+    },
+    {
+      "name": "buyer catalog reads seller price and stock",
+      "pass": true
+    },
+    {
+      "name": "cart uses same offer id and price",
+      "pass": true
+    },
+    {
+      "name": "seller role in buyer route cannot edit offer",
+      "pass": true
+    },
+    {
+      "name": "buyer editor lacks QA lab even with seller role",
+      "pass": true
+    },
+    {
+      "name": "seller change propagated to cart observation",
+      "pass": true
+    },
+    {
+      "name": "withdrawal retains physical stock and history",
+      "pass": true
+    },
+    {
+      "name": "withdrawal blocks affected cart with explicit incident",
+      "pass": true
+    },
+    {
+      "name": "withdrawal preserves cart reference",
+      "pass": true
+    },
+    {
+      "name": "withdrawn absent from buyer catalog",
+      "pass": true
+    },
+    {
+      "name": "withdrawn add rejected",
+      "pass": true
+    },
+    {
+      "name": "withdrawn selector denied",
+      "pass": true
+    },
+    {
+      "name": "withdrawn logistics blocked",
+      "pass": true
+    },
+    {
+      "name": "withdrawn absent from seller market",
+      "pass": true
+    },
+    {
+      "name": "withdrawn direct public detail unavailable",
+      "pass": true
+    },
+    {
+      "name": "withdrawn absent from RFQ existing offers",
+      "pass": true
+    },
+    {
+      "name": "republish same id and resolve availability only",
+      "pass": true
+    },
+    {
+      "name": "unit change recorded and protected",
+      "pass": true
+    },
+    {
+      "name": "mobile seller no overflow",
+      "pass": true
+    },
+    {
+      "name": "logout prevents edit",
+      "pass": true
+    },
+    {
+      "name": "explicit QA fixture mode exposes lab",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 37,
+  "total": 37,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic only; normal default and explicit QA fixture mode"
+}
