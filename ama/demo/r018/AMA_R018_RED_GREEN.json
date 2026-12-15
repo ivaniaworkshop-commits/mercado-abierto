@@ -1,0 +1,20 @@
+[
+  {
+    "source": "AMA_DEMO_R017.html",
+    "sha256": "283d6ddc8cec00fb93a08d76eb369f51fd5de7930eec29d06d6a1e8a3a2300a3",
+    "preview_before": true,
+    "preview_after": true,
+    "public_after": false,
+    "withdrawal_events": 0,
+    "pass": false
+  },
+  {
+    "source": "AMA_DEMO_R018.html",
+    "sha256": "025bde36ba4284fdae9172c782baaad6558e72bf006064abac80e6241a396b02",
+    "preview_before": true,
+    "preview_after": false,
+    "public_after": false,
+    "withdrawal_events": 1,
+    "pass": true
+  }
+]
