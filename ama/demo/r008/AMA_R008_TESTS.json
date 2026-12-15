@@ -1,0 +1,110 @@
+{
+  "source_sha256": "7b16113cc0dd34980b85d62e4472c3a93873d07009a616e18ae95bc88e48d8d4",
+  "tests": [
+    {
+      "name": "B01 line draft persists",
+      "pass": true
+    },
+    {
+      "name": "B01 not committed",
+      "pass": true
+    },
+    {
+      "name": "B01 isolation",
+      "pass": true
+    },
+    {
+      "name": "B01 explicit save",
+      "pass": true
+    },
+    {
+      "name": "category sort",
+      "pass": true
+    },
+    {
+      "name": "B02 one current case",
+      "pass": true
+    },
+    {
+      "name": "B02 current excess and history",
+      "pass": true
+    },
+    {
+      "name": "B02 recovery requires review",
+      "pass": true
+    },
+    {
+      "name": "B03 unresolved blocked",
+      "pass": true
+    },
+    {
+      "name": "B03 resolved eligible",
+      "pass": true
+    },
+    {
+      "name": "B03 tombstone retains history",
+      "pass": true
+    },
+    {
+      "name": "single seller two plans",
+      "pass": true
+    },
+    {
+      "name": "two sellers five alternatives",
+      "pass": true
+    },
+    {
+      "name": "all alternatives cover exactly every seller",
+      "pass": true
+    },
+    {
+      "name": "totals exact and explicit",
+      "pass": true
+    },
+    {
+      "name": "checkout requires chosen delivery",
+      "pass": true
+    },
+    {
+      "name": "choose explicit plan",
+      "pass": true
+    },
+    {
+      "name": "stale quote blocked",
+      "pass": true
+    },
+    {
+      "name": "synthetic order contains chosen delivery",
+      "pass": true
+    },
+    {
+      "name": "three sellers 15 alternatives",
+      "pass": true
+    },
+    {
+      "name": "mixed consolidation enumerated",
+      "pass": true
+    },
+    {
+      "name": "unique plan ids",
+      "pass": true
+    },
+    {
+      "name": "unavailable selection not quotable",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 25,
+  "total": 25,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}
