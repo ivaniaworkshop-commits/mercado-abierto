@@ -1,0 +1,20 @@
+[
+  {
+    "source": "AMA_DEMO_R014.html",
+    "sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "buyer_lab_count": 1,
+    "seller_edit_control": 0,
+    "price_minor": 12550,
+    "stock": 8,
+    "pass": false
+  },
+  {
+    "source": "AMA_DEMO_R015.html",
+    "sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "buyer_lab_count": 0,
+    "seller_edit_control": 1,
+    "price_minor": 13975,
+    "stock": 6,
+    "pass": true
+  }
+]
