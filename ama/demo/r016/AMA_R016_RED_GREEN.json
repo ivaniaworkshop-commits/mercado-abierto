@@ -1,0 +1,24 @@
+[
+  {
+    "source": "AMA_DEMO_R015.html",
+    "sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "preview_count": 0,
+    "before_confirmation_unchanged": false,
+    "destination_p1": 2,
+    "destination_note": null,
+    "source_empty": true,
+    "events": 0,
+    "pass": false
+  },
+  {
+    "source": "AMA_DEMO_R016.html",
+    "sha256": "85dcaaa598df5a4622b635b9523b3ffaca56d9dbcb094a05cd399f4b9f09ac41",
+    "preview_count": 1,
+    "before_confirmation_unchanged": true,
+    "destination_p1": 2,
+    "destination_note": "Nota ficticia",
+    "source_empty": true,
+    "events": 1,
+    "pass": true
+  }
+]
