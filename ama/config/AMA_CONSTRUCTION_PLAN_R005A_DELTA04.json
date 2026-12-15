@@ -1,0 +1,1527 @@
+{
+  "schema": "AMA_CONSTRUCTION_PLAN/1",
+  "version": "R005A.DELTA04",
+  "base_commit": "e8aed8fd9d9228b8de404dd8d5651e1faf6b27fc",
+  "status": "PLANNED_NOT_EXECUTED",
+  "sandbox": {
+    "tiers": [
+      "L0: modelo puro y datos sintéticos",
+      "L1: navegador y API locales, PostgreSQL efímero",
+      "L2: staging segregado con credenciales exclusivas de prueba, solo después de autorización"
+    ],
+    "production_access": "DENY",
+    "real_payments": "DENY",
+    "real_personal_data": "DENY",
+    "external_side_effects": "DENY",
+    "reproducibility": [
+      "versiones fijadas",
+      "semillas registradas",
+      "snapshot limpio",
+      "reloj controlado",
+      "recibos de pruebas con commit y entorno"
+    ]
+  },
+  "audit": {
+    "observed": {
+      "nodes": 102,
+      "transitions": 39,
+      "guards": 26,
+      "guarded_nodes": 86,
+      "unguarded_public_read_actions": [
+        "BUY.CATALOG.SEARCH",
+        "WISH.SEARCH"
+      ],
+      "contradictions": [
+        "WISH.CONTRIBUTE exige ACCOUNT pero tiene dos transiciones de falta de sesión/cuenta",
+        "CART.CHECKOUT combina entrada LOCAL_OR_OWNER con guarda G_ACCOUNT; distinguir guarda de entrada y de ejecución"
+      ]
+    },
+    "open_design": [
+      "modelo de saldo pendiente y reservado separado del confirmado",
+      "adjudicación RFQ completa o por línea",
+      "reserva y expiración, política de cambios y reembolso",
+      "identidad y consentimiento de beneficiario, moderación",
+      "costo logístico y comisiones; reglas de proveedor y jurisdicción sin verificar"
+    ]
+  },
+  "phases": [
+    {
+      "id": "S00",
+      "name": "Sandbox y contrato ejecutable",
+      "depends": [],
+      "deliverables": [
+        "aislamiento de red y credenciales; datos sintéticos; reloj y semillas reproducibles",
+        "validador de árbol y máquina de estados; inventario de capacidades existentes",
+        "separar entrada pública, autenticación, autorización y ejecución"
+      ],
+      "exit": [
+        "sin acceso de escritura a producción",
+        "auditoría de 102 nodos y 39 transiciones; resolver dos contradicciones de entrada",
+        "reproducción desde snapshot limpio"
+      ],
+      "effort_person_days_range": "2–4",
+      "state": "PLANNED"
+    },
+    {
+      "id": "S01",
+      "name": "Identidad y permisos",
+      "depends": [
+        "S00"
+      ],
+      "deliverables": [
+        "consumidor base sin membresía de comercio",
+        "sesión y retorno seguro; alta de vendedor separada",
+        "autorización de recurso y pruebas de aislamiento"
+      ],
+      "exit": [
+        "visitante navega; cuenta compra y publica",
+        "otro usuario no accede a carrito privado",
+        "elevación de privilegio rechazada"
+      ],
+      "effort_person_days_range": "3–6",
+      "state": "PLANNED"
+    },
+    {
+      "id": "S02",
+      "name": "Motor multicarrito y editor",
+      "depends": [
+        "S01"
+      ],
+      "deliverables": [
+        "persistencia por cuenta, importación explícita de carrito local",
+        "editor completo; copiar, mover, duplicar, combinar y restaurar",
+        "revisión optimista, rollback, límites y migración de datos"
+      ],
+      "exit": [
+        "dos carritos con mismo producto permanecen independientes",
+        "cambios concurrentes no pierden datos",
+        "30 nodos de edición con casos positivos y negativos"
+      ],
+      "effort_person_days_range": "5–9",
+      "state": "PLANNED"
+    },
+    {
+      "id": "S03",
+      "name": "Mercado de Deseos",
+      "depends": [
+        "S02"
+      ],
+      "deliverables": [
+        "proyección pública versionada, historia y vista previa",
+        "beneficiario protegido; moderación y retiro",
+        "saldo y aportes sintéticos por artículo o carrito"
+      ],
+      "exit": [
+        "ningún dato privado en proyección",
+        "publicación de un carrito no expone otros",
+        "cambios comprometidos bloqueados o conciliados"
+      ],
+      "effort_person_days_range": "5–9",
+      "state": "PLANNED"
+    },
+    {
+      "id": "S04",
+      "name": "Pedidos, inventario, entregas y pagos simulados",
+      "depends": [
+        "S02",
+        "S03"
+      ],
+      "deliverables": [
+        "pedido padre con grupos por vendedor y líneas inmutables",
+        "cotización de envío, vigencia, reserva y liberación",
+        "adaptador de pago falso, idempotencia, reversos, recibo y seguimiento"
+      ],
+      "exit": [
+        "no sobreventa ni sobreaportación en pruebas concurrentes",
+        "un evento duplicado no duplica dinero ni pedido",
+        "conciliación exacta en centavos; stock y reservas conservados"
+      ],
+      "effort_person_days_range": "7–12",
+      "state": "PLANNED"
+    },
+    {
+      "id": "S05",
+      "name": "Mercado de cotizaciones y vendedor",
+      "depends": [
+        "S01",
+        "S04"
+      ],
+      "deliverables": [
+        "necesidades públicas, oferta de varios proveedores, negociación y aceptación",
+        "catálogo e inventario, administración de tienda",
+        "gestión de pedidos, reportes y autorización financiera"
+      ],
+      "exit": [
+        "ofertas vencidas o ajenas rechazadas",
+        "aceptación única o adjudicación explícita por línea según contrato",
+        "proveedor solo accede a recursos autorizados"
+      ],
+      "effort_person_days_range": "5–9",
+      "state": "PLANNED"
+    },
+    {
+      "id": "S06",
+      "name": "Integración, resiliencia y experiencia",
+      "depends": [
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "deliverables": [
+        "recorridos E2E, móvil, teclado, accesibilidad, carga y recuperación",
+        "pruebas aleatorias, metamórficas y de concurrencia en PostgreSQL aislado",
+        "migración reversible, observabilidad, reconciliación, revisión independiente"
+      ],
+      "exit": [
+        "cobertura trazable de todos los nodos; caminos negativos críticos",
+        "cero fallos críticos abiertos; restaura backup probado",
+        "CI reproducible, evidencia y readback"
+      ],
+      "effort_person_days_range": "5–10",
+      "state": "PLANNED"
+    },
+    {
+      "id": "S07",
+      "name": "Staging aislado y promoción condicionada",
+      "depends": [
+        "S06"
+      ],
+      "deliverables": [
+        "ensayo de despliegue sin credenciales ni dinero real",
+        "revisión de privacidad, reglas comerciales y proveedor de pagos",
+        "aprobación explícita de cambios, rollback y piloto controlado"
+      ],
+      "exit": [
+        "separación de entorno verificada",
+        "evidencia de aceptación y autorización independiente",
+        "sin promoción automática"
+      ],
+      "effort_person_days_range": "3–6",
+      "state": "PLANNED"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "X01",
+      "topic": "Flujos y guards",
+      "scenario": "Explorar entradas, retornos, cancelación, sesión vencida, atrás y recarga",
+      "decision": "Separar navegación de acción protegida; descubrir nodos sin salida o rutas contradictorias",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X02",
+      "topic": "Multicarrito",
+      "scenario": "Comparar persistencia por eventos vs tablas normalizadas con historial; 1/10/50 carritos y 1/50/200 líneas como cargas sintéticas",
+      "decision": "P95, escrituras, bytes, complejidad de recuperación y aislamiento; elegir mínima complejidad suficiente",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X03",
+      "topic": "Edición concurrente",
+      "scenario": "Dos pestañas, copia/movimiento cruzado, duplicación, borrar/editar simultáneo, fallo a mitad",
+      "decision": "Cero pérdida silenciosa; conflicto explícito o fusión demostrablemente segura; rollback",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X04",
+      "topic": "Deseo versionado",
+      "scenario": "Proyección congelada vs actualización con revisiones explícitas; cambios precio/cantidad, retirada, aportaciones pendientes",
+      "decision": "Cero exposición privada, obligaciones preservadas, historial inequívoco",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X05",
+      "topic": "Aportaciones y pedidos",
+      "scenario": "Centavos, último saldo, intentos simultáneos, repetición de evento falso, reembolso parcial, fallo de proveedor",
+      "decision": "Conservación exacta del saldo; no excedente ni duplicación, reconciliación y estados auditables",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X06",
+      "topic": "Inventario y logística",
+      "scenario": "Pedido multi-vendedor, faltantes, reservas expiradas, envío parcial, cambio de precio compensado entre líneas",
+      "decision": "No sobreventa; revisar línea y versión, no solo total; costos y entrega por vendedor",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X07",
+      "topic": "Cotizaciones",
+      "scenario": "Ofertas competidoras, vencimiento, edición de necesidad, cancelación, adjudicación concurrente",
+      "decision": "No doble adjudicación; probar alcance por solicitud vs por línea",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X08",
+      "topic": "Seguridad y privacidad",
+      "scenario": "Autorización cruzada, enlaces conocidos, sesión caducada, inyección en historia, abuso y exposición de datos",
+      "decision": "Cero acceso indebido y cero datos sensibles en proyecciones; datos sintéticos exclusivamente",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X09",
+      "topic": "Experiencia y rendimiento",
+      "scenario": "Móvil/teclado; comparar editor único vs múltiples pantallas; navegación con carrito activo",
+      "decision": "Medir pasos, errores, tiempo de tarea y P95 en mismo entorno; no elegir por intuición",
+      "state": "NOT_RUN"
+    },
+    {
+      "id": "X10",
+      "topic": "Operación y recuperación",
+      "scenario": "Fallo de DB, reinicio, migración, rollback, restore y reconciliación",
+      "decision": "Restauración comprobada, no escrituras parciales, historial recuperable",
+      "state": "NOT_RUN"
+    }
+  ],
+  "coverage": [
+    {
+      "node": "SITE",
+      "phase": "S00",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SITE.HOME",
+      "phase": "S00",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "BUY",
+      "phase": "S02",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "BUY.CATALOG",
+      "phase": "S02",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "BUY.CATALOG.SEARCH",
+      "phase": "S02",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "BUY.CATALOG.PRODUCT",
+      "phase": "S02",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "BUY.CATALOG.ADD",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_CART_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART",
+      "phase": "S02",
+      "access": "LOCAL_OR_ACCOUNT",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.LIST",
+      "phase": "S02",
+      "access": "LOCAL_OR_ACCOUNT",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.NEW",
+      "phase": "S02",
+      "access": "LOCAL_OR_ACCOUNT",
+      "guard": "G_CART_CREATE",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.SELECT",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.OPEN",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.INFO",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.NAME",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_CART_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.NOTES",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_CART_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.BUDGET",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_CART_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.LINES",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.ADD",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_CART_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.QTY",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_LINE_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.REMOVE",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_LINE_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.REPLACE",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_LINE_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.LINE_NOTE",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_CART_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.SORT",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.REPRICE",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.BULK",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.MOVE",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_TWO_CARTS",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.COPY",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_COPY_LINES",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.DUPLICATE",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_OWNER_LOCAL",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.MERGE",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_TWO_CARTS",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.CLEAR",
+      "phase": "S02",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_NO_OBLIGATIONS",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.PUBLICATION",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.PRIVATE",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_UNPUBLISH",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.STORY",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_PUBLIC_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.BENEFICIARY",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_BENEFICIARY",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.PUBLIC_NOTES",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_PUBLIC_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.PREVIEW",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.PUBLISH",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_PUBLISH",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.REVISION",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_PUBLIC_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.HISTORY",
+      "phase": "S02",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.SAVE",
+      "phase": "S02",
+      "access": "OWNER",
+      "guard": "G_CART_EDIT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.EDIT.RESTORE",
+      "phase": "S02",
+      "access": "OWNER",
+      "guard": "G_NO_OBLIGATIONS",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.ARCHIVE",
+      "phase": "S02",
+      "access": "OWNER",
+      "guard": "G_NO_OBLIGATIONS",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.DELETE",
+      "phase": "S02",
+      "access": "OWNER",
+      "guard": "G_NO_OBLIGATIONS",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.FUNDING",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CART.CHECKOUT",
+      "phase": "S04",
+      "access": "LOCAL_OR_OWNER",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "AUTH",
+      "phase": "S01",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "AUTH.SIGNUP",
+      "phase": "S01",
+      "access": "PUBLIC",
+      "guard": "G_IDENTITY_POLICY",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "AUTH.LOGIN",
+      "phase": "S01",
+      "access": "PUBLIC",
+      "guard": "G_IDENTITY_POLICY",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "AUTH.VERIFY",
+      "phase": "S01",
+      "access": "PUBLIC",
+      "guard": "G_IDENTITY_POLICY",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "AUTH.RESET",
+      "phase": "S01",
+      "access": "PUBLIC",
+      "guard": "G_IDENTITY_POLICY",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "AUTH.RETURN",
+      "phase": "S01",
+      "access": "ACCOUNT",
+      "guard": "G_SAFE_RETURN",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CHECKOUT",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CHECKOUT.DELIVERY",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CHECKOUT.REVIEW",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_REVALIDATE",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CHECKOUT.CONFIRM",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_ORDER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CHECKOUT.PAY",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_PAYMENT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "CHECKOUT.RECEIPT",
+      "phase": "S04",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH",
+      "phase": "S03",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH.SEARCH",
+      "phase": "S03",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH.DETAIL",
+      "phase": "S03",
+      "access": "PUBLIC",
+      "guard": "G_PUBLIC_VIEW",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH.CONTRIBUTE",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_CONTRIBUTION",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH.REVIEW",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_CONTRIBUTION",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH.PAY",
+      "phase": "S04",
+      "access": "ACCOUNT",
+      "guard": "G_PAYMENT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH.RECEIPT",
+      "phase": "S04",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "WISH.REPORT",
+      "phase": "S03",
+      "access": "ACCOUNT",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ",
+      "phase": "S05",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.BROWSE",
+      "phase": "S05",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.NEW",
+      "phase": "S05",
+      "access": "ACCOUNT",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.EDIT",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.PUBLISH",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_RFQ",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.MINE",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.OFFERS",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.ACCEPT",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_QUOTE_ACCEPT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.CANCEL",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_NO_OBLIGATIONS",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "RFQ.FULFILL",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL",
+      "phase": "S05",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.ACTIVATE",
+      "phase": "S05",
+      "access": "ACCOUNT",
+      "guard": "G_SELLER_ONBOARD",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.STORE",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.STORE.INFO",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.CATALOG",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.CATALOG.NEW",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.CATALOG.EDIT",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.QUOTES",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.QUOTES.OFFER",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.ORDERS",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "SELL.CASH",
+      "phase": "S05",
+      "access": "SELLER",
+      "guard": "G_SELLER_FINANCE",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT",
+      "phase": "S01",
+      "access": "ACCOUNT",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.PROFILE",
+      "phase": "S01",
+      "access": "ACCOUNT",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.CARTS",
+      "phase": "S02",
+      "access": "ACCOUNT",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.ORDERS",
+      "phase": "S04",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.ORDER",
+      "phase": "S04",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.ADDRESS",
+      "phase": "S04",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.WISHES",
+      "phase": "S03",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.RFQS",
+      "phase": "S05",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.SECURITY",
+      "phase": "S01",
+      "access": "OWNER",
+      "guard": "G_OWNER",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "ACCOUNT.LOGOUT",
+      "phase": "S01",
+      "access": "ACCOUNT",
+      "guard": "G_ACCOUNT",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "HELP",
+      "phase": "S00",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "HELP.SUPPORT",
+      "phase": "S00",
+      "access": "PUBLIC",
+      "guard": null,
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "OPS",
+      "phase": "S06",
+      "access": "OPERATOR",
+      "guard": "G_OPERATOR",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "OPS.MODERATION",
+      "phase": "S03",
+      "access": "OPERATOR",
+      "guard": "G_OPERATOR",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    },
+    {
+      "node": "OPS.RECONCILE",
+      "phase": "S04",
+      "access": "OPERATOR",
+      "guard": "G_OPERATOR",
+      "required_tests": [
+        "positive",
+        "negative_or_boundary",
+        "navigation_or_state"
+      ],
+      "state": "NOT_RUN"
+    }
+  ],
+  "validation": {
+    "coverage_unique": true,
+    "nodes_by_phase": {
+      "S00": 4,
+      "S01": 10,
+      "S02": 35,
+      "S03": 15,
+      "S04": 15,
+      "S05": 22,
+      "S06": 1,
+      "S07": 0
+    },
+    "tests_planned_minimum": 306,
+    "phase_dependencies_acyclic": true
+  },
+  "promotion": {
+    "criteria": [
+      "cero fallos críticos abiertos",
+      "todas las guardas sensibles probadas en servidor",
+      "trazabilidad de nodos y transiciones",
+      "restauración verificada",
+      "revisión independiente y autorización explícita"
+    ],
+    "automatic": false
+  },
+  "effort_note": "Estimación inicial de esfuerzo humano equivalente, no calendario ni compromiso; excluye aprobación externa, proveedor, operación real y alcance descubierto. Reestimar tras S00/S02."
+}
