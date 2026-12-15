@@ -1,0 +1,658 @@
+{
+  "schema": "AMA_READBACK_COVERAGE/1",
+  "version": "R004.AUDIT01",
+  "date": "2026-12-15",
+  "tree": "mita/config/AMA_FLOW_TREE_R005A_DELTA03.json",
+  "tree_version": "R005A.DELTA03",
+  "source_commit": "8455d3220e04028c48865788b9fc89870a5599b8",
+  "source_blob": "dc10c236118a66d5f23ed499b094ecab43a91bd5",
+  "source_sha256": "4fb937c9b9ed108a501667ec8695532d093468e4377624999c1279367b46a4e3",
+  "scope": "Inspección de demo autónomo; no certifica requisitos de producción. Clasificación cualitativa por nodo; no porcentaje de avance de ingeniería.",
+  "counts": {
+    "DEMO_BASIC_PRESENT": 33,
+    "PARTIAL": 33,
+    "ABSENT": 36
+  },
+  "editor_counts": {
+    "DEMO_BASIC_PRESENT": 12,
+    "PARTIAL": 6,
+    "ABSENT": 12
+  },
+  "nodes": [
+    {
+      "id": "SITE",
+      "label": "AMA",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "SITE.HOME",
+      "label": "Inicio · tres módulos comerciales",
+      "classification": "PARTIAL",
+      "evidence": "Entrada directa al primer mercado; no portada independiente."
+    },
+    {
+      "id": "BUY",
+      "label": "Deseo comprar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "BUY.CATALOG",
+      "label": "Catálogo de productos",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "BUY.CATALOG.SEARCH",
+      "label": "Buscar, filtrar, ordenar y paginar",
+      "classification": "PARTIAL",
+      "evidence": "Búsqueda, filtros y ordenación parcial; sin paginación ni categorías."
+    },
+    {
+      "id": "BUY.CATALOG.PRODUCT",
+      "label": "Ficha de producto y vendedor",
+      "classification": "PARTIAL",
+      "evidence": "Tarjeta de producto y vendedor; no ficha independiente completa."
+    },
+    {
+      "id": "BUY.CATALOG.ADD",
+      "label": "Agregar a carrito activo o elegir otro",
+      "classification": "PARTIAL",
+      "evidence": "Agrega al activo; selección de otro carrito en paso separado."
+    },
+    {
+      "id": "CART",
+      "label": "Mis carritos",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.LIST",
+      "label": "Todos / privados / públicos / archivados",
+      "classification": "PARTIAL",
+      "evidence": "Activos/archivados y etiquetas; sin filtros completos privado/público."
+    },
+    {
+      "id": "CART.NEW",
+      "label": "Crear carrito privado con nombre",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.SELECT",
+      "label": "Seleccionar carrito activo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.OPEN",
+      "label": "Abrir carrito y resumen independiente",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT",
+      "label": "Editor de carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.INFO",
+      "label": "Datos generales",
+      "classification": "PARTIAL",
+      "evidence": "Nombre; faltan objetivo, notas y presupuesto."
+    },
+    {
+      "id": "CART.EDIT.NAME",
+      "label": "Renombrar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.NOTES",
+      "label": "Notas privadas y objetivo de compra",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.BUDGET",
+      "label": "Presupuesto orientativo",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.LINES",
+      "label": "Productos y cantidades",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.ADD",
+      "label": "Agregar más productos desde catálogo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.QTY",
+      "label": "Aumentar, disminuir o escribir cantidad",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.REMOVE",
+      "label": "Quitar artículo seleccionado",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.REPLACE",
+      "label": "Sustituir producto por alternativa confirmada",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.LINE_NOTE",
+      "label": "Nota privada por artículo",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.SORT",
+      "label": "Ordenar por prioridad, vendedor o categoría",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.REPRICE",
+      "label": "Actualizar precios y existencias; revisar cambios",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.BULK",
+      "label": "Selección múltiple y organización",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.MOVE",
+      "label": "Mover artículos a otro carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.COPY",
+      "label": "Copiar artículos a otro carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.DUPLICATE",
+      "label": "Duplicar carrito como privado",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.MERGE",
+      "label": "Combinar carritos compatibles",
+      "classification": "PARTIAL",
+      "evidence": "Traslada selección completa al destino; falta contrato de fusión, revisión y concurrencia."
+    },
+    {
+      "id": "CART.EDIT.CLEAR",
+      "label": "Vaciar selección con confirmación",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.PUBLICATION",
+      "label": "Visibilidad y publicación",
+      "classification": "PARTIAL",
+      "evidence": "Visibilidad e historia; sin vista previa, moderación o beneficiario."
+    },
+    {
+      "id": "CART.EDIT.PRIVATE",
+      "label": "Mantener privado / retirar del mercado",
+      "classification": "PARTIAL",
+      "evidence": "Retiro local sin aportes; no conciliación ni autorización efectiva."
+    },
+    {
+      "id": "CART.EDIT.STORY",
+      "label": "Título e historia breve obligatoria",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.EDIT.BENEFICIARY",
+      "label": "Beneficiario y autorización",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.PUBLIC_NOTES",
+      "label": "Notas públicas opcionales por artículo",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.PREVIEW",
+      "label": "Vista previa de datos públicos y objetivo",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.PUBLISH",
+      "label": "Confirmar publicación en Mercado de Deseos",
+      "classification": "PARTIAL",
+      "evidence": "Cuenta simulada e historia obligatoria; sin revisión, titular real ni moderación."
+    },
+    {
+      "id": "CART.EDIT.REVISION",
+      "label": "Revisar cambios de publicación / obligaciones",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.HISTORY",
+      "label": "Historial y versiones",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.EDIT.SAVE",
+      "label": "Guardar cambios con control de revisión",
+      "classification": "PARTIAL",
+      "evidence": "Autoalmacenamiento local; sin control de revisión ni readback nativo tras recarga acreditado."
+    },
+    {
+      "id": "CART.EDIT.RESTORE",
+      "label": "Restaurar selección anterior compatible",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.ARCHIVE",
+      "label": "Archivar / reabrir carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "CART.DELETE",
+      "label": "Eliminar carrito sin obligaciones",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CART.FUNDING",
+      "label": "Consultar aportaciones y saldo del carrito",
+      "classification": "PARTIAL",
+      "evidence": "Progreso de aportes por deseo; no libro de movimientos del titular."
+    },
+    {
+      "id": "CART.CHECKOUT",
+      "label": "Finalizar compra",
+      "classification": "PARTIAL",
+      "evidence": "Confirmación sintética; sin registro auténtico, entrega ni revisión transaccional."
+    },
+    {
+      "id": "AUTH",
+      "label": "Cuenta y autenticación",
+      "classification": "PARTIAL",
+      "evidence": "Interruptor de sesión; no servicio de identidad."
+    },
+    {
+      "id": "AUTH.SIGNUP",
+      "label": "Crear cuenta como comprador base",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "AUTH.LOGIN",
+      "label": "Iniciar sesión",
+      "classification": "PARTIAL",
+      "evidence": "Sesión local simulada, no autenticación."
+    },
+    {
+      "id": "AUTH.VERIFY",
+      "label": "Verificar cuenta según política vigente",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "AUTH.RESET",
+      "label": "Recuperar acceso",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "AUTH.RETURN",
+      "label": "Volver al flujo y recuperar carrito",
+      "classification": "PARTIAL",
+      "evidence": "Carrito local se conserva; sin reautenticación real y retorno seguro."
+    },
+    {
+      "id": "CHECKOUT",
+      "label": "Compra autenticada",
+      "classification": "PARTIAL",
+      "evidence": "Pedido simulado y grupos por vendedor; sin backend."
+    },
+    {
+      "id": "CHECKOUT.DELIVERY",
+      "label": "Datos de entrega y cotización logística",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CHECKOUT.REVIEW",
+      "label": "Revisar productos, precios, envío y total",
+      "classification": "PARTIAL",
+      "evidence": "Subtotal y confirmación simple; no cotización logística ni versiones."
+    },
+    {
+      "id": "CHECKOUT.CONFIRM",
+      "label": "Confirmación de pedido",
+      "classification": "PARTIAL",
+      "evidence": "Pedido sintético; sin idempotencia o transacción real."
+    },
+    {
+      "id": "CHECKOUT.PAY",
+      "label": "Pago autorizado",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "CHECKOUT.RECEIPT",
+      "label": "Confirmación con evidencia / seguimiento",
+      "classification": "PARTIAL",
+      "evidence": "Listado de pedidos sintéticos; sin recibo verificable ni seguimiento completo."
+    },
+    {
+      "id": "WISH",
+      "label": "Mercado de Deseos",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "WISH.SEARCH",
+      "label": "Explorar y filtrar deseos públicos",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "WISH.DETAIL",
+      "label": "Historia, artículos, objetivos y progreso",
+      "classification": "PARTIAL",
+      "evidence": "Contenido de tarjeta, sin vista de detalle ni proyección versionada."
+    },
+    {
+      "id": "WISH.CONTRIBUTE",
+      "label": "Elegir artículo o carrito; aporte parcial o total",
+      "classification": "PARTIAL",
+      "evidence": "Aportación por artículo sintética; falta aporte al carrito completo y destino revisado."
+    },
+    {
+      "id": "WISH.REVIEW",
+      "label": "Revisar destino, saldo y condiciones",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "WISH.PAY",
+      "label": "Autorizar aporte y comprobar resultado",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "WISH.RECEIPT",
+      "label": "Recibo y estado de aportación propia",
+      "classification": "PARTIAL",
+      "evidence": "Registro local; sin evidencia bancaria, ni aislamiento de pagador."
+    },
+    {
+      "id": "WISH.REPORT",
+      "label": "Reportar publicación",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "RFQ",
+      "label": "Deseo cotizar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "RFQ.BROWSE",
+      "label": "Explorar necesidades públicas",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "RFQ.NEW",
+      "label": "Crear solicitud de cotización",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "RFQ.EDIT",
+      "label": "Productos, cantidades, especificaciones, plazo y entrega",
+      "classification": "PARTIAL",
+      "evidence": "Título y texto libre inicial; sin edición posterior estructurada."
+    },
+    {
+      "id": "RFQ.PUBLISH",
+      "label": "Publicar necesidad y recibir propuestas",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "RFQ.MINE",
+      "label": "Mis solicitudes",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "RFQ.OFFERS",
+      "label": "Recibir y comparar ofertas / aclaraciones",
+      "classification": "PARTIAL",
+      "evidence": "Lista y selección simple; faltan comparación estructurada y aclaraciones."
+    },
+    {
+      "id": "RFQ.ACCEPT",
+      "label": "Seleccionar y aceptar oferta",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "RFQ.CANCEL",
+      "label": "Cerrar o cancelar solicitud",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "RFQ.FULFILL",
+      "label": "Pedido, provisión y entrega",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "SELL",
+      "label": "Deseo vender",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "SELL.ACTIVATE",
+      "label": "Solicitar activación de vendedor",
+      "classification": "PARTIAL",
+      "evidence": "Interruptor de perfil vendedor; no alta acreditada."
+    },
+    {
+      "id": "SELL.STORE",
+      "label": "Mi tienda",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "SELL.STORE.INFO",
+      "label": "Identidad de negocio y configuración de tienda",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "SELL.CATALOG",
+      "label": "Catálogo e inventario",
+      "classification": "PARTIAL",
+      "evidence": "Alta y consulta de productos; no edición de inventario completa."
+    },
+    {
+      "id": "SELL.CATALOG.NEW",
+      "label": "Crear producto / imágenes / descripción",
+      "classification": "PARTIAL",
+      "evidence": "Nombre, precio y stock; faltan imágenes, descripción y unidad."
+    },
+    {
+      "id": "SELL.CATALOG.EDIT",
+      "label": "Editar precio, stock, unidad y publicación",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "SELL.QUOTES",
+      "label": "Necesidades y cotizaciones de terceros",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "SELL.QUOTES.OFFER",
+      "label": "Ofrecer productos, precio, plazo y envío",
+      "classification": "PARTIAL",
+      "evidence": "Precio global; faltan líneas, cantidades, plazo y envío."
+    },
+    {
+      "id": "SELL.ORDERS",
+      "label": "Pedidos, preparación y entrega",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "SELL.CASH",
+      "label": "Caja, cobros y reportes",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "ACCOUNT",
+      "label": "Mi cuenta",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "ACCOUNT.PROFILE",
+      "label": "Mi identidad y capacidades comerciales",
+      "classification": "PARTIAL",
+      "evidence": "Indicador de sesión y alta simulada; sin panel de identidad real."
+    },
+    {
+      "id": "ACCOUNT.CARTS",
+      "label": "Mis carritos · acceso directo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "ACCOUNT.ORDERS",
+      "label": "Mis pedidos e historial",
+      "classification": "PARTIAL",
+      "evidence": "Lista de pedidos sintéticos; sin historial transaccional ni autorización efectiva."
+    },
+    {
+      "id": "ACCOUNT.ORDER",
+      "label": "Detalle y seguimiento de pedido propio",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "ACCOUNT.ADDRESS",
+      "label": "Mis direcciones privadas",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "ACCOUNT.WISHES",
+      "label": "Mis Deseos y aportaciones",
+      "classification": "PARTIAL",
+      "evidence": "Deseos propios visibles al administrar carritos; no panel completo de aportaciones."
+    },
+    {
+      "id": "ACCOUNT.RFQS",
+      "label": "Mis cotizaciones · acceso directo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción."
+    },
+    {
+      "id": "ACCOUNT.SECURITY",
+      "label": "Seguridad, sesiones y privacidad",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "ACCOUNT.LOGOUT",
+      "label": "Cerrar sesión",
+      "classification": "PARTIAL",
+      "evidence": "Cierra sesión de prueba; no revocación de sesión real."
+    },
+    {
+      "id": "HELP",
+      "label": "Ayuda, privacidad y soporte",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "HELP.SUPPORT",
+      "label": "Contactar soporte / reportar problema",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "OPS",
+      "label": "Operación interna · no es perfil comercial",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "OPS.MODERATION",
+      "label": "Moderación de publicaciones y reportes",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    },
+    {
+      "id": "OPS.RECONCILE",
+      "label": "Conciliación de aportaciones, pedidos e incidencias",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004."
+    }
+  ],
+  "additional_scope": {
+    "three_independent_markets": "DEMO_BASIC_PRESENT; verified in six navigation routes including personal workspaces",
+    "corporate_palette": "PRESENT_STATIC_R004; original programmed mascot geometry R015 reused; complete historical GIF and 96 visual behaviors absent",
+    "sandbox": "LOCAL_DEMO_OFFLINE; S00–S07 not completed",
+    "confirmed_rules": {
+      "reprice_up": "ABSENT: no reprice workflow",
+      "out_of_stock": "ABSENT: no remove-and-request-decision workflow",
+      "three_markets": "DEMO_PRESENT",
+      "account_required": "PARTIAL: local simulated session",
+      "qr_close": "ABSENT: no QR intent or verified event",
+      "excess_reallocation": "ABSENT: rejects simulated overfunding; no reconciliation, consent or allocation engine"
+    },
+    "other_decision_rules": "See DELTA05 and DELTA06; open choices remain open, proposed decisions not falsely promoted.",
+    "guard_coverage": "26 guard definitions; no complete guard test matrix or server enforcement",
+    "transition_coverage": "39 original transitions; no full transition verification",
+    "test_obligations": "306 planned node obligations + 18 decision scenarios + 6 excess scenarios; not executed in full",
+    "production": "NOT_DEPLOYED"
+  },
+  "validation": {
+    "all_nodes_classified": true,
+    "unique_ids": true,
+    "editor_nodes": 30
+  }
+}
