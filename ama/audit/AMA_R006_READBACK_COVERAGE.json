@@ -1,0 +1,925 @@
+{
+  "schema": "AMA_READBACK_COVERAGE/2",
+  "version": "R006.AUDIT01",
+  "date": "2026-12-15",
+  "base_commit": "3f35d91068e566a1a87bf94d4843bba9923bed37",
+  "source": {
+    "path": "ama/demo/r006/index.html",
+    "blob": "292ed59c48a3ccb848a2f7b3c1e1a9003dc324c0",
+    "sha256": "6bb885b1a43c1c8ad6dab6aa2fd8847a87a8550ffd4131942e23aef99528effd"
+  },
+  "tree": {
+    "path": "ama/config/AMA_FLOW_TREE_R006_DELTA01.json",
+    "nodes": 103,
+    "transitions": 46,
+    "guards": 26
+  },
+  "scope": "Reconciliación de clasificación histórica R004 con deltas R005/R006 y pruebas adversariales; no es test individual de todos los nodos.",
+  "counts": {
+    "DEMO_BASIC_PRESENT": 44,
+    "PARTIAL": 36,
+    "ABSENT": 23
+  },
+  "editor_counts": {
+    "DEMO_BASIC_PRESENT": 20,
+    "PARTIAL": 10,
+    "ABSENT": 0
+  },
+  "nodes": [
+    {
+      "id": "SITE",
+      "label": "AMA",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SITE.HOME",
+      "label": "Inicio · tres módulos comerciales",
+      "classification": "PARTIAL",
+      "evidence": "Entrada directa al primer mercado; no portada independiente.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "BUY",
+      "label": "Deseo comprar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "BUY.CATALOG",
+      "label": "Catálogo de productos",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "BUY.CATALOG.SEARCH",
+      "label": "Buscar, filtrar, ordenar y paginar",
+      "classification": "PARTIAL",
+      "evidence": "Búsqueda, filtros y ordenación parcial; sin paginación ni categorías.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "BUY.CATALOG.PRODUCT",
+      "label": "Ficha de producto y vendedor",
+      "classification": "PARTIAL",
+      "evidence": "Tarjeta de producto y vendedor; no ficha independiente completa.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "BUY.CATALOG.ADD",
+      "label": "Agregar a carrito activo o elegir otro",
+      "classification": "PARTIAL",
+      "evidence": "Agrega al activo; selección de otro carrito en paso separado.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART",
+      "label": "Mis carritos",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.LIST",
+      "label": "Todos / privados / públicos / archivados",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R006 filtros de visibilidad, archivado y nombre.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.NEW",
+      "label": "Crear carrito privado con nombre",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.SELECT",
+      "label": "Seleccionar carrito activo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.OPEN",
+      "label": "Abrir carrito y resumen independiente",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT",
+      "label": "Editor de carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.INFO",
+      "label": "Datos generales",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R005 objetivo, notas y presupuesto; guardado explícito local.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.NAME",
+      "label": "Renombrar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.NOTES",
+      "label": "Notas privadas y objetivo de compra",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R005 notas privadas y objetivo; no incluidos en proyección pública.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.BUDGET",
+      "label": "Presupuesto orientativo",
+      "classification": "PARTIAL",
+      "evidence": "Campo y guardado local; A04 acepta 0.001 MXN y almacena 0 centavos.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.LINES",
+      "label": "Productos y cantidades",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.ADD",
+      "label": "Agregar más productos desde catálogo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.QTY",
+      "label": "Aumentar, disminuir o escribir cantidad",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.REMOVE",
+      "label": "Quitar artículo seleccionado",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.REPLACE",
+      "label": "Sustituir producto por alternativa confirmada",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R005 sustitución confirmada con stock y protección de aportes.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.LINE_NOTE",
+      "label": "Nota privada por artículo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R005 notas y prioridad por línea.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.SORT",
+      "label": "Ordenar por prioridad, vendedor o categoría",
+      "classification": "PARTIAL",
+      "evidence": "R005 orden original, prioridad, vendedor y nombre; falta categoría.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.REPRICE",
+      "label": "Actualizar precios y existencias; revisar cambios",
+      "classification": "PARTIAL",
+      "evidence": "R005 precio y stock sintéticos; A02/A03 faltante positivo sin conciliación.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.BULK",
+      "label": "Selección múltiple y organización",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.MOVE",
+      "label": "Mover artículos a otro carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.COPY",
+      "label": "Copiar artículos a otro carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.DUPLICATE",
+      "label": "Duplicar carrito como privado",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.MERGE",
+      "label": "Combinar carritos compatibles",
+      "classification": "PARTIAL",
+      "evidence": "Traslada selección completa al destino; falta contrato de fusión, revisión y concurrencia.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.CLEAR",
+      "label": "Vaciar selección con confirmación",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.PUBLICATION",
+      "label": "Visibilidad y publicación",
+      "classification": "PARTIAL",
+      "evidence": "R006 borrador, vista previa y confirmación; falta proyección independiente persistida y moderación.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.PRIVATE",
+      "label": "Mantener privado / retirar del mercado",
+      "classification": "PARTIAL",
+      "evidence": "R005 sesión local requerida; A05 sin camino de retiro financiado y conciliación.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.STORY",
+      "label": "Título e historia breve obligatoria",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.EDIT.BENEFICIARY",
+      "label": "Beneficiario y autorización",
+      "classification": "PARTIAL",
+      "evidence": "R006 representación genérica y consentimiento simulado; no autorización real.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.PUBLIC_NOTES",
+      "label": "Notas públicas opcionales por artículo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R006 notas públicas separadas y confirmadas.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.PREVIEW",
+      "label": "Vista previa de datos públicos y objetivo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R006 vista previa vinculada a precios, cantidades, destino y revisión.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.PUBLISH",
+      "label": "Confirmar publicación en Mercado de Deseos",
+      "classification": "PARTIAL",
+      "evidence": "R006 confirmación expresa y token local; falta propietario efectivo, moderación y control servidor.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.REVISION",
+      "label": "Revisar cambios de publicación / obligaciones",
+      "classification": "PARTIAL",
+      "evidence": "R006 cambios materiales pausan y revisión local; falta conciliación de cambios financiados y proyección independiente.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.HISTORY",
+      "label": "Historial y versiones",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R006 historial local por revisión; retención y servidor pendientes.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.SAVE",
+      "label": "Guardar cambios con control de revisión",
+      "classification": "PARTIAL",
+      "evidence": "R006 revisiones locales; falta concurrencia y recuperación de todos los borradores (A01).",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.EDIT.RESTORE",
+      "label": "Restaurar selección anterior compatible",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R006 restauración privada de selección y datos privados, nueva revisión, no copia fondos.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.ARCHIVE",
+      "label": "Archivar / reabrir carrito",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.DELETE",
+      "label": "Eliminar carrito sin obligaciones",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R006 eliminación lógica protegida con constancia local; política de retención pendiente.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "CART.FUNDING",
+      "label": "Consultar aportaciones y saldo del carrito",
+      "classification": "PARTIAL",
+      "evidence": "Progreso de aportes por deseo; no libro de movimientos del titular.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CART.CHECKOUT",
+      "label": "Finalizar compra",
+      "classification": "PARTIAL",
+      "evidence": "Confirmación sintética; sin registro auténtico, entrega ni revisión transaccional.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "AUTH",
+      "label": "Cuenta y autenticación",
+      "classification": "PARTIAL",
+      "evidence": "Interruptor de sesión; no servicio de identidad.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "AUTH.SIGNUP",
+      "label": "Crear cuenta como comprador base",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "AUTH.LOGIN",
+      "label": "Iniciar sesión",
+      "classification": "PARTIAL",
+      "evidence": "Sesión local simulada, no autenticación.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "AUTH.VERIFY",
+      "label": "Verificar cuenta según política vigente",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "AUTH.RESET",
+      "label": "Recuperar acceso",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "AUTH.RETURN",
+      "label": "Volver al flujo y recuperar carrito",
+      "classification": "PARTIAL",
+      "evidence": "Carrito local se conserva; sin reautenticación real y retorno seguro.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CHECKOUT",
+      "label": "Compra autenticada",
+      "classification": "PARTIAL",
+      "evidence": "Pedido simulado y grupos por vendedor; sin backend.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CHECKOUT.DELIVERY",
+      "label": "Datos de entrega y cotización logística",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CHECKOUT.REVIEW",
+      "label": "Revisar productos, precios, envío y total",
+      "classification": "PARTIAL",
+      "evidence": "Subtotal y confirmación simple; no cotización logística ni versiones.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CHECKOUT.CONFIRM",
+      "label": "Confirmación de pedido",
+      "classification": "PARTIAL",
+      "evidence": "Pedido sintético; sin idempotencia o transacción real.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CHECKOUT.PAY",
+      "label": "Pago autorizado",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "CHECKOUT.RECEIPT",
+      "label": "Confirmación con evidencia / seguimiento",
+      "classification": "PARTIAL",
+      "evidence": "Listado de pedidos sintéticos; sin recibo verificable ni seguimiento completo.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "WISH",
+      "label": "Mercado independiente · Deseo comprar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "WISH.SEARCH",
+      "label": "Explorar y filtrar deseos públicos",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "WISH.DETAIL",
+      "label": "Historia, artículos, objetivos y progreso",
+      "classification": "PARTIAL",
+      "evidence": "Contenido de tarjeta, sin vista de detalle ni proyección versionada.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "WISH.CONTRIBUTE",
+      "label": "Elegir artículo o carrito; aporte parcial o total",
+      "classification": "PARTIAL",
+      "evidence": "Aporte sintético por artículo; falta aporte global y verificación de stock/saldo; A03 reproduce aporte con faltante.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    },
+    {
+      "id": "WISH.REVIEW",
+      "label": "Revisar destino, saldo y condiciones",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "WISH.PAY",
+      "label": "Autorizar aporte y comprobar resultado",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "WISH.RECEIPT",
+      "label": "Recibo y estado de aportación propia",
+      "classification": "PARTIAL",
+      "evidence": "Registro local; sin evidencia bancaria, ni aislamiento de pagador.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "WISH.REPORT",
+      "label": "Reportar publicación",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ",
+      "label": "Deseo cotizar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.BROWSE",
+      "label": "Mercado independiente · Deseo cotizar",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.NEW",
+      "label": "Crear solicitud de cotización",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.EDIT",
+      "label": "Productos, cantidades, especificaciones, plazo y entrega",
+      "classification": "PARTIAL",
+      "evidence": "Título y texto libre inicial; sin edición posterior estructurada.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.PUBLISH",
+      "label": "Publicar necesidad y recibir propuestas",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.MINE",
+      "label": "Mis solicitudes",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.OFFERS",
+      "label": "Recibir y comparar ofertas / aclaraciones",
+      "classification": "PARTIAL",
+      "evidence": "Lista y selección simple; faltan comparación estructurada y aclaraciones.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.ACCEPT",
+      "label": "Seleccionar y aceptar oferta",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.CANCEL",
+      "label": "Cerrar o cancelar solicitud",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "RFQ.FULFILL",
+      "label": "Pedido, provisión y entrega",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL",
+      "label": "Deseo vender",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.ACTIVATE",
+      "label": "Solicitar activación de vendedor",
+      "classification": "PARTIAL",
+      "evidence": "Interruptor de perfil vendedor; no alta acreditada.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.STORE",
+      "label": "Mi tienda",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.STORE.INFO",
+      "label": "Identidad de negocio y configuración de tienda",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.CATALOG",
+      "label": "Catálogo e inventario",
+      "classification": "PARTIAL",
+      "evidence": "Alta y consulta de productos; no edición de inventario completa.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.CATALOG.NEW",
+      "label": "Crear producto / imágenes / descripción",
+      "classification": "PARTIAL",
+      "evidence": "Nombre, precio y stock; faltan imágenes, descripción y unidad.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.CATALOG.EDIT",
+      "label": "Editar precio, stock, unidad y publicación",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.QUOTES",
+      "label": "Necesidades y cotizaciones de terceros",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.QUOTES.OFFER",
+      "label": "Ofrecer productos, precio, plazo y envío",
+      "classification": "PARTIAL",
+      "evidence": "Precio global; faltan líneas, cantidades, plazo y envío.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.ORDERS",
+      "label": "Pedidos, preparación y entrega",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.CASH",
+      "label": "Caja, cobros y reportes",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT",
+      "label": "Mi cuenta",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.PROFILE",
+      "label": "Mi identidad y capacidades comerciales",
+      "classification": "PARTIAL",
+      "evidence": "Indicador de sesión y alta simulada; sin panel de identidad real.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.CARTS",
+      "label": "Mis carritos · acceso directo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.ORDERS",
+      "label": "Mis pedidos e historial",
+      "classification": "PARTIAL",
+      "evidence": "Lista de pedidos sintéticos; sin historial transaccional ni autorización efectiva.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.ORDER",
+      "label": "Detalle y seguimiento de pedido propio",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.ADDRESS",
+      "label": "Mis direcciones privadas",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.WISHES",
+      "label": "Mis Deseos y aportaciones",
+      "classification": "PARTIAL",
+      "evidence": "Deseos propios visibles al administrar carritos; no panel completo de aportaciones.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.RFQS",
+      "label": "Mis cotizaciones · acceso directo",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "Función o navegación básica identificada en HTML R004; no equivale a prueba individual ni producción.",
+      "prior_classification": "DEMO_BASIC_PRESENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.SECURITY",
+      "label": "Seguridad, sesiones y privacidad",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "ACCOUNT.LOGOUT",
+      "label": "Cerrar sesión",
+      "classification": "PARTIAL",
+      "evidence": "Cierra sesión de prueba; no revocación de sesión real.",
+      "prior_classification": "PARTIAL",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "HELP",
+      "label": "Ayuda, privacidad y soporte",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "HELP.SUPPORT",
+      "label": "Contactar soporte / reportar problema",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "OPS",
+      "label": "Operación interna · no es perfil comercial",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "OPS.MODERATION",
+      "label": "Moderación de publicaciones y reportes",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "OPS.RECONCILE",
+      "label": "Conciliación de aportaciones, pedidos e incidencias",
+      "classification": "ABSENT",
+      "evidence": "No se encontró implementación específica en R004.",
+      "prior_classification": "ABSENT",
+      "review_basis": "R004_CLASSIFICATION_RETAINED_NO_MATERIAL_DELTA"
+    },
+    {
+      "id": "SELL.MARKET",
+      "label": "Mercado independiente · Deseo vender",
+      "classification": "DEMO_BASIC_PRESENT",
+      "evidence": "R003/R006 destino público independiente con tiendas, catálogo y filtros propios.",
+      "prior_classification": "NEW_SCOPE",
+      "review_basis": "R005_R006_SOURCE_OR_ADVERSARIAL"
+    }
+  ],
+  "execution": {
+    "rerun_regression": {
+      "pass": 43,
+      "total": 43
+    },
+    "rerun_r006": {
+      "pass": 30,
+      "total": 30
+    },
+    "adversarial": {
+      "cases": 5,
+      "findings": 5,
+      "errors": 0,
+      "external_requests": 0
+    },
+    "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data",
+    "findings": [
+      {
+        "id": "A01",
+        "kind": "DEFECT",
+        "priority": "P1",
+        "observed": "Objetivo privado sin guardar: al alternar mercados, vuelve vacío.",
+        "criterion": "Preservar borradores no sensibles o advertir antes de descartar."
+      },
+      {
+        "id": "A02",
+        "kind": "DEFECT",
+        "priority": "P0",
+        "observed": "Cantidad 2, stock 1, cero incidencias.",
+        "criterion": "Detectar 0 < stock < cantidad; solicitar decisión explícita, sin reducir cantidades automáticamente."
+      },
+      {
+        "id": "A03",
+        "kind": "DEFECT",
+        "priority": "P0",
+        "observed": "Deseo w2 público, cantidad 8, stock 2; aporte sintético creció 17000→17100 centavos.",
+        "criterion": "Bloquear nuevas aportaciones sobre destino materialmente no disponible hasta revisión, preservar aportes existentes."
+      },
+      {
+        "id": "A04",
+        "kind": "DEFECT",
+        "priority": "P1",
+        "observed": "Presupuesto 0.001 MXN guardado como 0 centavos.",
+        "criterion": "Validar centavos exactos; rechazar fracciones menores a centavo."
+      },
+      {
+        "id": "A05",
+        "kind": "OPEN_REQUIREMENT",
+        "priority": "P0",
+        "observed": "Deseo financiado 100 centavos permanece público tras solicitar retiro.",
+        "criterion": "Suspender nuevos aportes sin eliminar obligaciones; diseñar cancelación/conciliación; sin operaciones reales."
+      }
+    ]
+  },
+  "limits": [
+    "No se reejecutó la auditoría adversarial R004 como batería separada; regresiones cubren cinco defectos ensayados.",
+    "No equivalencia entre presencia local y implementación efectiva de guardas.",
+    "Sin producción, backend, identidad efectiva, red financiera ni pagos."
+  ],
+  "pending_order": [
+    "P0: A02/A03 inventario insuficiente; A05 cancelación y suspensión de aportes",
+    "P1: A01 borradores, A04 precisión, reglas de publicación y revisión, resolver contradicciones de entrada y versionar runners",
+    "P2: laboratorio logístico y cotizaciones estructuradas; laboratorio QR sintético, idempotencia y reasignación consentida",
+    "P3: catálogo/mercados masivos, ayuda, cuenta, vendedor, mascota histórica; integración y seguridad, persistencia, CI y staging"
+  ],
+  "validation": {
+    "node_count": 103,
+    "unique_ids": 103,
+    "editor_count": 30,
+    "changed": 16
+  }
+}
