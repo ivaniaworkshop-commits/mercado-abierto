@@ -1,0 +1,208 @@
+{
+  "schema": "AMA_R019C_CI_OBSERVATION/1",
+  "workflow_commit": "d1f57d8da579a08fd84c138c1a575b7258f849ec",
+  "workflow_path": ".github/workflows/ama-r019-reproduction.yml",
+  "workflow_blob": "53dae28b085b59cfdc8e93a1eb9f865590f46f5e",
+  "manifest_blob": "5c484afcfe3c2100cc872c3077dd021231a2e83b",
+  "manifest_entries_verified": 13,
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "local_dispatcher_checks": [
+    {
+      "dispatcher_receipt": {
+        "suite": "R005_TEST",
+        "git_sha": null,
+        "run_id": null,
+        "attempt": null,
+        "environment": "LOCAL",
+        "python": "3.13.5",
+        "status": "PASS",
+        "manifest_sha256": "8faaa15513c2c372e686619ae154405056d09e388d1435827e8dfdbce9340ac7",
+        "browser_version": "144.0.7559.96",
+        "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+        "runner_sha256": "8ed0c0d34c90ddcef3e23538c7cdd3f743c6bd89993d63615e09a102271639ed",
+        "command": [
+          "ama/demo/r019/reproducibility_v2/run_regressions.py",
+          "/tmp/ama_r019a_checkout",
+          "/mnt/data/ama_r019c/local_r005/suite",
+          "--suites",
+          "R005_TEST",
+          "--suite-timeout",
+          "300"
+        ],
+        "exit_code": 0,
+        "assertions_passed": 43,
+        "assertions_total": 43,
+        "artifacts": [
+          {
+            "path": "suite/R005_TEST/AMA_R005_TESTS.json",
+            "sha256": "42bd81f91f0762026e0127273dca28870f01d39fa55dfcecc721a2101d284736"
+          },
+          {
+            "path": "suite/REPLAY.json",
+            "sha256": "994ccd143b69d3ffd0d21096f962ff90892dafcf65229506e0969e093f05cc0c"
+          }
+        ]
+      },
+      "raw_json_receipts": [
+        {
+          "relative_path": "suite/R005_TEST/AMA_R005_TESTS.json",
+          "sha256": "42bd81f91f0762026e0127273dca28870f01d39fa55dfcecc721a2101d284736",
+          "verified_byte_identical_historical_path": "ama/demo/r019/reproducibility_v2/receipts/replay/R005_TEST/AMA_R005_TESTS.json"
+        },
+        {
+          "relative_path": "suite/REPLAY.json",
+          "sha256": "994ccd143b69d3ffd0d21096f962ff90892dafcf65229506e0969e093f05cc0c",
+          "document": {
+            "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+            "selected": [
+              "R005_TEST"
+            ],
+            "all_suites": false,
+            "suites": [
+              {
+                "suite": "R005_TEST",
+                "passed": 43,
+                "total": 43,
+                "regression_assertions": 42,
+                "replacement_assertions": 1,
+                "receipt": "R005_TEST/AMA_R005_TESTS.json",
+                "receipt_sha256": "42bd81f91f0762026e0127273dca28870f01d39fa55dfcecc721a2101d284736",
+                "runner_sha256": "5d7c41cc8355ad43a26cb5605124ad2d3a78322af1d89f9cead6ee3e587d5b0e",
+                "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf"
+              }
+            ],
+            "passed": 43,
+            "regression_assertions": 42,
+            "replacement_assertions": 1
+          }
+        }
+      ]
+    },
+    {
+      "dispatcher_receipt": {
+        "suite": "R019_TEST",
+        "git_sha": null,
+        "run_id": null,
+        "attempt": null,
+        "environment": "LOCAL",
+        "python": "3.13.5",
+        "status": "PASS",
+        "manifest_sha256": "8faaa15513c2c372e686619ae154405056d09e388d1435827e8dfdbce9340ac7",
+        "browser_version": "144.0.7559.96",
+        "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+        "runner_sha256": "53753992c38f2c6428018c5943ac6d9d167a2ec30fbf8563761a7b19391883e3",
+        "command": [
+          "ama/demo/r019/AMA_R019_TEST_RUNNER.py",
+          "/tmp/ama_r019a_checkout/ama/demo/r018/index.html",
+          "/tmp/ama_r019a_checkout/ama/demo/r019/index.html",
+          "/mnt/data/ama_r019c/local_r019_final/suite"
+        ],
+        "exit_code": 0,
+        "assertions_passed": 28,
+        "assertions_total": 28,
+        "artifacts": [
+          {
+            "path": "suite/AMA_R019_RED_GREEN.json",
+            "sha256": "3ad67d116b69e7565707c68b5ee158c2423f1d089156ca1017670ea9519289c5"
+          },
+          {
+            "path": "suite/AMA_R019_TESTS.json",
+            "sha256": "68c6865199aac9b9c4682ad814325265ea04b506a44b4a9623d502caa606e180"
+          }
+        ]
+      },
+      "raw_json_receipts": [
+        {
+          "relative_path": "suite/AMA_R019_RED_GREEN.json",
+          "sha256": "3ad67d116b69e7565707c68b5ee158c2423f1d089156ca1017670ea9519289c5",
+          "document": [
+            {
+              "source": "index.html",
+              "sha256": "025bde36ba4284fdae9172c782baaad6558e72bf006064abac80e6241a396b02",
+              "consent_reused": true,
+              "preview_without_renewal": true,
+              "pass": false
+            },
+            {
+              "source": "index.html",
+              "sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+              "consent_reused": false,
+              "preview_without_renewal": false,
+              "pass": true
+            }
+          ],
+          "comparison_note": "Only basename source labels changed to index.html in checkout; both source SHA-256 values and all behavior fields unchanged."
+        },
+        {
+          "relative_path": "suite/AMA_R019_TESTS.json",
+          "sha256": "68c6865199aac9b9c4682ad814325265ea04b506a44b4a9623d502caa606e180",
+          "verified_byte_identical_historical_path": "ama/demo/r019/AMA_R019_TESTS.json"
+        }
+      ]
+    },
+    {
+      "dispatcher_receipt": {
+        "suite": "PRIVACY_RED",
+        "git_sha": null,
+        "run_id": null,
+        "attempt": null,
+        "environment": "LOCAL",
+        "python": "3.13.5",
+        "status": "BASELINE_RED_REPRODUCED",
+        "manifest_sha256": "8faaa15513c2c372e686619ae154405056d09e388d1435827e8dfdbce9340ac7",
+        "browser_version": "144.0.7559.96",
+        "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+        "runner_sha256": "bce34fd3058278f84b0641c45c51d94b77065e4ad4f16f78d90157b802d569bf",
+        "command": [
+          "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_GATE.py",
+          "/tmp/ama_r019a_checkout/ama/demo/r019/index.html",
+          "/mnt/data/ama_r019c/local_privacy/privacy.json",
+          "--expect-baseline",
+          "/tmp/ama_r019a_checkout/ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_RED.json"
+        ],
+        "exit_code": 0,
+        "assertions_passed": 30,
+        "assertions_total": 80,
+        "artifacts": [
+          {
+            "path": "privacy.json",
+            "sha256": "9ba529c1f672a2f767b4952f1a014dcdedd1231f27e2c60ce66f3800ef7bd99d"
+          }
+        ]
+      },
+      "raw_json_receipts": [
+        {
+          "relative_path": "privacy.json",
+          "sha256": "9ba529c1f672a2f767b4952f1a014dcdedd1231f27e2c60ce66f3800ef7bd99d",
+          "verified_byte_identical_historical_path": "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_RED.json"
+        }
+      ]
+    }
+  ],
+  "independent": {
+    "run_id": 49665025898,
+    "workflow_id": 455758710,
+    "run_number": 1,
+    "event": "push",
+    "status": "queued",
+    "conclusion": null,
+    "jobs_verified": false,
+    "artifacts_verified": false,
+    "gate_6": "NOT_OBSERVED",
+    "reason": "Run registered and queued; independent execution/receipts not yet verified."
+  },
+  "followup": {
+    "state": "SCHEDULED_READ_ONLY",
+    "next_run_utc": "2026-12-15T23:07:39Z",
+    "scope": "Observe exact workflow commit/run; verify jobs/attempt/receipts; no new permissions, deployments or writes."
+  },
+  "objective_delta": {
+    "target": 0,
+    "current": 46
+  },
+  "limits": [
+    "Local checks are not independent CI.",
+    "The RED receipt reproduction is not a green privacy gate.",
+    "R020 candidate absent from current evidence."
+  ]
+}
