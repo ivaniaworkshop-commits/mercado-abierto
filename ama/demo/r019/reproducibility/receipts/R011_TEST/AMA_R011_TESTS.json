@@ -1,0 +1,106 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "guest public detail",
+      "pass": true
+    },
+    {
+      "name": "independent route",
+      "pass": true
+    },
+    {
+      "name": "name and price",
+      "pass": true
+    },
+    {
+      "name": "category and description",
+      "pass": true
+    },
+    {
+      "name": "stock and seller",
+      "pass": true
+    },
+    {
+      "name": "seller aggregate",
+      "pass": true
+    },
+    {
+      "name": "original branding and illustration",
+      "pass": true
+    },
+    {
+      "name": "no private cart projection",
+      "pass": true
+    },
+    {
+      "name": "return retains catalog term",
+      "pass": true
+    },
+    {
+      "name": "browser back restores catalog",
+      "pass": true
+    },
+    {
+      "name": "browser forward restores detail",
+      "pass": true
+    },
+    {
+      "name": "seller products link",
+      "pass": true
+    },
+    {
+      "name": "detail from public seller market",
+      "pass": true
+    },
+    {
+      "name": "seller filter retained",
+      "pass": true
+    },
+    {
+      "name": "direct product route",
+      "pass": true
+    },
+    {
+      "name": "current price reflected",
+      "pass": true
+    },
+    {
+      "name": "sold out cannot add",
+      "pass": true
+    },
+    {
+      "name": "missing product safe empty state",
+      "pass": true
+    },
+    {
+      "name": "malformed route safe fallback",
+      "pass": true
+    },
+    {
+      "name": "missing description explicitly stated",
+      "pass": true
+    },
+    {
+      "name": "description escaped",
+      "pass": true
+    },
+    {
+      "name": "mobile detail no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}

@@ -1,0 +1,51 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "findings": [
+    {
+      "id": "F01",
+      "description": "Pérdida del borrador ante hashchange redundante",
+      "defect_observed": false,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "F02",
+      "description": "Retiro sin sesión",
+      "defect_observed": false,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "F03",
+      "description": "Tarjeta agotada etiquetada disponible",
+      "defect_observed": false,
+      "pass": true,
+      "detail": "Producto agotado\n•\n•\n◡\n📒\n\nPapel y Color\n\nCuaderno\n$85.00\n\n0 disponibles · ejemplo\n\nVer ficha\nAgotado"
+    },
+    {
+      "id": "F04",
+      "description": "Producto agotado permanece seleccionado sin decisión",
+      "defect_observed": false,
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "F05",
+      "description": "Contraste de blanco sobre extremos del gradiente inferior a 4.5:1",
+      "defect_observed": false,
+      "pass": true,
+      "detail": {
+        "gradient": "linear-gradient(rgb(8, 106, 108), rgb(20, 60, 80))",
+        "ratios": [
+          6.385928367194056,
+          11.719238047517765
+        ]
+      }
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "runtime_errors": [],
+  "external_requests": [],
+  "scope": "R004 adversarial cases adapted to R019 home and explicit publication confirmation; offline mock storage"
+}

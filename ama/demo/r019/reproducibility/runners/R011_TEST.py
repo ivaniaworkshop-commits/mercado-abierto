@@ -1,0 +1,43 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import hashlib,json,sys,os
+src=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).with_name('AMA_DEMO_R011.html')
+out=Path(sys.argv[2]) if len(sys.argv)>2 else src.parent;out.mkdir(parents=True,exist_ok=True)
+results=[];errors=[];requests=[]
+def check(name,ok):
+ results.append({'name':name,'pass':bool(ok)});print(name,bool(ok),flush=True)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--disable-background-networking'])
+ pg=b.new_context(offline=True,viewport={'width':1280,'height':900}).new_page();pg.set_default_timeout(5000);pg.on('pageerror',lambda e:errors.append(str(e)));pg.on('request',lambda r:requests.append(r.url));pg.evaluate("Object.defineProperty(window,'localStorage',{value:{getItem:k=>window.__s?.[k]??null,setItem:(k,v)=>{(window.__s??={})[k]=v}}})");pg.set_content(src.read_text());pg.wait_for_timeout(100)
+ def act(a,k=None):pg.locator('button[data-act="'+a+'"]'+('' if k is None else '[data-id="'+str(k)+'"]')).first.click()
+ def nav(s):pg.locator('[data-view="'+s+'"]').click()
+ def ev(s):return pg.evaluate(s)
+ def route(hash):ev('location.hash='+json.dumps(hash));pg.wait_for_timeout(100)
+ def detail(k):act('m-product',k);pg.locator('#r11-detail').wait_for()
+ def text(sel):return pg.locator(sel).inner_text()
+ nav('buy');act('m-work','buy');act('tab','catalog');pg.fill('#search','lampara');act('search');detail('p2')
+ check('guest public detail',not ev('S.logged') and pg.locator('#r11-detail').count()==1)
+ check('independent route',ev('location.hash')=='#producto/p2')
+ check('name and price',text('#r11-name')=='Lámpara de escritorio' and '420.00' in text('#r11-price'))
+ check('category and description','Hogar' in text('#r11-detail') and 'iluminar' in text('#r11-description'))
+ check('stock and seller','10 unidades' in text('#r11-stock') and text('#r11-seller')=='Casa Clara')
+ check('seller aggregate','2 productos' in text('#r11-seller-count'))
+ check('original branding and illustration',pg.locator('#r11-detail svg').count()>0 and pg.locator('.r11-art').count()==1)
+ check('no private cart projection','Mi carrito' not in text('#r11-detail') and 'Equipo de estudio' not in text('#r11-detail'))
+ act('m-product-back');check('return retains catalog term',pg.locator('#search').input_value()=='lampara' and pg.locator('#r10-results [data-product-id]').count()==1)
+ detail('p2');ev('history.back()');pg.locator('#r10-results').wait_for();check('browser back restores catalog',pg.locator('#search').input_value()=='lampara')
+ ev('history.forward()');pg.locator('#r11-detail').wait_for();check('browser forward restores detail',text('#r11-name')=='Lámpara de escritorio')
+ act('m-product-store','p2');check('seller products link',ev('location.hash')=='#mercado/deseo-vender' and pg.locator('#marketFilter').input_value()=='Casa Clara')
+ detail('p5');check('detail from public seller market',text('#r11-name')=='Maceta');act('m-product-back');check('seller filter retained',pg.locator('#marketFilter').input_value()=='Casa Clara')
+ route('#producto/p3');check('direct product route',text('#r11-name')=='Audífonos')
+ ev('product("p3").price=70001;render()');check('current price reflected','700.01' in text('#r11-price'))
+ ev('product("p3").stock=0;render()');check('sold out cannot add','Agotado' in text('#r11-stock') and pg.locator('#r11-detail [data-act="add"]').count()==0)
+ route('#producto/missing');check('missing product safe empty state','Producto no encontrado' in text('#r11-detail'))
+ route('#producto/%ZZ');check('malformed route safe fallback',ev('location.hash')=='#inicio')
+ ev('S.catalog.push({id:"synthetic-x",name:"Producto de prueba",seller:"Tienda ficticia",price:1999,stock:2,icon:"📦"})');route('#producto/synthetic-x');check('missing description explicitly stated','aún no ha añadido' in text('#r11-description'))
+ ev('product("synthetic-x").description="<img src=x onerror=alert(1)>";render()');check('description escaped',pg.locator('#r11-description img').count()==0 and '<img' in text('#r11-description'))
+ pg.set_viewport_size({'width':375,'height':812});check('mobile detail no horizontal overflow',ev('document.documentElement.scrollWidth<=innerWidth'));pg.screenshot(path=str(out/'AMA_R011_PRODUCT_MOBILE.png'),full_page=True)
+ check('no runtime errors',not errors);check('no external requests',not requests)
+ b.close()
+receipt={'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'tests':results,'passed':sum(x['pass'] for x in results),'total':len(results),'runtime_errors':errors,'external_requests':requests,'method':'Chromium offline, exact HTML set_content, mock localStorage; synthetic data'}
+(out/'AMA_R011_TESTS.json').write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n');print(receipt['passed'],receipt['total']);sys.exit(0 if receipt['passed']==receipt['total'] else 1)

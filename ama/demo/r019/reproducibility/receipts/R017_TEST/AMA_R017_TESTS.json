@@ -1,0 +1,134 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "RED R016 exposes live unconfirmed story",
+      "pass": true
+    },
+    {
+      "name": "GREEN R017 isolates confirmed version",
+      "pass": true
+    },
+    {
+      "name": "private cart has no publication",
+      "pass": true
+    },
+    {
+      "name": "guest cannot publish",
+      "pass": true
+    },
+    {
+      "name": "beneficiary consent required",
+      "pass": true
+    },
+    {
+      "name": "preview does not create version",
+      "pass": true
+    },
+    {
+      "name": "explicit first publication",
+      "pass": true
+    },
+    {
+      "name": "snapshot allowlist",
+      "pass": true
+    },
+    {
+      "name": "no private data in snapshot",
+      "pass": true
+    },
+    {
+      "name": "snapshot retains note and target",
+      "pass": true
+    },
+    {
+      "name": "public rendering uses snapshot",
+      "pass": true
+    },
+    {
+      "name": "public rendering excludes private notes",
+      "pass": true
+    },
+    {
+      "name": "draft not exposed",
+      "pass": true
+    },
+    {
+      "name": "old snapshot unchanged",
+      "pass": true
+    },
+    {
+      "name": "offer revision invalidates preview",
+      "pass": true
+    },
+    {
+      "name": "second explicit publication",
+      "pass": true
+    },
+    {
+      "name": "supersession recorded",
+      "pass": true
+    },
+    {
+      "name": "version one preserved",
+      "pass": true
+    },
+    {
+      "name": "only active version projected",
+      "pass": true
+    },
+    {
+      "name": "live seller price reflected without rewriting version",
+      "pass": true
+    },
+    {
+      "name": "withdrawal deactivates public version",
+      "pass": true
+    },
+    {
+      "name": "inactive event preserved",
+      "pass": true
+    },
+    {
+      "name": "withdrawn not visible",
+      "pass": true
+    },
+    {
+      "name": "republish increments version",
+      "pass": true
+    },
+    {
+      "name": "material selection pauses publication",
+      "pass": true
+    },
+    {
+      "name": "no auto republication after render",
+      "pass": true
+    },
+    {
+      "name": "seed public legacy migrated",
+      "pass": true
+    },
+    {
+      "name": "no transaction or funding movement",
+      "pass": true
+    },
+    {
+      "name": "mobile no overflow",
+      "pass": true
+    },
+    {
+      "name": "no JS errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 31,
+  "total": 31,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic only"
+}

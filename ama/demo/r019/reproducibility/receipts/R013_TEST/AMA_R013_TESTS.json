@@ -1,0 +1,118 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "RED baseline fails same acceptance",
+      "pass": true
+    },
+    {
+      "name": "GREEN direct catalog repricing preserves funding and pauses",
+      "pass": true
+    },
+    {
+      "name": "initial baseline without fabricated changes",
+      "pass": true
+    },
+    {
+      "name": "price rise exact target",
+      "pass": true
+    },
+    {
+      "name": "private review panel shows exact amounts",
+      "pass": true
+    },
+    {
+      "name": "all affected carts and wishes tracked",
+      "pass": true
+    },
+    {
+      "name": "unchanged render is idempotent",
+      "pass": true
+    },
+    {
+      "name": "explicit review records event",
+      "pass": true
+    },
+    {
+      "name": "review does not change funds or quantity",
+      "pass": true
+    },
+    {
+      "name": "direct drop updates excess",
+      "pass": true
+    },
+    {
+      "name": "preserves confirmed amount and suspends funded wish",
+      "pass": true
+    },
+    {
+      "name": "stale review blocked",
+      "pass": true
+    },
+    {
+      "name": "single case across successive changes",
+      "pass": true
+    },
+    {
+      "name": "price history preserves observations",
+      "pass": true
+    },
+    {
+      "name": "recovery retains case with zero excess",
+      "pass": true
+    },
+    {
+      "name": "acknowledgment does not resolve other obligations",
+      "pass": true
+    },
+    {
+      "name": "partial shortage recorded with original qty",
+      "pass": true
+    },
+    {
+      "name": "zero stock removes line but retains history",
+      "pass": true
+    },
+    {
+      "name": "stock zero reconciliation idempotent",
+      "pass": true
+    },
+    {
+      "name": "owned funded cart exact excess",
+      "pass": true
+    },
+    {
+      "name": "current excess visible",
+      "pass": true
+    },
+    {
+      "name": "guest cannot review funded cart",
+      "pass": true
+    },
+    {
+      "name": "authenticated demo review records without settlement",
+      "pass": true
+    },
+    {
+      "name": "no order or real money movement",
+      "pass": true
+    },
+    {
+      "name": "mobile no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "AMA_R019A_EVIDENCE_CORRECTION/1",
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "source_git_blob": "9700429f2ddd8136073157a36c14d73f65b75285",
+  "historical_report": {
+    "reported": 419,
+    "raw_digest_verified_before_correction": 376,
+    "missing_digest": 43,
+    "wrong_aggregator_key_R006": true
+  },
+  "regressions": [
+    {
+      "suite": "R006_REGRESSION",
+      "passed": 43,
+      "total": 43,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R006_REGRESSION/AMA_R006_REGRESSION.json",
+      "origin": "R019-A fresh execution"
+    },
+    {
+      "suite": "R006_TEST",
+      "passed": 30,
+      "total": 30,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R006_TEST/AMA_R006_TESTS.json",
+      "origin": "R019-A fresh execution"
+    },
+    {
+      "suite": "R007_TEST",
+      "passed": 24,
+      "total": 24,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R007_TEST/AMA_R007_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R008_TEST",
+      "passed": 25,
+      "total": 25,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R008_TEST/AMA_R008_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R009_TEST",
+      "passed": 20,
+      "total": 20,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R009_TEST/AMA_R009_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R010_TEST",
+      "passed": 30,
+      "total": 30,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R010_TEST/AMA_R010_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R011_TEST",
+      "passed": 24,
+      "total": 24,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R011_TEST/AMA_R011_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R012_TEST",
+      "passed": 35,
+      "total": 35,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R012_TEST/AMA_R012_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R013_TEST",
+      "passed": 27,
+      "total": 27,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R013_TEST/AMA_R013_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R014_TEST",
+      "passed": 28,
+      "total": 28,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R014_TEST/AMA_R014_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R015_TEST",
+      "passed": 37,
+      "total": 37,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R015_TEST/AMA_R015_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R016_TEST",
+      "passed": 35,
+      "total": 35,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R016_TEST/AMA_R016_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R017_TEST",
+      "passed": 31,
+      "total": 31,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R017_TEST/AMA_R017_TESTS.json",
+      "origin": "R019 original raw receipt"
+    },
+    {
+      "suite": "R018_TEST",
+      "passed": 30,
+      "total": 30,
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "receipt": "receipts/R018_TEST/AMA_R018_TESTS.json",
+      "origin": "R019 original raw receipt"
+    }
+  ],
+  "regression_total": 419,
+  "new_tests_R019": 28,
+  "total_distinct_suite_assertions_reported": 447,
+  "extra_audit_R004": {
+    "positive": 54,
+    "adversarial": 5,
+    "counted_in_447": false
+  },
+  "scope": "offline mock storage and synthetic fixtures; local assertions, not production certification"
+}

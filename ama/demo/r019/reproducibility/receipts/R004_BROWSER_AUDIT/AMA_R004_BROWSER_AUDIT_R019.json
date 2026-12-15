@@ -1,0 +1,278 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "method": "set_content + simulated storage",
+  "results": [
+    {
+      "test": "Syntax JS 1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Syntax JS 2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Ruta mercado comprar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Colección comprar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota mercado comprar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota encabezado comprar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota pie comprar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Ruta personal comprar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota personal comprar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Ruta mercado vender",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Colección vender",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota mercado vender",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota encabezado vender",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota pie vender",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Ruta personal vender",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota personal vender",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Ruta mercado cotizar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Colección cotizar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota mercado cotizar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota encabezado cotizar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota pie cotizar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Ruta personal cotizar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mascota personal cotizar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Filtro deseos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Filtro productos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Filtro independiente",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Privados excluidos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Crear carrito privado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Carritos independientes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Cantidad",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Copiar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Mover",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Cuenta requerida publicar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Historia requerida",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Publicar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Deseo nuevo agregado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Aportación simulada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Rechazo sobreaporte",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Protección financiado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Duplicado privado sin obligaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Solicitud nueva",
+      "pass": true,
+      "detail": "{'id': '1797371843081-1489s3ev', 'name': 'Necesidad sintética', 'description': 'Cuaderno de prueba', 'items': [], 'days': None, 'delivery': 'acordar', 'offers': [], 'accepted': None, 'revision': 1}"
+    },
+    {
+      "test": "Solicitudes ajenas excluidas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Solicitud agregada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Activacion vendedor local",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Producto nuevo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Producto agregado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Móvil sin overflow buy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Móvil espacio sin overflow buy",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Móvil sin overflow sell",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Móvil espacio sin overflow sell",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Móvil sin overflow rfq",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Móvil espacio sin overflow rfq",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "test": "Cero errores JS",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "test": "Sin solicitudes externas",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 54,
+  "total": 54
+}

@@ -1,0 +1,150 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "guest eligible carts",
+      "pass": true
+    },
+    {
+      "name": "active default",
+      "pass": true
+    },
+    {
+      "name": "quantity and exact incremental subtotal",
+      "pass": true
+    },
+    {
+      "name": "opening and selecting does not mutate",
+      "pass": true
+    },
+    {
+      "name": "adds three to chosen cart",
+      "pass": true
+    },
+    {
+      "name": "active and other selection unchanged",
+      "pass": true
+    },
+    {
+      "name": "no reservation or order created",
+      "pass": true
+    },
+    {
+      "name": "revision recorded",
+      "pass": true
+    },
+    {
+      "name": "adds to existing quantity",
+      "pass": true
+    },
+    {
+      "name": "stock limit includes existing quantity",
+      "pass": true
+    },
+    {
+      "name": "fractional quantity rejected",
+      "pass": true
+    },
+    {
+      "name": "zero quantity rejected",
+      "pass": true
+    },
+    {
+      "name": "negative quantity rejected",
+      "pass": true
+    },
+    {
+      "name": "cancel unchanged",
+      "pass": true
+    },
+    {
+      "name": "stale price rejected",
+      "pass": true
+    },
+    {
+      "name": "stale stock rejected",
+      "pass": true
+    },
+    {
+      "name": "stale cart revision rejected",
+      "pass": true
+    },
+    {
+      "name": "stale cart lines rejected",
+      "pass": true
+    },
+    {
+      "name": "archived excluded",
+      "pass": true
+    },
+    {
+      "name": "funded excluded",
+      "pass": true
+    },
+    {
+      "name": "open issue excluded",
+      "pass": true
+    },
+    {
+      "name": "public cart requires demo session",
+      "pass": true
+    },
+    {
+      "name": "public cart eligible with demo session",
+      "pass": true
+    },
+    {
+      "name": "session change rejected",
+      "pass": true
+    },
+    {
+      "name": "public edit pauses publication",
+      "pass": true
+    },
+    {
+      "name": "detail does not show private cart name",
+      "pass": true
+    },
+    {
+      "name": "mobile dialog fits viewport",
+      "pass": true
+    },
+    {
+      "name": "detail adds directly to selected cart",
+      "pass": true
+    },
+    {
+      "name": "seller market selector works",
+      "pass": true
+    },
+    {
+      "name": "navigation cancels open selector",
+      "pass": true
+    },
+    {
+      "name": "sold out no choose action",
+      "pass": true
+    },
+    {
+      "name": "sold out action denied",
+      "pass": true
+    },
+    {
+      "name": "legacy active quick add preserved",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 35,
+  "total": 35,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}

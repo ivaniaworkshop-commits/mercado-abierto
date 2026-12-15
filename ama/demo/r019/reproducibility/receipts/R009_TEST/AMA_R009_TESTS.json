@@ -1,0 +1,90 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "default independent public homepage",
+      "pass": true
+    },
+    {
+      "name": "exactly three distinct destinations",
+      "pass": true
+    },
+    {
+      "name": "original brand retained",
+      "pass": true
+    },
+    {
+      "name": "active home indicator",
+      "pass": true
+    },
+    {
+      "name": "private cart information not projected",
+      "pass": true
+    },
+    {
+      "name": "home opens buy",
+      "pass": true
+    },
+    {
+      "name": "return from buy",
+      "pass": true
+    },
+    {
+      "name": "home opens sell",
+      "pass": true
+    },
+    {
+      "name": "return from sell",
+      "pass": true
+    },
+    {
+      "name": "home opens rfq",
+      "pass": true
+    },
+    {
+      "name": "return from rfq",
+      "pass": true
+    },
+    {
+      "name": "market filter survives home round trip",
+      "pass": true
+    },
+    {
+      "name": "browser back restores home",
+      "pass": true
+    },
+    {
+      "name": "browser forward restores market",
+      "pass": true
+    },
+    {
+      "name": "unknown route safely falls back to home",
+      "pass": true
+    },
+    {
+      "name": "direct workspace link preserved",
+      "pass": true
+    },
+    {
+      "name": "private state retained",
+      "pass": true
+    },
+    {
+      "name": "mobile home no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "no page errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}

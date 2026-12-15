@@ -1,0 +1,130 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "guest catalog access",
+      "pass": true
+    },
+    {
+      "name": "original brand retained",
+      "pass": true
+    },
+    {
+      "name": "accent insensitive search",
+      "pass": true
+    },
+    {
+      "name": "multi term seller product search",
+      "pass": true
+    },
+    {
+      "name": "category term search",
+      "pass": true
+    },
+    {
+      "name": "category filter",
+      "pass": true
+    },
+    {
+      "name": "combined incompatible filters empty",
+      "pass": true
+    },
+    {
+      "name": "seller filter",
+      "pass": true
+    },
+    {
+      "name": "inclusive exact price bounds",
+      "pass": true
+    },
+    {
+      "name": "inverted bounds rejected",
+      "pass": true
+    },
+    {
+      "name": "fractional cent rejected",
+      "pass": true
+    },
+    {
+      "name": "ascending price order",
+      "pass": true
+    },
+    {
+      "name": "descending price order",
+      "pass": true
+    },
+    {
+      "name": "stock order",
+      "pass": true
+    },
+    {
+      "name": "name order",
+      "pass": true
+    },
+    {
+      "name": "sold out filter and no add action",
+      "pass": true
+    },
+    {
+      "name": "available filter",
+      "pass": true
+    },
+    {
+      "name": "pagination first page",
+      "pass": true
+    },
+    {
+      "name": "all pages exactly once",
+      "pass": true
+    },
+    {
+      "name": "previous page",
+      "pass": true
+    },
+    {
+      "name": "page size resets page",
+      "pass": true
+    },
+    {
+      "name": "enter and filter reset page",
+      "pass": true
+    },
+    {
+      "name": "market filter unaffected",
+      "pass": true
+    },
+    {
+      "name": "catalog filter survives navigation",
+      "pass": true
+    },
+    {
+      "name": "add result to active cart",
+      "pass": true
+    },
+    {
+      "name": "clear resets all criteria",
+      "pass": true
+    },
+    {
+      "name": "large deterministic dataset",
+      "pass": true
+    },
+    {
+      "name": "mobile catalog no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "no page errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}

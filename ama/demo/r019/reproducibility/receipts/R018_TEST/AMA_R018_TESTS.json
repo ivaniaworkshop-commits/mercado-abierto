@@ -1,0 +1,130 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "RED old retains pending preview",
+      "pass": true
+    },
+    {
+      "name": "GREEN withdrawal cancels preview and records event",
+      "pass": true
+    },
+    {
+      "name": "private initial no public version",
+      "pass": true
+    },
+    {
+      "name": "private preview exists",
+      "pass": true
+    },
+    {
+      "name": "keep private cancels pending preview",
+      "pass": true
+    },
+    {
+      "name": "stale confirmation blocked",
+      "pass": true
+    },
+    {
+      "name": "preview while public",
+      "pass": true
+    },
+    {
+      "name": "cancel leaves state unchanged",
+      "pass": true
+    },
+    {
+      "name": "guest rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong cart rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong route rejected",
+      "pass": true
+    },
+    {
+      "name": "stale revision rejected",
+      "pass": true
+    },
+    {
+      "name": "unfunded withdrawn",
+      "pass": true
+    },
+    {
+      "name": "history preserved",
+      "pass": true
+    },
+    {
+      "name": "inactive event preserved",
+      "pass": true
+    },
+    {
+      "name": "repeat is idempotent",
+      "pass": true
+    },
+    {
+      "name": "explicit republication creates next version",
+      "pass": true
+    },
+    {
+      "name": "republication visible",
+      "pass": true
+    },
+    {
+      "name": "funded withdrawal hides version",
+      "pass": true
+    },
+    {
+      "name": "per-line obligations recorded",
+      "pass": true
+    },
+    {
+      "name": "open reconciliation references withdrawal",
+      "pass": true
+    },
+    {
+      "name": "funded amounts unchanged",
+      "pass": true
+    },
+    {
+      "name": "stock receipts and orders unchanged",
+      "pass": true
+    },
+    {
+      "name": "no automatic settlement",
+      "pass": true
+    },
+    {
+      "name": "funded cannot republish",
+      "pass": true
+    },
+    {
+      "name": "funded hidden from market",
+      "pass": true
+    },
+    {
+      "name": "stale contribution blocked",
+      "pass": true
+    },
+    {
+      "name": "mobile no overflow",
+      "pass": true
+    },
+    {
+      "name": "no JS errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}
