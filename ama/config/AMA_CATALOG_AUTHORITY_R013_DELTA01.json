@@ -1,0 +1,49 @@
+{
+  "schema": "AMA_CATALOG_AUTHORITY/1",
+  "date": "2026-12-15",
+  "status": "CONFIRMED_USER_REQUIREMENT_WITH_IMPLEMENTATION_PENDING",
+  "user_instruction": "deseo comprar debe de ser totalmente dependiente de los artículos de deseo vender, deseo cotizar si puede dar de alta productos",
+  "confirmed": {
+    "BUY": "Depende de los artículos de Deseo vender; no alta autónoma.",
+    "SELL": "Fuente de los artículos que Deseo comprar puede seleccionar.",
+    "RFQ": "Puede dar de alta productos."
+  },
+  "interpretation": {
+    "status": "CANDIDATE_BOUNDARY",
+    "rule": "El alta desde cotizar representa un producto solicitado o definición de producto, no una oferta con precio y stock comercial activo. Solo publicación explícita por vendedor convierte una oferta elegible en visible para compra.",
+    "distinguish": [
+      "PRODUCT_DEFINITION",
+      "RFQ_REQUESTED_ITEM",
+      "SELLER_OFFER",
+      "CART_LINE_REFERENCE"
+    ]
+  },
+  "invariants": [
+    "BUY reads seller offers and references stable IDs; no duplicated independent prices or stocks.",
+    "Seller offer availability and version are authoritative when adding, reviewing, quoting delivery or simulating checkout.",
+    "RFQ can reference an existing offer or define a requested product absent from the seller market.",
+    "RFQ item creation alone does not expose a buyable offer.",
+    "Keep product definition separate from a seller-specific offer and preserve reference history.",
+    "Synthetic catalog mutation fixtures remain QA-only, not buyer authority."
+  ],
+  "implementation": {
+    "existing": "Shared S.catalog and seller listing already supply the demo purchase catalog. RFQ is still principally free text; buyer editor has synthetic catalog lab.",
+    "pending": [
+      "Move synthetic catalog mutation controls outside normal buyer experience or mark and isolate QA mode.",
+      "Add structured RFQ requested-item creation and references.",
+      "Enforce seller offer publication and owner authority in backend and public projections.",
+      "Revalidate price, stock and publication version for purchase references; preserve history."
+    ],
+    "affected_existing_nodes": [
+      "BUY.CATALOG",
+      "BUY.CATALOG.PRODUCT",
+      "BUY.CATALOG.ADD",
+      "CART.EDIT.REPRICE",
+      "RFQ.EDIT",
+      "SELL.CATALOG",
+      "SELL.CATALOG.NEW",
+      "SELL.CATALOG.EDIT"
+    ],
+    "scope_note": "This contract records user instruction and explicit proposed interpretation. Not an implementation or new node closure. Reconcile affected nodes against contract during subsequent execution; no new IDs invented."
+  }
+}
