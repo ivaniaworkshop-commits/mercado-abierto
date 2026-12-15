@@ -1,0 +1,83 @@
+[
+  {
+    "name": "R006_REGRESSION",
+    "exit": 0,
+    "passed": 43,
+    "total": 43,
+    "source_sha256": null,
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R006_TEST",
+    "exit": 0,
+    "passed": 30,
+    "total": 30,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R007_TEST",
+    "exit": 0,
+    "passed": 24,
+    "total": 24,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R008_TEST",
+    "exit": 0,
+    "passed": 25,
+    "total": 25,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R009_TEST",
+    "exit": 0,
+    "passed": 20,
+    "total": 20,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R010_TEST",
+    "exit": 0,
+    "passed": 30,
+    "total": 30,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R011_TEST",
+    "exit": 0,
+    "passed": 24,
+    "total": 24,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R012_TEST",
+    "exit": 0,
+    "passed": 35,
+    "total": 35,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R013_TEST",
+    "exit": 0,
+    "passed": 27,
+    "total": 27,
+    "source_sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "failures": [],
+    "error_tail": ""
+  }
+]
