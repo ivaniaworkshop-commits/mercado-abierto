@@ -1,0 +1,39 @@
+{
+  "schema": "AMA_R019B_CORRECTION/1",
+  "base_commit": "555060698501da57463c5faec1adb4d1ea2b972c",
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "source_unchanged": true,
+  "prior_record": "ama/audit/AMA_R019A_EVIDENCE_CORRECTION.json",
+  "active_launcher": "ama/demo/r019/reproducibility_v2/run_regressions.py",
+  "manifest": "ama/demo/r019/reproducibility_v2/MANIFEST.json",
+  "genealogy": "ama/demo/r019/reproducibility_v2/GENEALOGY.json",
+  "counts": {
+    "regressions_reviewed_local": 418,
+    "replacement_new": 1,
+    "r019_new": 28,
+    "total_local_suite_checks": 447,
+    "selected_replay_R005_R006": 73,
+    "other_previously_replayed": 346,
+    "R004_browser_separate": 54,
+    "R004_targeted_retests_separate": 5
+  },
+  "correction": "R005 original default-screen check superseded, not counted as regression. Two R005 and two R004 browser denial checks strengthened. Historical files preserved; active launcher rejects old R005 ID.",
+  "next_gate": {
+    "node": "CART.EDIT.PUBLISH",
+    "state": "PARTIAL",
+    "scheduled": "R020",
+    "mandatory": "ama/demo/r019/reproducibility_v2/AMA_PUBLISH_ACCEPTANCE_R020.json",
+    "baseline_receipt": "ama/demo/r019/reproducibility_v2/receipts/PUBLISH_PRIVACY_RED.json",
+    "rejection_pass": 0,
+    "rejection_total": 9,
+    "benign_pass": 1,
+    "benign_total": 1
+  },
+  "closure_policy": "ama/demo/r019/reproducibility_v2/AMA_CLOSURE_GATE_R019B.json",
+  "independent_replay": "NOT_OBSERVED",
+  "objective_delta": {
+    "target": 0,
+    "current": 46
+  },
+  "note": "No application source or node classification change. No CI workflow changed. Additional green tests required by publication contract."
+}

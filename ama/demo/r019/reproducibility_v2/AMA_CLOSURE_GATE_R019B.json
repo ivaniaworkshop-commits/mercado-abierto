@@ -1,0 +1,15 @@
+{
+  "schema": "AMA_CLOSURE_GATE/2",
+  "scope": "All subsequent AMA node closures and regression evidence reports",
+  "ordered_gates": [
+    {"id":"EXECUTED","requires":"Observed code change or documented validation-only debt, actual test execution and comparative acceptance when material behavior changes."},
+    {"id":"BOUND_TO_SOURCE","requires":"Exact source and runner SHA-256, before/after assertion inventory, preserved original, diff and explicit classification of altered conditions. Missing original or changed objective is a new test, not regression. Review fixture changes and non-vacuous preconditions."},
+    {"id":"PERSISTED","requires":"All source, patch, runners, inputs, receipts, manifest and execution commands available at the cited immutable commit; canonical suite names active, historical names only as labeled genealogy."},
+    {"id":"READBACK","requires":"Fetch all referenced paths from the exact commit and compare bytes/digests; inspect original symptom in active paths/content before declaring fixed."},
+    {"id":"REPRODUCED","requires":"Re-run through published launcher; selected suite totals only, report timeouts and failed or excluded suites; test source/runner digest and receipt integrity."},
+    {"id":"REPRODUCED_BY_OTHER","requires":"Observed independent CI job or independent reviewer replay, anchored to immutable commit, source/runner digests, exact executed suites, assertions and receipts. Same agent rerun or a published workflow without a completed run is insufficient. User review of bytes alone is not a replay."}
+  ],
+  "summary_policy":"Headline metrics must carry material qualifications. Never count a replaced test as an unchanged historical regression; never combine overlapping audits as unique tests.",
+  "debt_policy":"For each gap: classify EXTERNAL_BLOCKER or NOT_EXECUTED; assign existing node, executable acceptance criteria, next eligible round and closure gate; do not close if unmet.",
+  "current_independent_replay":"NOT_OBSERVED"
+}

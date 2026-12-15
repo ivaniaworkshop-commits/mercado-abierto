@@ -1,0 +1,208 @@
+{
+  "suite": "R015_TEST",
+  "original_source": "AMA_R015_TEST_RUNNER.py",
+  "original_sha256": "ce252f12ea9226e2e5c992e03fca553828b844e512eb25ce79d4154ba21aad4d",
+  "original_git_blob": "a1354986b12dc99f945b1be3662296a6b1b699c4",
+  "original_archive": null,
+  "historical_runner_sha256": "ce252f12ea9226e2e5c992e03fca553828b844e512eb25ce79d4154ba21aad4d",
+  "active_runner_sha256": "ce252f12ea9226e2e5c992e03fca553828b844e512eb25ce79d4154ba21aad4d",
+  "active_runner": "../reproducibility/runners/R015_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 30,
+      "expression": "check('RED old buyer lab visible and seller edit absent', not comparison[0]['pass'])"
+    },
+    {
+      "line": 30,
+      "expression": "check('GREEN new normal buyer lab absent and seller edit functional', comparison[1]['pass'])"
+    },
+    {
+      "line": 31,
+      "expression": "check('normal buyer lab hidden', pg.locator('#r5-lab-product').count() == 0)"
+    },
+    {
+      "line": 31,
+      "expression": "check('forged lab action denied', ev('JSON.stringify(S.catalog)') == old and 'aislado' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 31,
+      "expression": "check('buyer cannot activate seller outside seller workspace', not ev('S.seller'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('new seller offer published with stable ownership', ev(item + '.ownerId===\"demo-seller\"&&' + item + '.published&&' + item + '.offerRevision===1'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('foreign seed offer not editable', pg.locator('#r15-price-p1').count() == 0)"
+    },
+    {
+      "line": 32,
+      "expression": "check('foreign edit action denied', ev('JSON.stringify(product(\"p1\"))') == old)"
+    },
+    {
+      "line": 33,
+      "expression": "check('price and stock edited in exact minor units', ev(item + '.price===13975&&' + item + '.stock===6'))"
+    },
+    {
+      "line": 33,
+      "expression": "check('history and revision recorded', ev(item + '.offerRevision===2&&' + item + '.offerHistory[0].price===12550'))"
+    },
+    {
+      "line": 33,
+      "expression": "check('same stable offer identity', ev('S.catalog.filter(x=>x.id===' + json.dumps(k) + ').length===1'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('unchanged save idempotent', ev(item + '.offerRevision===2'))"
+    },
+    {
+      "line": 36,
+      "expression": "check('fractional cent rejected', ev(item + '.price===13975&&' + item + '.offerRevision===2'))"
+    },
+    {
+      "line": 38,
+      "expression": "check('fractional stock rejected', ev(item + '.stock===6'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('stale edit token rejects mutation', ev(item + '.price===13975&&' + item + '.stock===7') and 'modificada' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 41,
+      "expression": "check('buyer catalog reads seller price and stock', '139.75' in pg.locator('#r10-results').inner_text() and '6 disponibles' in pg.locator('#r10-results').inner_text())"
+    },
+    {
+      "line": 41,
+      "expression": "check('cart uses same offer id and price', ev('cart().lines[' + json.dumps(k) + ']===1&&' + item + '.price===13975'))"
+    },
+    {
+      "line": 41,
+      "expression": "check('seller role in buyer route cannot edit offer', ev('JSON.stringify(' + item + ')') == old)"
+    },
+    {
+      "line": 41,
+      "expression": "check('buyer editor lacks QA lab even with seller role', pg.locator('#r5-lab-product').count() == 0)"
+    },
+    {
+      "line": 42,
+      "expression": "check('seller change propagated to cart observation', ev('S.carts.find(c=>c.id===\"c1\").catalogChanges.some(e=>e.product===' + json.dumps(k) + '&&e.currentPrice===14925)'))"
+    },
+    {
+      "line": 42,
+      "expression": "check('withdrawal retains physical stock and history', ev('!' + item + '.published&&' + item + '.stock===5&&' + item + '.offerHistory.length>=3'))"
+    },
+    {
+      "line": 42,
+      "expression": "check('withdrawal blocks affected cart with explicit incident', ev('S.carts.find(c=>c.id===\"c1\").issues.some(i=>i.kind===\"OFFER_WITHDRAWN\"&&i.state===\"OPEN\"&&i.product===' + json.dumps(k) + ')'))"
+    },
+    {
+      "line": 42,
+      "expression": "check('withdrawal preserves cart reference', ev('S.carts.find(c=>c.id===\"c1\").lines[' + json.dumps(k) + ']===1'))"
+    },
+    {
+      "line": 43,
+      "expression": "check('withdrawn absent from buyer catalog', pg.locator('[data-product-id=\"' + k + '\"]').count() == 0)"
+    },
+    {
+      "line": 43,
+      "expression": "check('withdrawn add rejected', ev('cart().lines[' + json.dumps(k) + ']') == old)"
+    },
+    {
+      "line": 43,
+      "expression": "check('withdrawn selector denied', pg.locator('#r12-dialog').count() == 0)"
+    },
+    {
+      "line": 43,
+      "expression": "check('withdrawn logistics blocked', ev('r8Plans(cart()).length===0'))"
+    },
+    {
+      "line": 43,
+      "expression": "check('withdrawn absent from seller market', k not in pg.locator('#app').inner_html())"
+    },
+    {
+      "line": 43,
+      "expression": "check('withdrawn direct public detail unavailable', 'Producto no encontrado' in pg.locator('#r11-detail').inner_text())"
+    },
+    {
+      "line": 43,
+      "expression": "check('withdrawn absent from RFQ existing offers', pg.locator('#r14-offer option[value=\"' + k + '\"]').count() == 0)"
+    },
+    {
+      "line": 44,
+      "expression": "check('republish same id and resolve availability only', ev(item + '.published&&S.carts.find(c=>c.id===\"c1\").issues.some(i=>i.kind===\"OFFER_WITHDRAWN\"&&i.state===\"RESOLVED\")'))"
+    },
+    {
+      "line": 44,
+      "expression": "check('unit change recorded and protected', ev(item + '.unit===\"paquete\"&&S.carts.find(c=>c.id===\"c1\").issues.some(i=>i.kind===\"UNIT_CHANGED\"&&i.state===\"OPEN\")'))"
+    },
+    {
+      "line": 44,
+      "expression": "check('mobile seller no overflow', ev('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 44,
+      "expression": "check('logout prevents edit', ev('JSON.stringify(' + item + ')') == old)"
+    },
+    {
+      "line": 45,
+      "expression": "check('explicit QA fixture mode exposes lab', pg.locator('#r5-lab-product').count() == 1)"
+    },
+    {
+      "line": 45,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 45,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "RED old buyer lab visible and seller edit absent",
+    "GREEN new normal buyer lab absent and seller edit functional",
+    "normal buyer lab hidden",
+    "forged lab action denied",
+    "buyer cannot activate seller outside seller workspace",
+    "new seller offer published with stable ownership",
+    "foreign seed offer not editable",
+    "foreign edit action denied",
+    "price and stock edited in exact minor units",
+    "history and revision recorded",
+    "same stable offer identity",
+    "unchanged save idempotent",
+    "fractional cent rejected",
+    "fractional stock rejected",
+    "stale edit token rejects mutation",
+    "buyer catalog reads seller price and stock",
+    "cart uses same offer id and price",
+    "seller role in buyer route cannot edit offer",
+    "buyer editor lacks QA lab even with seller role",
+    "seller change propagated to cart observation",
+    "withdrawal retains physical stock and history",
+    "withdrawal blocks affected cart with explicit incident",
+    "withdrawal preserves cart reference",
+    "withdrawn absent from buyer catalog",
+    "withdrawn add rejected",
+    "withdrawn selector denied",
+    "withdrawn logistics blocked",
+    "withdrawn absent from seller market",
+    "withdrawn direct public detail unavailable",
+    "withdrawn absent from RFQ existing offers",
+    "republish same id and resolve availability only",
+    "unit change recorded and protected",
+    "mobile seller no overflow",
+    "logout prevents edit",
+    "explicit QA fixture mode exposes lab",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 37,
+  "regression_assertions": 37,
+  "replacement_assertions": 0
+}

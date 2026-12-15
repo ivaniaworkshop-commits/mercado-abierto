@@ -1,0 +1,61 @@
+{
+  "suite": "R004_ADVERSARIAL",
+  "original_sha256": "cb3fe296717db2cc5b5bd2b9162027d8b88817d2316b7db5302ab7a71fb25287",
+  "historical_runner_sha256": "ee0fe14c92e7128862f89fce36df5f94bdd039f85465cba565886c69c5f3ebc2",
+  "active_runner_sha256": "ee0fe14c92e7128862f89fce36df5f94bdd039f85465cba565886c69c5f3ebc2",
+  "before": [
+    {
+      "line": 8,
+      "expression": "findings.append({'id': 'F01', 'finding': 'Un hashchange redundante en la misma ruta pierde el texto no guardado de la historia.', 'observed': p.locator('#story').input_value() == ''})"
+    },
+    {
+      "line": 8,
+      "expression": "findings.append({'id': 'F02', 'finding': 'Un deseo sin aportes se puede retirar después de cerrar sesión.', 'observed': p.evaluate(\"JSON.parse(localStorage.getItem('ama.demo.r001')).carts[0].public===false\")})"
+    },
+    {
+      "line": 8,
+      "expression": "findings.append({'id': 'F03', 'finding': 'Tarjeta con stock cero muestra simultáneamente etiqueta Producto disponible y estado Agotado.', 'observed': 'Producto disponible' in card.inner_text() and 'Agotado' in card.inner_text()})"
+    },
+    {
+      "line": 8,
+      "expression": "findings.append({'id': 'F04', 'finding': 'Producto agotado permanece en carrito; no se elimina ni solicita decisión.', 'observed': p.evaluate(\"JSON.parse(localStorage.getItem('ama.demo.r001')).carts[0].lines.p1>0\")})"
+    },
+    {
+      "line": 12,
+      "expression": "findings.append({'id': 'F05', 'finding': 'Contraste blanco sobre extremo turquesa del gradiente del botón (WCAG objetivo 4.5:1 para texto normal).', 'ratio': round(ratio, 3), 'observed': ratio < 4.5})"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_AFTER",
+  "after": [
+    {
+      "line": 5,
+      "expression": "findings.append({'id': id, 'description': desc, 'defect_observed': bool(observed), 'pass': not bool(observed), 'detail': detail})"
+    },
+    {
+      "line": 10,
+      "expression": "check('F01', 'Pérdida del borrador ante hashchange redundante', p.locator('#story').input_value() != 'Borrador sintético no guardado')"
+    },
+    {
+      "line": 11,
+      "expression": "assert p.evaluate('cart().public')"
+    },
+    {
+      "line": 11,
+      "expression": "check('F02', 'Retiro sin sesión', not p.evaluate('cart().public'))"
+    },
+    {
+      "line": 12,
+      "expression": "check('F03', 'Tarjeta agotada etiquetada disponible', 'Producto disponible' in text or 'Producto agotado' not in text, text)"
+    },
+    {
+      "line": 13,
+      "expression": "check('F04', 'Producto agotado permanece seleccionado sin decisión', p.evaluate('!!cart().lines.p1||!r5Pending(cart()).some(i=>i.product===\"p1\"&&i.kind===\"OUT_OF_STOCK\")'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('F05', 'Contraste de blanco sobre extremos del gradiente inferior a 4.5:1', not ratios or min(ratios) < 4.5, {'gradient': bg, 'ratios': ratios})"
+    }
+  ],
+  "classification": "TARGETED_NEW_RETESTS_NOT_COUNTED_AS_REGRESSIONS",
+  "review": "F01 checks exact preservation instead of just nonempty; F02 adds assertion of actual prior publication; F03 requires correct unavailable label and absence of contradictory label; F04 requires removal and an explicit incident; F05 measures actual gradient endpoints instead of historical hard-coded color. Different probes; report separately, not equivalent regression assertions."
+}

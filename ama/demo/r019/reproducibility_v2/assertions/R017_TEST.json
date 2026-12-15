@@ -1,0 +1,178 @@
+{
+  "suite": "R017_TEST",
+  "original_source": "AMA_R017_TEST_RUNNER.py",
+  "original_sha256": "f0011021b4a087445ac6d4cddd5dac1faa7bf448205f59a92542b765964d1769",
+  "original_git_blob": "7e3fdd9921cca706fdd078da715bb7b4b1bc8682",
+  "original_archive": null,
+  "historical_runner_sha256": "f0011021b4a087445ac6d4cddd5dac1faa7bf448205f59a92542b765964d1769",
+  "active_runner_sha256": "f0011021b4a087445ac6d4cddd5dac1faa7bf448205f59a92542b765964d1769",
+  "active_runner": "../reproducibility/runners/R017_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 20,
+      "expression": "check('RED R016 exposes live unconfirmed story', not comparison[0]['pass'] and comparison[0]['unconfirmed_story_visible'])"
+    },
+    {
+      "line": 20,
+      "expression": "check('GREEN R017 isolates confirmed version', comparison[1]['pass'])"
+    },
+    {
+      "line": 21,
+      "expression": "check('private cart has no publication', ev('!cart().public&&!cart().publications'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('guest cannot publish', ev('!cart().public&&!cart().previewToken'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('beneficiary consent required', ev('!cart().previewToken'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('preview does not create version', ev('!cart().public&&!cart().publications&&!!cart().previewToken'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('explicit first publication', ev('cart().public&&cart().activePublication===1&&cart().publications.length===1'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('snapshot allowlist', ev('JSON.stringify(Object.keys(cart().publications[0]).sort())===JSON.stringify([\"beneficiary\",\"lines\",\"origin\",\"story\",\"targetAtPublication\",\"title\",\"version\"].sort())'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('no private data in snapshot', ev('!JSON.stringify(cart().publications).includes(\"PRIVADO EJEMPLO\")'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('snapshot retains note and target', ev('cart().publications[0].lines.find(x=>x.offerId===\"p1\").note===\"Nota pública A\"&&cart().publications[0].targetAtPublication===59000'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('public rendering uses snapshot', 'Historia ficticia A' in text and 'Nota pública A' in text and ('Versión pública 1' in text))"
+    },
+    {
+      "line": 21,
+      "expression": "check('public rendering excludes private notes', 'PRIVADO EJEMPLO' not in text)"
+    },
+    {
+      "line": 21,
+      "expression": "check('draft not exposed', 'Borrador sin confirmar' not in text and 'Nota borrador' not in text and ('Nota pública A' in text))"
+    },
+    {
+      "line": 21,
+      "expression": "check('old snapshot unchanged', ev('JSON.stringify(cart().publications[0])') == snap)"
+    },
+    {
+      "line": 21,
+      "expression": "check('offer revision invalidates preview', ev('cart().publications.length===1'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('second explicit publication', ev('cart().activePublication===2&&cart().publications.length===2&&cart().publications[1].story===\"Borrador sin confirmar\"'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('supersession recorded', ev('cart().publicationEvents.some(e=>e.version===1&&e.state===\"SUPERSEDED\")'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('version one preserved', ev('JSON.stringify(cart().publications[0])') == snap)"
+    },
+    {
+      "line": 21,
+      "expression": "check('only active version projected', 'Borrador sin confirmar' in text and 'Nota borrador' in text and ('Nota pública A' not in text))"
+    },
+    {
+      "line": 21,
+      "expression": "check('live seller price reflected without rewriting version', '180.00' in pg.locator('#app').inner_text() and ev('cart().publications[1].lines.find(x=>x.offerId===\"p1\").priceAtPublication===8500'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawal deactivates public version', ev('!cart().public&&!cart().activePublication&&cart().publications.length===2'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('inactive event preserved', ev('cart().publicationEvents.some(e=>e.version===2&&e.state===\"INACTIVE\")'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawn not visible', 'Borrador sin confirmar' not in show())"
+    },
+    {
+      "line": 21,
+      "expression": "check('republish increments version', ev('cart().activePublication===3&&cart().publications.length===3'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('material selection pauses publication', ev('!cart().public&&!cart().activePublication&&cart().needsReview&&cart().publications[2].lines.find(x=>x.offerId===\"p1\").qty===2'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('no auto republication after render', ev('(render(),!cart().public&&!cart().activePublication)'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('seed public legacy migrated', ev('S.wishes.find(w=>w.id===\"w1\").publications[0].origin===\"LEGACY_DEMO\"'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('no transaction or funding movement', ev('S.orders.length===0&&S.receipts.length===0&&paid(cart())===0'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('mobile no overflow', ev('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('no JS errors', not errors)"
+    },
+    {
+      "line": 21,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "RED R016 exposes live unconfirmed story",
+    "GREEN R017 isolates confirmed version",
+    "private cart has no publication",
+    "guest cannot publish",
+    "beneficiary consent required",
+    "preview does not create version",
+    "explicit first publication",
+    "snapshot allowlist",
+    "no private data in snapshot",
+    "snapshot retains note and target",
+    "public rendering uses snapshot",
+    "public rendering excludes private notes",
+    "draft not exposed",
+    "old snapshot unchanged",
+    "offer revision invalidates preview",
+    "second explicit publication",
+    "supersession recorded",
+    "version one preserved",
+    "only active version projected",
+    "live seller price reflected without rewriting version",
+    "withdrawal deactivates public version",
+    "inactive event preserved",
+    "withdrawn not visible",
+    "republish increments version",
+    "material selection pauses publication",
+    "no auto republication after render",
+    "seed public legacy migrated",
+    "no transaction or funding movement",
+    "mobile no overflow",
+    "no JS errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 31,
+  "regression_assertions": 31,
+  "replacement_assertions": 0
+}

@@ -1,0 +1,35 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "selected": [
+    "R005_TEST",
+    "R006_TEST"
+  ],
+  "all_suites": false,
+  "suites": [
+    {
+      "suite": "R005_TEST",
+      "passed": 43,
+      "total": 43,
+      "regression_assertions": 42,
+      "replacement_assertions": 1,
+      "receipt": "R005_TEST/AMA_R005_TESTS.json",
+      "receipt_sha256": "42bd81f91f0762026e0127273dca28870f01d39fa55dfcecc721a2101d284736",
+      "runner_sha256": "5d7c41cc8355ad43a26cb5605124ad2d3a78322af1d89f9cead6ee3e587d5b0e",
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf"
+    },
+    {
+      "suite": "R006_TEST",
+      "passed": 30,
+      "total": 30,
+      "regression_assertions": 30,
+      "replacement_assertions": 0,
+      "receipt": "R006_TEST/AMA_R006_TESTS.json",
+      "receipt_sha256": "6cf29bbb7bbfaf10ae894c7085570ff6c943191cabe7539f422e2eb1d14ed378",
+      "runner_sha256": "d7631f2c34a0aa528a90b06d5835dd362f897f22e79fd3e97d6952115d83760b",
+      "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf"
+    }
+  ],
+  "passed": 73,
+  "regression_assertions": 72,
+  "replacement_assertions": 1
+}

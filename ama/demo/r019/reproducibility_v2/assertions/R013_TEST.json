@@ -1,0 +1,158 @@
+{
+  "suite": "R013_TEST",
+  "original_source": "AMA_R013_TEST_RUNNER.py",
+  "original_sha256": "b6f17ea2b5c8a5f650a3034671fe9aaa7483615fba890b8a5543c128c8281f65",
+  "original_git_blob": "6b07d5baaef2f13e05fb68703fb3328824f6902b",
+  "original_archive": null,
+  "historical_runner_sha256": "b6f17ea2b5c8a5f650a3034671fe9aaa7483615fba890b8a5543c128c8281f65",
+  "active_runner_sha256": "b6f17ea2b5c8a5f650a3034671fe9aaa7483615fba890b8a5543c128c8281f65",
+  "active_runner": "../reproducibility/runners/R013_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 19,
+      "expression": "check('RED baseline fails same acceptance', not comparative[0]['pass'])"
+    },
+    {
+      "line": 19,
+      "expression": "check('GREEN direct catalog repricing preserves funding and pauses', comparative[1]['pass'])"
+    },
+    {
+      "line": 20,
+      "expression": "check('initial baseline without fabricated changes', ev('r13Pending(cart()).length===0&&cart().catalogObserved.p2.price===42000'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('price rise exact target', ev('total(cart())===67000&&r13Pending(cart())[0].delta===8000'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('private review panel shows exact amounts', '80.00' in pg.locator('#r13-events').inner_text())"
+    },
+    {
+      "line": 21,
+      "expression": "check('all affected carts and wishes tracked', ev('r13Pending(' + w + ').length===1&&r13Pending(S.wishes.find(w=>w.id===\"w3\")).length===0'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('unchanged render is idempotent', ev('(render(),render(),r13Pending(cart()).length===1)'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('explicit review records event', ev('r13Pending(cart()).length===0&&cart().catalogReviews.length===1&&cart().catalogChanges[0].state===\"REVIEWED\"'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('review does not change funds or quantity', ev('paid(cart())===0&&cart().lines.p2===1'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('direct drop updates excess', ev('r5Pending(' + w + ').filter(i=>i.kind===\"PRICE_EXCESS\").length===1&&r5Pending(' + w + ').find(i=>i.kind===\"PRICE_EXCESS\").excess===5000'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('preserves confirmed amount and suspends funded wish', ev(w + '.paid.p2===15000&&!' + w + '.public'))"
+    },
+    {
+      "line": 25,
+      "expression": "check('stale review blocked', 'cambió' in pg.locator('#notice').inner_text() and ev('r13Pending(cart()).length===2'))"
+    },
+    {
+      "line": 25,
+      "expression": "check('single case across successive changes', ev('r5Pending(' + w + ').filter(i=>i.kind===\"PRICE_EXCESS\").length===1&&r5Pending(' + w + ').find(i=>i.kind===\"PRICE_EXCESS\").excess===6000'))"
+    },
+    {
+      "line": 25,
+      "expression": "check('price history preserves observations', ev('r5Pending(' + w + ').find(i=>i.kind===\"PRICE_EXCESS\").observations.length===2'))"
+    },
+    {
+      "line": 26,
+      "expression": "check('recovery retains case with zero excess', ev('r5Pending(' + w + ').find(i=>i.kind===\"PRICE_EXCESS\").excess===0&&r5Pending(' + w + ').find(i=>i.kind===\"PRICE_EXCESS\").review===\"PRICE_RECOVERED_REVIEW_REQUIRED\"&&!' + w + '.public'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('acknowledgment does not resolve other obligations', ev('r5Pending(' + w + ').some(i=>i.kind===\"PRICE_EXCESS\")&&' + w + '.paid.p2===15000'))"
+    },
+    {
+      "line": 28,
+      "expression": "check('partial shortage recorded with original qty', ev('cart().lines.p1===2&&r13Pending(cart()).some(e=>e.product===\"p1\"&&e.currentStock===1)&&r5Pending(cart()).some(i=>i.kind===\"STOCK_SHORTFALL\")'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('zero stock removes line but retains history', ev('!cart().lines.p1&&cart().catalogChanges.some(e=>e.product===\"p1\"&&e.currentStock===0)&&r5Pending(cart()).some(i=>i.kind===\"OUT_OF_STOCK\")'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('stock zero reconciliation idempotent', ev('(()=>{const n=cart().catalogChanges.length;r5Reconcile();r5Reconcile();return cart().catalogChanges.length===n})()'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('owned funded cart exact excess', ev('r5Pending(cart()).find(i=>i.kind===\"PRICE_EXCESS\").excess===10000&&paid(cart())===50000&&!cart().public'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('current excess visible', '100.00' in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 31,
+      "expression": "check('guest cannot review funded cart', ev('r13Pending(cart()).length===1'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('authenticated demo review records without settlement', ev('r13Pending(cart()).length===0&&r5Pending(cart()).some(i=>i.kind===\"PRICE_EXCESS\")&&paid(cart())===50000'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('no order or real money movement', ev('S.orders.length===0&&S.receipts.length===0'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('mobile no horizontal overflow', ev('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 31,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "RED baseline fails same acceptance",
+    "GREEN direct catalog repricing preserves funding and pauses",
+    "initial baseline without fabricated changes",
+    "price rise exact target",
+    "private review panel shows exact amounts",
+    "all affected carts and wishes tracked",
+    "unchanged render is idempotent",
+    "explicit review records event",
+    "review does not change funds or quantity",
+    "direct drop updates excess",
+    "preserves confirmed amount and suspends funded wish",
+    "stale review blocked",
+    "single case across successive changes",
+    "price history preserves observations",
+    "recovery retains case with zero excess",
+    "acknowledgment does not resolve other obligations",
+    "partial shortage recorded with original qty",
+    "zero stock removes line but retains history",
+    "stock zero reconciliation idempotent",
+    "owned funded cart exact excess",
+    "current excess visible",
+    "guest cannot review funded cart",
+    "authenticated demo review records without settlement",
+    "no order or real money movement",
+    "mobile no horizontal overflow",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 27,
+  "regression_assertions": 27,
+  "replacement_assertions": 0
+}

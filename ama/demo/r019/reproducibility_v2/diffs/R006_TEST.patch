@@ -1,0 +1,26 @@
+--- originals/R006_TEST.py
++++ active/R006_TEST.py
+@@ -1,7 +1,7 @@
+ from playwright.sync_api import sync_playwright
+ from pathlib import Path
+ import json,sys,os,hashlib
+-src=Path(sys.argv[1] if len(sys.argv)>1 else '/mnt/data/AMA_DEMO_R006.html');out=Path(sys.argv[2] if len(sys.argv)>2 else '/mnt/data');html=src.read_text();results=[];errors=[];network=[]
++src=Path(sys.argv[1] if len(sys.argv)>1 else '/mnt/data/AMA_DEMO_R006.html');out=Path(sys.argv[2] if len(sys.argv)>2 else '/mnt/data');source_bytes=src.read_bytes();source_sha256=hashlib.sha256(source_bytes).hexdigest();html=source_bytes.decode("utf-8");results=[];errors=[];network=[]
+ def check(name,cond):
+  try: assert cond();results.append({'name':name,'pass':True})
+  except Exception as e: results.append({'name':name,'pass':False,'error':str(e)[:300]})
+@@ -16,7 +16,7 @@
+   if not d.locator('#r6-revision').is_visible() and not d.evaluate('(e)=>e.open'):d.locator('summary').click()
+  def switch(k):act('select',k)
+  def publish():act('publish');act('r6-confirm')
+- personal('buy');check('initial history',lambda:state('cart().revision===1&&cart().history.length===1'));v=state('cart().revision');state('render()');check('idempotent unchanged render',lambda:state('cart().revision')==v)
++ nav('buy');personal('buy');check('initial history',lambda:state('cart().revision===1&&cart().history.length===1'));v=state('cart().revision');state('render()');check('idempotent unchanged render',lambda:state('cart().revision')==v)
+  page.fill('#story','Historia de prueba R006');act('publish');check('login required for preview',lambda:not page.locator('#r6-preview-box').count());act('login');page.select_option('#r6-beneficiary','other');act('publish');check('third party authorization required',lambda:not page.locator('#r6-preview-box').count() and state('!cart().public'))
+  page.check('#r6-consent');page.fill('[data-r6-public-note="p1"]','Nota pública ficticia');page.fill('#r5-notes','NOTA PRIVADA NO PUBLICABLE');act('r5-meta');act('publish');check('preview is not publication',lambda:page.locator('#r6-preview-box').is_visible() and state('!cart().public'));check('preview shows beneficiary, note, objective',lambda:all(v in page.locator('#r6-preview-box').inner_text() for v in ['Otra persona','Nota pública ficticia','Objetivo']));check('preview excludes private data',lambda:'NOTA PRIVADA NO PUBLICABLE' not in page.locator('#r6-preview-box').inner_text())
+  page.fill('#story','Historia editada después de vista previa');check('changed draft invalidates preview',lambda:not page.locator('button[data-act="r6-confirm"]').count() and state('!cart().public'));act('publish');state('product("p1").price+=100');act('r6-confirm');check('price change invalidates confirmation',lambda:state('!cart().public'));act('publish');act('r6-confirm');check('explicit publish with exact preview',lambda:state('cart().public&&cart().publicData.beneficiary==="other"&&cart().publicData.consent===true'))
+@@ -33,4 +33,4 @@
+  page.fill('#newCart','Archivado ficticio');act('new');aid=state('cart().id');act('archive');page.locator('details').filter(has=page.locator('summary',has_text='Archivados')).first.locator('summary').click();act('r6-delete-archived',aid);check('archived deletion retains tombstone',lambda:state(f'S.deletedCarts.some(c=>c.id==={json.dumps(aid)})'))
+  check('no runtime errors',lambda:not errors);check('no external requests',lambda:not network)
+  browser.close()
+-result={'sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'tests':results,'passed':sum(x['pass'] for x in results),'total':len(results),'runtime_errors':errors,'external_requests':network,'method':'Chromium offline, exact HTML set_content, mock localStorage; synthetic data'}; (out/'AMA_R006_TESTS.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2));sys.exit(result['passed']!=result['total'])
++result={'source_sha256':source_sha256,'tests':results,'passed':sum(x['pass'] for x in results),'total':len(results),'runtime_errors':errors,'external_requests':network,'method':'Chromium offline, exact HTML set_content, mock localStorage; synthetic data'}; (out/'AMA_R006_TESTS.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n');print(json.dumps(result,ensure_ascii=False,indent=2));sys.exit(result['passed']!=result['total'])

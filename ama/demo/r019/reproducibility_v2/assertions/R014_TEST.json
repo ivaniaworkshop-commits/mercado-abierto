@@ -1,0 +1,163 @@
+{
+  "suite": "R014_TEST",
+  "original_source": "AMA_R014_TEST_RUNNER.py",
+  "original_sha256": "3771b63b1a1908dffb070ac76b30df6578ae3c810740cdb219832eb99a5a7f52",
+  "original_git_blob": "56ad8936874e6e5b84cccf8df8e86fe884c1d5d6",
+  "original_archive": null,
+  "historical_runner_sha256": "3771b63b1a1908dffb070ac76b30df6578ae3c810740cdb219832eb99a5a7f52",
+  "active_runner_sha256": "3771b63b1a1908dffb070ac76b30df6578ae3c810740cdb219832eb99a5a7f52",
+  "active_runner": "../reproducibility/runners/R014_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 22,
+      "expression": "check('RED previous cannot create structured requested product', not comparative[0]['pass'])"
+    },
+    {
+      "line": 22,
+      "expression": "check('GREEN requested definition without commercial offer', comparative[1]['pass'])"
+    },
+    {
+      "line": 23,
+      "expression": "check('guest cannot add requested item', ev('r14Draft.items.length===0'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('zero quantity rejected', ev('r14Draft.items.length===0'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('fractional quantity rejected', ev('r14Draft.items.length===0'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('empty name rejected', ev('r14Draft.items.length===0'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('new draft not in catalog or definitions', ev('r14Draft.items.length===1&&(S.requestedProducts||[]).length===0') and ev('JSON.stringify(S.catalog)') == catalog)"
+    },
+    {
+      "line": 23,
+      "expression": "check('existing offer reference with demand beyond current stock', ev('r14Draft.items[1].offerId===\"p1\"&&r14Draft.items[1].qty===40'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('draft preserves title deadline and delivery', pg.locator('#rfqName').input_value() == 'Material ficticio' and pg.locator('#r14-days').input_value() == '7' and (pg.locator('#r14-delivery').input_value() == 'envio'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('invalid deadline rejected', ev('S.rfqs.length') == count)"
+    },
+    {
+      "line": 23,
+      "expression": "check('structured request persisted', len(r['items']) == 2 and r['days'] == 7 and (r['delivery'] == 'envio') and (r['revision'] == 1))"
+    },
+    {
+      "line": 23,
+      "expression": "check('requested definition separately stored', ev('S.requestedProducts.length===1&&S.requestedProducts[0].origin===\"RFQ_REQUESTED_ITEM\"'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('no commercial price or stock on requested definition', ev('!Object.hasOwn(S.requestedProducts[0],\"price\")&&!Object.hasOwn(S.requestedProducts[0],\"stock\")'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('seller catalog unchanged', ev('JSON.stringify(S.catalog)') == catalog)"
+    },
+    {
+      "line": 23,
+      "expression": "check('own request shows lines', 'Artículo nuevo × 2' in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('edit retrieves both lines', ev('r14Draft.items.length===2'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('edit retains history and creates next revision', r['revision'] == 2 and len(r['history']) == 1 and (r['history'][0]['items'][0]['name'] == 'Artículo nuevo') and (r['items'][1]['name'] == 'Nueva necesidad'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('removed definition preserved', ev('S.requestedProducts.length===2'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('stale edit with offer denied', ev('S.rfqs.at(-1).name===\"Material ficticio\"&&S.rfqs.at(-1).revision===2'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('offered request cannot be edited', pg.locator('[data-act=\"r14-edit\"][data-id=\"' + rid + '\"]').count() == 0)"
+    },
+    {
+      "line": 23,
+      "expression": "check('public RFQ search by requested item', 'Nueva necesidad × 3' in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('requested product absent from seller market', 'Nueva necesidad' not in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('requested product absent from purchase catalog', pg.locator('#r10-results [data-product-id]').count() == 0)"
+    },
+    {
+      "line": 23,
+      "expression": "check('no stock changes or orders', ev('JSON.stringify(S.catalog)') == catalog and ev('S.orders.length===0'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('escaped requested text', pg.locator('.r14-items img').count() == 0 and '<b>Texto de prueba</b>' in pg.locator('.r14-items').last.inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('mobile no horizontal overflow', ev('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 23,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "RED previous cannot create structured requested product",
+    "GREEN requested definition without commercial offer",
+    "guest cannot add requested item",
+    "zero quantity rejected",
+    "fractional quantity rejected",
+    "empty name rejected",
+    "new draft not in catalog or definitions",
+    "existing offer reference with demand beyond current stock",
+    "draft preserves title deadline and delivery",
+    "invalid deadline rejected",
+    "structured request persisted",
+    "requested definition separately stored",
+    "no commercial price or stock on requested definition",
+    "seller catalog unchanged",
+    "own request shows lines",
+    "edit retrieves both lines",
+    "edit retains history and creates next revision",
+    "removed definition preserved",
+    "stale edit with offer denied",
+    "offered request cannot be edited",
+    "public RFQ search by requested item",
+    "requested product absent from seller market",
+    "requested product absent from purchase catalog",
+    "no stock changes or orders",
+    "escaped requested text",
+    "mobile no horizontal overflow",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 28,
+  "regression_assertions": 28,
+  "replacement_assertions": 0
+}

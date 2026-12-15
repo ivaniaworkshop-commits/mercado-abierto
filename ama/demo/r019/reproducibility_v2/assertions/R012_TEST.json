@@ -1,0 +1,198 @@
+{
+  "suite": "R012_TEST",
+  "original_source": "AMA_R012_TEST_RUNNER.py",
+  "original_sha256": "7ef0caa0a305298a8bbb51fbca90936f144f67735c147d04acfe42719d66019b",
+  "original_git_blob": "eaa8489e18df9b1951ed0353689eb857d9be5d96",
+  "original_archive": null,
+  "historical_runner_sha256": "7ef0caa0a305298a8bbb51fbca90936f144f67735c147d04acfe42719d66019b",
+  "active_runner_sha256": "7ef0caa0a305298a8bbb51fbca90936f144f67735c147d04acfe42719d66019b",
+  "active_runner": "../reproducibility/runners/R012_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 25,
+      "expression": "check('guest eligible carts', not ev('S.logged') and pg.locator('#r12-cart option').count() == 2)"
+    },
+    {
+      "line": 26,
+      "expression": "check('active default', pg.locator('#r12-cart').input_value() == active)"
+    },
+    {
+      "line": 27,
+      "expression": "check('quantity and exact incremental subtotal', ev('mx(25500)') in pg.locator('#r12-remaining').inner_text() and ev('product(\"p1\").price*3') == 25500)"
+    },
+    {
+      "line": 28,
+      "expression": "check('opening and selecting does not mutate', carts() == orig)"
+    },
+    {
+      "line": 29,
+      "expression": "check('adds three to chosen cart', c('c2')['lines']['p1'] == 3)"
+    },
+    {
+      "line": 30,
+      "expression": "check('active and other selection unchanged', ev('S.active') == active and c('c1')['lines']['p1'] == 2)"
+    },
+    {
+      "line": 31,
+      "expression": "check('no reservation or order created', ev('product(\"p1\").stock') == stock and ev('S.orders.length') == 0)"
+    },
+    {
+      "line": 32,
+      "expression": "check('revision recorded', c('c2')['history'][-1]['snapshot']['lines']['p1'] == 3)"
+    },
+    {
+      "line": 33,
+      "expression": "check('adds to existing quantity', c('c2')['lines']['p1'] == 5)"
+    },
+    {
+      "line": 34,
+      "expression": "check('stock limit includes existing quantity', carts() == before and 'insuficiente' in error())"
+    },
+    {
+      "line": 34,
+      "expression": "check('fractional quantity rejected', carts() == before and 'inválida' in error())"
+    },
+    {
+      "line": 34,
+      "expression": "check('zero quantity rejected', carts() == before and 'inválida' in error())"
+    },
+    {
+      "line": 34,
+      "expression": "check('negative quantity rejected', carts() == before and 'inválida' in error())"
+    },
+    {
+      "line": 34,
+      "expression": "check('cancel unchanged', carts() == before and pg.locator('#r12-dialog').count() == 0)"
+    },
+    {
+      "line": 35,
+      "expression": "check('stale price rejected', carts() == before and 'cambió' in error())"
+    },
+    {
+      "line": 36,
+      "expression": "check('stale stock rejected', carts() == before and 'cambió' in error())"
+    },
+    {
+      "line": 37,
+      "expression": "check('stale cart revision rejected', carts() == before and 'cambió' in error())"
+    },
+    {
+      "line": 38,
+      "expression": "check('stale cart lines rejected', carts() == before and 'cambió' in error())"
+    },
+    {
+      "line": 39,
+      "expression": "check('archived excluded', pg.locator('#r12-cart option[value=\"c2\"]').count() == 0)"
+    },
+    {
+      "line": 39,
+      "expression": "check('funded excluded', pg.locator('#r12-cart option[value=\"c2\"]').count() == 0)"
+    },
+    {
+      "line": 40,
+      "expression": "check('open issue excluded', pg.locator('#r12-cart option[value=\"c2\"]').count() == 0)"
+    },
+    {
+      "line": 41,
+      "expression": "check('public cart requires demo session', pg.locator('#r12-cart option[value=\"c2\"]').count() == 0)"
+    },
+    {
+      "line": 41,
+      "expression": "check('public cart eligible with demo session', pg.locator('#r12-cart option[value=\"c2\"]').count() == 1)"
+    },
+    {
+      "line": 41,
+      "expression": "check('session change rejected', carts() == before and 'cambió' in error())"
+    },
+    {
+      "line": 41,
+      "expression": "check('public edit pauses publication', not c('c2')['public'] and c('c2')['needsReview'])"
+    },
+    {
+      "line": 42,
+      "expression": "check('detail does not show private cart name', 'Equipo de estudio' not in pg.locator('#r11-detail').inner_text())"
+    },
+    {
+      "line": 42,
+      "expression": "check('mobile dialog fits viewport', ev('(()=>{const r=$(\"r12-dialog\").getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.height<=innerHeight})()'))"
+    },
+    {
+      "line": 42,
+      "expression": "check('detail adds directly to selected cart', c('c2')['lines']['p2'] == 2 and ev('location.hash') == '#producto/p2')"
+    },
+    {
+      "line": 43,
+      "expression": "check('seller market selector works', c('c1')['lines']['p3'] == 2)"
+    },
+    {
+      "line": 43,
+      "expression": "check('navigation cancels open selector', pg.locator('#r12-dialog').count() == 0)"
+    },
+    {
+      "line": 44,
+      "expression": "check('sold out no choose action', pg.locator('#r11-detail [data-act=\"r12-open\"]').count() == 0)"
+    },
+    {
+      "line": 44,
+      "expression": "check('sold out action denied', pg.locator('#r12-dialog').count() == 0)"
+    },
+    {
+      "line": 45,
+      "expression": "check('legacy active quick add preserved', c('c1')['lines']['p5'] == before + 1)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "guest eligible carts",
+    "active default",
+    "quantity and exact incremental subtotal",
+    "opening and selecting does not mutate",
+    "adds three to chosen cart",
+    "active and other selection unchanged",
+    "no reservation or order created",
+    "revision recorded",
+    "adds to existing quantity",
+    "stock limit includes existing quantity",
+    "fractional quantity rejected",
+    "zero quantity rejected",
+    "negative quantity rejected",
+    "cancel unchanged",
+    "stale price rejected",
+    "stale stock rejected",
+    "stale cart revision rejected",
+    "stale cart lines rejected",
+    "archived excluded",
+    "funded excluded",
+    "open issue excluded",
+    "public cart requires demo session",
+    "public cart eligible with demo session",
+    "session change rejected",
+    "public edit pauses publication",
+    "detail does not show private cart name",
+    "mobile dialog fits viewport",
+    "detail adds directly to selected cart",
+    "seller market selector works",
+    "navigation cancels open selector",
+    "sold out no choose action",
+    "sold out action denied",
+    "legacy active quick add preserved",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 35,
+  "regression_assertions": 35,
+  "replacement_assertions": 0
+}

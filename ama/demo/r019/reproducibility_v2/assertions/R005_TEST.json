@@ -1,0 +1,524 @@
+{
+  "suite": "R005_TEST",
+  "original_source": "AMA_R005_TEST_RUNNER.py",
+  "original_sha256": "efd3a0c869fff04e0bd68908137b75919283fac0b04677b55fcbdcc8a4c84148",
+  "original_git_blob": "354db56353c754961c0ece5ecff16119d81e9edd",
+  "original_archive": "originals/R005_TEST.py",
+  "historical_runner_sha256": "a7e05e04edb9ee861a508c085eb01c64605f445737e0b24e86996734b13264d6",
+  "active_runner_sha256": "5d7c41cc8355ad43a26cb5605124ad2d3a78322af1d89f9cead6ee3e587d5b0e",
+  "active_runner": "runners/R005_TEST.py",
+  "diff": "diffs/R005_TEST.patch",
+  "before": [
+    {
+      "line": 9,
+      "expression": "assert fn()"
+    },
+    {
+      "line": 23,
+      "expression": "check('market buy default', lambda: page.locator('h1').inner_text() == 'Mercado · Deseo comprar')"
+    },
+    {
+      "line": 25,
+      "expression": "check('independent ' + section, lambda slug=slug: page.locator('#app').get_attribute('data-destination') == '#mercado/' + slug)"
+    },
+    {
+      "line": 26,
+      "expression": "check('editor', lambda: page.locator('#r5-goal').is_visible())"
+    },
+    {
+      "line": 26,
+      "expression": "check('F01 redundant navigation', lambda: page.locator('#story').input_value() == 'Borrador de prueba sin publicar')"
+    },
+    {
+      "line": 27,
+      "expression": "check('F01 draft after market switch', lambda: page.locator('#story').input_value() == 'Borrador de prueba sin publicar')"
+    },
+    {
+      "line": 28,
+      "expression": "check('metadata and budget', lambda: state(\"cart().meta.goal==='Equipo ficticio'&&cart().meta.budget===50000&&cart().meta.notes==='Nota privada ficticia'\"))"
+    },
+    {
+      "line": 29,
+      "expression": "check('line note and priority', lambda: state(\"cart().meta.lineNotes.p1==='Nota artículo ficticia'&&cart().meta.priority.p1===2\"))"
+    },
+    {
+      "line": 29,
+      "expression": "check('sort priority', lambda: state(\"cart().meta.sort==='priority'&&r5Order(cart())[0][0]==='p1'\"))"
+    },
+    {
+      "line": 31,
+      "expression": "check('replace preserves quantity', lambda: state('!cart().lines.p1&&cart().lines.p5===2'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('publish requires login', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('publish history', lambda: state(\"cart().public&&cart().story==='Historia sintética pública'&&!cart().storyDraft\"))"
+    },
+    {
+      "line": 32,
+      "expression": "check('private notes not exposed', lambda: 'Nota privada ficticia' not in page.locator('#app').inner_text() and 'Equipo ficticio' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 32,
+      "expression": "check('F02 logout unpublish rejected', lambda: state('cart().public'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('F02 logged owner can unpublish', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('funded simulated', lambda: state('cart().paid.p2===10000'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('reprice increases cart objective', lambda: state('total(cart())') == before + 8000)"
+    },
+    {
+      "line": 34,
+      "expression": "check('repricing preserves confirmed', lambda: state('cart().paid.p2===10000&&cart().priceEvents.at(-1).previous===42000'))"
+    },
+    {
+      "line": 35,
+      "expression": "check('minor units exact and invalid fractions rejected', lambda: state(\"positive('0.01')===1&&positive('0.001')===null&&positive('0')===null&&positive('1.23')===123&&positive('1e3')===null\"))"
+    },
+    {
+      "line": 37,
+      "expression": "check('price decrease below confirmed held', lambda: state(\"S.wishes.find(x=>x.id==='w2').paid.p1===17000&&!S.wishes.find(x=>x.id==='w2').public&&r5Pending(S.wishes.find(x=>x.id==='w2')).some(i=>i.kind==='PRICE_EXCESS')\"))"
+    },
+    {
+      "line": 39,
+      "expression": "check('F04 removed funded stock line', lambda: state('!cart().lines.p2&&cart().paid.p2===10000&&r5Pending(cart()).some(i=>i.product===\"p2\"&&i.confirmed===10000)'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('funded stock paused', lambda: state('!cart().public&&cart().pausedByInventory'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('stock removal idempotent', lambda: state(\"(r5Reconcile(),r5Reconcile(),r5Pending(cart()).filter(i=>i.product==='p2'&&i.kind==='OUT_OF_STOCK').length===1)\"))"
+    },
+    {
+      "line": 39,
+      "expression": "check('F04 user action notice', lambda: 'Conciliación requerida' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('F03 stock label', lambda: 'Producto agotado' in tile.inner_text() and 'Producto disponible' not in tile.inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('paused wish not public', lambda: 'Deseo ficticio para el laboratorio' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('pending issue prevents republish', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('duplicate no ledger no issues', lambda: state('!cart().public&&paid(cart())===0&&!cart().issues'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('unfunded remove and decision', lambda: state('!cart().lines.p4&&r5Pending(cart()).length===1'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('unfunded replacement resolved', lambda: state('cart().lines.p1===1&&r5Pending(cart()).length===0'))"
+    },
+    {
+      "line": 41,
+      "expression": "check('metadata independent', lambda: state(\"r5Metadata(cart()).goal===''&&S.carts.find(x=>x.id==='c1').meta.goal==='Equipo ficticio'\"))"
+    },
+    {
+      "line": 43,
+      "expression": "check('new RFQ appears', lambda: 'Solicitud R005' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 43,
+      "expression": "check('new product appears', lambda: 'Producto R005' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 45,
+      "expression": "check('F05 dark primary endpoints', lambda: 'rgb(8, 106, 108)' in bg and 'rgb(20, 60, 80)' in bg)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no runtime errors', lambda: not errors)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no external requests', lambda: not network)"
+    },
+    {
+      "line": 50,
+      "expression": "check('mobile market ' + sec, lambda: state('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 50,
+      "expression": "check('mobile workspace ' + sec, lambda: state('document.documentElement.scrollWidth<=innerWidth'))"
+    }
+  ],
+  "R019A_as_run": [
+    {
+      "line": 9,
+      "expression": "assert fn()"
+    },
+    {
+      "line": 23,
+      "expression": "check('market buy entry', lambda: page.locator('h1').inner_text() == 'Mercado · Deseo comprar')"
+    },
+    {
+      "line": 25,
+      "expression": "check('independent ' + section, lambda slug=slug: page.locator('#app').get_attribute('data-destination') == '#mercado/' + slug)"
+    },
+    {
+      "line": 26,
+      "expression": "check('editor', lambda: page.locator('#r5-goal').is_visible())"
+    },
+    {
+      "line": 26,
+      "expression": "check('F01 redundant navigation', lambda: page.locator('#story').input_value() == 'Borrador de prueba sin publicar')"
+    },
+    {
+      "line": 27,
+      "expression": "check('F01 draft after market switch', lambda: page.locator('#story').input_value() == 'Borrador de prueba sin publicar')"
+    },
+    {
+      "line": 28,
+      "expression": "check('metadata and budget', lambda: state(\"cart().meta.goal==='Equipo ficticio'&&cart().meta.budget===50000&&cart().meta.notes==='Nota privada ficticia'\"))"
+    },
+    {
+      "line": 29,
+      "expression": "check('line note and priority', lambda: state(\"cart().meta.lineNotes.p1==='Nota artículo ficticia'&&cart().meta.priority.p1===2\"))"
+    },
+    {
+      "line": 29,
+      "expression": "check('sort priority', lambda: state(\"cart().meta.sort==='priority'&&r5Order(cart())[0][0]==='p1'\"))"
+    },
+    {
+      "line": 31,
+      "expression": "check('replace preserves quantity', lambda: state('!cart().lines.p1&&cart().lines.p5===2'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('publish requires login', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('publish history', lambda: state(\"cart().public&&cart().story==='Historia sintética pública'&&!cart().storyDraft\"))"
+    },
+    {
+      "line": 32,
+      "expression": "check('private notes not exposed', lambda: 'Nota privada ficticia' not in page.locator('#app').inner_text() and 'Equipo ficticio' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 32,
+      "expression": "check('F02 logout unpublish rejected', lambda: state('cart().public'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('F02 logged owner can unpublish', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('funded simulated', lambda: state('cart().paid.p2===10000'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('reprice increases cart objective', lambda: state('total(cart())') == before + 8000)"
+    },
+    {
+      "line": 34,
+      "expression": "check('repricing preserves confirmed', lambda: state('cart().paid.p2===10000&&cart().priceEvents.at(-1).previous===42000'))"
+    },
+    {
+      "line": 35,
+      "expression": "check('minor units exact and invalid fractions rejected', lambda: state(\"positive('0.01')===1&&positive('0.001')===null&&positive('0')===null&&positive('1.23')===123&&positive('1e3')===null\"))"
+    },
+    {
+      "line": 37,
+      "expression": "check('price decrease below confirmed held', lambda: state(\"S.wishes.find(x=>x.id==='w2').paid.p1===17000&&!S.wishes.find(x=>x.id==='w2').public&&r5Pending(S.wishes.find(x=>x.id==='w2')).some(i=>i.kind==='PRICE_EXCESS')\"))"
+    },
+    {
+      "line": 39,
+      "expression": "check('F04 removed funded stock line', lambda: state('!cart().lines.p2&&cart().paid.p2===10000&&r5Pending(cart()).some(i=>i.product===\"p2\"&&i.confirmed===10000)'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('funded stock paused', lambda: state('!cart().public&&cart().pausedByInventory'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('stock removal idempotent', lambda: state(\"(r5Reconcile(),r5Reconcile(),r5Pending(cart()).filter(i=>i.product==='p2'&&i.kind==='OUT_OF_STOCK').length===1)\"))"
+    },
+    {
+      "line": 39,
+      "expression": "check('F04 user action notice', lambda: 'Conciliación requerida' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('F03 stock label', lambda: 'Producto agotado' in tile.inner_text() and 'Producto disponible' not in tile.inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('paused wish not public', lambda: 'Deseo ficticio para el laboratorio' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('pending issue prevents republish', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('duplicate no ledger no issues', lambda: state('!cart().public&&paid(cart())===0&&!cart().issues'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('unfunded remove and decision', lambda: state('!cart().lines.p4&&r5Pending(cart()).length===1'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('unfunded replacement resolved', lambda: state('cart().lines.p1===1&&r5Pending(cart()).length===0'))"
+    },
+    {
+      "line": 41,
+      "expression": "check('metadata independent', lambda: state(\"r5Metadata(cart()).goal===''&&S.carts.find(x=>x.id==='c1').meta.goal==='Equipo ficticio'\"))"
+    },
+    {
+      "line": 43,
+      "expression": "check('new RFQ appears', lambda: 'Solicitud R005' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 43,
+      "expression": "check('new product appears', lambda: 'Producto R005' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 45,
+      "expression": "check('F05 dark primary endpoints', lambda: 'rgb(8, 106, 108)' in bg and 'rgb(20, 60, 80)' in bg)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no runtime errors', lambda: not errors)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no external requests', lambda: not network)"
+    },
+    {
+      "line": 50,
+      "expression": "check('mobile market ' + sec, lambda: state('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 50,
+      "expression": "check('mobile workspace ' + sec, lambda: state('document.documentElement.scrollWidth<=innerWidth'))"
+    }
+  ],
+  "after": [
+    {
+      "line": 9,
+      "expression": "assert fn()"
+    },
+    {
+      "line": 23,
+      "expression": "check('market buy entry', lambda: page.locator('h1').inner_text() == 'Mercado · Deseo comprar')"
+    },
+    {
+      "line": 25,
+      "expression": "check('independent ' + section, lambda slug=slug: page.locator('#app').get_attribute('data-destination') == '#mercado/' + slug)"
+    },
+    {
+      "line": 26,
+      "expression": "check('editor', lambda: page.locator('#r5-goal').is_visible())"
+    },
+    {
+      "line": 26,
+      "expression": "check('F01 redundant navigation', lambda: page.locator('#story').input_value() == 'Borrador de prueba sin publicar')"
+    },
+    {
+      "line": 27,
+      "expression": "check('F01 draft after market switch', lambda: page.locator('#story').input_value() == 'Borrador de prueba sin publicar')"
+    },
+    {
+      "line": 28,
+      "expression": "check('metadata and budget', lambda: state(\"cart().meta.goal==='Equipo ficticio'&&cart().meta.budget===50000&&cart().meta.notes==='Nota privada ficticia'\"))"
+    },
+    {
+      "line": 29,
+      "expression": "check('line note and priority', lambda: state(\"cart().meta.lineNotes.p1==='Nota artículo ficticia'&&cart().meta.priority.p1===2\"))"
+    },
+    {
+      "line": 29,
+      "expression": "check('sort priority', lambda: state(\"cart().meta.sort==='priority'&&r5Order(cart())[0][0]==='p1'\"))"
+    },
+    {
+      "line": 31,
+      "expression": "check('replace preserves quantity', lambda: state('!cart().lines.p1&&cart().lines.p5===2'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('publish requires login', lambda: state('!cart().public&&!cart().previewToken') and page.locator('#r6-preview-box').count() == 0)"
+    },
+    {
+      "line": 32,
+      "expression": "check('publish history', lambda: state(\"cart().public&&cart().story==='Historia sintética pública'&&!cart().storyDraft\"))"
+    },
+    {
+      "line": 32,
+      "expression": "check('private notes not exposed', lambda: 'Nota privada ficticia' not in page.locator('#app').inner_text() and 'Equipo ficticio' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 32,
+      "expression": "check('F02 logout unpublish rejected', lambda: state('cart().public'))"
+    },
+    {
+      "line": 32,
+      "expression": "check('F02 logged owner can unpublish', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('funded simulated', lambda: state('cart().paid.p2===10000'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('reprice increases cart objective', lambda: state('total(cart())') == before + 8000)"
+    },
+    {
+      "line": 34,
+      "expression": "check('repricing preserves confirmed', lambda: state('cart().paid.p2===10000&&cart().priceEvents.at(-1).previous===42000'))"
+    },
+    {
+      "line": 35,
+      "expression": "check('minor units exact and invalid fractions rejected', lambda: state(\"positive('0.01')===1&&positive('0.001')===null&&positive('0')===null&&positive('1.23')===123&&positive('1e3')===null\"))"
+    },
+    {
+      "line": 37,
+      "expression": "check('price decrease below confirmed held', lambda: state(\"S.wishes.find(x=>x.id==='w2').paid.p1===17000&&!S.wishes.find(x=>x.id==='w2').public&&r5Pending(S.wishes.find(x=>x.id==='w2')).some(i=>i.kind==='PRICE_EXCESS')\"))"
+    },
+    {
+      "line": 39,
+      "expression": "check('F04 removed funded stock line', lambda: state('!cart().lines.p2&&cart().paid.p2===10000&&r5Pending(cart()).some(i=>i.product===\"p2\"&&i.confirmed===10000)'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('funded stock paused', lambda: state('!cart().public&&cart().pausedByInventory'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('stock removal idempotent', lambda: state(\"(r5Reconcile(),r5Reconcile(),r5Pending(cart()).filter(i=>i.product==='p2'&&i.kind==='OUT_OF_STOCK').length===1)\"))"
+    },
+    {
+      "line": 39,
+      "expression": "check('F04 user action notice', lambda: 'Conciliación requerida' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('F03 stock label', lambda: 'Producto agotado' in tile.inner_text() and 'Producto disponible' not in tile.inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('paused wish not public', lambda: 'Deseo ficticio para el laboratorio' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 39,
+      "expression": "check('pending issue prevents republish', lambda: state('!cart().public&&!cart().previewToken&&r5Pending(cart()).length>0') and page.locator('#r6-preview-box').count() == 0)"
+    },
+    {
+      "line": 39,
+      "expression": "check('duplicate no ledger no issues', lambda: state('!cart().public&&paid(cart())===0&&!cart().issues'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('unfunded remove and decision', lambda: state('!cart().lines.p4&&r5Pending(cart()).length===1'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('unfunded replacement resolved', lambda: state('cart().lines.p1===1&&r5Pending(cart()).length===0'))"
+    },
+    {
+      "line": 41,
+      "expression": "check('metadata independent', lambda: state(\"r5Metadata(cart()).goal===''&&S.carts.find(x=>x.id==='c1').meta.goal==='Equipo ficticio'\"))"
+    },
+    {
+      "line": 43,
+      "expression": "check('new RFQ appears', lambda: 'Solicitud R005' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 43,
+      "expression": "check('new product appears', lambda: 'Producto R005' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 45,
+      "expression": "check('F05 dark primary endpoints', lambda: 'rgb(8, 106, 108)' in bg and 'rgb(20, 60, 80)' in bg)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no runtime errors', lambda: not errors)"
+    },
+    {
+      "line": 46,
+      "expression": "check('no external requests', lambda: not network)"
+    },
+    {
+      "line": 50,
+      "expression": "check('mobile market ' + sec, lambda: state('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 50,
+      "expression": "check('mobile workspace ' + sec, lambda: state('document.documentElement.scrollWidth<=innerWidth'))"
+    }
+  ],
+  "executed_names_R019A": [
+    "market buy entry",
+    "independent sell",
+    "independent rfq",
+    "independent buy",
+    "editor",
+    "F01 redundant navigation",
+    "F01 draft after market switch",
+    "metadata and budget",
+    "line note and priority",
+    "sort priority",
+    "replace preserves quantity",
+    "publish requires login",
+    "publish history",
+    "private notes not exposed",
+    "F02 logout unpublish rejected",
+    "F02 logged owner can unpublish",
+    "funded simulated",
+    "reprice increases cart objective",
+    "repricing preserves confirmed",
+    "minor units exact and invalid fractions rejected",
+    "price decrease below confirmed held",
+    "F04 removed funded stock line",
+    "funded stock paused",
+    "stock removal idempotent",
+    "F04 user action notice",
+    "F03 stock label",
+    "paused wish not public",
+    "pending issue prevents republish",
+    "duplicate no ledger no issues",
+    "unfunded remove and decision",
+    "unfunded replacement resolved",
+    "metadata independent",
+    "new RFQ appears",
+    "new product appears",
+    "F05 dark primary endpoints",
+    "no runtime errors",
+    "no external requests",
+    "mobile market buy",
+    "mobile workspace buy",
+    "mobile market sell",
+    "mobile workspace sell",
+    "mobile market rfq",
+    "mobile workspace rfq"
+  ],
+  "static_predicates_equal": false,
+  "classification": "ADAPTED_REVIEWED_WITH_ONE_REPLACEMENT",
+  "review": "Navigation intentionally replaces initial screen assertion (R009); new entry check is not a regression. Explicit confirmation preserves positive publication postconditions. QA flag enables synthetic fixture only. Two denial predicates strengthened to require no preview/token; original !public is retained. Pending-issue probe has multiple blocking conditions, not an isolated causal test.",
+  "assertions_total": 43,
+  "regression_assertions": 42,
+  "replacement_assertions": 1
+}

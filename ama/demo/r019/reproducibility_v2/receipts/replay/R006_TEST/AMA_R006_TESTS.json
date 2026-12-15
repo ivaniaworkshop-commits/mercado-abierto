@@ -1,0 +1,130 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "initial history",
+      "pass": true
+    },
+    {
+      "name": "idempotent unchanged render",
+      "pass": true
+    },
+    {
+      "name": "login required for preview",
+      "pass": true
+    },
+    {
+      "name": "third party authorization required",
+      "pass": true
+    },
+    {
+      "name": "preview is not publication",
+      "pass": true
+    },
+    {
+      "name": "preview shows beneficiary, note, objective",
+      "pass": true
+    },
+    {
+      "name": "preview excludes private data",
+      "pass": true
+    },
+    {
+      "name": "changed draft invalidates preview",
+      "pass": true
+    },
+    {
+      "name": "price change invalidates confirmation",
+      "pass": true
+    },
+    {
+      "name": "explicit publish with exact preview",
+      "pass": true
+    },
+    {
+      "name": "public projection visible",
+      "pass": true
+    },
+    {
+      "name": "public projection private notes excluded",
+      "pass": true
+    },
+    {
+      "name": "cannot delete public cart",
+      "pass": true
+    },
+    {
+      "name": "explicit withdrawal",
+      "pass": true
+    },
+    {
+      "name": "edit increments revision",
+      "pass": true
+    },
+    {
+      "name": "stale revision rejected",
+      "pass": true
+    },
+    {
+      "name": "restore selection creates new revision",
+      "pass": true
+    },
+    {
+      "name": "restore does not publish or fund",
+      "pass": true
+    },
+    {
+      "name": "history restore rejects insufficient stock",
+      "pass": true
+    },
+    {
+      "name": "public filter excludes private",
+      "pass": true
+    },
+    {
+      "name": "personal name and visibility filters",
+      "pass": true
+    },
+    {
+      "name": "delete requires demo session",
+      "pass": true
+    },
+    {
+      "name": "delete retains historical record",
+      "pass": true
+    },
+    {
+      "name": "active cart reselected",
+      "pass": true
+    },
+    {
+      "name": "material edit pauses public cart",
+      "pass": true
+    },
+    {
+      "name": "funded cart restore denied",
+      "pass": true
+    },
+    {
+      "name": "funded cart delete denied",
+      "pass": true
+    },
+    {
+      "name": "archived deletion retains tombstone",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 30,
+  "total": 30,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}

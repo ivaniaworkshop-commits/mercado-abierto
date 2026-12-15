@@ -1,0 +1,249 @@
+{
+  "suite": "R008_TEST",
+  "original_source": "AMA_R008_TEST_RUNNER.py",
+  "original_sha256": "3ca7c2148358bf71bfbe356e86e5c9dd2b03894900a268cd32720cb272043490",
+  "original_git_blob": "916b94d6b801bed6a50e6b09b76f27d5b9de9e66",
+  "original_archive": "originals/R008_TEST.py",
+  "historical_runner_sha256": "317a01ae59a4e41500fb22baee44681b61db6a29e800f320e6a18ad18a1380d0",
+  "active_runner_sha256": "317a01ae59a4e41500fb22baee44681b61db6a29e800f320e6a18ad18a1380d0",
+  "active_runner": "../reproducibility/runners/R008_TEST.py",
+  "diff": "diffs/R008_TEST.patch",
+  "before": [
+    {
+      "line": 17,
+      "expression": "check('B01 line draft persists', pg.locator('#r5-note-p1').input_value() == 'Borrador ficticio' and pg.locator('#r5-prio-p1').input_value() == '2')"
+    },
+    {
+      "line": 17,
+      "expression": "check('B01 not committed', ev('!cart().meta.lineNotes.p1'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('B01 isolation', ev('!cart().lineDraft'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('B01 explicit save', ev('cart().meta.lineNotes.p1===\"Borrador ficticio\"&&cart().meta.priority.p1===2&&!cart().lineDraft.p1'))"
+    },
+    {
+      "line": 18,
+      "expression": "check('category sort', ev('cart().meta.sort===\"category\"&&r5Order(cart()).map(x=>x[0]).join(\",\")===\"p2,p1\"'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('B02 one current case', ev('r5Pending(S.wishes.find(w=>w.id===\"w1\")).filter(i=>i.kind===\"PRICE_EXCESS\"&&i.product===\"p2\").length===1'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('B02 current excess and history', ev('(()=>{const i=r5Pending(S.wishes.find(w=>w.id===\"w1\")).find(i=>i.kind===\"PRICE_EXCESS\");return i.excess===6000&&i.observations.length===2&&i.observations[0].excess===5000})()'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('B02 recovery requires review', ev('(()=>{const w=S.wishes.find(w=>w.id===\"w1\"),i=r5Pending(w).find(i=>i.kind===\"PRICE_EXCESS\");return i.excess===0&&i.review===\"PRICE_RECOVERED_REVIEW_REQUIRED\"&&i.observations.length===3&&w.paid.p2===15000&&!w.public})()'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('B03 unresolved blocked', ev('!r6Safe(cart())'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('B03 resolved eligible', ev('r6Safe(cart())&&cart().issues.length===1&&cart().issues[0].state===\"RESOLVED\"'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('B03 tombstone retains history', ev('S.deletedCarts.some(x=>x.id===' + json.dumps(cid) + '&&x.issues.length===1)&&!S.carts.some(x=>x.id===' + json.dumps(cid) + ')'))"
+    },
+    {
+      "line": 26,
+      "expression": "check('single seller two plans', ev('r8Plans(cart()).length===2'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('two sellers five alternatives', ev('r8Plans(cart()).length===5'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('all alternatives cover exactly every seller', ev('r8Plans(cart()).every(p=>p.legs.flatMap(l=>l.sellers).sort().join(\"|\")===\"Casa Clara|Papel y Color\")'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('totals exact and explicit', ev('r8Plans(cart()).every(p=>p.total===total(cart())+p.cost&&Number.isSafeInteger(p.cost))&&!cart().deliveryPlan'))"
+    },
+    {
+      "line": 28,
+      "expression": "check('checkout requires chosen delivery', ev('S.orders.length===0') and 'alternativa logística' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 28,
+      "expression": "check('choose explicit plan', ev('cart().deliveryPlan.kind===\"RECOGIDA\"&&cart().deliveryPlan.token===r8Token(cart())'))"
+    },
+    {
+      "line": 28,
+      "expression": "check('stale quote blocked', ev('S.orders.length===0') and 'vigente' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 28,
+      "expression": "check('synthetic order contains chosen delivery', ev('S.orders.length===1&&S.orders[0].delivery.kind===\"RECOGIDA\"&&S.orders[0].total=== ' + str(expected)))"
+    },
+    {
+      "line": 30,
+      "expression": "check('three sellers 15 alternatives', ev('r8Plans(cart()).length===15'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('mixed consolidation enumerated', ev('r8Plans(cart()).some(p=>p.kind===\"HIBRIDO_CONSOLIDADO\")'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('unique plan ids', ev('new Set(r8Plans(cart()).map(p=>p.id)).size===r8Plans(cart()).length'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('unavailable selection not quotable', ev('r8Plans(cart()).length===0'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 30,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_AFTER",
+  "after": [
+    {
+      "line": 17,
+      "expression": "check('B01 line draft persists', pg.locator('#r5-note-p1').input_value() == 'Borrador ficticio' and pg.locator('#r5-prio-p1').input_value() == '2')"
+    },
+    {
+      "line": 17,
+      "expression": "check('B01 not committed', ev('!cart().meta.lineNotes.p1'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('B01 isolation', ev('!cart().lineDraft'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('B01 explicit save', ev('cart().meta.lineNotes.p1===\"Borrador ficticio\"&&cart().meta.priority.p1===2&&!cart().lineDraft.p1'))"
+    },
+    {
+      "line": 18,
+      "expression": "check('category sort', ev('cart().meta.sort===\"category\"&&r5Order(cart()).map(x=>x[0]).join(\",\")===\"p2,p1\"'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('B02 one current case', ev('r5Pending(S.wishes.find(w=>w.id===\"w1\")).filter(i=>i.kind===\"PRICE_EXCESS\"&&i.product===\"p2\").length===1'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('B02 current excess and history', ev('(()=>{const i=r5Pending(S.wishes.find(w=>w.id===\"w1\")).find(i=>i.kind===\"PRICE_EXCESS\");return i.excess===6000&&i.observations.length===2&&i.observations[0].excess===5000})()'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('B02 recovery requires review', ev('(()=>{const w=S.wishes.find(w=>w.id===\"w1\"),i=r5Pending(w).find(i=>i.kind===\"PRICE_EXCESS\");return i.excess===0&&i.review===\"PRICE_RECOVERED_REVIEW_REQUIRED\"&&i.observations.length===3&&w.paid.p2===15000&&!w.public})()'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('B03 unresolved blocked', ev('!r6Safe(cart())'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('B03 resolved eligible', ev('r6Safe(cart())&&cart().issues.length===1&&cart().issues[0].state===\"RESOLVED\"'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('B03 tombstone retains history', ev('S.deletedCarts.some(x=>x.id===' + json.dumps(cid) + '&&x.issues.length===1)&&!S.carts.some(x=>x.id===' + json.dumps(cid) + ')'))"
+    },
+    {
+      "line": 26,
+      "expression": "check('single seller two plans', ev('r8Plans(cart()).length===2'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('two sellers five alternatives', ev('r8Plans(cart()).length===5'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('all alternatives cover exactly every seller', ev('r8Plans(cart()).every(p=>p.legs.flatMap(l=>l.sellers).sort().join(\"|\")===\"Casa Clara|Papel y Color\")'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('totals exact and explicit', ev('r8Plans(cart()).every(p=>p.total===total(cart())+p.cost&&Number.isSafeInteger(p.cost))&&!cart().deliveryPlan'))"
+    },
+    {
+      "line": 28,
+      "expression": "check('checkout requires chosen delivery', ev('S.orders.length===0') and 'alternativa logística' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 28,
+      "expression": "check('choose explicit plan', ev('cart().deliveryPlan.kind===\"RECOGIDA\"&&cart().deliveryPlan.token===r8Token(cart())'))"
+    },
+    {
+      "line": 28,
+      "expression": "check('stale quote blocked', ev('S.orders.length===0') and 'vigente' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 28,
+      "expression": "check('synthetic order contains chosen delivery', ev('S.orders.length===1&&S.orders[0].delivery.kind===\"RECOGIDA\"&&S.orders[0].total=== ' + str(expected)))"
+    },
+    {
+      "line": 30,
+      "expression": "check('three sellers 15 alternatives', ev('r8Plans(cart()).length===15'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('mixed consolidation enumerated', ev('r8Plans(cart()).some(p=>p.kind===\"HIBRIDO_CONSOLIDADO\")'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('unique plan ids', ev('new Set(r8Plans(cart()).map(p=>p.id)).size===r8Plans(cart()).length'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('unavailable selection not quotable', ev('r8Plans(cart()).length===0'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 30,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "executed_names_R019A": [
+    "B01 line draft persists",
+    "B01 not committed",
+    "B01 isolation",
+    "B01 explicit save",
+    "category sort",
+    "B02 one current case",
+    "B02 current excess and history",
+    "B02 recovery requires review",
+    "B03 unresolved blocked",
+    "B03 resolved eligible",
+    "B03 tombstone retains history",
+    "single seller two plans",
+    "two sellers five alternatives",
+    "all alternatives cover exactly every seller",
+    "totals exact and explicit",
+    "checkout requires chosen delivery",
+    "choose explicit plan",
+    "stale quote blocked",
+    "synthetic order contains chosen delivery",
+    "three sellers 15 alternatives",
+    "mixed consolidation enumerated",
+    "unique plan ids",
+    "unavailable selection not quotable",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "ADAPTED_PREDICATES_IDENTICAL",
+  "review": "Explicit navigation to same buying workspace and QA fixture enablement for synthetic price changes; predicates unchanged. No claim that normal buyer has mutation authority.",
+  "assertions_total": 25,
+  "regression_assertions": 25,
+  "replacement_assertions": 0
+}

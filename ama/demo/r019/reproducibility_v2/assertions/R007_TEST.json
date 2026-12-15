@@ -1,0 +1,240 @@
+{
+  "suite": "R007_TEST",
+  "original_source": "AMA_R007_TEST_RUNNER.py",
+  "original_sha256": "53a230e4a3ee715b03474d5d1bc8c4a3facc4b199f5821d3f7453c4710512b6f",
+  "original_git_blob": "1dfa6d56becbf00e6107d7fc3c4c4408d5a10f7f",
+  "original_archive": "originals/R007_TEST.py",
+  "historical_runner_sha256": "6b348c7d47cf20a4a1f28285648e87d50ed041506f65911af59bfb47708a5959",
+  "active_runner_sha256": "6b348c7d47cf20a4a1f28285648e87d50ed041506f65911af59bfb47708a5959",
+  "active_runner": "../reproducibility/runners/R007_TEST.py",
+  "diff": "diffs/R007_TEST.patch",
+  "before": [
+    {
+      "line": 15,
+      "expression": "check('A01 preserves all three metadata drafts', [pg.locator('#' + k).input_value() for k in ['r5-goal', 'r5-notes', 'r5-budget']] == ['OBJETIVO FICTICIO', 'NOTA FICTICIA', '42.15'])"
+    },
+    {
+      "line": 15,
+      "expression": "check('draft does not commit metadata', ev('cart().meta.goal===\"\"&&cart().meta.budget===null'))"
+    },
+    {
+      "line": 15,
+      "expression": "check('draft isolated between carts', pg.locator('#r5-goal').input_value() == '')"
+    },
+    {
+      "line": 15,
+      "expression": "check('exact budget and draft cleared', ev('cart().meta.budget===4215&&!cart().metaDraft'))"
+    },
+    {
+      "line": 15,
+      "expression": "check('A04 reject fractional centavo', ev('cart().meta.budget===4215') and 'inválido' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 15,
+      "expression": "check('zero legitimate budget', ev('cart().meta.budget===0'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('A02 partial shortage preserves requested qty', ev('cart().lines.p1===2&&r5Pending(cart()).some(i=>i.kind===\"STOCK_SHORTFALL\"&&i.stock===1)'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('partial shortage visible', 'Existencia insuficiente' in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 16,
+      "expression": "check('shortfall idempotent', ev('r5Pending(cart()).filter(i=>i.product===\"p1\").length===1'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('reduction requires explicit decision', ev('cart().lines.p1===1&&!r5Pending(cart()).length'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('history records original qty', ev('cart().issues.some(i=>i.qty===2&&i.acceptedQty===1&&i.state===\"RESOLVED\")'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('A03 understocked funded wish withdrawn from market', ev('!S.wishes.find(w=>w.id===\"w2\").public&&S.wishes.find(w=>w.id===\"w2\").paid.p1===17000'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('A03 no contribution control for paused wish', pg.locator('[data-act=\"contribute\"][data-id=\"w2\"]').count() == 0)"
+    },
+    {
+      "line": 19,
+      "expression": "check('A03 stale contribution blocked at action', ev('S.wishes.find(w=>w.id===\"w1\").paid.p2') == before and ev('!S.wishes.find(w=>w.id===\"w1\").public'))"
+    },
+    {
+      "line": 19,
+      "expression": "check('zero stock removes line and preserves amount', ev('!S.wishes.find(w=>w.id===\"w1\").lines.p2&&r5Pending(S.wishes.find(w=>w.id===\"w1\")).some(i=>i.kind===\"OUT_OF_STOCK\"&&i.confirmed===15000)'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('funded withdrawal requires demo session', ev('cart().public&&paid(cart())===100'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('A05 withdrawal pauses with money intact', ev('!cart().public&&paid(cart())===100&&cart().withdrawalState===\"RECONCILIATION_REQUIRED\"'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawal case recorded', ev('r5Pending(cart()).filter(i=>i.kind===\"WISH_WITHDRAWAL\"&&i.confirmed===100).length===1'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawn funded wish cannot republish', ev('!cart().public'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawn wish cannot receive new contribution', pg.locator('[data-act=\"contribute\"][data-id=\"' + cid + '\"]').count() == 0)"
+    },
+    {
+      "line": 23,
+      "expression": "check('public partial shortage pauses without reduction', ev('!cart().public&&cart().lines.p1===2&&r5Pending(cart()).length===1'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('inventory recovers without auto-republish', ev('!cart().public&&cart().lines.p1===2&&!r5Pending(cart()).length&&cart().issues.some(i=>i.resolution===\"STOCK_RECOVERED\")'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 23,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_AFTER",
+  "after": [
+    {
+      "line": 15,
+      "expression": "check('A01 preserves all three metadata drafts', [pg.locator('#' + k).input_value() for k in ['r5-goal', 'r5-notes', 'r5-budget']] == ['OBJETIVO FICTICIO', 'NOTA FICTICIA', '42.15'])"
+    },
+    {
+      "line": 15,
+      "expression": "check('draft does not commit metadata', ev('cart().meta.goal===\"\"&&cart().meta.budget===null'))"
+    },
+    {
+      "line": 15,
+      "expression": "check('draft isolated between carts', pg.locator('#r5-goal').input_value() == '')"
+    },
+    {
+      "line": 15,
+      "expression": "check('exact budget and draft cleared', ev('cart().meta.budget===4215&&!cart().metaDraft'))"
+    },
+    {
+      "line": 15,
+      "expression": "check('A04 reject fractional centavo', ev('cart().meta.budget===4215') and 'inválido' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 15,
+      "expression": "check('zero legitimate budget', ev('cart().meta.budget===0'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('A02 partial shortage preserves requested qty', ev('cart().lines.p1===2&&r5Pending(cart()).some(i=>i.kind===\"STOCK_SHORTFALL\"&&i.stock===1)'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('partial shortage visible', 'Existencia insuficiente' in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 16,
+      "expression": "check('shortfall idempotent', ev('r5Pending(cart()).filter(i=>i.product===\"p1\").length===1'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('reduction requires explicit decision', ev('cart().lines.p1===1&&!r5Pending(cart()).length'))"
+    },
+    {
+      "line": 16,
+      "expression": "check('history records original qty', ev('cart().issues.some(i=>i.qty===2&&i.acceptedQty===1&&i.state===\"RESOLVED\")'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('A03 understocked funded wish withdrawn from market', ev('!S.wishes.find(w=>w.id===\"w2\").public&&S.wishes.find(w=>w.id===\"w2\").paid.p1===17000'))"
+    },
+    {
+      "line": 17,
+      "expression": "check('A03 no contribution control for paused wish', pg.locator('[data-act=\"contribute\"][data-id=\"w2\"]').count() == 0)"
+    },
+    {
+      "line": 19,
+      "expression": "check('A03 stale contribution blocked at action', ev('S.wishes.find(w=>w.id===\"w1\").paid.p2') == before and ev('!S.wishes.find(w=>w.id===\"w1\").public'))"
+    },
+    {
+      "line": 19,
+      "expression": "check('zero stock removes line and preserves amount', ev('!S.wishes.find(w=>w.id===\"w1\").lines.p2&&r5Pending(S.wishes.find(w=>w.id===\"w1\")).some(i=>i.kind===\"OUT_OF_STOCK\"&&i.confirmed===15000)'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('funded withdrawal requires demo session', ev('cart().public&&paid(cart())===100'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('A05 withdrawal pauses with money intact', ev('!cart().public&&paid(cart())===100&&cart().withdrawalState===\"RECONCILIATION_REQUIRED\"'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawal case recorded', ev('r5Pending(cart()).filter(i=>i.kind===\"WISH_WITHDRAWAL\"&&i.confirmed===100).length===1'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawn funded wish cannot republish', ev('!cart().public'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('withdrawn wish cannot receive new contribution', pg.locator('[data-act=\"contribute\"][data-id=\"' + cid + '\"]').count() == 0)"
+    },
+    {
+      "line": 23,
+      "expression": "check('public partial shortage pauses without reduction', ev('!cart().public&&cart().lines.p1===2&&r5Pending(cart()).length===1'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('inventory recovers without auto-republish', ev('!cart().public&&cart().lines.p1===2&&!r5Pending(cart()).length&&cart().issues.some(i=>i.resolution===\"STOCK_RECOVERED\")'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 23,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "executed_names_R019A": [
+    "A01 preserves all three metadata drafts",
+    "draft does not commit metadata",
+    "draft isolated between carts",
+    "exact budget and draft cleared",
+    "A04 reject fractional centavo",
+    "zero legitimate budget",
+    "A02 partial shortage preserves requested qty",
+    "partial shortage visible",
+    "shortfall idempotent",
+    "reduction requires explicit decision",
+    "history records original qty",
+    "A03 understocked funded wish withdrawn from market",
+    "A03 no contribution control for paused wish",
+    "A03 stale contribution blocked at action",
+    "zero stock removes line and preserves amount",
+    "funded withdrawal requires demo session",
+    "A05 withdrawal pauses with money intact",
+    "withdrawal case recorded",
+    "withdrawn funded wish cannot republish",
+    "withdrawn wish cannot receive new contribution",
+    "public partial shortage pauses without reduction",
+    "inventory recovers without auto-republish",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "ADAPTED_PREDICATES_IDENTICAL",
+  "review": "Explicit navigation to same buying workspace; predicates unchanged.",
+  "assertions_total": 24,
+  "regression_assertions": 24,
+  "replacement_assertions": 0
+}

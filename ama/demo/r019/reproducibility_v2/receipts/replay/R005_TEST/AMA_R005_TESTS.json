@@ -1,0 +1,182 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "market buy entry",
+      "pass": true
+    },
+    {
+      "name": "independent sell",
+      "pass": true
+    },
+    {
+      "name": "independent rfq",
+      "pass": true
+    },
+    {
+      "name": "independent buy",
+      "pass": true
+    },
+    {
+      "name": "editor",
+      "pass": true
+    },
+    {
+      "name": "F01 redundant navigation",
+      "pass": true
+    },
+    {
+      "name": "F01 draft after market switch",
+      "pass": true
+    },
+    {
+      "name": "metadata and budget",
+      "pass": true
+    },
+    {
+      "name": "line note and priority",
+      "pass": true
+    },
+    {
+      "name": "sort priority",
+      "pass": true
+    },
+    {
+      "name": "replace preserves quantity",
+      "pass": true
+    },
+    {
+      "name": "publish requires login",
+      "pass": true
+    },
+    {
+      "name": "publish history",
+      "pass": true
+    },
+    {
+      "name": "private notes not exposed",
+      "pass": true
+    },
+    {
+      "name": "F02 logout unpublish rejected",
+      "pass": true
+    },
+    {
+      "name": "F02 logged owner can unpublish",
+      "pass": true
+    },
+    {
+      "name": "funded simulated",
+      "pass": true
+    },
+    {
+      "name": "reprice increases cart objective",
+      "pass": true
+    },
+    {
+      "name": "repricing preserves confirmed",
+      "pass": true
+    },
+    {
+      "name": "minor units exact and invalid fractions rejected",
+      "pass": true
+    },
+    {
+      "name": "price decrease below confirmed held",
+      "pass": true
+    },
+    {
+      "name": "F04 removed funded stock line",
+      "pass": true
+    },
+    {
+      "name": "funded stock paused",
+      "pass": true
+    },
+    {
+      "name": "stock removal idempotent",
+      "pass": true
+    },
+    {
+      "name": "F04 user action notice",
+      "pass": true
+    },
+    {
+      "name": "F03 stock label",
+      "pass": true
+    },
+    {
+      "name": "paused wish not public",
+      "pass": true
+    },
+    {
+      "name": "pending issue prevents republish",
+      "pass": true
+    },
+    {
+      "name": "duplicate no ledger no issues",
+      "pass": true
+    },
+    {
+      "name": "unfunded remove and decision",
+      "pass": true
+    },
+    {
+      "name": "unfunded replacement resolved",
+      "pass": true
+    },
+    {
+      "name": "metadata independent",
+      "pass": true
+    },
+    {
+      "name": "new RFQ appears",
+      "pass": true
+    },
+    {
+      "name": "new product appears",
+      "pass": true
+    },
+    {
+      "name": "F05 dark primary endpoints",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    },
+    {
+      "name": "mobile market buy",
+      "pass": true
+    },
+    {
+      "name": "mobile workspace buy",
+      "pass": true
+    },
+    {
+      "name": "mobile market sell",
+      "pass": true
+    },
+    {
+      "name": "mobile workspace sell",
+      "pass": true
+    },
+    {
+      "name": "mobile market rfq",
+      "pass": true
+    },
+    {
+      "name": "mobile workspace rfq",
+      "pass": true
+    }
+  ],
+  "passed": 43,
+  "total": 43,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, HTML set_content, mock localStorage; synthetic data"
+}

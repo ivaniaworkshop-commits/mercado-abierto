@@ -1,0 +1,446 @@
+{
+  "suite": "R004_BROWSER_AUDIT",
+  "original_sha256": "50f65af7182581e9aef990b977fe8dc85c03a6d6d47e835d6360ec5dd368570e",
+  "historical_runner_sha256": "5e82f14b671eac9234d33b54a2d990be300bf76e5963ba482ce20a81b8a6b165",
+  "active_runner_sha256": "1389fa4d181c0afc3f2346775ac128e5906f0d526137aa0aae290034b782a896",
+  "before": [
+    {
+      "line": 8,
+      "expression": "check(f'Syntax JS {i}', r.returncode == 0, r.stderr)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Ruta mercado ' + slug, route(slug))"
+    },
+    {
+      "line": 23,
+      "expression": "check('Colección ' + slug, needle in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota mercado ' + slug, page.locator('#app svg').count() >= 2)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota encabezado ' + slug, page.locator('.brand svg').count() == 1)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota pie ' + slug, page.locator('footer svg').count() == 1)"
+    },
+    {
+      "line": 24,
+      "expression": "check('Ruta personal ' + slug, route(slug, 'mi-espacio'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('Mascota personal ' + slug, page.locator('#app svg').count() >= 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro deseos', page.locator('#app article').count() == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro productos', page.locator('#app').inner_text().count('Teclado') == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro independiente', page.locator('#marketTerm').input_value() == 'Biblioteca')"
+    },
+    {
+      "line": 25,
+      "expression": "check('Privados excluidos', not any(('Mi carrito' in t for t in page.locator('#app article').all_inner_texts())))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Crear carrito privado', len(state()['carts']) == 3 and (not state()['carts'][-1]['public']))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Carritos independientes', state()['carts'][-1]['lines'] == {'p1': 1} and state()['carts'][0]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Cantidad', state()['carts'][-1]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Copiar', state()['carts'][1]['lines']['p1'] == 2 and state()['carts'][-1]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Mover', state()['carts'][1]['lines']['p1'] == 4 and state()['carts'][-1]['lines'] == {})"
+    },
+    {
+      "line": 25,
+      "expression": "check('Cuenta requerida publicar', not state()['carts'][-1]['public'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Historia requerida', not state()['carts'][-1]['public'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Publicar', state()['carts'][-1]['public'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Deseo nuevo agregado', 'Auditoria sintética' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Aportación simulada', state()['carts'][-1]['paid']['p2'] == 10000)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Rechazo sobreaporte', state()['carts'][-1]['paid']['p2'] == 10000)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Protección financiado', state()['carts'][-1]['lines']['p2'] == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Duplicado privado sin obligaciones', not state()['carts'][-1]['public'] and (not state()['carts'][-1]['paid']))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitud nueva', state()['rfqs'][-1]['name'] == 'Necesidad sintética', str(state()['rfqs'][-1]))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitudes ajenas excluidas', 'Equipo para oficina' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitud agregada', 'Necesidad sintética' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Activacion vendedor local', state()['seller'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Producto nuevo', state()['catalog'][-1]['name'] == 'Producto sintético')"
+    },
+    {
+      "line": 25,
+      "expression": "check('Producto agregado', 'Producto sintético' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 27,
+      "expression": "check('Persistencia tras recarga', state()['catalog'][-1]['name'] == 'Producto sintético')"
+    },
+    {
+      "line": 29,
+      "expression": "check('Móvil sin overflow ' + key, page.evaluate('document.documentElement.scrollWidth <= innerWidth'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('Móvil espacio sin overflow ' + key, page.evaluate('document.documentElement.scrollWidth <= innerWidth'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('Cero errores JS', not errs, str(errs))"
+    },
+    {
+      "line": 30,
+      "expression": "check('Sin solicitudes externas', not any((x.startswith(('http://', 'https://')) for x in requests)), str(requests))"
+    }
+  ],
+  "R019A_as_run": [
+    {
+      "line": 8,
+      "expression": "check(f'Syntax JS {i}', r.returncode == 0, r.stderr)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Ruta mercado ' + slug, route(slug))"
+    },
+    {
+      "line": 23,
+      "expression": "check('Colección ' + slug, needle in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota mercado ' + slug, page.locator('#app svg').count() >= 2)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota encabezado ' + slug, page.locator('.brand svg').count() == 1)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota pie ' + slug, page.locator('footer svg').count() == 1)"
+    },
+    {
+      "line": 24,
+      "expression": "check('Ruta personal ' + slug, route(slug, 'mi-espacio'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('Mascota personal ' + slug, page.locator('#app svg').count() >= 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro deseos', page.locator('#app article').count() == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro productos', page.locator('#app').inner_text().count('Teclado') == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro independiente', page.locator('#marketTerm').input_value() == 'Biblioteca')"
+    },
+    {
+      "line": 25,
+      "expression": "check('Privados excluidos', not any(('Mi carrito' in t for t in page.locator('#app article').all_inner_texts())))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Crear carrito privado', len(state()['carts']) == 3 and (not state()['carts'][-1]['public']))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Carritos independientes', state()['carts'][-1]['lines'] == {'p1': 1} and state()['carts'][0]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Cantidad', state()['carts'][-1]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Copiar', state()['carts'][1]['lines']['p1'] == 2 and state()['carts'][-1]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Mover', state()['carts'][1]['lines']['p1'] == 4 and state()['carts'][-1]['lines'] == {})"
+    },
+    {
+      "line": 25,
+      "expression": "check('Cuenta requerida publicar', not state()['carts'][-1]['public'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Historia requerida', not state()['carts'][-1]['public'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Publicar', state()['carts'][-1]['public'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Deseo nuevo agregado', 'Auditoria sintética' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Aportación simulada', state()['carts'][-1]['paid']['p2'] == 10000)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Rechazo sobreaporte', state()['carts'][-1]['paid']['p2'] == 10000)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Protección financiado', state()['carts'][-1]['lines']['p2'] == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Duplicado privado sin obligaciones', not state()['carts'][-1]['public'] and (not state()['carts'][-1]['paid']))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitud nueva', state()['rfqs'][-1]['name'] == 'Necesidad sintética', str(state()['rfqs'][-1]))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitudes ajenas excluidas', 'Equipo para oficina' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitud agregada', 'Necesidad sintética' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Activacion vendedor local', state()['seller'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Producto nuevo', state()['catalog'][-1]['name'] == 'Producto sintético')"
+    },
+    {
+      "line": 25,
+      "expression": "check('Producto agregado', 'Producto sintético' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 27,
+      "expression": "check('Persistencia tras recarga', state()['catalog'][-1]['name'] == 'Producto sintético')"
+    },
+    {
+      "line": 29,
+      "expression": "check('Móvil sin overflow ' + key, page.evaluate('document.documentElement.scrollWidth <= innerWidth'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('Móvil espacio sin overflow ' + key, page.evaluate('document.documentElement.scrollWidth <= innerWidth'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('Cero errores JS', not errs, str(errs))"
+    },
+    {
+      "line": 30,
+      "expression": "check('Sin solicitudes externas', not any((x.startswith(('http://', 'https://')) for x in requests)), str(requests))"
+    }
+  ],
+  "after": [
+    {
+      "line": 8,
+      "expression": "check(f'Syntax JS {i}', r.returncode == 0, r.stderr)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Ruta mercado ' + slug, route(slug))"
+    },
+    {
+      "line": 23,
+      "expression": "check('Colección ' + slug, needle in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota mercado ' + slug, page.locator('#app svg').count() >= 2)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota encabezado ' + slug, page.locator('.brand svg').count() == 1)"
+    },
+    {
+      "line": 23,
+      "expression": "check('Mascota pie ' + slug, page.locator('footer svg').count() == 1)"
+    },
+    {
+      "line": 24,
+      "expression": "check('Ruta personal ' + slug, route(slug, 'mi-espacio'))"
+    },
+    {
+      "line": 24,
+      "expression": "check('Mascota personal ' + slug, page.locator('#app svg').count() >= 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro deseos', page.locator('#app article').count() == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro productos', page.locator('#app').inner_text().count('Teclado') == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Filtro independiente', page.locator('#marketTerm').input_value() == 'Biblioteca')"
+    },
+    {
+      "line": 25,
+      "expression": "check('Privados excluidos', not any(('Mi carrito' in t for t in page.locator('#app article').all_inner_texts())))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Crear carrito privado', len(state()['carts']) == 3 and (not state()['carts'][-1]['public']))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Carritos independientes', state()['carts'][-1]['lines'] == {'p1': 1} and state()['carts'][0]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Cantidad', state()['carts'][-1]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Copiar', state()['carts'][1]['lines']['p1'] == 2 and state()['carts'][-1]['lines']['p1'] == 2)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Mover', state()['carts'][1]['lines']['p1'] == 4 and state()['carts'][-1]['lines'] == {})"
+    },
+    {
+      "line": 25,
+      "expression": "check('Cuenta requerida publicar', not state()['carts'][-1]['public'] and (not state()['carts'][-1].get('previewToken')) and (page.locator('#r6-preview-box').count() == 0))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Historia requerida', not state()['carts'][-1]['public'] and (not state()['carts'][-1].get('previewToken')) and (page.locator('#r6-preview-box').count() == 0))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Publicar', state()['carts'][-1]['public'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Deseo nuevo agregado', 'Auditoria sintética' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Aportación simulada', state()['carts'][-1]['paid']['p2'] == 10000)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Rechazo sobreaporte', state()['carts'][-1]['paid']['p2'] == 10000)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Protección financiado', state()['carts'][-1]['lines']['p2'] == 1)"
+    },
+    {
+      "line": 25,
+      "expression": "check('Duplicado privado sin obligaciones', not state()['carts'][-1]['public'] and (not state()['carts'][-1]['paid']))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitud nueva', state()['rfqs'][-1]['name'] == 'Necesidad sintética', str(state()['rfqs'][-1]))"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitudes ajenas excluidas', 'Equipo para oficina' not in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Solicitud agregada', 'Necesidad sintética' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 25,
+      "expression": "check('Activacion vendedor local', state()['seller'])"
+    },
+    {
+      "line": 25,
+      "expression": "check('Producto nuevo', state()['catalog'][-1]['name'] == 'Producto sintético')"
+    },
+    {
+      "line": 25,
+      "expression": "check('Producto agregado', 'Producto sintético' in page.locator('#app').inner_text())"
+    },
+    {
+      "line": 27,
+      "expression": "check('Persistencia tras recarga', state()['catalog'][-1]['name'] == 'Producto sintético')"
+    },
+    {
+      "line": 29,
+      "expression": "check('Móvil sin overflow ' + key, page.evaluate('document.documentElement.scrollWidth <= innerWidth'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('Móvil espacio sin overflow ' + key, page.evaluate('document.documentElement.scrollWidth <= innerWidth'))"
+    },
+    {
+      "line": 30,
+      "expression": "check('Cero errores JS', not errs, str(errs))"
+    },
+    {
+      "line": 30,
+      "expression": "check('Sin solicitudes externas', not any((x.startswith(('http://', 'https://')) for x in requests)), str(requests))"
+    }
+  ],
+  "classification": "ADAPTED_STRENGTHENED_DENIAL",
+  "review": "Explicit confirmation added to positive publication; strengthened guest and empty-story denial requires absence of token and preview; empty story is explicitly set before attempting publication. Other predicates unchanged."
+}

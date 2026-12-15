@@ -1,0 +1,22 @@
+{
+  "schema":"AMA_PUBLISH_ACCEPTANCE/1",
+  "node":"CART.EDIT.PUBLISH",
+  "priority":"MANDATORY_BEFORE_NODE_CLOSURE",
+  "scheduled_round":"R020",
+  "state":"RED_OBSERVED_LOCAL_NOT_IMPLEMENTED",
+  "debt_class":"NOT_EXECUTED_NO_EXTERNAL_BLOCKER",
+  "source_baseline":"ama/demo/r019/index.html",
+  "source_sha256":"03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "requirements":[
+    "Inspect the public title, story and each public item note for email, telephone and CURP-like patterns. Use only synthetic fixtures; do not log or echo matching strings in alerts, telemetry or receipts.",
+    "Reject before creating a public preview or publication token; re-evaluate at confirmation against current fields and snapshot; stale or changed content must not bypass the gate.",
+    "Preserve private draft and previously confirmed snapshot when rejection occurs; no new version, external publication, funding or inventory mutation.",
+    "Allow ordinary non-identifying text, including normal quantities; do not treat every number as a telephone. Provide category and field only in actionable messages.",
+    "Detection is heuristic: distinguish local pattern gate from actual PII-free guarantees, moderation or verified consent. Do not claim names, addresses, obfuscation and all other identifiers are fully detected."
+  ],
+  "acceptance_runner":"ama/demo/r019/reproducibility_v2/runners/PUBLISH_PRIVACY_GATE.py",
+  "red_receipt":"ama/demo/r019/reproducibility_v2/receipts/PUBLISH_PRIVACY_RED.json",
+  "observed_baseline":{"rejection_cases_passed":0,"rejection_cases_total":9,"benign_cases_passed":1,"benign_cases_total":1},
+  "additional_required_green_tests":["Stale preview with new sensitive text is denied at confirmation without creating a version.","Previously published safe snapshot remains unchanged if sensitive draft is rejected.","Private notes are not scanned as public content and never copied to public projection.","Benign title, story and public notes with ordinary quantities accepted."],
+  "closure_gate":"Implement and execute both phases on exact candidate; nine pattern rejection probes plus acceptance and additional required green tests; no change to coverage until satisfied, then all six AMA_CLOSURE_GATE/2 gates."
+}

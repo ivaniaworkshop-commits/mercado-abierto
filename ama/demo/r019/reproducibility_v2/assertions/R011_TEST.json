@@ -1,0 +1,143 @@
+{
+  "suite": "R011_TEST",
+  "original_source": "AMA_R011_TEST_RUNNER.py",
+  "original_sha256": "36718d391f93e2bf81953fc3c3098e8860fe6329d2a0c5e1b0eaf618210fe7fe",
+  "original_git_blob": "973556382a1bf29fa2ec2a9fd565cd7346c2c751",
+  "original_archive": null,
+  "historical_runner_sha256": "36718d391f93e2bf81953fc3c3098e8860fe6329d2a0c5e1b0eaf618210fe7fe",
+  "active_runner_sha256": "36718d391f93e2bf81953fc3c3098e8860fe6329d2a0c5e1b0eaf618210fe7fe",
+  "active_runner": "../reproducibility/runners/R011_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 19,
+      "expression": "check('guest public detail', not ev('S.logged') and pg.locator('#r11-detail').count() == 1)"
+    },
+    {
+      "line": 20,
+      "expression": "check('independent route', ev('location.hash') == '#producto/p2')"
+    },
+    {
+      "line": 21,
+      "expression": "check('name and price', text('#r11-name') == 'Lámpara de escritorio' and '420.00' in text('#r11-price'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('category and description', 'Hogar' in text('#r11-detail') and 'iluminar' in text('#r11-description'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('stock and seller', '10 unidades' in text('#r11-stock') and text('#r11-seller') == 'Casa Clara')"
+    },
+    {
+      "line": 24,
+      "expression": "check('seller aggregate', '2 productos' in text('#r11-seller-count'))"
+    },
+    {
+      "line": 25,
+      "expression": "check('original branding and illustration', pg.locator('#r11-detail svg').count() > 0 and pg.locator('.r11-art').count() == 1)"
+    },
+    {
+      "line": 26,
+      "expression": "check('no private cart projection', 'Mi carrito' not in text('#r11-detail') and 'Equipo de estudio' not in text('#r11-detail'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('return retains catalog term', pg.locator('#search').input_value() == 'lampara' and pg.locator('#r10-results [data-product-id]').count() == 1)"
+    },
+    {
+      "line": 28,
+      "expression": "check('browser back restores catalog', pg.locator('#search').input_value() == 'lampara')"
+    },
+    {
+      "line": 29,
+      "expression": "check('browser forward restores detail', text('#r11-name') == 'Lámpara de escritorio')"
+    },
+    {
+      "line": 30,
+      "expression": "check('seller products link', ev('location.hash') == '#mercado/deseo-vender' and pg.locator('#marketFilter').input_value() == 'Casa Clara')"
+    },
+    {
+      "line": 31,
+      "expression": "check('detail from public seller market', text('#r11-name') == 'Maceta')"
+    },
+    {
+      "line": 31,
+      "expression": "check('seller filter retained', pg.locator('#marketFilter').input_value() == 'Casa Clara')"
+    },
+    {
+      "line": 32,
+      "expression": "check('direct product route', text('#r11-name') == 'Audífonos')"
+    },
+    {
+      "line": 33,
+      "expression": "check('current price reflected', '700.01' in text('#r11-price'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('sold out cannot add', 'Agotado' in text('#r11-stock') and pg.locator('#r11-detail [data-act=\"add\"]').count() == 0)"
+    },
+    {
+      "line": 35,
+      "expression": "check('missing product safe empty state', 'Producto no encontrado' in text('#r11-detail'))"
+    },
+    {
+      "line": 36,
+      "expression": "check('malformed route safe fallback', ev('location.hash') == '#inicio')"
+    },
+    {
+      "line": 37,
+      "expression": "check('missing description explicitly stated', 'aún no ha añadido' in text('#r11-description'))"
+    },
+    {
+      "line": 38,
+      "expression": "check('description escaped', pg.locator('#r11-description img').count() == 0 and '<img' in text('#r11-description'))"
+    },
+    {
+      "line": 39,
+      "expression": "check('mobile detail no horizontal overflow', ev('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 40,
+      "expression": "check('no runtime errors', not errors)"
+    },
+    {
+      "line": 40,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "guest public detail",
+    "independent route",
+    "name and price",
+    "category and description",
+    "stock and seller",
+    "seller aggregate",
+    "original branding and illustration",
+    "no private cart projection",
+    "return retains catalog term",
+    "browser back restores catalog",
+    "browser forward restores detail",
+    "seller products link",
+    "detail from public seller market",
+    "seller filter retained",
+    "direct product route",
+    "current price reflected",
+    "sold out cannot add",
+    "missing product safe empty state",
+    "malformed route safe fallback",
+    "missing description explicitly stated",
+    "description escaped",
+    "mobile detail no horizontal overflow",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 24,
+  "regression_assertions": 24,
+  "replacement_assertions": 0
+}

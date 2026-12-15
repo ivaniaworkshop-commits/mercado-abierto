@@ -1,0 +1,302 @@
+{
+  "suite": "R006_TEST",
+  "original_source": "AMA_R006_TEST_RUNNER.py",
+  "original_sha256": "46a6c53a1b24bf886ead9b1e19055084a0872ab0238383d24eb8f2cd7457f48b",
+  "original_git_blob": "d9f914f847976f82d0d1d9b895b105d00731ccd9",
+  "original_archive": "originals/R006_TEST.py",
+  "historical_runner_sha256": "d7631f2c34a0aa528a90b06d5835dd362f897f22e79fd3e97d6952115d83760b",
+  "active_runner_sha256": "d7631f2c34a0aa528a90b06d5835dd362f897f22e79fd3e97d6952115d83760b",
+  "active_runner": "../reproducibility/runners/R006_TEST.py",
+  "diff": "diffs/R006_TEST.patch",
+  "before": [
+    {
+      "line": 6,
+      "expression": "assert cond()"
+    },
+    {
+      "line": 19,
+      "expression": "check('initial history', lambda: state('cart().revision===1&&cart().history.length===1'))"
+    },
+    {
+      "line": 19,
+      "expression": "check('idempotent unchanged render', lambda: state('cart().revision') == v)"
+    },
+    {
+      "line": 20,
+      "expression": "check('login required for preview', lambda: not page.locator('#r6-preview-box').count())"
+    },
+    {
+      "line": 20,
+      "expression": "check('third party authorization required', lambda: not page.locator('#r6-preview-box').count() and state('!cart().public'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('preview is not publication', lambda: page.locator('#r6-preview-box').is_visible() and state('!cart().public'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('preview shows beneficiary, note, objective', lambda: all((v in page.locator('#r6-preview-box').inner_text() for v in ['Otra persona', 'Nota pública ficticia', 'Objetivo'])))"
+    },
+    {
+      "line": 21,
+      "expression": "check('preview excludes private data', lambda: 'NOTA PRIVADA NO PUBLICABLE' not in page.locator('#r6-preview-box').inner_text())"
+    },
+    {
+      "line": 22,
+      "expression": "check('changed draft invalidates preview', lambda: not page.locator('button[data-act=\"r6-confirm\"]').count() and state('!cart().public'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('price change invalidates confirmation', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('explicit publish with exact preview', lambda: state('cart().public&&cart().publicData.beneficiary===\"other\"&&cart().publicData.consent===true'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('public projection visible', lambda: 'Historia editada después de vista previa' in text and 'Nota pública ficticia' in text and ('Otra persona' in text))"
+    },
+    {
+      "line": 23,
+      "expression": "check('public projection private notes excluded', lambda: 'NOTA PRIVADA NO PUBLICABLE' not in text)"
+    },
+    {
+      "line": 23,
+      "expression": "check('cannot delete public cart', lambda: state('S.carts.some(c=>c.id===\"c1\")'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('explicit withdrawal', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 25,
+      "expression": "check('edit increments revision', lambda: state('cart().revision') > old)"
+    },
+    {
+      "line": 25,
+      "expression": "check('stale revision rejected', lambda: state('JSON.stringify(cart().lines)') != before)"
+    },
+    {
+      "line": 25,
+      "expression": "check('restore selection creates new revision', lambda: state('JSON.stringify(cart().lines)') == before and state('cart().revision') > newrev)"
+    },
+    {
+      "line": 25,
+      "expression": "check('restore does not publish or fund', lambda: state('!cart().public&&paid(cart())===0'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('history restore rejects insufficient stock', lambda: 'existencias' in page.locator('#notice').inner_text())"
+    },
+    {
+      "line": 29,
+      "expression": "check('public filter excludes private', lambda: page.locator('button.cartentry').count() == 0)"
+    },
+    {
+      "line": 29,
+      "expression": "check('personal name and visibility filters', lambda: page.locator('button.cartentry').count() == 1 and 'Equipo' in page.locator('button.cartentry').inner_text())"
+    },
+    {
+      "line": 29,
+      "expression": "check('delete requires demo session', lambda: state('S.carts.some(c=>c.id===\"c2\")'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('delete retains historical record', lambda: state('!S.carts.some(c=>c.id===\"c2\")&&S.deletedCarts.some(c=>c.id===\"c2\")'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('active cart reselected', lambda: state('cart().id===\"c1\"'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('material edit pauses public cart', lambda: state('!cart().public&&cart().needsReview'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('funded cart restore denied', lambda: state('cart().paid.p1===100') and 'bloqueada' in page.locator('#notice').inner_text())"
+    },
+    {
+      "line": 31,
+      "expression": "check('funded cart delete denied', lambda: state('S.carts.some(c=>c.id===\"c1\")&&cart().paid.p1===100'))"
+    },
+    {
+      "line": 33,
+      "expression": "check('archived deletion retains tombstone', lambda: state(f'S.deletedCarts.some(c=>c.id==={json.dumps(aid)})'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('no runtime errors', lambda: not errors)"
+    },
+    {
+      "line": 34,
+      "expression": "check('no external requests', lambda: not network)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_AFTER",
+  "after": [
+    {
+      "line": 6,
+      "expression": "assert cond()"
+    },
+    {
+      "line": 19,
+      "expression": "check('initial history', lambda: state('cart().revision===1&&cart().history.length===1'))"
+    },
+    {
+      "line": 19,
+      "expression": "check('idempotent unchanged render', lambda: state('cart().revision') == v)"
+    },
+    {
+      "line": 20,
+      "expression": "check('login required for preview', lambda: not page.locator('#r6-preview-box').count())"
+    },
+    {
+      "line": 20,
+      "expression": "check('third party authorization required', lambda: not page.locator('#r6-preview-box').count() and state('!cart().public'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('preview is not publication', lambda: page.locator('#r6-preview-box').is_visible() and state('!cart().public'))"
+    },
+    {
+      "line": 21,
+      "expression": "check('preview shows beneficiary, note, objective', lambda: all((v in page.locator('#r6-preview-box').inner_text() for v in ['Otra persona', 'Nota pública ficticia', 'Objetivo'])))"
+    },
+    {
+      "line": 21,
+      "expression": "check('preview excludes private data', lambda: 'NOTA PRIVADA NO PUBLICABLE' not in page.locator('#r6-preview-box').inner_text())"
+    },
+    {
+      "line": 22,
+      "expression": "check('changed draft invalidates preview', lambda: not page.locator('button[data-act=\"r6-confirm\"]').count() and state('!cart().public'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('price change invalidates confirmation', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 22,
+      "expression": "check('explicit publish with exact preview', lambda: state('cart().public&&cart().publicData.beneficiary===\"other\"&&cart().publicData.consent===true'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('public projection visible', lambda: 'Historia editada después de vista previa' in text and 'Nota pública ficticia' in text and ('Otra persona' in text))"
+    },
+    {
+      "line": 23,
+      "expression": "check('public projection private notes excluded', lambda: 'NOTA PRIVADA NO PUBLICABLE' not in text)"
+    },
+    {
+      "line": 23,
+      "expression": "check('cannot delete public cart', lambda: state('S.carts.some(c=>c.id===\"c1\")'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('explicit withdrawal', lambda: state('!cart().public'))"
+    },
+    {
+      "line": 25,
+      "expression": "check('edit increments revision', lambda: state('cart().revision') > old)"
+    },
+    {
+      "line": 25,
+      "expression": "check('stale revision rejected', lambda: state('JSON.stringify(cart().lines)') != before)"
+    },
+    {
+      "line": 25,
+      "expression": "check('restore selection creates new revision', lambda: state('JSON.stringify(cart().lines)') == before and state('cart().revision') > newrev)"
+    },
+    {
+      "line": 25,
+      "expression": "check('restore does not publish or fund', lambda: state('!cart().public&&paid(cart())===0'))"
+    },
+    {
+      "line": 27,
+      "expression": "check('history restore rejects insufficient stock', lambda: 'existencias' in page.locator('#notice').inner_text())"
+    },
+    {
+      "line": 29,
+      "expression": "check('public filter excludes private', lambda: page.locator('button.cartentry').count() == 0)"
+    },
+    {
+      "line": 29,
+      "expression": "check('personal name and visibility filters', lambda: page.locator('button.cartentry').count() == 1 and 'Equipo' in page.locator('button.cartentry').inner_text())"
+    },
+    {
+      "line": 29,
+      "expression": "check('delete requires demo session', lambda: state('S.carts.some(c=>c.id===\"c2\")'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('delete retains historical record', lambda: state('!S.carts.some(c=>c.id===\"c2\")&&S.deletedCarts.some(c=>c.id===\"c2\")'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('active cart reselected', lambda: state('cart().id===\"c1\"'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('material edit pauses public cart', lambda: state('!cart().public&&cart().needsReview'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('funded cart restore denied', lambda: state('cart().paid.p1===100') and 'bloqueada' in page.locator('#notice').inner_text())"
+    },
+    {
+      "line": 31,
+      "expression": "check('funded cart delete denied', lambda: state('S.carts.some(c=>c.id===\"c1\")&&cart().paid.p1===100'))"
+    },
+    {
+      "line": 33,
+      "expression": "check('archived deletion retains tombstone', lambda: state(f'S.deletedCarts.some(c=>c.id==={json.dumps(aid)})'))"
+    },
+    {
+      "line": 34,
+      "expression": "check('no runtime errors', lambda: not errors)"
+    },
+    {
+      "line": 34,
+      "expression": "check('no external requests', lambda: not network)"
+    }
+  ],
+  "executed_names_R019A": [
+    "initial history",
+    "idempotent unchanged render",
+    "login required for preview",
+    "third party authorization required",
+    "preview is not publication",
+    "preview shows beneficiary, note, objective",
+    "preview excludes private data",
+    "changed draft invalidates preview",
+    "price change invalidates confirmation",
+    "explicit publish with exact preview",
+    "public projection visible",
+    "public projection private notes excluded",
+    "cannot delete public cart",
+    "explicit withdrawal",
+    "edit increments revision",
+    "stale revision rejected",
+    "restore selection creates new revision",
+    "restore does not publish or fund",
+    "history restore rejects insufficient stock",
+    "public filter excludes private",
+    "personal name and visibility filters",
+    "delete requires demo session",
+    "delete retains historical record",
+    "active cart reselected",
+    "material edit pauses public cart",
+    "funded cart restore denied",
+    "funded cart delete denied",
+    "archived deletion retains tombstone",
+    "no runtime errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "ADAPTED_PREDICATES_IDENTICAL",
+  "review": "Explicit navigation to same buying workspace; digest before decoding; predicates unchanged.",
+  "assertions_total": 30,
+  "regression_assertions": 30,
+  "replacement_assertions": 0
+}

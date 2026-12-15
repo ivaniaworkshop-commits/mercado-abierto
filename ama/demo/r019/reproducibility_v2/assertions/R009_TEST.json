@@ -1,0 +1,107 @@
+{
+  "suite": "R009_TEST",
+  "original_source": "AMA_R009_TEST_RUNNER.py",
+  "original_sha256": "678941fb056d242e23227cadcbd3964935d558140c1884d08ce917620c631003",
+  "original_git_blob": "3099636a0f880afdd413d721a79590e039054f30",
+  "original_archive": null,
+  "historical_runner_sha256": "678941fb056d242e23227cadcbd3964935d558140c1884d08ce917620c631003",
+  "active_runner_sha256": "678941fb056d242e23227cadcbd3964935d558140c1884d08ce917620c631003",
+  "active_runner": "../reproducibility/runners/R009_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 16,
+      "expression": "check('default independent public homepage', dest('#inicio') and pg.locator('h1').inner_text() == 'AMA · Mercado Abierto' and (pg.title() == 'AMA | Inicio') and (not pg.evaluate('S.logged')))"
+    },
+    {
+      "line": 17,
+      "expression": "check('exactly three distinct destinations', pg.locator('[data-home-market]').count() == 3 and pg.locator('[data-home-market]').evaluate_all('(xs)=>xs.map(x=>x.dataset.homeMarket).join(\",\")') == 'buy,sell,rfq')"
+    },
+    {
+      "line": 18,
+      "expression": "check('original brand retained', pg.locator('#app .hero svg').count() == 1 and pg.locator('[data-home-market] svg').count() == 3)"
+    },
+    {
+      "line": 19,
+      "expression": "check('active home indicator', pg.locator('#home-nav').get_attribute('aria-current') == 'page' and pg.locator('[data-view].active').count() == 0)"
+    },
+    {
+      "line": 21,
+      "expression": "check('private cart information not projected', 'PRIVADO-MARCADOR' not in pg.locator('#app').inner_text() and 'SECRETO-SINTETICO' not in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('home opens ' + key, dest('#mercado/' + slug) and pg.locator('h1').inner_text() == 'Mercado · ' + label and (pg.locator('[data-view=\"' + key + '\"]').get_attribute('aria-current') == 'page'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('return from ' + key, home())"
+    },
+    {
+      "line": 24,
+      "expression": "check('market filter survives home round trip', pg.locator('#marketTerm').input_value() == 'cuaderno')"
+    },
+    {
+      "line": 25,
+      "expression": "check('browser back restores home', dest('#inicio'))"
+    },
+    {
+      "line": 25,
+      "expression": "check('browser forward restores market', dest('#mercado/deseo-cotizar'))"
+    },
+    {
+      "line": 26,
+      "expression": "check('unknown route safely falls back to home', dest('#inicio'))"
+    },
+    {
+      "line": 26,
+      "expression": "check('direct workspace link preserved', dest('#mi-espacio/deseo-comprar') and pg.locator('[data-act=\"m-goto\"][data-id=\"buy\"]').count() > 0)"
+    },
+    {
+      "line": 27,
+      "expression": "check('private state retained', pg.evaluate('cart().name===\"PRIVADO-MARCADOR\"&&cart().meta.notes===\"SECRETO-SINTETICO\"'))"
+    },
+    {
+      "line": 28,
+      "expression": "check('mobile home no horizontal overflow', pg.evaluate('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('no page errors', not errors)"
+    },
+    {
+      "line": 29,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "default independent public homepage",
+    "exactly three distinct destinations",
+    "original brand retained",
+    "active home indicator",
+    "private cart information not projected",
+    "home opens buy",
+    "return from buy",
+    "home opens sell",
+    "return from sell",
+    "home opens rfq",
+    "return from rfq",
+    "market filter survives home round trip",
+    "browser back restores home",
+    "browser forward restores market",
+    "unknown route safely falls back to home",
+    "direct workspace link preserved",
+    "private state retained",
+    "mobile home no horizontal overflow",
+    "no page errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 20,
+  "regression_assertions": 20,
+  "replacement_assertions": 0
+}

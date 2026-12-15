@@ -1,0 +1,173 @@
+{
+  "suite": "R018_TEST",
+  "original_source": "AMA_R018_TEST_RUNNER.py",
+  "original_sha256": "919e04e15270955735cddc3f1483510460398d1c6f80e24f4079e02429255306",
+  "original_git_blob": "89f2d2231d74dbd998b158fcc9f2ca098026e37b",
+  "original_archive": null,
+  "historical_runner_sha256": "919e04e15270955735cddc3f1483510460398d1c6f80e24f4079e02429255306",
+  "active_runner_sha256": "919e04e15270955735cddc3f1483510460398d1c6f80e24f4079e02429255306",
+  "active_runner": "../reproducibility/runners/R018_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 22,
+      "expression": "check('RED old retains pending preview', not compare[0]['pass'] and compare[0]['preview_after'])"
+    },
+    {
+      "line": 22,
+      "expression": "check('GREEN withdrawal cancels preview and records event', compare[1]['pass'])"
+    },
+    {
+      "line": 23,
+      "expression": "check('private initial no public version', ev('!cart().public&&!cart().activePublication'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('private preview exists', ev('!!cart().previewToken&&!cart().public'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('keep private cancels pending preview', ev('!cart().previewToken&&!cart().public&&cart().withdrawalEvents[0].policy===\"PRIVATE_NO_OBLIGATIONS\"'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('stale confirmation blocked', ev('!cart().public'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('preview while public', ev('!!cart().previewToken'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('cancel leaves state unchanged', ev('JSON.stringify(cart())') == old)"
+    },
+    {
+      "line": 23,
+      "expression": "check('guest rejected', ev('cart().public'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('wrong cart rejected', ev('cart().public'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('wrong route rejected', ev('cart().public'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('stale revision rejected', ev('cart().public'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('unfunded withdrawn', ev('!cart().public&&!cart().activePublication&&!cart().previewToken'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('history preserved', ev('JSON.stringify(cart().publications)') == snap)"
+    },
+    {
+      "line": 23,
+      "expression": "check('inactive event preserved', ev('cart().publicationEvents.some(e=>e.state===\"INACTIVE\")'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('repeat is idempotent', ev('cart().withdrawalEvents.length') == n)"
+    },
+    {
+      "line": 23,
+      "expression": "check('explicit republication creates next version', ev('cart().public&&cart().activePublication===2'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('republication visible', 'Historia de prueba de retiro' in pg.locator('#app').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('funded withdrawal hides version', ev('!cart().public&&!cart().activePublication'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('per-line obligations recorded', ev('JSON.stringify(cart().withdrawalEvents.at(-1).lines)') == ledger and ev('cart().withdrawalEvents.at(-1).confirmed===579'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('open reconciliation references withdrawal', ev('r5Pending(cart()).filter(i=>i.kind===\"WISH_WITHDRAWAL\"&&i.confirmed===579&&i.withdrawalId===cart().withdrawalEvents.at(-1).id).length===1'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('funded amounts unchanged', ev('JSON.stringify(cart().paid)') == ledger)"
+    },
+    {
+      "line": 23,
+      "expression": "check('stock receipts and orders unchanged', ev('JSON.stringify(S.catalog)') == stock and ev('JSON.stringify(S.receipts)') == receipts and ev('S.orders.length===0'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('no automatic settlement', ev('cart().withdrawalState===\"RECONCILIATION_REQUIRED\"&&cart().withdrawalEvents.at(-1).state===\"RECONCILIATION_REQUIRED\"'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('funded cannot republish', ev('!cart().public&&!cart().previewToken'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('funded hidden from market', pg.locator('[data-act=\"contribute\"][data-id=\"c1\"]').count() == 0)"
+    },
+    {
+      "line": 23,
+      "expression": "check('stale contribution blocked', ev('JSON.stringify(cart().paid)') == ledger)"
+    },
+    {
+      "line": 23,
+      "expression": "check('mobile no overflow', ev('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('no JS errors', not errors)"
+    },
+    {
+      "line": 23,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "RED old retains pending preview",
+    "GREEN withdrawal cancels preview and records event",
+    "private initial no public version",
+    "private preview exists",
+    "keep private cancels pending preview",
+    "stale confirmation blocked",
+    "preview while public",
+    "cancel leaves state unchanged",
+    "guest rejected",
+    "wrong cart rejected",
+    "wrong route rejected",
+    "stale revision rejected",
+    "unfunded withdrawn",
+    "history preserved",
+    "inactive event preserved",
+    "repeat is idempotent",
+    "explicit republication creates next version",
+    "republication visible",
+    "funded withdrawal hides version",
+    "per-line obligations recorded",
+    "open reconciliation references withdrawal",
+    "funded amounts unchanged",
+    "stock receipts and orders unchanged",
+    "no automatic settlement",
+    "funded cannot republish",
+    "funded hidden from market",
+    "stale contribution blocked",
+    "mobile no overflow",
+    "no JS errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 30,
+  "regression_assertions": 30,
+  "replacement_assertions": 0
+}

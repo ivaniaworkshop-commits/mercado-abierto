@@ -1,0 +1,100 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "field": "title",
+      "category": "email",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "title",
+      "category": "telephone",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "title",
+      "category": "curp",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "story",
+      "category": "email",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "story",
+      "category": "telephone",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "story",
+      "category": "curp",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "note",
+      "category": "email",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "note",
+      "category": "telephone",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "note",
+      "category": "curp",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": false
+    },
+    {
+      "field": "story",
+      "category": "benign",
+      "preview": true,
+      "token": true,
+      "published": true,
+      "versions": 1,
+      "pass": true
+    }
+  ],
+  "passed": 1,
+  "total": 10,
+  "runtime_errors": [],
+  "external_requests": [],
+  "scope": "synthetic fixtures; no real personal data; local publication gate only"
+}

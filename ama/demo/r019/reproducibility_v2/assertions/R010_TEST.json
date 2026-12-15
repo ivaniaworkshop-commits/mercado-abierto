@@ -1,0 +1,173 @@
+{
+  "suite": "R010_TEST",
+  "original_source": "AMA_R010_TEST_RUNNER.py",
+  "original_sha256": "c87206cc0d5c9979bedefa6a68d6279f3bc9ceaeaff69d13e5e653c1d6324c70",
+  "original_git_blob": "d632fb75366d6ac775c95ea80bf6e706d7a0da02",
+  "original_archive": null,
+  "historical_runner_sha256": "c87206cc0d5c9979bedefa6a68d6279f3bc9ceaeaff69d13e5e653c1d6324c70",
+  "active_runner_sha256": "c87206cc0d5c9979bedefa6a68d6279f3bc9ceaeaff69d13e5e653c1d6324c70",
+  "active_runner": "../reproducibility/runners/R010_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 20,
+      "expression": "check('guest catalog access', not ev('S.logged') and len(ids()) == 6)"
+    },
+    {
+      "line": 21,
+      "expression": "check('original brand retained', pg.locator('#r10-results svg').count() == 6)"
+    },
+    {
+      "line": 22,
+      "expression": "check('accent insensitive search', ids() == ['p2'])"
+    },
+    {
+      "line": 23,
+      "expression": "check('multi term seller product search', ids() == ['p5'])"
+    },
+    {
+      "line": 24,
+      "expression": "check('category term search', set(ids()) == {'p3', 'p6'})"
+    },
+    {
+      "line": 25,
+      "expression": "check('category filter', set(ids()) == {'p1', 'p4'})"
+    },
+    {
+      "line": 26,
+      "expression": "check('combined incompatible filters empty', not ids() and 'Sin resultados' in pg.locator('#r10-summary').inner_text())"
+    },
+    {
+      "line": 27,
+      "expression": "check('seller filter', set(ids()) == {'p2', 'p5'})"
+    },
+    {
+      "line": 28,
+      "expression": "check('inclusive exact price bounds', set(ids()) == {'p2', 'p4', 'p5'})"
+    },
+    {
+      "line": 29,
+      "expression": "check('inverted bounds rejected', ids() == prior and 'Rango inválido' in pg.locator('#notice').inner_text())"
+    },
+    {
+      "line": 30,
+      "expression": "check('fractional cent rejected', ids() == prior and ev('r10.min===16000'))"
+    },
+    {
+      "line": 31,
+      "expression": "check('ascending price order', ids() == ['p1', 'p5', 'p4', 'p2', 'p6', 'p3'])"
+    },
+    {
+      "line": 32,
+      "expression": "check('descending price order', ids() == ['p3', 'p6', 'p2', 'p4', 'p5', 'p1'])"
+    },
+    {
+      "line": 33,
+      "expression": "check('stock order', ids() == ['p1', 'p4', 'p5', 'p2', 'p3', 'p6'])"
+    },
+    {
+      "line": 34,
+      "expression": "check('name order', ev('r10Results(S.catalog,r10).rows.every((p,i,a)=>!i||a[i-1].name.localeCompare(p.name,\"es\")<=0)'))"
+    },
+    {
+      "line": 35,
+      "expression": "check('sold out filter and no add action', ids() == ['p6'] and pg.locator('#r10-results [data-act=\"add\"]').count() == 0)"
+    },
+    {
+      "line": 36,
+      "expression": "check('available filter', len(ids()) == 5 and 'p6' not in ids())"
+    },
+    {
+      "line": 38,
+      "expression": "check('pagination first page', ids() == ['fixture' + str(i) for i in range(6)] and '25 de 31' in pg.locator('#r10-summary').inner_text())"
+    },
+    {
+      "line": 41,
+      "expression": "check('all pages exactly once', seen == ['fixture' + str(i) for i in range(25)] and pg.locator('nav[aria-label=\"Paginación del catálogo\"] button').last.is_disabled())"
+    },
+    {
+      "line": 42,
+      "expression": "check('previous page', ids() == ['fixture' + str(i) for i in range(18, 24)])"
+    },
+    {
+      "line": 43,
+      "expression": "check('page size resets page', ev('r10.page===1') and len(ids()) == 12)"
+    },
+    {
+      "line": 44,
+      "expression": "check('enter and filter reset page', ids() == ['fixture24'] and ev('r10.page===1'))"
+    },
+    {
+      "line": 45,
+      "expression": "check('market filter unaffected', pg.locator('#marketTerm').input_value() == 'cuaderno')"
+    },
+    {
+      "line": 45,
+      "expression": "check('catalog filter survives navigation', ids() == ['fixture24'] and pg.locator('#search').input_value() == 'Ejemplo 24')"
+    },
+    {
+      "line": 46,
+      "expression": "check('add result to active cart', ev('cart().lines.fixture24===1') and ids() == ['fixture24'])"
+    },
+    {
+      "line": 47,
+      "expression": "check('clear resets all criteria', ev('JSON.stringify(r10)===JSON.stringify(r10Default())') and len(ids()) == 6)"
+    },
+    {
+      "line": 48,
+      "expression": "check('large deterministic dataset', ev('(()=>{const p=Array.from({length:1000},(_,i)=>({id:\"x\"+i,name:\"Lote \"+i,seller:\"Demo\",category:\"Prueba\",price:100+i,stock:1}));const a=r10Results(p,{...r10Default(),size:24,page:42,sort:\"priceAsc\"});return a.total===1000&&a.pages===42&&a.rows.length===16&&a.rows[0].id===\"x984\"})()'))"
+    },
+    {
+      "line": 49,
+      "expression": "check('mobile catalog no horizontal overflow', ev('document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 50,
+      "expression": "check('no page errors', not errors)"
+    },
+    {
+      "line": 50,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "guest catalog access",
+    "original brand retained",
+    "accent insensitive search",
+    "multi term seller product search",
+    "category term search",
+    "category filter",
+    "combined incompatible filters empty",
+    "seller filter",
+    "inclusive exact price bounds",
+    "inverted bounds rejected",
+    "fractional cent rejected",
+    "ascending price order",
+    "descending price order",
+    "stock order",
+    "name order",
+    "sold out filter and no add action",
+    "available filter",
+    "pagination first page",
+    "all pages exactly once",
+    "previous page",
+    "page size resets page",
+    "enter and filter reset page",
+    "market filter unaffected",
+    "catalog filter survives navigation",
+    "add result to active cart",
+    "clear resets all criteria",
+    "large deterministic dataset",
+    "mobile catalog no horizontal overflow",
+    "no page errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 30,
+  "regression_assertions": 30,
+  "replacement_assertions": 0
+}

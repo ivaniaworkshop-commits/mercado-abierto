@@ -1,0 +1,138 @@
+{
+  "suite": "R016_TEST",
+  "original_source": "AMA_R016_TEST_RUNNER.py",
+  "original_sha256": "647a5fd75245f5a7779c98b52dac98117573b8a2a80ade016fb1a87c7738689b",
+  "original_git_blob": "555a42c50d8dd15ef54ffc16854700616d554acb",
+  "original_archive": null,
+  "historical_runner_sha256": "647a5fd75245f5a7779c98b52dac98117573b8a2a80ade016fb1a87c7738689b",
+  "active_runner_sha256": "647a5fd75245f5a7779c98b52dac98117573b8a2a80ade016fb1a87c7738689b",
+  "active_runner": "../reproducibility/runners/R016_TEST.py",
+  "diff": null,
+  "before": [
+    {
+      "line": 22,
+      "expression": "check('RED R015', not comparison[0]['pass'])"
+    },
+    {
+      "line": 22,
+      "expression": "check('GREEN R016', comparison[1]['pass'])"
+    },
+    {
+      "line": 23,
+      "expression": "check('preview unchanged', state() == old)"
+    },
+    {
+      "line": 23,
+      "expression": "check('preview combined quantity', 'Cuaderno × 3' in pg.locator('#r16-dialog').inner_text())"
+    },
+    {
+      "line": 23,
+      "expression": "check('cancel unchanged', state() == old)"
+    },
+    {
+      "line": 23,
+      "expression": "check('exact merged quantities', ev('JSON.stringify(S.carts[1].lines)===JSON.stringify({p3:1,p6:1,p1:3,p2:1})'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('source emptied retained', ev('S.carts[0].id===\"c1\"&&!Object.keys(S.carts[0].lines).length'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('notes and priorities preserved', ev('S.carts[1].meta.lineNotes.p1===\"Nota ficticia\"&&S.carts[1].meta.lineNotes.p3===\"Nota destino\"&&S.carts[1].meta.notes===\"Destino privado\"&&S.carts[1].meta.priority.p1===2'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('paired history', ev('S.carts.every(c=>c.mergeRefs[0]===S.mergeEvents[0].id)&&S.mergeEvents[0].sourceLineMetadata.lineNotes.p1===\"Nota ficticia\"&&S.mergeEvents[0].destinationLines.p1===1'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('both revisions increment', ev('S.carts.map(c=>c.revision)') == [x + 1 for x in rev])"
+    },
+    {
+      "line": 23,
+      "expression": "check('subtotal conserved', ev('total(S.carts[1])') == total)"
+    },
+    {
+      "line": 23,
+      "expression": "check('no stock or funding movement', ev('JSON.stringify(S.catalog)') == stock and ev('S.carts.every(c=>paid(c)===0)&&S.orders.length===0&&S.receipts.length===0'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('active preserved', ev('S.active===\"c1\"'))"
+    },
+    {
+      "line": 23,
+      "expression": "check('replay no duplicate', ev('S.mergeEvents.length===1&&S.carts[1].lines.p1===3'))"
+    },
+    {
+      "line": 26,
+      "expression": "check(name + ' rejected unchanged', pg.locator('#r16-dialog').count() == 0 and state() == old and ev('(S.mergeEvents||[]).length===0'))"
+    },
+    {
+      "line": 28,
+      "expression": "check('stale ' + name + ' rejected unchanged', pg.locator('#r16-dialog').count() == 1 and state() == old and ev('(S.mergeEvents||[]).length===0') and bool(pg.locator('#r16-error').inner_text()))"
+    },
+    {
+      "line": 29,
+      "expression": "check('mobile fits', ev('document.querySelector(\"#r16-dialog\").getBoundingClientRect().width<=innerWidth&&document.documentElement.scrollWidth<=innerWidth'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('route cancels intent', pg.locator('#r16-dialog').count() == 0 and ev('(S.mergeEvents||[]).length===0'))"
+    },
+    {
+      "line": 29,
+      "expression": "check('no JS errors', not errors)"
+    },
+    {
+      "line": 29,
+      "expression": "check('no external requests', not requests)"
+    }
+  ],
+  "R019A_as_run": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "after": "IDENTICAL_TO_BEFORE_BY_BYTE_IDENTITY",
+  "executed_names_R019A": [
+    "RED R015",
+    "GREEN R016",
+    "preview unchanged",
+    "preview combined quantity",
+    "cancel unchanged",
+    "exact merged quantities",
+    "source emptied retained",
+    "notes and priorities preserved",
+    "paired history",
+    "both revisions increment",
+    "subtotal conserved",
+    "no stock or funding movement",
+    "active preserved",
+    "replay no duplicate",
+    "overflow rejected unchanged",
+    "funded source rejected unchanged",
+    "funded destination rejected unchanged",
+    "public source rejected unchanged",
+    "public destination rejected unchanged",
+    "open issue rejected unchanged",
+    "order history rejected unchanged",
+    "line draft rejected unchanged",
+    "conflicting notes rejected unchanged",
+    "conflicting priorities rejected unchanged",
+    "withdrawn offer rejected unchanged",
+    "archived destination rejected unchanged",
+    "stale source rejected unchanged",
+    "stale destination rejected unchanged",
+    "stale price rejected unchanged",
+    "stale stock rejected unchanged",
+    "stale session rejected unchanged",
+    "mobile fits",
+    "route cancels intent",
+    "no JS errors",
+    "no external requests"
+  ],
+  "static_predicates_equal": true,
+  "classification": "IDENTICAL_BYTES",
+  "review": "Byte-identical to recovered local original; no runner adaptation.",
+  "assertions_total": 35,
+  "regression_assertions": 35,
+  "replacement_assertions": 0
+}
