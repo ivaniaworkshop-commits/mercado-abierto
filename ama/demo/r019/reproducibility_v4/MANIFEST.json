@@ -1,0 +1,60 @@
+{
+  "schema": "AMA_R019D_MANIFEST/1",
+  "base_commit": "9c339547e6f66a5f2ec9292f4eba935cfcd8b8fc",
+  "files": [
+    {
+      "path": "ama/demo/r019/reproducibility_v4/HISTORICAL_PROVENANCE.json",
+      "bytes": 16303,
+      "sha256": "326c24d16c388573a39f1145214da18bcf6acf1b8deae884b41d46aae6552381",
+      "blob": "dc98126f81211cbd1bca278c60d7a21fac955220"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v4/AMA_PUBLISH_ACCEPTANCE_R020.json",
+      "bytes": 5130,
+      "sha256": "323a6b15a1117bd92bb68d3edbe0a4617e6d73e4ff24c1aa2123de1cb109291f",
+      "blob": "1f781423cf561c8e5cc27da395f60648c24c3ae2"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v4/PUBLISH_PRIVACY_GATE.py",
+      "bytes": 11911,
+      "sha256": "28c3e2b8a44d39514547bf49ffbf92f25023f40a288449bb74fcbf664ba55a24",
+      "blob": "c7bf93b5baef927890693ea8de6d62172453cfb1"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v4/PUBLISH_PRIVACY_RED.json",
+      "bytes": 49601,
+      "sha256": "5ae06cc5373fea4d8ea042ce8c2b1f45202866f510a4a11abb1cfaa4fd6839d1",
+      "blob": "c63b567899d8229e1ae7f23210dbd48f102268f5"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v4/DELTA_EVIDENCE_R019D.json",
+      "bytes": 1015,
+      "sha256": "a0be7ff11dcba5f9d37b330c8992f93915676a55a67f246fbcc2ef997c6c347b",
+      "blob": "23c7599219ae40bc62c13274380fd5b9380a5c3b"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v4/verify_history.py",
+      "bytes": 1468,
+      "sha256": "1d95557ee28d007a1268d5b2d9d696f622f7b642dbbffd6ed48b8e247940fe55",
+      "blob": "d10bfd09e8fc3b5611ae88077a087c56c92920d5"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v4/replay.py",
+      "bytes": 1464,
+      "sha256": "5d43e526ba3317b733275e8ccc69469259decc8c4b267652042e8c5e7c62f777",
+      "blob": "6238e764565b621a8126bd88c17de0ecbaa036fa"
+    },
+    {
+      "path": ".github/workflows/ama-r019d-privacy-provenance.yml",
+      "bytes": 2068,
+      "sha256": "d9f92e9c2d244fe0b7b4bfce43a1e631227a17eb8705130f6192f6e6f96558cf",
+      "blob": "5178107cef72f46235ea2f22fb9065465ae465fa"
+    },
+    {
+      "path": "ama/demo/r019/index.html",
+      "bytes": 105702,
+      "sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "blob": "9700429f2ddd8136073157a36c14d73f65b75285"
+    }
+  ]
+}

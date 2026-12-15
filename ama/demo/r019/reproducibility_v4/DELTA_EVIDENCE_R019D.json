@@ -1,0 +1,35 @@
+{
+  "schema": "AMA_R019D_DELTA/1",
+  "base_commit": "9c339547e6f66a5f2ec9292f4eba935cfcd8b8fc",
+  "objective_delta": {
+    "before": 46,
+    "after": 46
+  },
+  "application_modified": false,
+  "reporting": {
+    "anchored_regressions": 346,
+    "runner_anchored": 212,
+    "indirect_receipt_anchored": 134,
+    "unanchored_reproduction": 73,
+    "new_R019": 28,
+    "total_checks": 447,
+    "historical_and_reproduction_checks": 419,
+    "R004_separate": true,
+    "note": "No unanchored reproduction is counted as an anchored regression. R005 replacement assertion is included once in 73."
+  },
+  "privacy": {
+    "passed": 46,
+    "failed": 98,
+    "total": 144,
+    "exit_code": 1,
+    "runtime_errors": 0,
+    "external_requests": 0,
+    "previous_cases_identical": 80,
+    "additional_cases": 64
+  },
+  "history": {
+    "direct_additions_verified": 12,
+    "full_history": "NOT_OBSERVED"
+  },
+  "next_gate": "R020 implementation then 144/144 independent CI and six closure controls. No completion asserted."
+}

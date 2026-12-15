@@ -1,0 +1,66 @@
+name: AMA R019-D history and privacy
+on:
+  push:
+    branches: [mita/guest-checkout-r001]
+    paths:
+      - 'ama/demo/r019/reproducibility_v4/**'
+      - 'ama/demo/r020/index.html'
+      - '.github/workflows/ama-r019d-privacy-provenance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check all first additions
+        env:
+          CI_SHA: ${{ github.sha }}
+        run: python3 ama/demo/r019/reproducibility_v4/verify_history.py ci-history
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: history-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-history/
+          if-no-files-found: error
+  privacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [baseline, candidate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY' >> "$GITHUB_ENV"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print('CHROMIUM_PATH='+p.chromium.executable_path)
+          PY
+      - name: Verify and replay
+        env:
+          MODE: ${{ matrix.mode }}
+          CI_SHA: ${{ github.sha }}
+        run: python ama/demo/r019/reproducibility_v4/replay.py "$MODE" ci-privacy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: privacy-v4-${{ matrix.mode }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-privacy/
+          if-no-files-found: error
