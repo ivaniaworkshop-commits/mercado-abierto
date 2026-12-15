@@ -1,0 +1,16 @@
+[
+  {
+    "source": "AMA_DEMO_R018.html",
+    "sha256": "025bde36ba4284fdae9172c782baaad6558e72bf006064abac80e6241a396b02",
+    "consent_reused": true,
+    "preview_without_renewal": true,
+    "pass": false
+  },
+  {
+    "source": "AMA_DEMO_R019.html",
+    "sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+    "consent_reused": false,
+    "preview_without_renewal": false,
+    "pass": true
+  }
+]
