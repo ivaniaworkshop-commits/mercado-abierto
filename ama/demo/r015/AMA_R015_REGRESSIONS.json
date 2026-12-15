@@ -1,0 +1,102 @@
+[
+  {
+    "name": "R006_REGRESSION",
+    "qa_fixture_mode": true,
+    "exit": 0,
+    "passed": 43,
+    "total": 43,
+    "source_sha256": null,
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R006_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 30,
+    "total": 30,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R007_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 24,
+    "total": 24,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R008_TEST",
+    "qa_fixture_mode": true,
+    "exit": 0,
+    "passed": 25,
+    "total": 25,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R009_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 20,
+    "total": 20,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R010_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 30,
+    "total": 30,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R011_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 24,
+    "total": 24,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R012_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 35,
+    "total": 35,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R013_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 27,
+    "total": 27,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  },
+  {
+    "name": "R014_TEST",
+    "qa_fixture_mode": false,
+    "exit": 0,
+    "passed": 28,
+    "total": 28,
+    "source_sha256": "e4bb48499e3b269b45505a54e565a1fd418445cbe07056fe089436cedacd311e",
+    "failures": [],
+    "error_tail": ""
+  }
+]
