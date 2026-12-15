@@ -1,0 +1,22 @@
+[
+  {
+    "version": "AMA_DEMO_R011.html",
+    "sha256": "b29012b88de8cdd942c979199df885f824fc763f4b952a2609dc931b7200504b",
+    "selector_count": 0,
+    "destination_before": 0,
+    "destination_after": 0,
+    "active_unchanged": true,
+    "stock_unchanged": true,
+    "acceptance_pass": false
+  },
+  {
+    "version": "AMA_DEMO_R012.html",
+    "sha256": "6c59dbe76903f9d578862f2e789fa5d4fba20266f0968ab91ae20d9d39bcb3da",
+    "selector_count": 1,
+    "destination_before": 0,
+    "destination_after": 3,
+    "active_unchanged": true,
+    "stock_unchanged": true,
+    "acceptance_pass": true
+  }
+]
