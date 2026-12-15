@@ -1,0 +1,24 @@
+[
+  {
+    "source": "AMA_DEMO_R012.html",
+    "sha256": "6c59dbe76903f9d578862f2e789fa5d4fba20266f0968ab91ae20d9d39bcb3da",
+    "current_price_minor": 10000,
+    "confirmed_minor": 15000,
+    "public": true,
+    "excess_cases": 0,
+    "excess_minor": null,
+    "review_panel": 0,
+    "pass": false
+  },
+  {
+    "source": "AMA_DEMO_R013.html",
+    "sha256": "7d4e7f11d9303c5a36deabc05701d5b105bbc48e41e98c7b8991b1a0a324b233",
+    "current_price_minor": 10000,
+    "confirmed_minor": 15000,
+    "public": false,
+    "excess_cases": 1,
+    "excess_minor": 5000,
+    "review_panel": 1,
+    "pass": true
+  }
+]
