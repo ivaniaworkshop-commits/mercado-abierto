@@ -1,0 +1,366 @@
+{
+  "schema": "AMA_R020_CLASSIFIER_UNIT/1",
+  "scope": "pure JS classifier, not browser or regression execution",
+  "base_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "html_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+  "html_utf8_bytes": 108383,
+  "runner_sha256": "442a5cc4badbeeba84f18213e18b9b734a8336dffb39f35153ee141dfa8c205e",
+  "unit_pass": 58,
+  "unit_total": 58,
+  "rows": [
+    {
+      "name": "plain",
+      "expected": "email",
+      "actual": "email",
+      "pass": true
+    },
+    {
+      "name": "uppercase_plus",
+      "expected": "email",
+      "actual": "email",
+      "pass": true
+    },
+    {
+      "name": "subdomain",
+      "expected": "email",
+      "actual": "email",
+      "pass": true
+    },
+    {
+      "name": "compact",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "spaces",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "hyphens",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "parentheses",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "country_spaces",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "country_compact",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "country_parentheses",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "three_digit_area",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "uppercase",
+      "expected": "curp",
+      "actual": "curp",
+      "pass": true
+    },
+    {
+      "name": "lowercase",
+      "expected": "curp",
+      "actual": "curp",
+      "pass": true
+    },
+    {
+      "name": "varied_compact",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_spaces",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_hyphens",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_parentheses",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_dots",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_pairs_spaces",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_pairs_dots",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_pairs_hyphens",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_country",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "varied_three_digit",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "explicit_phone_label",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "quantity",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "price",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "price_integer",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "date_iso",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "date_slashes",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "folio",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "folio_hyphen",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "isbn_hyphen",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "isbn_compact",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "same_digits_labeled_folio",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "same_digits_labeled_folio_colon",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "isbn10_compact",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "isbn10_hyphen",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "contact_before_folio",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "contact_after_folio",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "folio_spaced_phone",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "country_without_plus",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "country_without_plus_compact",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "slash",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "em_dash",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "fullwidth_digits",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "arabic_indic_digits",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "unlabelled_five_pairs",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "labelled_five_quantities",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "five_quantities_with_units",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "ten_digit_price",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "name": "price_then_phone",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "folio_then_unlabelled",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "isbn_then_pairs",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "folio_then_tel",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "price_then_pairs",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "mixed_email",
+      "expected": "email",
+      "actual": "email",
+      "pass": true
+    },
+    {
+      "name": "mixed_date",
+      "expected": "telephone",
+      "actual": "telephone",
+      "pass": true
+    },
+    {
+      "name": "mixed_curp",
+      "expected": "curp",
+      "actual": "curp",
+      "pass": true
+    }
+  ],
+  "privacy_browser_cases_expected": 200,
+  "privacy_browser_state": "NOT_EXECUTED",
+  "regression_state": "NOT_EXECUTED",
+  "html_commit": "843bf347f49c9987c0a13771367a2afaa3efed2f",
+  "html_blob": "27d2c7750b607a3e99bfee488e9d559b9ad66510",
+  "readback": "PASS"
+}
