@@ -1,0 +1,20 @@
+[
+  {
+    "source": "AMA_DEMO_R013.html",
+    "sha256": "7d4e7f11d9303c5a36deabc05701d5b105bbc48e41e98c7b8991b1a0a324b233",
+    "structured_control": 0,
+    "requested_items": 0,
+    "requested_definitions": 0,
+    "seller_catalog_unchanged": true,
+    "pass": false
+  },
+  {
+    "source": "AMA_DEMO_R014.html",
+    "sha256": "c47bce041f1464ba854400cdd29c8e6a3d8dff918fc914f59636305fe40f59bf",
+    "structured_control": 1,
+    "requested_items": 1,
+    "requested_definitions": 1,
+    "seller_catalog_unchanged": true,
+    "pass": true
+  }
+]
