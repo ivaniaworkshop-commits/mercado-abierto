@@ -1,0 +1,1237 @@
+{
+  "schema": "MITA_FLOW_TREE/1",
+  "version": "R005A.DELTA02",
+  "date": "2026-12-15",
+  "status": "DESIGN_CANDIDATE_NOT_RUNTIME",
+  "base_commit": "2b4e9e3252c3a680ba6d2ac702465efbcb28ea73",
+  "profiles": [
+    "BUYER_BASE",
+    "RFQ_REQUESTER",
+    "SELLER"
+  ],
+  "modules": [
+    "BUY",
+    "RFQ",
+    "SELL"
+  ],
+  "access_model": {
+    "PUBLIC": "Exploración pública; ninguna autorización de escritura implícita",
+    "LOCAL_OR_ACCOUNT": "Carrito local o cuenta válida",
+    "LOCAL_OR_OWNER": "Selección local o recurso propio autorizado",
+    "ACCOUNT": "Cuenta y sesión válidas",
+    "OWNER": "Titular del recurso autorizado",
+    "SELLER": "Vendedor habilitado y autorizado por recurso",
+    "OPERATOR": "Operación interna autorizada, no perfil comercial"
+  },
+  "defaults": {
+    "cart_visibility": "PRIVATE",
+    "cart_active": "one_selected_per_context",
+    "publication": "EXPLICIT",
+    "story_required_when_public": true,
+    "registration_required_for_purchase": true,
+    "payments_enabled": false,
+    "orders_new_enabled": false,
+    "contributions_enabled": false
+  },
+  "states": {
+    "cart_lifecycle": [
+      "ACTIVE",
+      "ARCHIVED",
+      "DELETED_NO_OBLIGATIONS"
+    ],
+    "visibility": [
+      "PRIVATE",
+      "PUBLIC"
+    ],
+    "publication": [
+      "DRAFT",
+      "PUBLISHED",
+      "PAUSED",
+      "WITHDRAWN"
+    ],
+    "funding": [
+      "NONE",
+      "PENDING_CONFIRMATION",
+      "PARTIAL_CONFIRMED",
+      "FULL_CONFIRMED",
+      "RECONCILIATION_REQUIRED"
+    ],
+    "order": [
+      "NOT_CREATED",
+      "REQUESTED",
+      "ACCEPTED",
+      "PREPARING",
+      "SHIPPED",
+      "DELIVERED",
+      "CANCELLED"
+    ],
+    "quote": [
+      "DRAFT",
+      "OPEN",
+      "OFFERED",
+      "ACCEPTED",
+      "CLOSED",
+      "CANCELLED"
+    ]
+  },
+  "notes": [
+    "Árbol de producto confirmado y opciones candidatas; no equivale a router, API ni permisos implementados.",
+    "IDs de flujo estables propuestos, no IDs canónicos de Río.",
+    "Ruta /tienda existente solo en candidato R004C, no se ha observado en producción.",
+    "Edición, publicación, financiación y pedido son dimensiones independientes; reglas de pagos, entrega y conciliación aún pendientes.",
+    "Se propone un editor común con operaciones privadas y públicas condicionadas; perfiles acumulables."
+  ],
+  "nodes": [
+    {
+      "id": "SITE",
+      "parent": null,
+      "label": "MITA",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "HOME",
+      "candidate_route": "/tienda"
+    },
+    {
+      "id": "SITE.AMA",
+      "parent": "SITE",
+      "label": "AMA · acceso a MITA",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "HOME"
+    },
+    {
+      "id": "SITE.HOME",
+      "parent": "SITE",
+      "label": "Inicio · tres módulos comerciales",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "HOME"
+    },
+    {
+      "id": "BUY",
+      "parent": "SITE.HOME",
+      "label": "Deseo comprar",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "BUY"
+    },
+    {
+      "id": "BUY.CATALOG",
+      "parent": "BUY",
+      "label": "Catálogo de productos",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "CATALOG"
+    },
+    {
+      "id": "BUY.CATALOG.SEARCH",
+      "parent": "BUY.CATALOG",
+      "label": "Buscar, filtrar, ordenar y paginar",
+      "type": "action",
+      "access": "PUBLIC",
+      "action": "CATALOG_SEARCH"
+    },
+    {
+      "id": "BUY.CATALOG.PRODUCT",
+      "parent": "BUY.CATALOG",
+      "label": "Ficha de producto y vendedor",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "PRODUCT_VIEW"
+    },
+    {
+      "id": "BUY.CATALOG.ADD",
+      "parent": "BUY.CATALOG.PRODUCT",
+      "label": "Agregar a carrito activo o elegir otro",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_ADD",
+      "guard": "G_CART_EDIT"
+    },
+    {
+      "id": "CART",
+      "parent": "BUY",
+      "label": "Mis carritos",
+      "type": "screen",
+      "access": "LOCAL_OR_ACCOUNT",
+      "action": "CART_LIST"
+    },
+    {
+      "id": "CART.LIST",
+      "parent": "CART",
+      "label": "Todos / privados / públicos / archivados",
+      "type": "screen",
+      "access": "LOCAL_OR_ACCOUNT",
+      "action": "CART_LIST"
+    },
+    {
+      "id": "CART.NEW",
+      "parent": "CART",
+      "label": "Crear carrito privado con nombre",
+      "type": "action",
+      "access": "LOCAL_OR_ACCOUNT",
+      "action": "CART_CREATE",
+      "guard": "G_CART_CREATE"
+    },
+    {
+      "id": "CART.SELECT",
+      "parent": "CART",
+      "label": "Seleccionar carrito activo",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_SELECT",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.OPEN",
+      "parent": "CART",
+      "label": "Abrir carrito y resumen independiente",
+      "type": "screen",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_VIEW",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT",
+      "parent": "CART.OPEN",
+      "label": "Editor de carrito",
+      "type": "screen",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_EDIT",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT.INFO",
+      "parent": "CART.EDIT",
+      "label": "Datos generales",
+      "type": "screen",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_METADATA",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT.NAME",
+      "parent": "CART.EDIT.INFO",
+      "label": "Renombrar",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_RENAME",
+      "guard": "G_CART_EDIT"
+    },
+    {
+      "id": "CART.EDIT.NOTES",
+      "parent": "CART.EDIT.INFO",
+      "label": "Notas privadas y objetivo de compra",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_PRIVATE_NOTES",
+      "guard": "G_CART_EDIT"
+    },
+    {
+      "id": "CART.EDIT.BUDGET",
+      "parent": "CART.EDIT.INFO",
+      "label": "Presupuesto orientativo",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_BUDGET",
+      "guard": "G_CART_EDIT"
+    },
+    {
+      "id": "CART.EDIT.LINES",
+      "parent": "CART.EDIT",
+      "label": "Productos y cantidades",
+      "type": "screen",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_LINES",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT.ADD",
+      "parent": "CART.EDIT.LINES",
+      "label": "Agregar más productos desde catálogo",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_ADD",
+      "guard": "G_CART_EDIT"
+    },
+    {
+      "id": "CART.EDIT.QTY",
+      "parent": "CART.EDIT.LINES",
+      "label": "Aumentar, disminuir o escribir cantidad",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_QUANTITY",
+      "guard": "G_LINE_EDIT"
+    },
+    {
+      "id": "CART.EDIT.REMOVE",
+      "parent": "CART.EDIT.LINES",
+      "label": "Quitar artículo seleccionado",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_REMOVE",
+      "guard": "G_LINE_EDIT"
+    },
+    {
+      "id": "CART.EDIT.REPLACE",
+      "parent": "CART.EDIT.LINES",
+      "label": "Sustituir producto por alternativa confirmada",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_REPLACE",
+      "guard": "G_LINE_EDIT"
+    },
+    {
+      "id": "CART.EDIT.LINE_NOTE",
+      "parent": "CART.EDIT.LINES",
+      "label": "Nota privada por artículo",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_LINE_NOTE",
+      "guard": "G_CART_EDIT"
+    },
+    {
+      "id": "CART.EDIT.SORT",
+      "parent": "CART.EDIT.LINES",
+      "label": "Ordenar por prioridad, vendedor o categoría",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_SORT",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT.REPRICE",
+      "parent": "CART.EDIT.LINES",
+      "label": "Actualizar precios y existencias; revisar cambios",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_REVALIDATE",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT.BULK",
+      "parent": "CART.EDIT",
+      "label": "Selección múltiple y organización",
+      "type": "screen",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_BULK",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT.MOVE",
+      "parent": "CART.EDIT.BULK",
+      "label": "Mover artículos a otro carrito",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_MOVE_LINES",
+      "guard": "G_TWO_CARTS"
+    },
+    {
+      "id": "CART.EDIT.COPY",
+      "parent": "CART.EDIT.BULK",
+      "label": "Copiar artículos a otro carrito",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_COPY_LINES",
+      "guard": "G_COPY_LINES"
+    },
+    {
+      "id": "CART.EDIT.DUPLICATE",
+      "parent": "CART.EDIT.BULK",
+      "label": "Duplicar carrito como privado",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_DUPLICATE",
+      "guard": "G_OWNER_LOCAL"
+    },
+    {
+      "id": "CART.EDIT.MERGE",
+      "parent": "CART.EDIT.BULK",
+      "label": "Combinar carritos compatibles",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_MERGE",
+      "guard": "G_TWO_CARTS"
+    },
+    {
+      "id": "CART.EDIT.CLEAR",
+      "parent": "CART.EDIT.BULK",
+      "label": "Vaciar selección con confirmación",
+      "type": "action",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CART_CLEAR",
+      "guard": "G_NO_OBLIGATIONS"
+    },
+    {
+      "id": "CART.EDIT.PUBLICATION",
+      "parent": "CART.EDIT",
+      "label": "Visibilidad y publicación",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "WISH_SETTINGS",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "CART.EDIT.PRIVATE",
+      "parent": "CART.EDIT.PUBLICATION",
+      "label": "Mantener privado / retirar del mercado",
+      "type": "action",
+      "access": "OWNER",
+      "action": "WISH_UNPUBLISH",
+      "guard": "G_UNPUBLISH"
+    },
+    {
+      "id": "CART.EDIT.STORY",
+      "parent": "CART.EDIT.PUBLICATION",
+      "label": "Título e historia breve obligatoria",
+      "type": "action",
+      "access": "OWNER",
+      "action": "WISH_STORY_EDIT",
+      "guard": "G_PUBLIC_EDIT"
+    },
+    {
+      "id": "CART.EDIT.BENEFICIARY",
+      "parent": "CART.EDIT.PUBLICATION",
+      "label": "Beneficiario y autorización",
+      "type": "action",
+      "access": "OWNER",
+      "action": "WISH_BENEFICIARY",
+      "guard": "G_BENEFICIARY"
+    },
+    {
+      "id": "CART.EDIT.PUBLIC_NOTES",
+      "parent": "CART.EDIT.PUBLICATION",
+      "label": "Notas públicas opcionales por artículo",
+      "type": "action",
+      "access": "OWNER",
+      "action": "WISH_LINE_NOTE",
+      "guard": "G_PUBLIC_EDIT"
+    },
+    {
+      "id": "CART.EDIT.PREVIEW",
+      "parent": "CART.EDIT.PUBLICATION",
+      "label": "Vista previa de datos públicos y objetivo",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "WISH_PREVIEW",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "CART.EDIT.PUBLISH",
+      "parent": "CART.EDIT.PUBLICATION",
+      "label": "Confirmar publicación en Mercado de Deseos",
+      "type": "action",
+      "access": "OWNER",
+      "action": "WISH_PUBLISH",
+      "guard": "G_PUBLISH"
+    },
+    {
+      "id": "CART.EDIT.REVISION",
+      "parent": "CART.EDIT.PUBLICATION",
+      "label": "Revisar cambios de publicación / obligaciones",
+      "type": "decision",
+      "access": "OWNER",
+      "action": "WISH_REVISION",
+      "guard": "G_PUBLIC_EDIT"
+    },
+    {
+      "id": "CART.EDIT.HISTORY",
+      "parent": "CART.EDIT",
+      "label": "Historial y versiones",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "CART_HISTORY",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "CART.EDIT.SAVE",
+      "parent": "CART.EDIT.HISTORY",
+      "label": "Guardar cambios con control de revisión",
+      "type": "action",
+      "access": "OWNER",
+      "action": "CART_SAVE",
+      "guard": "G_CART_EDIT"
+    },
+    {
+      "id": "CART.EDIT.RESTORE",
+      "parent": "CART.EDIT.HISTORY",
+      "label": "Restaurar selección anterior compatible",
+      "type": "action",
+      "access": "OWNER",
+      "action": "CART_RESTORE",
+      "guard": "G_NO_OBLIGATIONS"
+    },
+    {
+      "id": "CART.ARCHIVE",
+      "parent": "CART.OPEN",
+      "label": "Archivar / reabrir carrito",
+      "type": "action",
+      "access": "OWNER",
+      "action": "CART_ARCHIVE",
+      "guard": "G_NO_OBLIGATIONS"
+    },
+    {
+      "id": "CART.DELETE",
+      "parent": "CART.OPEN",
+      "label": "Eliminar carrito sin obligaciones",
+      "type": "action",
+      "access": "OWNER",
+      "action": "CART_DELETE",
+      "guard": "G_NO_OBLIGATIONS"
+    },
+    {
+      "id": "CART.FUNDING",
+      "parent": "CART.OPEN",
+      "label": "Consultar aportaciones y saldo del carrito",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "WISH_OWNER_LEDGER",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "CART.CHECKOUT",
+      "parent": "CART.OPEN",
+      "label": "Finalizar compra",
+      "type": "decision",
+      "access": "LOCAL_OR_OWNER",
+      "action": "CHECKOUT_ENTRY",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "AUTH",
+      "parent": "SITE",
+      "label": "Cuenta y autenticación",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "AUTH"
+    },
+    {
+      "id": "AUTH.SIGNUP",
+      "parent": "AUTH",
+      "label": "Crear cuenta como comprador base",
+      "type": "action",
+      "access": "PUBLIC",
+      "action": "BUYER_SIGNUP",
+      "guard": "G_IDENTITY_POLICY"
+    },
+    {
+      "id": "AUTH.LOGIN",
+      "parent": "AUTH",
+      "label": "Iniciar sesión",
+      "type": "action",
+      "access": "PUBLIC",
+      "action": "LOGIN",
+      "guard": "G_IDENTITY_POLICY"
+    },
+    {
+      "id": "AUTH.VERIFY",
+      "parent": "AUTH",
+      "label": "Verificar cuenta según política vigente",
+      "type": "action",
+      "access": "PUBLIC",
+      "action": "VERIFY",
+      "guard": "G_IDENTITY_POLICY"
+    },
+    {
+      "id": "AUTH.RESET",
+      "parent": "AUTH",
+      "label": "Recuperar acceso",
+      "type": "action",
+      "access": "PUBLIC",
+      "action": "RECOVER",
+      "guard": "G_IDENTITY_POLICY"
+    },
+    {
+      "id": "AUTH.RETURN",
+      "parent": "AUTH",
+      "label": "Volver al flujo y recuperar carrito",
+      "type": "action",
+      "access": "ACCOUNT",
+      "action": "RESUME",
+      "guard": "G_SAFE_RETURN"
+    },
+    {
+      "id": "CHECKOUT",
+      "parent": "BUY",
+      "label": "Compra autenticada",
+      "type": "screen",
+      "access": "ACCOUNT",
+      "action": "CHECKOUT",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "CHECKOUT.DELIVERY",
+      "parent": "CHECKOUT",
+      "label": "Datos de entrega y cotización logística",
+      "type": "screen",
+      "access": "ACCOUNT",
+      "action": "DELIVERY",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "CHECKOUT.REVIEW",
+      "parent": "CHECKOUT",
+      "label": "Revisar productos, precios, envío y total",
+      "type": "screen",
+      "access": "ACCOUNT",
+      "action": "CHECKOUT_REVIEW",
+      "guard": "G_REVALIDATE"
+    },
+    {
+      "id": "CHECKOUT.CONFIRM",
+      "parent": "CHECKOUT",
+      "label": "Confirmación de pedido",
+      "type": "action",
+      "access": "ACCOUNT",
+      "action": "ORDER_CONFIRM",
+      "guard": "G_ORDER"
+    },
+    {
+      "id": "CHECKOUT.PAY",
+      "parent": "CHECKOUT",
+      "label": "Pago autorizado",
+      "type": "action",
+      "access": "ACCOUNT",
+      "action": "PAYMENT",
+      "guard": "G_PAYMENT"
+    },
+    {
+      "id": "CHECKOUT.RECEIPT",
+      "parent": "CHECKOUT",
+      "label": "Confirmación con evidencia / seguimiento",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "ORDER_RECEIPT",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "WISH",
+      "parent": "BUY",
+      "label": "Mercado de Deseos",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "WISH_MARKET"
+    },
+    {
+      "id": "WISH.SEARCH",
+      "parent": "WISH",
+      "label": "Explorar y filtrar deseos públicos",
+      "type": "action",
+      "access": "PUBLIC",
+      "action": "WISH_SEARCH"
+    },
+    {
+      "id": "WISH.DETAIL",
+      "parent": "WISH",
+      "label": "Historia, artículos, objetivos y progreso",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "WISH_VIEW",
+      "guard": "G_PUBLIC_VIEW"
+    },
+    {
+      "id": "WISH.CONTRIBUTE",
+      "parent": "WISH.DETAIL",
+      "label": "Elegir artículo o carrito; aporte parcial o total",
+      "type": "decision",
+      "access": "ACCOUNT",
+      "action": "WISH_CONTRIBUTE",
+      "guard": "G_CONTRIBUTION"
+    },
+    {
+      "id": "WISH.REVIEW",
+      "parent": "WISH.CONTRIBUTE",
+      "label": "Revisar destino, saldo y condiciones",
+      "type": "screen",
+      "access": "ACCOUNT",
+      "action": "CONTRIBUTION_REVIEW",
+      "guard": "G_CONTRIBUTION"
+    },
+    {
+      "id": "WISH.PAY",
+      "parent": "WISH.CONTRIBUTE",
+      "label": "Autorizar aporte y comprobar resultado",
+      "type": "action",
+      "access": "ACCOUNT",
+      "action": "CONTRIBUTION_PAY",
+      "guard": "G_PAYMENT"
+    },
+    {
+      "id": "WISH.RECEIPT",
+      "parent": "WISH.CONTRIBUTE",
+      "label": "Recibo y estado de aportación propia",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "CONTRIBUTION_RECEIPT",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "WISH.REPORT",
+      "parent": "WISH.DETAIL",
+      "label": "Reportar publicación",
+      "type": "action",
+      "access": "ACCOUNT",
+      "action": "WISH_REPORT",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "RFQ",
+      "parent": "SITE.HOME",
+      "label": "Deseo cotizar",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "RFQ_HOME"
+    },
+    {
+      "id": "RFQ.BROWSE",
+      "parent": "RFQ",
+      "label": "Explorar necesidades públicas",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "RFQ_BROWSE"
+    },
+    {
+      "id": "RFQ.NEW",
+      "parent": "RFQ",
+      "label": "Crear solicitud de cotización",
+      "type": "screen",
+      "access": "ACCOUNT",
+      "action": "RFQ_CREATE",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "RFQ.EDIT",
+      "parent": "RFQ.NEW",
+      "label": "Productos, cantidades, especificaciones, plazo y entrega",
+      "type": "action",
+      "access": "OWNER",
+      "action": "RFQ_EDIT",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "RFQ.PUBLISH",
+      "parent": "RFQ.NEW",
+      "label": "Publicar necesidad y recibir propuestas",
+      "type": "action",
+      "access": "OWNER",
+      "action": "RFQ_PUBLISH",
+      "guard": "G_RFQ"
+    },
+    {
+      "id": "RFQ.MINE",
+      "parent": "RFQ",
+      "label": "Mis solicitudes",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "RFQ_LIST",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "RFQ.OFFERS",
+      "parent": "RFQ.MINE",
+      "label": "Recibir y comparar ofertas / aclaraciones",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "QUOTE_COMPARE",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "RFQ.ACCEPT",
+      "parent": "RFQ.MINE",
+      "label": "Seleccionar y aceptar oferta",
+      "type": "action",
+      "access": "OWNER",
+      "action": "QUOTE_ACCEPT",
+      "guard": "G_QUOTE_ACCEPT"
+    },
+    {
+      "id": "RFQ.CANCEL",
+      "parent": "RFQ.MINE",
+      "label": "Cerrar o cancelar solicitud",
+      "type": "action",
+      "access": "OWNER",
+      "action": "RFQ_CANCEL",
+      "guard": "G_NO_OBLIGATIONS"
+    },
+    {
+      "id": "RFQ.FULFILL",
+      "parent": "RFQ.MINE",
+      "label": "Pedido, provisión y entrega",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "RFQ_FULFILLMENT",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "SELL",
+      "parent": "SITE.HOME",
+      "label": "Deseo vender",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "SELL_HOME"
+    },
+    {
+      "id": "SELL.ACTIVATE",
+      "parent": "SELL",
+      "label": "Solicitar activación de vendedor",
+      "type": "action",
+      "access": "ACCOUNT",
+      "action": "SELLER_ONBOARD",
+      "guard": "G_SELLER_ONBOARD"
+    },
+    {
+      "id": "SELL.STORE",
+      "parent": "SELL",
+      "label": "Mi tienda",
+      "type": "screen",
+      "access": "SELLER",
+      "action": "STORE_DASHBOARD",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.STORE.INFO",
+      "parent": "SELL.STORE",
+      "label": "Identidad de negocio y configuración de tienda",
+      "type": "screen",
+      "access": "SELLER",
+      "action": "STORE_SETTINGS",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.CATALOG",
+      "parent": "SELL.STORE",
+      "label": "Catálogo e inventario",
+      "type": "screen",
+      "access": "SELLER",
+      "action": "SELLER_CATALOG",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.CATALOG.NEW",
+      "parent": "SELL.CATALOG",
+      "label": "Crear producto / imágenes / descripción",
+      "type": "action",
+      "access": "SELLER",
+      "action": "LISTING_CREATE",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.CATALOG.EDIT",
+      "parent": "SELL.CATALOG",
+      "label": "Editar precio, stock, unidad y publicación",
+      "type": "action",
+      "access": "SELLER",
+      "action": "LISTING_EDIT",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.QUOTES",
+      "parent": "SELL.STORE",
+      "label": "Necesidades y cotizaciones de terceros",
+      "type": "screen",
+      "access": "SELLER",
+      "action": "SUPPLIER_RFQ",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.QUOTES.OFFER",
+      "parent": "SELL.QUOTES",
+      "label": "Ofrecer productos, precio, plazo y envío",
+      "type": "action",
+      "access": "SELLER",
+      "action": "QUOTE_OFFER",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.ORDERS",
+      "parent": "SELL.STORE",
+      "label": "Pedidos, preparación y entrega",
+      "type": "screen",
+      "access": "SELLER",
+      "action": "SELLER_ORDERS",
+      "guard": "G_SELLER"
+    },
+    {
+      "id": "SELL.CASH",
+      "parent": "SELL.STORE",
+      "label": "Caja, cobros y reportes",
+      "type": "screen",
+      "access": "SELLER",
+      "action": "SELLER_CASH",
+      "guard": "G_SELLER_FINANCE"
+    },
+    {
+      "id": "ACCOUNT",
+      "parent": "SITE",
+      "label": "Mi cuenta",
+      "type": "screen",
+      "access": "ACCOUNT",
+      "action": "ACCOUNT_HOME",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "ACCOUNT.PROFILE",
+      "parent": "ACCOUNT",
+      "label": "Mi identidad y capacidades comerciales",
+      "type": "screen",
+      "access": "ACCOUNT",
+      "action": "PROFILE",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "ACCOUNT.CARTS",
+      "parent": "ACCOUNT",
+      "label": "Mis carritos · acceso directo",
+      "type": "link",
+      "access": "ACCOUNT",
+      "action": "CART_LIST",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "ACCOUNT.ORDERS",
+      "parent": "ACCOUNT",
+      "label": "Mis pedidos e historial",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "MY_ORDERS",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "ACCOUNT.ORDER",
+      "parent": "ACCOUNT.ORDERS",
+      "label": "Detalle y seguimiento de pedido propio",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "ORDER_TRACK",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "ACCOUNT.ADDRESS",
+      "parent": "ACCOUNT",
+      "label": "Mis direcciones privadas",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "ADDRESS_BOOK",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "ACCOUNT.WISHES",
+      "parent": "ACCOUNT",
+      "label": "Mis Deseos y aportaciones",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "MY_WISHES",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "ACCOUNT.RFQS",
+      "parent": "ACCOUNT",
+      "label": "Mis cotizaciones · acceso directo",
+      "type": "link",
+      "access": "OWNER",
+      "action": "RFQ_LIST",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "ACCOUNT.SECURITY",
+      "parent": "ACCOUNT",
+      "label": "Seguridad, sesiones y privacidad",
+      "type": "screen",
+      "access": "OWNER",
+      "action": "ACCOUNT_SECURITY",
+      "guard": "G_OWNER"
+    },
+    {
+      "id": "ACCOUNT.LOGOUT",
+      "parent": "ACCOUNT",
+      "label": "Cerrar sesión",
+      "type": "action",
+      "access": "ACCOUNT",
+      "action": "LOGOUT",
+      "guard": "G_ACCOUNT"
+    },
+    {
+      "id": "HELP",
+      "parent": "SITE",
+      "label": "Ayuda, privacidad y soporte",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "HELP"
+    },
+    {
+      "id": "HELP.SUPPORT",
+      "parent": "HELP",
+      "label": "Contactar soporte / reportar problema",
+      "type": "screen",
+      "access": "PUBLIC",
+      "action": "SUPPORT"
+    },
+    {
+      "id": "OPS",
+      "parent": "SITE",
+      "label": "Operación interna · no es perfil comercial",
+      "type": "screen",
+      "access": "OPERATOR",
+      "action": "OPS_HOME",
+      "guard": "G_OPERATOR"
+    },
+    {
+      "id": "OPS.MODERATION",
+      "parent": "OPS",
+      "label": "Moderación de publicaciones y reportes",
+      "type": "screen",
+      "access": "OPERATOR",
+      "action": "MODERATION",
+      "guard": "G_OPERATOR"
+    },
+    {
+      "id": "OPS.RECONCILE",
+      "parent": "OPS",
+      "label": "Conciliación de aportaciones, pedidos e incidencias",
+      "type": "screen",
+      "access": "OPERATOR",
+      "action": "RECONCILE",
+      "guard": "G_OPERATOR"
+    }
+  ],
+  "guards": {
+    "G_ACCOUNT": "Cuenta registrada y sesión válida; no crear otra cuenta si ya existe.",
+    "G_OWNER": "Cuenta válida y autorización por recurso del titular; derivar identidad del servidor.",
+    "G_OWNER_LOCAL": "Carrito local del visitante o titular autorizado del carrito persistido; no confiar en owner_id del cliente.",
+    "G_CART_CREATE": "Creación privada por defecto; límites de recursos configurables; persistencia de cuenta requiere sesión.",
+    "G_CART_EDIT": "Titular/local; revisión esperada; cambios públicos materiales requieren conciliación; no modificar obligaciones.",
+    "G_LINE_EDIT": "G_CART_EDIT; validar producto, unidad, cantidad y estado; no eliminar o alterar líneas comprometidas sin conciliación.",
+    "G_TWO_CARTS": "Ambos carritos autorizados y revisiones vigentes; confirmar operación atómica; sin traslado de obligaciones o líneas comprometidas; destino compatible.",
+    "G_COPY_LINES": "Lectura autorizada del origen y edición del destino; copiar solo selección, nunca aportaciones, pedido ni autorización; confirmar combinación de cantidades.",
+    "G_NO_OBLIGATIONS": "Titular; confirmación explícita; revisión vigente; no destruir obligaciones, aportaciones pendientes/confirmadas ni historial de pedidos.",
+    "G_UNPUBLISH": "Titular; ocultar del mercado sin destruir obligaciones; si existen aportaciones aplicar conciliación y política de cancelación antes del cambio.",
+    "G_PUBLIC_EDIT": "Titular; texto seguro; revisión vigente; cambios a una publicación materialmente comprometida requieren nueva revisión y conciliación.",
+    "G_BENEFICIARY": "Titular; consentimiento apropiado; no exponer identidad sensible, datos de contacto ni domicilio.",
+    "G_PUBLISH": "Cuenta y titular; historia breve no vacía, carrito no vacío, autorización explícita, proyección pública y moderación; no publicar datos sensibles.",
+    "G_IDENTITY_POLICY": "Política de registro y verificación vigente; sin escalamiento de privilegios; no relajar gates.",
+    "G_SAFE_RETURN": "Destino local permitido; recuperar selección sin publicar automáticamente ni mezclar carritos.",
+    "G_REVALIDATE": "Revalidar precios, stock, versión, entrega y total en servidor; cambios requieren nueva aceptación.",
+    "G_ORDER": "Sesión, titular, autorización, idempotencia, total y entrega definitivos, inventario transaccional, aceptación y gate de lanzamiento; HOLD hasta acreditación.",
+    "G_PAYMENT": "Proveedor y operación autorizados; confirmación por evidencia verificable, nunca por UI; HOLD hasta acreditación.",
+    "G_PUBLIC_VIEW": "Solo proyección explícitamente publicada, no datos privados.",
+    "G_CONTRIBUTION": "Cuenta válida, publicación vigente, importe positivo <= saldo disponible, reserva/idempotencia y condiciones transparentes; no afirmar pago; HOLD hasta acreditación.",
+    "G_RFQ": "Titular; solicitud no vacía, publicación explícita y privacidad; no obligar a compra.",
+    "G_QUOTE_ACCEPT": "Titular; oferta vigente, proveedor autorizado, condiciones y total confirmados; transición idempotente; no activar pagos sin gate.",
+    "G_SELLER_ONBOARD": "Cuenta existente, alta explícita y requisitos de comercio; no conceder permisos por selección en UI.",
+    "G_SELLER": "Capacidad de vendedor acreditada y autorización sobre tienda/recurso.",
+    "G_SELLER_FINANCE": "G_SELLER y permiso financiero específico; no habilitar pagos reales.",
+    "G_OPERATOR": "Autorización operativa independiente; sin permisos por perfil comercial."
+  },
+  "transitions": [
+    {
+      "from": "SITE.AMA",
+      "to": "SITE.HOME",
+      "when": "entrar"
+    },
+    {
+      "from": "BUY.CATALOG.ADD",
+      "to": "CART.SELECT",
+      "when": "elegir carrito"
+    },
+    {
+      "from": "BUY.CATALOG.ADD",
+      "to": "CART.NEW",
+      "when": "crear otro"
+    },
+    {
+      "from": "CART.NEW",
+      "to": "CART.EDIT",
+      "when": "editar nuevo"
+    },
+    {
+      "from": "CART.SELECT",
+      "to": "BUY.CATALOG",
+      "when": "seguir explorando"
+    },
+    {
+      "from": "CART.EDIT.ADD",
+      "to": "BUY.CATALOG",
+      "when": "seleccionar"
+    },
+    {
+      "from": "CART.EDIT.MOVE",
+      "to": "CART.LIST",
+      "when": "elegir destino"
+    },
+    {
+      "from": "CART.EDIT.COPY",
+      "to": "CART.LIST",
+      "when": "elegir destino"
+    },
+    {
+      "from": "CART.EDIT.DUPLICATE",
+      "to": "CART.OPEN",
+      "when": "nuevo privado"
+    },
+    {
+      "from": "CART.EDIT.PREVIEW",
+      "to": "CART.EDIT.PUBLISH",
+      "when": "confirmación"
+    },
+    {
+      "from": "CART.EDIT.PUBLISH",
+      "to": "WISH.DETAIL",
+      "when": "publicado"
+    },
+    {
+      "from": "CART.CHECKOUT",
+      "to": "AUTH.SIGNUP",
+      "when": "sin cuenta"
+    },
+    {
+      "from": "CART.CHECKOUT",
+      "to": "AUTH.LOGIN",
+      "when": "sin sesión"
+    },
+    {
+      "from": "CART.CHECKOUT",
+      "to": "CHECKOUT.DELIVERY",
+      "when": "sesión válida"
+    },
+    {
+      "from": "AUTH.SIGNUP",
+      "to": "AUTH.VERIFY",
+      "when": "si requiere verificación"
+    },
+    {
+      "from": "AUTH.VERIFY",
+      "to": "AUTH.LOGIN",
+      "when": "según política"
+    },
+    {
+      "from": "AUTH.LOGIN",
+      "to": "AUTH.RETURN",
+      "when": "sesión válida"
+    },
+    {
+      "from": "AUTH.RETURN",
+      "to": "CART.OPEN",
+      "when": "retomar selección"
+    },
+    {
+      "from": "AUTH.RETURN",
+      "to": "CHECKOUT.DELIVERY",
+      "when": "retomar compra autorizada"
+    },
+    {
+      "from": "AUTH.RETURN",
+      "to": "WISH.CONTRIBUTE",
+      "when": "retomar aporte autorizado"
+    },
+    {
+      "from": "CHECKOUT.DELIVERY",
+      "to": "CHECKOUT.REVIEW",
+      "when": "cotización disponible"
+    },
+    {
+      "from": "CHECKOUT.REVIEW",
+      "to": "CHECKOUT.CONFIRM",
+      "when": "aceptación explícita"
+    },
+    {
+      "from": "CHECKOUT.CONFIRM",
+      "to": "CHECKOUT.PAY",
+      "when": "pedido autorizado"
+    },
+    {
+      "from": "CHECKOUT.PAY",
+      "to": "CHECKOUT.RECEIPT",
+      "when": "resultado comprobado"
+    },
+    {
+      "from": "CHECKOUT.RECEIPT",
+      "to": "ACCOUNT.ORDER",
+      "when": "seguimiento"
+    },
+    {
+      "from": "WISH.CONTRIBUTE",
+      "to": "AUTH.LOGIN",
+      "when": "si falta sesión"
+    },
+    {
+      "from": "WISH.CONTRIBUTE",
+      "to": "AUTH.SIGNUP",
+      "when": "si falta cuenta"
+    },
+    {
+      "from": "WISH.CONTRIBUTE",
+      "to": "WISH.REVIEW",
+      "when": "sesión válida"
+    },
+    {
+      "from": "WISH.REVIEW",
+      "to": "WISH.PAY",
+      "when": "aceptar"
+    },
+    {
+      "from": "WISH.PAY",
+      "to": "WISH.RECEIPT",
+      "when": "resultado comprobado"
+    },
+    {
+      "from": "RFQ.NEW",
+      "to": "RFQ.PUBLISH",
+      "when": "validar y publicar"
+    },
+    {
+      "from": "RFQ.PUBLISH",
+      "to": "RFQ.MINE",
+      "when": "publicado"
+    },
+    {
+      "from": "RFQ.BROWSE",
+      "to": "SELL.QUOTES.OFFER",
+      "when": "proveedor habilitado"
+    },
+    {
+      "from": "RFQ.OFFERS",
+      "to": "RFQ.ACCEPT",
+      "when": "seleccionar oferta"
+    },
+    {
+      "from": "RFQ.ACCEPT",
+      "to": "RFQ.FULFILL",
+      "when": "oferta aceptada"
+    },
+    {
+      "from": "RFQ.FULFILL",
+      "to": "CHECKOUT.REVIEW",
+      "when": "condiciones verificadas"
+    },
+    {
+      "from": "SELL.ACTIVATE",
+      "to": "SELL.STORE",
+      "when": "alta autorizada"
+    },
+    {
+      "from": "ACCOUNT.CARTS",
+      "to": "CART.LIST",
+      "when": "acceso directo"
+    },
+    {
+      "from": "ACCOUNT.RFQS",
+      "to": "RFQ.MINE",
+      "when": "acceso directo"
+    },
+    {
+      "from": "ACCOUNT.WISHES",
+      "to": "CART.FUNDING",
+      "when": "consultar saldo propio"
+    }
+  ],
+  "validation": {
+    "unique_ids": true,
+    "one_root": true,
+    "parents_valid": true,
+    "guards_valid": true,
+    "access_valid": true,
+    "transitions_valid": true,
+    "cycles_absent": true,
+    "edit_nodes": 30
+  }
+}
