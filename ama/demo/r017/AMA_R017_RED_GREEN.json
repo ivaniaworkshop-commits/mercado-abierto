@@ -1,0 +1,18 @@
+[
+  {
+    "source": "AMA_DEMO_R016.html",
+    "sha256": "85dcaaa598df5a4622b635b9523b3ffaca56d9dbcb094a05cd399f4b9f09ac41",
+    "confirmed_story_visible": false,
+    "unconfirmed_story_visible": true,
+    "versions": 0,
+    "pass": false
+  },
+  {
+    "source": "AMA_DEMO_R017.html",
+    "sha256": "283d6ddc8cec00fb93a08d76eb369f51fd5de7930eec29d06d6a1e8a3a2300a3",
+    "confirmed_story_visible": true,
+    "unconfirmed_story_visible": false,
+    "versions": 1,
+    "pass": true
+  }
+]
