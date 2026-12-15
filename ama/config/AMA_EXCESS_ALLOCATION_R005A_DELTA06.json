@@ -1,0 +1,105 @@
+{
+  "schema": "AMA_EXCESS_ALLOCATION/1",
+  "version": "R005A.DELTA06",
+  "base_commit": "1da2465a28de84f800b9ba4dbfa59f42561ef22c",
+  "status": "PREFERENCE_CONFIRMED_POLICY_CANDIDATE",
+  "supersedes": "R005A.DELTA05 R05/P_EXCESS preference ordering only",
+  "user_decision": "Preferir la aplicación de un depósito excedente a otro producto, con consentimiento y soporte contractual.",
+  "execution": "DENY_REAL",
+  "rules": [
+    "Ofrecer, no imponer, reasignación; conservar opción de devolución y conciliación.",
+    "Registrar el segundo movimiento distinto una sola vez como excedente no aplicado, sin confundirlo con repetición de una notificación.",
+    "Solo ofrecer productos cuyo precio, disponibilidad, beneficiario y elegibilidad estén verificados; mostrar importe aplicable, saldo faltante y excedente residual.",
+    "Consentimiento explícito del pagador para el destino exacto y el importe; verificar las demás autorizaciones necesarias según titular, beneficiario, vendedor y proveedor. No inferir consentimiento de un pago duplicado.",
+    "El cambio de vendedor requiere verificar que el proveedor admite esa reasignación; no representar fondos de un vendedor como disponibles para otro sin mecanismo acreditado.",
+    "Si no hay soporte de reasignación, no hay consentimiento, o vence el plazo, mantener caso de conciliación y ofrecer devolución al origen por canal autorizado. No convertir automáticamente en saldo a favor.",
+    "No declarar dinero recibido por AMA, pago aplicado ni devolución sin evidencia verificable del proveedor; mantener historial inmutable e idempotencia."
+  ],
+  "decision_tree": [
+    {
+      "id": "E01",
+      "question": "¿Movimiento excedente distinto, verificado y conciliable?",
+      "yes": "E02",
+      "no": "HOLD"
+    },
+    {
+      "id": "E02",
+      "question": "¿El proveedor y contrato permiten reasignar al destino elegido?",
+      "yes": "E03",
+      "no": "RETURN"
+    },
+    {
+      "id": "E03",
+      "question": "¿Producto disponible y autorizaciones/consentimiento explícito vigentes?",
+      "yes": "E04",
+      "no": "RETURN"
+    },
+    {
+      "id": "E04",
+      "question": "¿Importe, saldo y revisión revalidados atómicamente?",
+      "yes": "APPLY",
+      "no": "REVIEW"
+    },
+    {
+      "id": "APPLY",
+      "terminal": true,
+      "action": "Aplicar importe autorizado una sola vez; registrar vínculo origen-destino y conciliar remanente; confirmar mediante evidencia."
+    },
+    {
+      "id": "RETURN",
+      "terminal": true,
+      "action": "Ofrecer devolución al origen o abrir caso oficial con proveedor/banco, según capacidad acreditada."
+    },
+    {
+      "id": "REVIEW",
+      "terminal": true,
+      "action": "Recalcular y solicitar nueva aceptación; no aplicar automáticamente."
+    },
+    {
+      "id": "HOLD",
+      "terminal": true,
+      "action": "Conciliar el movimiento sin acreditar ni reasignar."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "E-T01",
+      "input": "Excedente 50000 centavos; producto elegible 40000; consentimiento y proveedor autorizados.",
+      "expected": "Aplicar 40000 solo tras confirmación; 10000 permanece en conciliación."
+    },
+    {
+      "id": "E-T02",
+      "input": "Producto de otro vendedor sin soporte del proveedor.",
+      "expected": "No reasignar; canal de devolución/conciliación."
+    },
+    {
+      "id": "E-T03",
+      "input": "Pagador no acepta o no responde.",
+      "expected": "No aplicar; ofrecer devolución y seguir caso."
+    },
+    {
+      "id": "E-T04",
+      "input": "Misma notificación repetida.",
+      "expected": "Sin nuevo importe disponible."
+    },
+    {
+      "id": "E-T05",
+      "input": "Precio o stock cambian después del consentimiento.",
+      "expected": "No aplicar con versión anterior; nueva revisión."
+    },
+    {
+      "id": "E-T06",
+      "input": "Dos solicitudes simultáneas sobre el mismo excedente.",
+      "expected": "No doble aplicación; transacción idempotente."
+    }
+  ],
+  "limitations": [
+    "Preferencia confirmada, no autorización financiera ni verificación legal o del proveedor.",
+    "No se ejecutan pruebas funcionales ni se modifica producción."
+  ],
+  "validation": {
+    "unique_ids": true,
+    "tree_valid": true,
+    "scenario_ids_unique": true
+  }
+}
