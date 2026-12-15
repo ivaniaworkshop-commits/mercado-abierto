@@ -1,0 +1,106 @@
+{
+  "source_sha256": "3508e118d8539500f506e5f1ab557ec13b4155760f3e909bf09333c8e8236413",
+  "tests": [
+    {
+      "name": "A01 preserves all three metadata drafts",
+      "pass": true
+    },
+    {
+      "name": "draft does not commit metadata",
+      "pass": true
+    },
+    {
+      "name": "draft isolated between carts",
+      "pass": true
+    },
+    {
+      "name": "exact budget and draft cleared",
+      "pass": true
+    },
+    {
+      "name": "A04 reject fractional centavo",
+      "pass": true
+    },
+    {
+      "name": "zero legitimate budget",
+      "pass": true
+    },
+    {
+      "name": "A02 partial shortage preserves requested qty",
+      "pass": true
+    },
+    {
+      "name": "partial shortage visible",
+      "pass": true
+    },
+    {
+      "name": "shortfall idempotent",
+      "pass": true
+    },
+    {
+      "name": "reduction requires explicit decision",
+      "pass": true
+    },
+    {
+      "name": "history records original qty",
+      "pass": true
+    },
+    {
+      "name": "A03 understocked funded wish withdrawn from market",
+      "pass": true
+    },
+    {
+      "name": "A03 no contribution control for paused wish",
+      "pass": true
+    },
+    {
+      "name": "A03 stale contribution blocked at action",
+      "pass": true
+    },
+    {
+      "name": "zero stock removes line and preserves amount",
+      "pass": true
+    },
+    {
+      "name": "funded withdrawal requires demo session",
+      "pass": true
+    },
+    {
+      "name": "A05 withdrawal pauses with money intact",
+      "pass": true
+    },
+    {
+      "name": "withdrawal case recorded",
+      "pass": true
+    },
+    {
+      "name": "withdrawn funded wish cannot republish",
+      "pass": true
+    },
+    {
+      "name": "withdrawn wish cannot receive new contribution",
+      "pass": true
+    },
+    {
+      "name": "public partial shortage pauses without reduction",
+      "pass": true
+    },
+    {
+      "name": "inventory recovers without auto-republish",
+      "pass": true
+    },
+    {
+      "name": "no runtime errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}
