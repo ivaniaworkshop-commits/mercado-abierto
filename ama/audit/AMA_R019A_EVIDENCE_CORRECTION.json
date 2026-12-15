@@ -1,0 +1,78 @@
+{
+  "schema": "AMA_R019A_EVIDENCE_CORRECTION/1",
+  "supersedes": {
+    "commit": "bc98beaf17dac27d5f47137ae389146976164010",
+    "path": "ama/audit/AMA_R019_NODE11_COVERAGE.json",
+    "scope": "Evidence summary, receipt binding and reproducibility only; historical bytes preserved."
+  },
+  "source": {
+    "path": "ama/demo/r019/index.html",
+    "sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+    "blob": "9700429f2ddd8136073157a36c14d73f65b75285",
+    "unchanged": true
+  },
+  "corrected": {
+    "before": {
+      "regressions_reported": 419,
+      "raw_receipt_digest_verified": 376,
+      "without_digest": 43,
+      "aggregation_error": "R006 had sha256; summary looked only for source_sha256."
+    },
+    "after": {
+      "regressions_passed": 419,
+      "regressions_total": 419,
+      "regression_suites": 14,
+      "all_freshly_replayed": true,
+      "all_receipts_byte_match": true,
+      "new_R019_assertions": 28,
+      "combined_suite_assertions": 447,
+      "additional_R004_browser": 54,
+      "additional_R004_adversarial": 5,
+      "R004_not_added_to_combined": true
+    }
+  },
+  "artifacts": {
+    "package_prefix": "ama/demo/r019/reproducibility/",
+    "manifest": "d5ddfb4b37d8384f4ce6ae170921b149824c0e4d",
+    "manifest_entries_verified": 37,
+    "full_replay": {
+      "path": "ama/demo/r019/reproducibility/AMA_R019A_FULL_REPLAY.json",
+      "blob": "fd6b4642cc0bf78ebcf0f05b9c35cf781aa23966"
+    },
+    "corrected_summary": {
+      "path": "ama/demo/r019/reproducibility/AMA_R019A_CORRECTED_SUMMARY.json",
+      "blob": "9df02ee287fe6078c4e04407b02f75145cc738e4"
+    },
+    "readback": "All 39 initial package files individually verified; full replay receipt verified separately."
+  },
+  "execution_limits": {
+    "sequential_launcher": "TIMEOUT_AFTER_200_SECONDS_8_SUITES_COMPLETE",
+    "completion": "Six remaining suites executed in two groups; 14/14 complete, exact receipt match.",
+    "scope": "Offline Chromium, simulated localStorage, synthetic data."
+  },
+  "debt": {
+    "completed": [
+      "Digest on R005/R006",
+      "Regression runner and patch publication",
+      "R004 browser and adversarial replay"
+    ],
+    "not_done_without_external_blocker": [
+      "Local personal-data detection in public free-text fields was not implemented in R019 or this evidence-only correction."
+    ],
+    "requires_external_or_new_environment": [
+      "Real consent and identity proof",
+      "Server authority and durable production storage",
+      "Real financial reconciliation"
+    ]
+  },
+  "coverage_unchanged": {
+    "DEMO_BASIC_PRESENT": 57,
+    "PARTIAL": 25,
+    "ABSENT": 21
+  },
+  "objective_delta": {
+    "target": 0,
+    "current": 46,
+    "reason": "Evidence-only correction; no additional application node classified."
+  }
+}
