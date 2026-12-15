@@ -1,0 +1,150 @@
+{
+  "source_sha256": "85dcaaa598df5a4622b635b9523b3ffaca56d9dbcb094a05cd399f4b9f09ac41",
+  "tests": [
+    {
+      "name": "RED R015",
+      "pass": true
+    },
+    {
+      "name": "GREEN R016",
+      "pass": true
+    },
+    {
+      "name": "preview unchanged",
+      "pass": true
+    },
+    {
+      "name": "preview combined quantity",
+      "pass": true
+    },
+    {
+      "name": "cancel unchanged",
+      "pass": true
+    },
+    {
+      "name": "exact merged quantities",
+      "pass": true
+    },
+    {
+      "name": "source emptied retained",
+      "pass": true
+    },
+    {
+      "name": "notes and priorities preserved",
+      "pass": true
+    },
+    {
+      "name": "paired history",
+      "pass": true
+    },
+    {
+      "name": "both revisions increment",
+      "pass": true
+    },
+    {
+      "name": "subtotal conserved",
+      "pass": true
+    },
+    {
+      "name": "no stock or funding movement",
+      "pass": true
+    },
+    {
+      "name": "active preserved",
+      "pass": true
+    },
+    {
+      "name": "replay no duplicate",
+      "pass": true
+    },
+    {
+      "name": "overflow rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "funded source rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "funded destination rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "public source rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "public destination rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "open issue rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "order history rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "line draft rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "conflicting notes rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "conflicting priorities rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "withdrawn offer rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "archived destination rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "stale source rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "stale destination rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "stale price rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "stale stock rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "stale session rejected unchanged",
+      "pass": true
+    },
+    {
+      "name": "mobile fits",
+      "pass": true
+    },
+    {
+      "name": "route cancels intent",
+      "pass": true
+    },
+    {
+      "name": "no JS errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 35,
+  "total": 35,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; synthetic data"
+}
