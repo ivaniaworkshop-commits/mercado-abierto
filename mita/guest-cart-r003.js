@@ -41,7 +41,7 @@
     message(failed?'No se pudo consultar el catálogo. Tus selecciones siguen guardadas.':allValid?'Carrito actualizado. Los precios y existencias pueden cambiar.':'Revisa los productos no disponibles o cantidades inválidas.');
   }
   rows=read();refresh();
-  for(const b of document.querySelectorAll('[data-mita-add]'))b.addEventListener('click',()=>{const id=b.dataset.mitaAdd;const existing=rows.find(r=>r.id===id);change(id,(existing?existing.quantity_milli:0)+1000);});
+  for(const b of document.querySelectorAll('[data-mita-add]'))b.addEventListener('click',()=>{const id=b.dataset.mitaAdd;const existing=rows.find(r=>r.id===id);const step=Number(b.dataset.mitaStep);if(!Number.isSafeInteger(step)||step<1||step>1000){message('Cantidad no válida.');return;}change(id,(existing?existing.quantity_milli:0)+step);});
   document.getElementById('mita-cart-clear').addEventListener('click',()=>write([]));
   document.getElementById('mita-cart-refresh').addEventListener('click',refresh);
   window.addEventListener('storage',e=>{if(e.key===core.KEY||e.key===null){rows=read();refresh();}});
