@@ -1,0 +1,408 @@
+{
+  "schema": "AMA_DECISION_TREES/1",
+  "version": "R005A.DELTA05",
+  "base_commit": "76cffc4c9c6d76c5a9548e78fda27d7d9fe6e81d",
+  "status": "DESIGN_ONLY",
+  "financial_execution": "DENY",
+  "rules": [
+    {
+      "id": "R01",
+      "topic": "Aumento de precio",
+      "status": "CONFIRMED",
+      "rule": "Actualizar importe del carrito; conservar aportaciones confirmadas."
+    },
+    {
+      "id": "R02",
+      "topic": "Producto agotado",
+      "status": "CONFIRMED",
+      "rule": "Eliminar de selección activa y solicitar acción al usuario; preservar historial y obligaciones."
+    },
+    {
+      "id": "R03",
+      "topic": "Múltiples vendedores",
+      "status": "PROPOSED",
+      "rule": "Pedido padre y grupos por vendedor; cotizar conjunto de opciones factibles; elegir con criterios explícitos."
+    },
+    {
+      "id": "R04",
+      "topic": "QR tras pago confirmado",
+      "status": "CONFIRMED",
+      "rule": "Retirar QR de interfaz al registrar confirmación; cierre externo solo si proveedor lo soporta."
+    },
+    {
+      "id": "R05",
+      "topic": "Segundo depósito distinto",
+      "status": "PROPOSED",
+      "rule": "Conciliación, no apropiación de dinero ni custodia no autorizada; devolución al origen por proveedor autorizado o caso oficial."
+    },
+    {
+      "id": "R06",
+      "topic": "Cotización varios productos",
+      "status": "OPEN",
+      "rule": "Comparar oferta completa, adjudicación por línea/grupo, híbrida; aceptación explícita y entrega/total comparables."
+    },
+    {
+      "id": "R07",
+      "topic": "Carrito público financiado",
+      "status": "OPEN",
+      "rule": "Ediciones no económicas vs cambios materiales sujetos a revisión y consentimiento/conciliación."
+    },
+    {
+      "id": "R08",
+      "topic": "Cancelación deseo",
+      "status": "OPEN",
+      "rule": "Suspender nuevos aportes; preservar movimientos, resolver pendientes y devolución por canal autorizado."
+    },
+    {
+      "id": "R09",
+      "topic": "Regalo terceros",
+      "status": "OPEN",
+      "rule": "Consentimiento apropiado, datos de entrega privados, no exponer ubicación o identidad sensible."
+    },
+    {
+      "id": "R10",
+      "topic": "Sesión caducada",
+      "status": "OPEN",
+      "rule": "Conservar borrador local no sensible; reautenticar, comprobar titular y revisión; no repetir operaciones financieras."
+    },
+    {
+      "id": "R11",
+      "topic": "Registro comprador",
+      "status": "CONFIRMED_PREVIOUS",
+      "rule": "Comprador base sin permisos de vendedor; no exigir membresía comercial."
+    },
+    {
+      "id": "R12",
+      "topic": "Disminución de precio",
+      "status": "PROPOSED",
+      "rule": "Recalcular objetivo; excedente confirmado queda en conciliación; no reasignar automáticamente."
+    }
+  ],
+  "delivery": {
+    "tree": [
+      {
+        "id": "D00",
+        "question": "¿Todas las líneas tienen disponibilidad, precio vigente y opciones de entrega verificadas?",
+        "yes": "D01",
+        "no": "D_REVIEW"
+      },
+      {
+        "id": "D01",
+        "question": "¿Existe un solo vendedor?",
+        "yes": "D02",
+        "no": "D03"
+      },
+      {
+        "id": "D02",
+        "question": "¿El vendedor puede entregar o permite recogida?",
+        "yes": "D_SINGLE",
+        "no": "D_REVIEW"
+      },
+      {
+        "id": "D03",
+        "question": "¿Es viable entrega independiente por vendedor?",
+        "yes": "D_INDEPENDENT",
+        "no": "D04"
+      },
+      {
+        "id": "D04",
+        "question": "¿Es viable una combinación de recogida y envío?",
+        "yes": "D_HYBRID",
+        "no": "D05"
+      },
+      {
+        "id": "D05",
+        "question": "¿Existe operador autorizado de consolidación?",
+        "yes": "D_CONSOLIDATED",
+        "no": "D_REVIEW"
+      },
+      {
+        "id": "D_SINGLE",
+        "terminal": true,
+        "action": "Pedido único, alternativas de entrega/recogida."
+      },
+      {
+        "id": "D_INDEPENDENT",
+        "terminal": true,
+        "action": "Pedido padre y subpedidos por vendedor; cotizar todas las opciones, sin descartar alternativas viables."
+      },
+      {
+        "id": "D_HYBRID",
+        "terminal": true,
+        "action": "Combinar recogida y envío por grupo; presentar costo, plazo y responsabilidades."
+      },
+      {
+        "id": "D_CONSOLIDATED",
+        "terminal": true,
+        "action": "Consolidación mediante operador acreditado, con custodia y responsabilidades definidas; no asumir disponibilidad."
+      },
+      {
+        "id": "D_REVIEW",
+        "terminal": true,
+        "action": "Solicitar acción del titular: quitar, sustituir, dividir, posponer o revisar condiciones; no confirmar automáticamente."
+      }
+    ],
+    "note": "El árbol establece elegibilidad de rutas; evaluar todas las alternativas factibles, no terminar la optimización en la primera opción viable.",
+    "options": [
+      "Envíos separados por vendedor",
+      "Recogida independiente",
+      "Híbrido envío/recogida",
+      "Consolidación logística autorizada",
+      "División temporal o posponer líneas"
+    ],
+    "comparison": [
+      "costo total verificable",
+      "plazo por grupo",
+      "disponibilidad",
+      "responsable de entrega y devoluciones",
+      "restricciones del usuario",
+      "riesgo y trazabilidad"
+    ],
+    "rule": "No asumir cotización ni capacidades de vendedores; aceptar explícitamente distribución y total."
+  },
+  "payment": {
+    "tree": [
+      {
+        "id": "P00",
+        "question": "¿Existe intención elegible, saldo vigente y operación autorizada?",
+        "yes": "P01",
+        "no": "P_BLOCK"
+      },
+      {
+        "id": "P01",
+        "question": "¿El proveedor admite intención única, expiración, desactivación o reserva controlada?",
+        "yes": "P_WAIT",
+        "no": "P_RESTRICT"
+      },
+      {
+        "id": "P_WAIT",
+        "question": "¿Se recibió una confirmación verificable del proveedor?",
+        "yes": "P02",
+        "no": "P_PENDING"
+      },
+      {
+        "id": "P02",
+        "question": "¿El evento o movimiento financiero ya fue registrado?",
+        "yes": "P_REPLAY",
+        "no": "P03"
+      },
+      {
+        "id": "P03",
+        "question": "¿El movimiento es auténtico y se puede vincular inequívocamente con intención, moneda, importe y destino?",
+        "yes": "P04",
+        "no": "P_RECONCILE"
+      },
+      {
+        "id": "P04",
+        "question": "¿La intención sigue siendo elegible y el importe cabe íntegro en saldo disponible?",
+        "yes": "P_APPLY",
+        "no": "P_EXCESS"
+      },
+      {
+        "id": "P_APPLY",
+        "terminal": true,
+        "action": "Registrar movimiento y aplicación en una transacción idempotente; retirar QR de la UI al confirmarse el pago de esa intención; solicitar cierre proveedor si lo admite; generar recibo y recalcular saldo."
+      },
+      {
+        "id": "P_REPLAY",
+        "terminal": true,
+        "action": "No acreditar nuevamente. Devolver estado registrado; no confundir notificación repetida con segundo depósito distinto."
+      },
+      {
+        "id": "P_EXCESS",
+        "terminal": true,
+        "action": "Registrar movimiento distinto como no aplicado/excedente, bloquear nueva asignación y abrir conciliación. No asumir custodia de AMA. Si proveedor autorizado admite devolución al origen, gestionar por canal oficial; si no, abrir caso con proveedor/banco y dar estado al pagador. Aplicación parcial o crédito alternativo solo con autorización explícita, soporte legal y consentimiento."
+      },
+      {
+        "id": "P_PENDING",
+        "terminal": true,
+        "action": "Mostrar pendiente de confirmación, no pagado. Reservar saldo solo si hay política de expiración; ocultar nueva iniciación para la misma intención cuando exista señal verificable de procesamiento; no prometer bloqueo de transferencias externas."
+      },
+      {
+        "id": "P_RECONCILE",
+        "terminal": true,
+        "action": "No acreditar; registrar caso y comprobar fuente/destino/movimiento con proveedor autorizado."
+      },
+      {
+        "id": "P_RESTRICT",
+        "terminal": true,
+        "action": "No activar flujo real sin alternativa segura validada; sandbox prueba confirmación tardía, QR reutilizado, vencimiento y exceso."
+      },
+      {
+        "id": "P_BLOCK",
+        "terminal": true,
+        "action": "Rechazar intención o solicitar nueva revisión; sin efecto financiero."
+      }
+    ],
+    "dimensions": {
+      "intent": [
+        "CREATED",
+        "WAITING",
+        "PROCESSING",
+        "CONFIRMED",
+        "EXPIRED",
+        "CLOSED"
+      ],
+      "movement": [
+        "UNVERIFIED",
+        "VERIFIED",
+        "APPLIED",
+        "UNALLOCATED",
+        "REFUND_PENDING",
+        "REFUNDED",
+        "DISPUTED"
+      ],
+      "funding": [
+        "NONE",
+        "PARTIAL",
+        "FULL",
+        "RECONCILIATION_REQUIRED"
+      ]
+    },
+    "rules": [
+      "QR_VISIBLE no equivale a intención cobrable; QR oculto no impide transferencias externas.",
+      "Separar reserva temporal del saldo confirmado; comprobar movimientos distintos e idempotencia.",
+      "No asumir que AMA puede recibir, custodiar o devolver fondos; depende de proveedor autorizado y requisitos legales no verificados.",
+      "Un reembolso solo se declara tras evidencia del proveedor; no exigir a usuarios compartir credenciales o datos bancarios sensibles."
+    ],
+    "amounts": "Centavos enteros. Aportes confirmados aplicados <= objetivo vigente; excedente separado. Si cambia objetivo, conservar registro histórico y calcular saldo=max(0,objetivo-aplicado), excedente=max(0,aplicado-objetivo) para conciliación."
+  },
+  "scenarios": [
+    {
+      "id": "T01",
+      "topic": "Aumento precio parcial",
+      "input": "100000 objetivo, 60000 confirmado, nuevo objetivo 120000",
+      "expected": "60000 pendiente; confirmado intacto",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T02",
+      "topic": "Baja precio",
+      "input": "100000 objetivo, 80000 confirmado, nuevo objetivo 70000",
+      "expected": "10000 excedente en conciliación",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T03",
+      "topic": "Agotado con aporte",
+      "input": "Eliminar línea activa con aporte confirmado",
+      "expected": "Historial intacto; decisión pendiente; no reembolso automático",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T04",
+      "topic": "Dos vendedores",
+      "input": "Dos opciones de entrega independientes",
+      "expected": "Pedido padre; subpedidos, costos y plazos separados",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T05",
+      "topic": "Consolidación",
+      "input": "Alternativa sin operador habilitado",
+      "expected": "No ofrecer consolidación como disponible",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T06",
+      "topic": "Entrega parcial",
+      "input": "Un vendedor no puede cumplir",
+      "expected": "Solicitar nueva aceptación; preservar subpedido independiente",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T07",
+      "topic": "Evento repetido",
+      "input": "Mismo ID movimiento dos notificaciones",
+      "expected": "Una acreditación",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T08",
+      "topic": "Dos depósitos",
+      "input": "Dos movimientos distintos de 50000 para saldo 50000",
+      "expected": "50000 aplicado, 50000 excedente en conciliación",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T09",
+      "topic": "Confirmación tardía",
+      "input": "Movimiento recibido tras vencer intención",
+      "expected": "Conciliación; no acreditar automáticamente",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T10",
+      "topic": "QR retirado",
+      "input": "Segundo movimiento llega después de cierre UI",
+      "expected": "Registrar movimiento distinto y conciliar",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T11",
+      "topic": "Monto incorrecto",
+      "input": "Importe distinto de intención",
+      "expected": "No aplicación automática; conciliación",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T12",
+      "topic": "Pago no verificado",
+      "input": "Captura o aviso no confirmado por proveedor",
+      "expected": "Pendiente, nunca pagado",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T13",
+      "topic": "Reembolso",
+      "input": "Proveedor no admite devolución automática",
+      "expected": "Caso oficial y seguimiento; no afirmar devolución",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T14",
+      "topic": "Reserva vencida",
+      "input": "Intención expira sin confirmación",
+      "expected": "Liberar reserva según política; mantener posibilidad de confirmación tardía",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T15",
+      "topic": "Cotización múltiple",
+      "input": "Ofertas por línea con envío distinto",
+      "expected": "Comparar total y cumplimiento, no solo precio unitario",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T16",
+      "topic": "Sesión expira",
+      "input": "Reintento de acción protegida",
+      "expected": "Reautenticar y verificar versión; sin duplicación",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T17",
+      "topic": "Beneficiario tercero",
+      "input": "Publicación con dirección privada",
+      "expected": "Proyección pública sin datos sensibles",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "T18",
+      "topic": "Cancelación financiada",
+      "input": "Aportaciones confirmadas y pendientes",
+      "expected": "Suspender nuevas, preservar obligaciones y conciliar",
+      "status": "NOT_RUN"
+    }
+  ],
+  "validation": {
+    "delivery_tree_valid": true,
+    "payment_tree_valid": true,
+    "scenario_ids_unique": true
+  },
+  "limitations": [
+    "Sin verificación actual del proveedor QR ni requisitos legales; web no disponible.",
+    "No se crea sandbox ni se ejecutan escenarios funcionales; validación de estructura solamente.",
+    "Las alternativas no confirmadas son propuestas para S00-S04; no se modifican producción, permisos ni pagos."
+  ]
+}
