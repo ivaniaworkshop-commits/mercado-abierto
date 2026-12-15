@@ -1,0 +1,33 @@
+{
+  "schema": "AMA_R019C_EVIDENCE_POLICY/1",
+  "base_commit": "44784f3fc8bcd6941ecdf7918790a0faf87d896d",
+  "application_source_unchanged": true,
+  "provenance": "ama/demo/r019/reproducibility_v3/HISTORICAL_PROVENANCE.json",
+  "provenance_assertions": {
+    "git_anchored_runner": 212,
+    "consistent_historical_receipt": 134,
+    "no_original_anchor_located": 73
+  },
+  "privacy": {
+    "contract": "ama/demo/r019/reproducibility_v3/AMA_PUBLISH_ACCEPTANCE_R020.json",
+    "runner": "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_GATE.py",
+    "red_receipt": "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_RED.json",
+    "baseline_pass": 30,
+    "baseline_fail": 50,
+    "total": 80,
+    "application_gate": "NOT_IMPLEMENTED",
+    "node": "CART.EDIT.PUBLISH"
+  },
+  "ci": {
+    "workflow": ".github/workflows/ama-r019-reproduction.yml",
+    "dispatcher": "ama/demo/r019/reproducibility_v3/ci_replay.py",
+    "observation_queue": "ama/demo/r019/reproducibility_v3/CI_OBSERVATION_QUEUE.json",
+    "status": "WORKFLOW_SOURCE_PREPARED_RUNTIME_NOT_OBSERVED"
+  },
+  "closure_gate_6": "NOT_OBSERVED",
+  "manifest": "ama/demo/r019/reproducibility_v3/MANIFEST.json",
+  "objective_delta": {
+    "target": 0,
+    "current": 46
+  }
+}

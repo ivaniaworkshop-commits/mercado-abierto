@@ -1,0 +1,106 @@
+name: AMA R019 independent replay
+on:
+  push:
+    branches: [mita/guest-checkout-r001]
+    paths:
+      - 'ama/demo/r019/**'
+      - 'ama/demo/r020/index.html'
+      - '.github/workflows/ama-r019-reproduction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    name: replay ${{ matrix.suite }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        suite: [R005_TEST, R006_TEST, R007_TEST, R008_TEST, R009_TEST, R010_TEST, R011_TEST, R012_TEST, R013_TEST, R014_TEST, R015_TEST, R016_TEST, R017_TEST, R018_TEST, R019_TEST, PRIVACY_RED]
+    env:
+      SUITE: ${{ matrix.suite }}
+      CI_SHA: ${{ github.sha }}
+      CI_RUN: ${{ github.run_id }}
+      CI_ATTEMPT: ${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test browser
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY' >> "$GITHUB_ENV"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print('CHROMIUM_PATH='+p.chromium.executable_path)
+          PY
+      - name: Verify checkout and run one suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CI_SHA"
+          mkdir -p ci-results
+          python ama/demo/r019/reproducibility_v3/ci_replay.py "$SUITE" ci-results
+      - name: Upload suite receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ama-r019-${{ matrix.suite }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: error
+  privacy-candidate:
+    name: R020 privacy gate when candidate exists
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Check R020 candidate presence
+        id: candidate
+        shell: bash
+        run: |
+          if test -f ama/demo/r020/index.html; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            echo 'R020 source absent: privacy candidate NOT_EXECUTED' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.candidate.outputs.present == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install test browser
+        if: steps.candidate.outputs.present == 'true'
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY' >> "$GITHUB_ENV"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print('CHROMIUM_PATH='+p.chromium.executable_path)
+          PY
+      - name: Strict candidate privacy gate
+        if: steps.candidate.outputs.present == 'true'
+        run: |
+          mkdir -p ci-results
+          python ama/demo/r019/reproducibility_v3/ci_replay.py PRIVACY_R020 ci-results
+        env:
+          CI_SHA: ${{ github.sha }}
+          CI_RUN: ${{ github.run_id }}
+          CI_ATTEMPT: ${{ github.run_attempt }}
+      - name: Upload candidate privacy receipt
+        if: always() && steps.candidate.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ama-r020-privacy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: error

@@ -1,0 +1,51 @@
+{
+  "schema": "AMA_PUBLISH_ACCEPTANCE/2",
+  "node": "CART.EDIT.PUBLISH",
+  "priority": "MANDATORY_BEFORE_NODE_CLOSURE",
+  "scheduled_round": "R020",
+  "state": "RED_OBSERVED_LOCAL_NOT_IMPLEMENTED",
+  "debt_class": "NOT_EXECUTED_NO_EXTERNAL_BLOCKER",
+  "source_baseline": "ama/demo/r019/index.html",
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "requirements": [
+    "Inspect the public title, story and each public item note for email, telephone and CURP-like patterns. Use only synthetic fixtures; do not log or echo matching strings in alerts, telemetry or receipts.",
+    "Reject before creating a public preview or publication token; re-evaluate at confirmation against current fields and snapshot; stale or changed content must not bypass the gate.",
+    "Preserve private draft and previously confirmed snapshot when rejection occurs; no new version, external publication, funding or inventory mutation.",
+    "Allow ordinary non-identifying text, including normal quantities; do not treat every number as a telephone. Provide category and field only in actionable messages.",
+    "Detection is heuristic: distinguish local pattern gate from actual PII-free guarantees, moderation or verified consent. Do not claim names, addresses, obfuscation and all other identifiers are fully detected.",
+    "Telephone recognition must handle contiguous digits, spaces, hyphens, parentheses, two/three-digit area codes and +52 prefix. Test ordinary numeric quantities, prices, dates, labeled folios and ISBN with/without hyphens; do not create broad exemption for an entire field that includes a benign token and a second sensitive pattern.",
+    "Both preview and confirmation must evaluate current public fields and reject sensitive patterns even when a locally reconstructed confirmation token matches. A matching token alone is not authority. Test a second note independently.",
+    "Actionable denial message must indicate field and category, without echoing matching sensitive fixture. Preserve draft through failed confirmation. Synthetic cases only; heuristic limitations and ambiguities remain."
+  ],
+  "acceptance_runner": "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_GATE.py",
+  "red_receipt": "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_RED.json",
+  "observed_baseline": {
+    "passed": 30,
+    "total": 80,
+    "failed": 50,
+    "pattern_rejection_passed": 0,
+    "pattern_rejection_total": 46,
+    "benign_isolated_passed": 27,
+    "benign_isolated_total": 27,
+    "confirmation_revalidation_passed": 0,
+    "confirmation_revalidation_total": 3,
+    "contract_green_passed": 3,
+    "contract_green_total": 4
+  },
+  "additional_required_green_tests": [
+    "Stale preview with new sensitive text is denied at confirmation without creating a version.",
+    "Previously published safe snapshot remains unchanged if sensitive draft is rejected.",
+    "Private notes are not scanned as public content and never copied to public projection.",
+    "Benign title, story and public notes with ordinary quantities accepted."
+  ],
+  "closure_gate": "All 80 checks PASS on exact candidate; no runtime errors/external requests, no prior snapshot corruption, then all six gates. The baseline RED reproduction exit 0 is not application acceptance. Require CI candidate replay on exact commit with independent receipt. No change to coverage until implementation and evidence gates satisfied.",
+  "supersedes": "ama/demo/r019/reproducibility_v2/AMA_PUBLISH_ACCEPTANCE_R020.json",
+  "test_groups": {
+    "reject": 46,
+    "accept": 27,
+    "confirm/revalidate": 3,
+    "green": 4
+  },
+  "baseline_red_sha256": "9ba529c1f672a2f767b4952f1a014dcdedd1231f27e2c60ce66f3800ef7bd99d",
+  "runner_sha256": "bce34fd3058278f84b0641c45c51d94b77065e4ad4f16f78d90157b802d569bf"
+}

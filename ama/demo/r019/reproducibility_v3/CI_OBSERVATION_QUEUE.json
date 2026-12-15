@@ -1,0 +1,21 @@
+{
+  "schema": "AMA_CI_OBSERVATION_QUEUE/1",
+  "scope": "R019-C read-only independent reproduction",
+  "workflow_path": ".github/workflows/ama-r019-reproduction.yml",
+  "write_class": "NOT_EXECUTED_NO_EXTERNAL_BLOCKER_UNTIL_PUBLICATION",
+  "observation_class": "EXTERNAL_CI_RUNTIME_NOT_YET_OBSERVED",
+  "trigger": "push to mita/guest-checkout-r001 affecting workflow or R019/R020 paths",
+  "next_check": "Immediately after publication; before R020 closure check actual candidate commit Actions run, run_id, attempt, per-suite jobs, conclusion, artifacts and receipt source/runner hashes. If no run, investigate workflow dispatch permissions/event policy, do not grant new permissions.",
+  "acceptance": {
+    "baseline_matrix_jobs": 16,
+    "strict_R020_privacy_when_present": true,
+    "R019_regression_assertions": 419,
+    "R019_new_assertions": 28,
+    "baseline_privacy_red": {
+      "pass": 30,
+      "total": 80
+    },
+    "required": "Completed success plus verify individual artifacts; BASELINE_RED_REPRODUCED is only reproduction of known failing baseline, not GREEN."
+  },
+  "remaining": "R020 full candidate regression workflow and privacy implementation are development tasks, not external blockers. Server owner/real consent require independent real environment. No claim of CI run before observed."
+}

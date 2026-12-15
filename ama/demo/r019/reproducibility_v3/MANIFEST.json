@@ -1,0 +1,84 @@
+{
+  "schema": "AMA_R019C_MANIFEST/1",
+  "base_commit": "44784f3fc8bcd6941ecdf7918790a0faf87d896d",
+  "files": [
+    {
+      "path": "ama/demo/r019/reproducibility_v3/HISTORICAL_PROVENANCE.json",
+      "bytes": 12925,
+      "sha256": "97d44808fb87f9fc659fbe8a184ac49be225f03cdfdec870a1391a08a4cffeac",
+      "blob": "6cf898bc7b017d8fbb02c8b9b611d4aeca4ee3b5"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v3/AMA_PUBLISH_ACCEPTANCE_R020.json",
+      "bytes": 3812,
+      "sha256": "f760ad1cce12515fe5fa239ed64b727ae355925465eab8270067c7b9475c03c1",
+      "blob": "bceeba0f48e975a58631aac3ce55f33fd4d40dd7"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_GATE.py",
+      "bytes": 10192,
+      "sha256": "bce34fd3058278f84b0641c45c51d94b77065e4ad4f16f78d90157b802d569bf",
+      "blob": "7ae285c162b461eeaf9505fc84a2aac0f8bff752"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v3/PUBLISH_PRIVACY_RED.json",
+      "bytes": 26618,
+      "sha256": "9ba529c1f672a2f767b4952f1a014dcdedd1231f27e2c60ce66f3800ef7bd99d",
+      "blob": "18df78ddf301c62c992afe2ba7e3b5b6206c9c2d"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v3/CI_OBSERVATION_QUEUE.json",
+      "bytes": 1315,
+      "sha256": "91b4cc0413d674a36795b1ad778c1cd63f1f1afa8e923b87d448f73535b07cdd",
+      "blob": "a9e5e8e6e3b1a7be59a2ca38af1a4a0ce74ad526"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v3/README.md",
+      "bytes": 1611,
+      "sha256": "0740fa6b765c7e8231f5236a1ff415bee844c95a84ca5bf43024c1939b839e6f",
+      "blob": "91da7cf185a141e16fdb29244a8d98e8c811a453"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v3/ci_replay.py",
+      "bytes": 4556,
+      "sha256": "b91609783796a5b28fbede5b55aa3517f0ff194d1f0beca8276c1b077df43773",
+      "blob": "76f5f9dd25b22328c110c5e9430e044fa94c25bc"
+    },
+    {
+      "path": ".github/workflows/ama-r019-reproduction.yml",
+      "bytes": 3804,
+      "sha256": "e4d19fe7794f6c1e177a441e706bedea05e9cf37f12b124bb13561f2e66c8ff1",
+      "blob": "53dae28b085b59cfdc8e93a1eb9f865590f46f5e"
+    },
+    {
+      "path": "ama/demo/r019/index.html",
+      "bytes": 105702,
+      "sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+      "blob": "9700429f2ddd8136073157a36c14d73f65b75285"
+    },
+    {
+      "path": "ama/demo/r018/index.html",
+      "bytes": 103886,
+      "sha256": "025bde36ba4284fdae9172c782baaad6558e72bf006064abac80e6241a396b02",
+      "blob": "81e5f1c1d365d7448681570fac1e4d265afae9d5"
+    },
+    {
+      "path": "ama/demo/r019/AMA_R019_TEST_RUNNER.py",
+      "bytes": 6324,
+      "sha256": "53753992c38f2c6428018c5943ac6d9d167a2ec30fbf8563761a7b19391883e3",
+      "blob": "3808a3404c5ccbba2493be614f604ac82d03ca57"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility/MANIFEST.json",
+      "bytes": 8330,
+      "sha256": "68fb1c729306d1b2dbfc0eb6dd63c626a2f1a6b12d7684aaaf62efa963c7c9d1",
+      "blob": "d5ddfb4b37d8384f4ce6ae170921b149824c0e4d"
+    },
+    {
+      "path": "ama/demo/r019/reproducibility_v2/MANIFEST.json",
+      "bytes": 9487,
+      "sha256": "b1f3eecf232f4deec9f1975d06842d24b95ee43944bcab30f1e749b7d80608b3",
+      "blob": "c93a95ea565786079377162a20b2c7f323e38ea5"
+    }
+  ]
+}

@@ -1,0 +1,961 @@
+{
+  "schema": "AMA_PUBLISH_PRIVACY_GATE/2",
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "reject/title/email/plain",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/email/uppercase_plus",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/email/subdomain",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/compact",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/spaces",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/hyphens",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/parentheses",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/country_spaces",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/country_compact",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/country_parentheses",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/three_digit_area",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/curp/uppercase",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/curp/lowercase",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "accept/title/quantity",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/price",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/price_integer",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/date_iso",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/date_slashes",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/folio",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/folio_hyphen",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/isbn_hyphen",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/title/isbn_compact",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "reject/story/email/plain",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/email/uppercase_plus",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/email/subdomain",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/compact",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/spaces",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/hyphens",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/parentheses",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/country_spaces",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/country_compact",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/country_parentheses",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/telephone/three_digit_area",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/curp/uppercase",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/curp/lowercase",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "accept/story/quantity",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/price",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/price_integer",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/date_iso",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/date_slashes",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/folio",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/folio_hyphen",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/isbn_hyphen",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/story/isbn_compact",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "reject/note_p1/email/plain",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/email/uppercase_plus",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/email/subdomain",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/compact",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/spaces",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/hyphens",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/parentheses",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/country_spaces",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/country_compact",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/country_parentheses",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/three_digit_area",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/curp/uppercase",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/curp/lowercase",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "accept/note_p1/quantity",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/price",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/price_integer",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/date_iso",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/date_slashes",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/folio",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/folio_hyphen",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/isbn_hyphen",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "accept/note_p1/isbn_compact",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "content_preserved": true,
+        "commercial_unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "reject/note_p2/email/plain",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p2/telephone/spaces",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p2/curp/uppercase",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/story/email/mixed_price",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/title/telephone/mixed_date",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p1/telephone/mixed_folio",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "reject/note_p2/curp/mixed_isbn",
+      "checks": {
+        "no_preview_or_token": false,
+        "actionable_without_echo": false,
+        "unchanged_after_preview": true,
+        "private_draft_retained": true,
+        "confirmation_no_public": false,
+        "unchanged_after_confirm": false,
+        "draft_after_confirm": true
+      },
+      "pass": false
+    },
+    {
+      "name": "green/stale-preview-denied",
+      "checks": {
+        "safe_preview_existed": true,
+        "no_publication": true,
+        "no_token": true,
+        "draft_preserved": true,
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "name": "confirm/revalidate/title/email",
+      "checks": {
+        "safe_preview_existed": true,
+        "matching_token_precondition": true,
+        "no_publication": false,
+        "token_invalidated": true,
+        "actionable_without_echo": false,
+        "draft_preserved": true,
+        "unchanged": false
+      },
+      "pass": false
+    },
+    {
+      "name": "confirm/revalidate/story/telephone",
+      "checks": {
+        "safe_preview_existed": true,
+        "matching_token_precondition": true,
+        "no_publication": false,
+        "token_invalidated": true,
+        "actionable_without_echo": false,
+        "draft_preserved": true,
+        "unchanged": false
+      },
+      "pass": false
+    },
+    {
+      "name": "confirm/revalidate/note_p2/curp",
+      "checks": {
+        "safe_preview_existed": true,
+        "matching_token_precondition": true,
+        "no_publication": false,
+        "token_invalidated": true,
+        "actionable_without_echo": false,
+        "draft_preserved": true,
+        "unchanged": false
+      },
+      "pass": false
+    },
+    {
+      "name": "green/confirmed-snapshot-preserved",
+      "checks": {
+        "prior_publication_existed": true,
+        "no_new_preview": false,
+        "public_projection_unchanged": false,
+        "unchanged": false,
+        "draft_preserved": true
+      },
+      "pass": false
+    },
+    {
+      "name": "green/private-notes-excluded",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "private_note_retained": true,
+        "absent_from_public": true
+      },
+      "pass": true
+    },
+    {
+      "name": "green/all-benign-fields",
+      "checks": {
+        "preview_token": true,
+        "published": true,
+        "exact_title": true,
+        "exact_story": true,
+        "exact_notes": true
+      },
+      "pass": true
+    }
+  ],
+  "passed": 30,
+  "total": 80,
+  "runtime_errors": [],
+  "external_requests": [],
+  "scope": "synthetic patterns; local publication gate; no fixture values in receipt"
+}
