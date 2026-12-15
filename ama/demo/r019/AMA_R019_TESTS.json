@@ -1,0 +1,122 @@
+{
+  "source_sha256": "03e2fa8a88ec138fc66f6888fafb31534d46e707a20ce1bbb852e1646109becf",
+  "tests": [
+    {
+      "name": "RED prior reuses authorization across choice changes",
+      "pass": true
+    },
+    {
+      "name": "GREEN requires fresh attestation",
+      "pass": true
+    },
+    {
+      "name": "self default has no third party attestation",
+      "pass": true
+    },
+    {
+      "name": "guest cannot change beneficiary",
+      "pass": true
+    },
+    {
+      "name": "other requires fresh attestation",
+      "pass": true
+    },
+    {
+      "name": "unattested other denied preview",
+      "pass": true
+    },
+    {
+      "name": "boolean alone insufficient",
+      "pass": true
+    },
+    {
+      "name": "attestation event scoped to cart",
+      "pass": true
+    },
+    {
+      "name": "attested preview available",
+      "pass": true
+    },
+    {
+      "name": "revocation invalidates preview",
+      "pass": true
+    },
+    {
+      "name": "revoked draft denied",
+      "pass": true
+    },
+    {
+      "name": "explicit publication binds evidence",
+      "pass": true
+    },
+    {
+      "name": "public projection omits evidence",
+      "pass": true
+    },
+    {
+      "name": "choice change clears attestation",
+      "pass": true
+    },
+    {
+      "name": "published version remains confirmed",
+      "pass": true
+    },
+    {
+      "name": "roundtrip cannot reuse consent",
+      "pass": true
+    },
+    {
+      "name": "old proof cannot publish again",
+      "pass": true
+    },
+    {
+      "name": "stale authorization blocks confirm",
+      "pass": true
+    },
+    {
+      "name": "fresh attestation creates second version",
+      "pass": true
+    },
+    {
+      "name": "historical version unchanged",
+      "pass": true
+    },
+    {
+      "name": "different cart independent",
+      "pass": true
+    },
+    {
+      "name": "other cart cannot inherit consent",
+      "pass": true
+    },
+    {
+      "name": "self can preview without attestation",
+      "pass": true
+    },
+    {
+      "name": "self evidence has no third-party event",
+      "pass": true
+    },
+    {
+      "name": "mobile no overflow",
+      "pass": true
+    },
+    {
+      "name": "no real transaction",
+      "pass": true
+    },
+    {
+      "name": "no JS errors",
+      "pass": true
+    },
+    {
+      "name": "no external requests",
+      "pass": true
+    }
+  ],
+  "passed": 28,
+  "total": 28,
+  "runtime_errors": [],
+  "external_requests": [],
+  "method": "Chromium offline, exact HTML set_content, mock localStorage; fictitious beneficiary choices and demo attestation only"
+}
