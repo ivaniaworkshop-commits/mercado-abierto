@@ -244,3 +244,115 @@ def test_public_list_filters_before_pagination_on_both_surfaces(env,caplog):
     assert get(c,f"/{7:032x}",B).status_code==503
     assert "privacy_review_required" in caplog.text and "publication_missing" in caplog.text
     assert secret not in caplog.text
+
+
+# R005: CONTRACT.v2.json at d7494df971da9eb5e26632020b34d9dc8785531f.
+# Test the actual exported v1-compatible ports, without another worker or a live adapter.
+def test_v2_caller_owned_uow_read_your_writes_rollback_and_no_fallback(env):
+    from fastapi import HTTPException
+    from sqlalchemy import insert,update
+    from rio_pey_codi.ama_h03 import build_read_ports,wishes
+    app,c,_=env
+    w,rev=publish(c)
+    owner={"user_id":A,"is_authenticated":True,"roles":["BUYER"]}
+    other={"user_id":B,"is_authenticated":True,"roles":["BUYER"]}
+    guest={"user_id":None,"is_authenticated":False,"roles":[]}
+    def forbidden_factory(*args,**kwargs):
+        raise AssertionError("exports must never create a session")
+    ports=build_read_ports(session_factory=forbidden_factory)
+    ob,ls=ports["wishes.obligations"],ports["wishes.list"]
+    for fn,payload in [(ob,{"cart_id":"test-cart-a"}),(ls,{"scope":"public"})]:
+        with pytest.raises(HTTPException) as ex:
+            fn(owner,payload,None)
+        assert ex.value.status_code==503 and ex.value.detail=="caller_transaction_required"
+    with app.state.factory() as s:
+        tx=s.begin()
+        s.execute(insert(ledger).values(id=uuid.uuid4().hex,wish_id=w,contribution_id="fixture-uncommitted",
+            actor_id=B,offer_id="test-offer-a",kind="RESERVED",amount_minor=17,created_at="2026-12-15T00:00:00+00:00"))
+        s.execute(update(wishes).where(wishes.c.id==w).values(state="PRIVATE",revision=rev+1))
+        assert ob(owner,{"cart_id":"test-cart-a"},s)["pending_minor"]==17
+        assert ls(guest,{"scope":"public"},s)=={"items":[],"next_cursor":None}
+        assert ls(owner,{"scope":"own"},s)["items"][0]["revision"]==rev+1
+        assert ls(other,{"scope":"own"},s)=={"items":[],"next_cursor":None}
+        with pytest.raises(HTTPException) as ex:
+            ob(other,{"cart_id":"test-cart-a"},s)
+        assert ex.value.status_code==404
+        with pytest.raises(HTTPException) as ex:
+            ls(guest,{"scope":"own"},s)
+        assert ex.value.status_code==401
+        assert s.get_transaction() is tx and tx.is_active
+        tx.rollback()
+    with app.state.factory() as s:
+        assert ob(owner,{"cart_id":"test-cart-a"},s)["pending_minor"]==0
+        assert ls(guest,{"scope":"public"},s)["items"][0]["wish_id"]==w
+        assert ls(owner,{"scope":"own"},s)["items"][0]["revision"]==rev
+        assert s.execute(select(ledger)).all()==[]
+    assert get(c,f"/{w}",B).status_code==200
+
+@pytest.mark.parametrize("changes,reason",[
+    ({"story":"   "},"explicit_consent_and_story_required"),
+    ({"title":"   "},"explicit_consent_and_story_required"),
+    ({"consent":False},"explicit_consent_and_story_required"),
+    ({"notes":{"fixture-unknown-offer":"Nota ficticia"}},"invalid_lines_or_notes"),
+])
+def test_invalid_publication_fields_remain_private(env,changes,reason):
+    app,c,_=env
+    d=draft(c,**changes)
+    assert d.status_code==200,d.text
+    w=d.json()["wish_id"]
+    p=get(c,f"/{w}/preview")
+    assert p.status_code==422 and p.json()["detail"]==reason
+    q=post(c,f"/{w}/publish",{"expected_revision":d.json()["revision"],"preview_token":"not-issued","confirm":True})
+    assert q.status_code==422 and q.json()["detail"]==reason
+    assert get(c,f"/{w}",B).status_code==404
+    with app.state.factory() as s:
+        assert s.execute(select(publications)).all()==[]
+        assert s.execute(select(ledger)).all()==[]
+
+def test_beneficiary_change_requires_reattestation_and_preview_revision(env):
+    app,c,_=env
+    d=draft(c).json()
+    w=d["wish_id"]; rev=d["revision"]
+    old=get(c,f"/{w}/preview").json()
+    a=draft(c,expected_revision=rev,beneficiary="other",consent=True)
+    assert a.status_code==409 and a.json()["detail"]=="change_beneficiary_then_reattest"
+    a=draft(c,expected_revision=rev,beneficiary="other",consent=False)
+    assert a.status_code==200,a.text
+    rev=a.json()["revision"]
+    assert get(c,f"/{w}/preview").status_code==422
+    a=draft(c,expected_revision=rev,beneficiary="other",consent=True)
+    assert a.status_code==200,a.text
+    rev=a.json()["revision"]
+    p=get(c,f"/{w}/preview").json()
+    assert p["snapshot"]["beneficiary"]=="other"
+    assert p["snapshot"]["lines"][0]["note"]=="Nota ficticia"
+    for revision,token,reason in [(old["revision"],old["preview_token"],"stale_revision"),
+        (rev,old["preview_token"],"preview_changed"),(rev,"forged","preview_changed")]:
+        q=post(c,f"/{w}/publish",{"expected_revision":revision,"preview_token":token,"confirm":True})
+        assert q.status_code==409 and q.json()["detail"]==reason
+    q=post(c,f"/{w}/publish",{"expected_revision":rev,"preview_token":p["preview_token"],"confirm":True},B)
+    assert q.status_code==403
+    with app.state.factory() as s:
+        assert s.execute(select(publications)).all()==[]
+        assert s.execute(select(ledger)).all()==[]
+    q=post(c,f"/{w}/publish",{"expected_revision":rev,"preview_token":p["preview_token"],"confirm":True})
+    assert q.status_code==200,q.text
+    x=get(c,f"/{w}",B).json()
+    assert x["beneficiary"]=="other" and x["lines"][0]["note"]=="Nota ficticia"
+    assert not {"owner_id","consent","draft","cart_id"} & x.keys()
+
+def test_catalog_change_between_preview_and_publish_denies_old_snapshot(env):
+    app,c,_=env
+    d=draft(c).json(); w=d["wish_id"]
+    p=get(c,f"/{w}/preview").json()
+    app.state.fixture["offers"][0]["price_minor"]+=1
+    q=post(c,f"/{w}/publish",{"expected_revision":p["revision"],"preview_token":p["preview_token"],"confirm":True})
+    assert q.status_code==409 and q.json()["detail"]=="preview_changed"
+    assert get(c,f"/{w}",B).status_code==404
+    with app.state.factory() as s:
+        assert s.execute(select(publications)).all()==[]
+        assert s.execute(select(ledger)).all()==[]
+    fresh=get(c,f"/{w}/preview").json()
+    assert fresh["snapshot"]["target_minor"]==p["snapshot"]["target_minor"]+2
+    q=post(c,f"/{w}/publish",{"expected_revision":fresh["revision"],"preview_token":fresh["preview_token"],"confirm":True})
+    assert q.status_code==200,q.text
