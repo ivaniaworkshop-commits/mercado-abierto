@@ -20,7 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -e 'source/app[test]'
       - name: Isolated composed smoke
-        run: python -m pytest -q source/app/tests/ama_h00 --ignore=source/app/tests/ama_h00/test_pg_composition.py --junitxml=h00-junit.xml
+        run: python -m pytest -q source/app/tests/ama_h00 --ignore=source/app/tests/ama_h00/test_pg_composition.py --ignore=source/app/tests/ama_h00/test_browser_composed.py --junitxml=h00-junit.xml
       - name: Wheel package data
         run: |
           python -m pip wheel --no-deps source/app -w wheelhouse
@@ -172,3 +172,22 @@ jobs:
         with:
           name: h00-worker-${{ matrix.worker }}
           path: worker-evidence/
+  browser-composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e 'source/app[test]' playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Composed Chromium trajectories with real AccountService
+        run: python -m pytest -q source/app/tests/ama_h00/test_browser_composed.py --junitxml=h00-browser.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h00-browser-evidence
+          path: h00-browser.xml

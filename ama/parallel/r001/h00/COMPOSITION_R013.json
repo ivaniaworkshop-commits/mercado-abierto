@@ -1,0 +1,30 @@
+{
+  "schema": "AMA_H00_COMPOSITION_R013/1",
+  "prior": {
+    "sha": "23f344fdf937a33e042e175a02f162508fdea879",
+    "run": 49708613928,
+    "jobs_pass": 8,
+    "pg_tests": 8,
+    "pg_artifact": {
+      "id": 16957578101,
+      "bytes": 551,
+      "digest": "sha256:2c90791b822e29400582b20c311fed248b7db7671823c39054e732483fb4b6cf"
+    },
+    "superseded": {
+      "run": 49708555124,
+      "cause": "direct psycopg RaiseException not caught by SQLAlchemy DBAPIError assertion; actual guard rejected down",
+      "pg_pass": 7,
+      "pg_fail": 1
+    },
+    "migration": "24 domain tables, 6 steps, guarded down/reapply, retained ledger, repeat chain denial PASS"
+  },
+  "pins": "R011 unchanged",
+  "delta": "H00 authenticates per-document CSRF meta (existing AccountService), original worker assets unchanged, Chromium DOM trajectories H05→H02→H05 and H05→H04→H05, two contexts, stock/cancellation and award price, payment denied, no interception. H01/H03 UI client CSRF and identity corrections delegated in 7758020935, not yet composed.",
+  "status": "CI_PENDING",
+  "residues": [
+    "H01/H03 actual UI authority",
+    "global browser navigation and all 103 node acceptance",
+    "legacy/production migration not authorized",
+    "independent artifact rehash R012 pending"
+  ]
+}

@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import json
 import os
 import re
+from html import escape
 from contextvars import ContextVar
 from copy import deepcopy
 from datetime import datetime, timezone, timedelta
@@ -222,6 +223,24 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None, 
     @app.get("/", response_class=HTMLResponse)
     def home():
         return "<h1>AMA · sandbox de composición</h1><p>V2, pruebas aisladas; no producción ni pagos.</p>" + "".join(f'<p><a href="/ama/{h}/">{h}</a></p>' for h in ("h01","h02","h03","h04","h05"))
+    @app.get("/ama/{module}/", response_class=HTMLResponse)
+    @app.get("/ama/{module}/index.html", response_class=HTMLResponse)
+    def module_page(module: str, request: Request):
+        if module not in ("h01","h02","h03","h04","h05"):
+            raise HTTPException(404,"unknown module")
+        token=None
+        try:
+            accounts.session(request)
+            token=accounts.session_csrf(request)
+        except HTTPException as exc:
+            if exc.status_code!=401:
+                raise
+        source=(STATIC/module/"index.html").read_text(encoding="utf-8")
+        # The original worker files remain byte-identical. Only H00 serves the
+        # authenticated per-document token, never a session cookie or fixture authority.
+        if token is not None:
+            source=source.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta name="csrf-token" content="'+escape(token,quote=True)+'">',1)
+        return HTMLResponse(source,headers={"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"})
     app.mount("/ama", StaticFiles(directory=STATIC, html=True), name="ama")
     def close():
         engine.dispose()
