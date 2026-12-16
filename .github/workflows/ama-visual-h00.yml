@@ -10,7 +10,7 @@ permissions:
 jobs:
   visual:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,8 +27,25 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ama/visual/r001/index.html -o /dev/null && break; sleep 0.2; done
           timeout 90s node ama/visual/r001/visual-smoke.mjs
+          timeout 110s node ama/visual/r001/record-demo.mjs
+          ffmpeg -v error -y -i visual-video/AMA-demo.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart -an visual-video/AMA-demo.mp4
+          python3 - <<'PY'
+          import json,subprocess,pathlib,hashlib
+          p=pathlib.Path('visual-video/AMA-demo.mp4')
+          d=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=noprint_wrappers=1:nokey=1',str(p)]))
+          assert 80<=d<=89, f'video duration out of range: {d}'
+          r=json.loads(pathlib.Path('visual-video/receipt.json').read_text()); r.update(duration_seconds=d,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()); pathlib.Path('visual-video/receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+          print('VIDEO PASS',d,r['sha256'])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ama-visual-screenshots
           path: visual-evidence/
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: ama-visual-demo-video
+          path: |
+            visual-video/AMA-demo.mp4
+            visual-video/receipt.json
