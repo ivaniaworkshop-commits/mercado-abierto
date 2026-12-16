@@ -113,7 +113,8 @@ def list_rfq(p, payload, uow, *, now=None):
     if scope not in ("own","public") or type(limit) is not int or not 1 <= limit <= 100 or not isinstance(cursor,str):
         deny(422,"invalid listing")
     uid=actor(p) if scope=="own" else None
-    now=utc(now if now is not None else datetime.now(timezone.utc))
+    if now is None: deny(503,"shared RFQ clock required")
+    now=utc(now)
     rows=uow.execute(select(rfqs.c.body).where(rfqs.c.id > cursor).order_by(rfqs.c.id)).scalars()
     items=[]
     for r in rows:
@@ -127,7 +128,7 @@ def list_rfq(p, payload, uow, *, now=None):
     return {"items":items[:limit],"next_cursor":items[limit-1]["rfq_id"] if len(items)>limit else None}
 
 def build_router(*, ports, principal_dependency):
-    """H00 injects h04.session_factory (SQLAlchemy Session factory), optional h04.clock.
+    """H00 injects h04.session_factory (SQLAlchemy Session factory) and shared h04.clock.
     principal_dependency MUST enforce session and CSRF on mutating requests.
     """
     router=APIRouter(prefix="/api/ama/v1/rfq")
@@ -136,7 +137,9 @@ def build_router(*, ports, principal_dependency):
         if factory is None: deny(503,"H04 database not wired")
         return factory()
     def clock():
-        return utc(ports.get("h04.clock",lambda:datetime.now(timezone.utc))())
+        fn=ports.get("h04.clock")
+        if not callable(fn): deny(503,"shared RFQ clock required")
+        return utc(fn())
     def port(name,p,payload,s):
         fn=ports.get(name)
         if fn is None: deny(503,"dependency unavailable: "+name)
@@ -294,12 +297,32 @@ def build_router(*, ports, principal_dependency):
             o=find_offer(r,b.offer_id)
             if o["state"]!="OFFERED" or o["revision"]!=b.offer_revision or o["request_revision"]!=r["request_revision"] or expired(o["valid_until"],n): deny(409,"stale or expired offer")
             for line in o["lines"]: catalog_check(p,line,o["merchant_id"],s)
-            order=port("orders.create_draft",p,dict(origin_type="RFQ",origin_id=rid,lines=[{k:x[k] for k in ("offer_id","qty","expected_revision")} for x in o["lines"]],operation_id=k),s)
-            if order.get("state")!="DRAFT" or not isinstance(order.get("order_id"),str) or not order["order_id"] or type(order.get("revision")) is not int or order["revision"]<1: deny(503,"invalid draft response")
+            lines=[dict(offer_id=x["offer_id"],qty=x["qty"],expected_revision=x["expected_revision"],
+                        unit_price_minor=x["price_minor"],line_total_minor=x["qty"]*x["price_minor"]) for x in o["lines"]]
+            merchandise=sum(x["line_total_minor"] for x in lines)
+            if merchandise+o["logistics_minor"]!=o["total_minor"] or not 0<merchandise<=MAX_MINOR:
+                deny(409,"inconsistent stored quote")
+            # Candidate wire interpretation of CONTRACT.v2: quote_total_minor is merchandise only.
+            # Full accepted commercial total and logistics remain in the H04 award.
+            snapshot=dict(award_id=k,award_revision=r["revision"]+1,quote_id=o["offer_id"],
+                          quote_revision=o["revision"],currency="MXN",quote_total_minor=merchandise,lines=lines)
             for x in r["offers"]:
                 if x["state"]=="OFFERED": x["state"]="ACCEPTED" if x is o else "NOT_AWARDED"
             r["state"]="AWARDED"
-            r["award"]=dict(offer_id=o["offer_id"],offer_revision=o["revision"],total_minor=o["total_minor"],order_id=order["order_id"],order_state="DRAFT",order_revision=order["revision"],pricing_bridge="NOT_VERIFIED",policy="FULL_ONLY")
+            r["revision"]=snapshot["award_revision"]
+            r["award"]=dict(offer_id=o["offer_id"],offer_revision=o["revision"],total_minor=o["total_minor"],
+                            logistics_minor=o["logistics_minor"],merchandise_total_minor=merchandise,
+                            price_snapshot=snapshot,pricing_bridge="V2_PENDING",policy="FULL_ONLY")
+            # Stage provenance inside caller-owned transaction after CAS; no commit.
+            # The trusted adapter can verify it with this same uow. Any failure rolls all back.
+            s.execute(update(rfqs).where(rfqs.c.id==rid).values(body=r))
+            order=port("orders.create_draft",p,dict(origin_type="RFQ",origin_id=rid,operation_id=k,**snapshot),s)
+            if order.get("state")!="DRAFT" or not isinstance(order.get("order_id"),str) or not order["order_id"] or type(order.get("revision")) is not int or order["revision"]<1: deny(503,"invalid draft response")
+            if (order.get("award_id")!=k or order.get("currency")!="MXN" or
+                type(order.get("merchandise_total_minor")) is not int or order["merchandise_total_minor"]!=merchandise or
+                not isinstance(order.get("price_snapshot"),dict) or hash_json(order["price_snapshot"])!=hash_json(snapshot)):
+                deny(503,"v2 draft price snapshot mismatch")
+            r["award"].update(order_id=order["order_id"],order_state="DRAFT",order_revision=order["revision"],pricing_bridge="V2_SNAPSHOT_MATCH")
             return r
         return mutate(p,key,"accept",b,rid,op)
     @router.get("/{rid}/fulfillment")

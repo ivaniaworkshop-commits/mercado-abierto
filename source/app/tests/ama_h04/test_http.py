@@ -167,3 +167,71 @@ def test_expiry_read_projection_and_cursor(env):
             assert send(other,B,"GET","?scope=public&limit=1")==page
     finally:
         engine2.dispose()
+
+
+def test_v2_negotiated_price_snapshot_and_restart(env):
+    c,url,engine,ports,now=env
+    path,r=open_r(c)
+    negotiated=quote(2)
+    negotiated["lines"][0]["price_minor"]=10001
+    negotiated["logistics_minor"]=179
+    send(c,SA,"POST",path+"/offers",negotiated)
+    r=send(c,A,"GET",path)
+    data=award(r)
+    send(c,A,"POST",path+"/accept",{**data,"quote_total_minor":1},status=422)
+    send(c,B,"POST",path+"/accept",data,status=403)
+    result=send(c,A,"POST",path+"/accept",data,key="v2-price")
+    a=result["award"];snap=a["price_snapshot"]
+    assert a["total_minor"]==20181 and a["logistics_minor"]==179
+    assert a["merchandise_total_minor"]==20002 and a["pricing_bridge"]=="V2_SNAPSHOT_MATCH"
+    assert snap["quote_id"]==r["offers"][0]["offer_id"] and snap["quote_revision"]==1
+    assert snap["award_revision"]==result["revision"] and snap["currency"]=="MXN"
+    assert snap["lines"]==[{"offer_id":"test-offer-a","qty":2,"expected_revision":1,"unit_price_minor":10001,"line_total_minor":20002}]
+    assert send(c,A,"POST",path+"/accept",data,key="v2-price")==result
+    send(c,A,"POST",path+"/accept",{**data,"confirmed":False},key="v2-price",status=409)
+    with engine.connect() as s:
+        order=s.scalar(select(orders.c.body))
+        assert order["price_snapshot"]==snap and order["merchandise_total_minor"]==20002
+        assert s.scalar(select(func.count()).select_from(orders))==1
+    app,e2,_=make_app(url,now)
+    try:
+        with TestClient(app) as c2:
+            assert send(c2,A,"GET",path)==result
+            assert send(c2,A,"GET",path+"/fulfillment")["award"]["price_snapshot"]==snap
+    finally:
+        e2.dispose()
+
+
+@pytest.mark.parametrize("mode",["v1","total","snapshot","currency","award"])
+def test_v2_adapter_mismatch_rolls_back(env,mode):
+    c,_,engine,ports,_=env
+    path,_=open_r(c)
+    send(c,SA,"POST",path+"/offers",quote(2))
+    before=send(c,A,"GET",path)
+    original=ports["orders.create_draft"]
+    def wrong(p,payload,uow):
+        r=original(p,payload,uow)
+        if mode=="v1": return {k:r[k] for k in ("order_id","state","revision")}
+        if mode=="total": return {**r,"merchandise_total_minor":r["merchandise_total_minor"]+1}
+        if mode=="snapshot": return {**r,"price_snapshot":{**r["price_snapshot"],"quote_revision":99}}
+        if mode=="currency": return {**r,"currency":"USD"}
+        return {**r,"award_id":"wrong"}
+    ports["orders.create_draft"]=wrong
+    send(c,A,"POST",path+"/accept",award(before),key="v2-retry",status=503)
+    assert send(c,A,"GET",path)==before
+    with engine.connect() as s:
+        assert s.scalar(select(func.count()).select_from(orders))==0
+    ports["orders.create_draft"]=original
+    assert send(c,A,"POST",path+"/accept",award(before),key="v2-retry")["state"]=="AWARDED"
+
+
+def test_shared_clock_missing_fails_closed(env):
+    c,_,_,ports,_=env
+    path,r=open_r(c)
+    fn=ports.pop("h04.clock")
+    send(c,A,"GET","?scope=own",status=503)
+    send(c,A,"GET",path,status=503)
+    send(c,A,"POST",path+"/cancel",{"expected_revision":2},key="clock-retry",status=503)
+    ports["h04.clock"]=fn
+    assert send(c,A,"GET",path)==r
+    assert send(c,A,"POST",path+"/cancel",{"expected_revision":2},key="clock-retry")["state"]=="CANCELLED"
