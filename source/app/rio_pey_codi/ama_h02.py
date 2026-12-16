@@ -1,6 +1,7 @@
 """AMA H02 isolated buyer module. No production or payment adapter is installed here."""
 import hashlib
 import json
+from copy import deepcopy
 from datetime import datetime, timezone, timedelta
 from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -160,13 +161,19 @@ class Buyer:
                 "note":string(line.get("note",""),500,True)})
         return result
 
+    def timestamp(self):
+        value=self.clock()
+        if not isinstance(value,datetime) or value.tzinfo is None or value.utcoffset() is None:
+            fail(503,"UTC clock unavailable")
+        return value.astimezone(timezone.utc).isoformat()
+
     def new_cart(self, p, b, s):
         who=actor(p)
         if len(s.execute(select(resources.c.id).where(resources.c.kind=="cart",resources.c.owner==who)).all()) >= 100:
             fail(409,"cart limit")
         d={"name":string(b.get("name"),120),"notes":"","budget_minor":0,
            "visibility":"PRIVATE","state":"OPEN","lines":[],"history":[]}
-        return dto(create(s,"cart",who,d))
+        return dto(create(s,"cart",who,{**d,"updated_at":self.timestamp()}))
 
     def edit_cart(self,p,ident,b,s):
         who=actor(p)
@@ -185,6 +192,7 @@ class Buyer:
         self.obligations(p,ident,s)
         if op in ("clear","archive","delete","restore","replace","merge","move","copy","duplicate") and b.get("confirm") is not True:
             fail(422,"explicit confirmation required")
+        stamp=self.timestamp()
         old={k:v for k,v in d.items() if k!="history"}
         lines=[dict(l) for l in d["lines"]]
         if op=="info":
@@ -239,7 +247,7 @@ class Buyer:
             d["state"]={"archive":"ARCHIVED","delete":"DELETED","reopen":"OPEN"}[op]
         elif op=="duplicate":
             copied={**d,"name":string(b.get("name",d["name"]+" copia"),120),"history":[],"lines":self.snapshots(p,lines,s)}
-            return dto(create(s,"cart",r["owner"],copied))
+            return dto(create(s,"cart",r["owner"],{**copied,"updated_at":stamp}))
         elif op in ("move","copy","merge"):
             target_id=string(b.get("target_id"),64)
             if target_id==ident: fail(409,"same cart")
@@ -264,17 +272,17 @@ class Buyer:
                 else: combined[l["offer_id"]]=dict(l)
             t["history"]=(t["history"]+[{k:v for k,v in t.items() if k!="history"}])[-30:]
             t["lines"]=self.snapshots(p,list(combined.values()),s)
-            updated=save(s,target,t)
+            updated=save(s,target,{**t,"updated_at":stamp})
             if op=="copy": return {"source":dto(r),"target":dto(updated)}
             lines=[l for l in lines if l["offer_id"] not in selected]
             if op=="merge": d["state"]="ARCHIVED"
             d["lines"]=self.snapshots(p,lines,s)
             d["history"]=(d["history"]+[old])[-30:]
-            return {"source":dto(save(s,r,d)),"target":dto(updated)}
+            return {"source":dto(save(s,r,{**d,"updated_at":stamp})),"target":dto(updated)}
         else: fail(422,"unknown cart operation")
         d["lines"]=lines if op in ("archive","delete") else self.snapshots(p,lines,s,reprice=op=="reprice")
         d["history"]=(d["history"]+[old])[-30:]
-        return dto(save(s,r,d))
+        return dto(save(s,r,{**d,"updated_at":stamp}))
 
     def quote(self,p,b,s):
         r=read(s,string(b.get("cart_id"),64),"cart",actor(p),True); expect(r,b)
@@ -296,23 +304,71 @@ class Buyer:
               "total_minor":sum(l["qty"]*l["price_minor"] for l in lines)+cost,"state":"REVIEW"}
         return dto(create(s,"quote",r["owner"],data))
 
+    def rfq_snapshot(self,p,b,s,who,ident):
+        if self.ports.get("h02.sandbox_enabled") is not True: fail(503,"sandbox gate closed")
+        if not callable(self.ports.get("h02.authorize_rfq_award")): fail(503,"v2 RFQ award adapter unavailable")
+        raw=b.get("lines")
+        if not isinstance(raw,list) or not 1<=len(raw)<=100: fail(422,"invalid RFQ lines")
+        normal=[]
+        for l in raw:
+            if not isinstance(l,dict) or set(l)!={"offer_id","qty","expected_revision","unit_price_minor","line_total_minor"}:
+                fail(422,"invalid RFQ line shape")
+            qty=strict_int(l["qty"])
+            price=strict_int(l["unit_price_minor"],1,1000000000)
+            amount=strict_int(l["line_total_minor"],1,1000000000000000)
+            if amount!=qty*price: fail(422,"RFQ line total mismatch")
+            normal.append({"offer_id":string(l["offer_id"],128),"qty":qty,
+                           "expected_revision":strict_int(l["expected_revision"],1,2147483647),
+                           "unit_price_minor":price,"line_total_minor":amount})
+        if len({l["offer_id"] for l in normal})!=len(normal): fail(422,"duplicate RFQ offer")
+        normal.sort(key=lambda l:l["offer_id"])
+        if raw!=normal: fail(422,"RFQ lines must be canonical")
+        if b.get("currency")!="MXN": fail(422,"invalid RFQ currency")
+        total=strict_int(b.get("quote_total_minor"),1,100000000000000000)
+        if total!=sum(l["line_total_minor"] for l in normal): fail(422,"RFQ total mismatch")
+        snap={"award_id":string(b.get("award_id"),128),"award_revision":strict_int(b.get("award_revision"),1,2147483647),
+              "quote_id":string(b.get("quote_id"),128),"quote_revision":strict_int(b.get("quote_revision"),1,2147483647),
+              "currency":"MXN","quote_total_minor":total,"lines":normal}
+        expected_digest=digest(snap)
+        auth=self.call("h02.authorize_rfq_award",p,deepcopy({"origin_id":ident,"price_snapshot":snap}),s)
+        if auth.get("authorized") is not True or auth.get("owner_id")!=who or auth.get("origin_id")!=ident:
+            fail(403,"RFQ award not authorized")
+        if not isinstance(auth.get("price_snapshot"),dict) or digest(auth["price_snapshot"])!=expected_digest:
+            fail(409,"RFQ award snapshot mismatch")
+        try:
+            expiry=datetime.fromisoformat(auth["expires_at"].replace("Z","+00:00"))
+            now=datetime.fromisoformat(self.timestamp())
+            if expiry.tzinfo is None: raise ValueError("naive expiry")
+        except (KeyError,AttributeError,TypeError,ValueError):
+            fail(503,"RFQ award expiry unavailable")
+        if expiry<=now: fail(409,"RFQ award expired")
+        # Catalog validates identity and availability, not the accepted award price.
+        lines=self.snapshots(p,[{k:l[k] for k in ("offer_id","qty","expected_revision")} for l in normal],s)
+        for line,accepted in zip(lines,normal):
+            line["price_minor"]=accepted["unit_price_minor"]
+            line["line_total_minor"]=accepted["line_total_minor"]
+        return lines,snap
+
     def create_draft(self,p,b,s):
         who=actor(p); typ=b.get("origin_type"); ident=string(b.get("origin_id"),64)
         if typ not in ("CART","RFQ"): fail(422,"invalid origin")
-        lines=self.snapshots(p,b.get("lines"),s)
-        if not lines: fail(422,"empty order")
+        extra={}
         if typ=="CART":
+            lines=self.snapshots(p,b.get("lines"),s)
+            if not lines: fail(422,"empty order")
             cart=read(s,ident,"cart",who,True)
             if cart["data"]["state"]!="OPEN" or cart["data"]["lines"]!=lines: fail(409,"cart changed")
             self.obligations(p,ident,s)
         else:
-            # RFQ authorization must be proven by the coordinator's adapter, not by user input.
-            if self.call("h02.authorize_rfq",p,{"origin_id":ident,"lines":lines},s).get("authorized") is not True:
-                fail(403,"RFQ origin not authorized")
+            lines,snap=self.rfq_snapshot(p,b,s,who,ident)
+            extra={"award_id":snap["award_id"],"merchandise_total_minor":snap["quote_total_minor"],
+                   "currency":"MXN","price_snapshot":snap}
+        if s.execute(select(origins.c.order_id).where(origins.c.origin_type==typ,origins.c.origin_id==ident)).first():
+            fail(409,"order origin already used")
         groups=[{"group_id":uuid4().hex,"merchant_id":m,"state":"DRAFT"} for m in sorted({l["merchant_id"] for l in lines})]
-        order=create(s,"order",who,{"origin_type":typ,"origin_id":ident,"lines":lines,"groups":groups,"state":"DRAFT"})
+        order=create(s,"order",who,{"origin_type":typ,"origin_id":ident,"lines":lines,"groups":groups,"state":"DRAFT",**extra})
         s.execute(insert(origins).values(origin_type=typ,origin_id=ident,order_id=order["id"]))
-        return {"order_id":order["id"],"state":"DRAFT","revision":1}
+        return {"order_id":order["id"],"state":"DRAFT","revision":1,**extra}
 
     def confirm(self,p,b,s):
         who=actor(p)
@@ -346,7 +402,7 @@ class Buyer:
         result=save(s,order,{**order["data"],"state":"CONFIRMED_SIMULATED","groups":[{**g,"state":"CONFIRMED_SIMULATED"} for g in order["data"]["groups"]],
                    "total_minor":d["total_minor"],"quote":d["quote"],"reservation_id":reservation["reservation_id"],"payment":"NOT_ATTEMPTED"})
         save(s,q,{**d,"state":"CONSUMED"})
-        save(s,cart,{**cart["data"],"state":"ORDERED"})
+        save(s,cart,{**cart["data"],"state":"ORDERED","updated_at":self.timestamp()})
         return self.project(p,result)
 
     def project(self,p,r):
@@ -378,6 +434,59 @@ class Buyer:
             if len(visible)>limit: break
         return {"items":visible[:limit],"next_cursor":visible[limit-1]["order_id"] if len(visible)>limit else None}
 
+    def carts_list(self,p,b,s):
+        if s is None: fail(503,"caller-owned uow required")
+        who=actor(p)
+        if b.get("scope")!="own": fail(422,"invalid cart scope")
+        limit=strict_int(b.get("limit",50),1,100)
+        cursor=b.get("cursor")
+        q=select(resources).where(resources.c.owner==who,resources.c.kind=="cart").order_by(resources.c.id)
+        if cursor is not None: q=q.where(resources.c.id>string(cursor,64))
+        items=[]
+        for r in s.execute(q).mappings():
+            d=r["data"]
+            if d["state"]=="DELETED": continue
+            items.append({"cart_id":r["id"],"name":d["name"],"state":d["state"],"revision":r["revision"],
+                          "line_count":len(d["lines"]),"updated_at":d.get("updated_at")})
+            if len(items)>limit: break
+        return {"items":items[:limit],"next_cursor":items[limit-1]["cart_id"] if len(items)>limit else None}
+
+    def cart_snapshot(self,p,b,s):
+        if s is None: fail(503,"caller-owned uow required")
+        who=actor(p)
+        r=read(s,string(b.get("cart_id"),64),"cart",who)
+        if r["data"]["state"]=="DELETED": fail(404,"cart unavailable")
+        if r["data"]["state"]!="OPEN": fail(409,"cart closed")
+        return {"cart_id":r["id"],"owner_id":who,"revision":r["revision"],
+                "lines":[{k:l[k] for k in ("offer_id","qty","expected_revision")} for l in r["data"]["lines"]]}
+
+    def reversal_allocation(self,r,g):
+        d=r["data"]
+        return {"order_id":r["id"],"group_id":g["group_id"],"reservation_id":string(d.get("reservation_id"),128),
+                "lines":sorted([{k:l[k] for k in ("offer_id","qty")} for l in d["lines"] if l["merchant_id"]==g["merchant_id"]],
+                               key=lambda l:l["offer_id"])}
+
+    def reverse_authorization(self,p,b,s):
+        if s is None: fail(503,"caller-owned uow required")
+        who=actor(p)
+        r=read(s,string(b.get("order_id"),64),"order",who,True)
+        d=r["data"]
+        g=next((g for g in d["groups"] if g["group_id"]==b.get("group_id")),None)
+        if not g or d.get("payment")!="NOT_ATTEMPTED":
+            fail(403,"reversal not eligible")
+        if self.ports.get("h02.sandbox_enabled") is not True: fail(503,"sandbox gate closed")
+        if g["state"] not in ("CONFIRMED_SIMULATED","CANCELLED"):
+            fail(403,"reversal not eligible")
+        allocation=self.reversal_allocation(r,g)
+        if not allocation["lines"] or digest({k:b.get(k) for k in allocation})!=digest(allocation):
+            fail(403,"reversal allocation mismatch")
+        if g["state"]=="CANCELLED":
+            # Historical replay authorization only if committed cancellation and exact receipt agree.
+            prior=d.get("reversals",{}).get(g["group_id"])
+            if not isinstance(prior,dict) or digest(prior)!=digest({"state":"REVERSED",**allocation}):
+                fail(403,"no historical reversal evidence")
+        return {"authorized":True,"actor":who,**allocation}
+
     def transition(self,p,b,s):
         who=actor(p,False); r=read(s,string(b.get("order_id"),64),"order",lock=True)
         self.project(p,r); expect(r,b)
@@ -386,8 +495,19 @@ class Buyer:
         if g is None: fail(404,"group unavailable")
         state=b.get("next_state")
         if r["owner"]==who:
-            # No restock port exists for consumed inventory; only unconsumed draft cancellation.
-            if state!="CANCELLED" or g["state"]!="DRAFT": fail(409,"cancellation unavailable after consumption")
+            if state!="CANCELLED": fail(409,"buyer transition denied")
+            if g["state"]!="DRAFT":
+                # Deliberately conservative: confirmed, unpaid and not yet processing.
+                if g["state"]!="CONFIRMED_SIMULATED" or d.get("payment")!="NOT_ATTEMPTED":
+                    fail(409,"group cancellation unavailable")
+                if self.ports.get("h02.sandbox_enabled") is not True: fail(503,"sandbox gate closed")
+                allocation=self.reversal_allocation(r,g)
+                if not allocation["lines"]: fail(409,"empty group allocation")
+                req={**allocation,"operation_id":r["id"]+":"+g["group_id"]+":reverse"}
+                expected_digest=digest({"state":"REVERSED",**allocation})
+                response=self.call("catalog.reverse_consumption",p,deepcopy(req),s)
+                if digest(response)!=expected_digest: fail(503,"reversal receipt mismatch")
+                d["reversals"]={**d.get("reversals",{}),g["group_id"]:response}
         elif "SELLER" not in p.get("roles",[]) or g["merchant_id"] not in p.get("merchant_ids",[]):
             fail(404,"group unavailable")
         elif (g["state"],state) not in (("CONFIRMED_SIMULATED","PROCESSING_SIMULATED"),("PROCESSING_SIMULATED","READY_SIMULATED"),("READY_SIMULATED","COMPLETED_SIMULATED")):
@@ -411,11 +531,18 @@ class Buyer:
         return self.project(p,save(s,r,{**d,"payment":"SIMULATED_ONLY","simulation":x}))
 
     def order_ports(self):
+        def read_port(fn):
+            def wrapped(p,b,s):
+                if s is None: fail(503,"caller-owned uow required")
+                return fn(p,b,s)
+            return wrapped
         def mutation(name, fn):
-            return lambda p,b,s: once(s,p,name,b.get("operation_id"),b,lambda:fn(p,b,s))
+            return read_port(lambda p,b,s: once(s,p,name,b.get("operation_id"),b,lambda:fn(p,b,s)))
         return {"orders.create_draft":mutation("orders.create_draft",self.create_draft),
-                "orders.get":self.get_order,"orders.list":self.list_orders,
-                "orders.transition":mutation("orders.transition",self.transition)}
+                "orders.get":read_port(self.get_order),"orders.list":read_port(self.list_orders),
+                "orders.transition":mutation("orders.transition",self.transition),
+                "carts.list":read_port(self.carts_list),"cart_snapshot":read_port(self.cart_snapshot),
+                "h02.reverse_authorization":read_port(self.reverse_authorization)}
 
 def build_router(*,ports,principal_dependency):
     service=Buyer(ports)

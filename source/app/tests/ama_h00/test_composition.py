@@ -37,7 +37,7 @@ def test_real_account_to_module_read_ports_and_deny_unwired():
                     response=c.get("/api/ama/v1/account/"+route)
                     assert response.status_code==200, (route,response.text)
                     assert response.json()["items"]==[]
-                assert c.get("/api/ama/v1/account/carts").status_code==503
+                assert c.get("/api/ama/v1/account/carts").json()["items"]==[]
                 assert c.get("/api/ama/v1/account/ops").status_code==403
             assert identities[0]!=identities[1]
             assert a.get("/api/ama/v1/buyer/session").json()["user_id"]==identities[0]

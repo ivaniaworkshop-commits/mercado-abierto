@@ -5,11 +5,8 @@ const repo='ivaniaworkshop-commits/mercado-abierto';
 const base='https://api.github.com/repos/'+repo;
 const token=process.env.GITHUB_TOKEN;
 if(!token || process.env.GITHUB_REPOSITORY!==repo)throw Error('trusted repo/token required');
-const manifest=JSON.parse(readFileSync('ama/parallel/r001/h00/COMPOSITION_R006.json','utf8'));
-const v1=JSON.parse(readFileSync('ama/parallel/r001/h00/ADMISSION_R002.json','utf8'));
-const old=v1.snapshots.find(x=>x.worker==='H02');
-if(old.snapshot!==manifest.unchanged_h02.snapshot)throw Error('H02 snapshot mismatch');
-const pins=[...manifest.admissions.map(x=>[x.worker.toUpperCase(),x.tested,x.snapshot,x.run]),[old.worker,old.tested,old.snapshot,old.run]];
+const manifest=JSON.parse(readFileSync('ama/parallel/r001/h00/COMPOSITION_R008.json','utf8'));
+const pins=manifest.admissions.map(x=>[x.worker.toUpperCase(),x.tested,x.snapshot,x.run]);
 if(pins.length!==5||new Set(pins.map(x=>x[0])).size!==5)throw Error('pin count');
 async function get(path){
  const r=await fetch(base+path,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},redirect:'error',signal:AbortSignal.timeout(20000)});

@@ -4,15 +4,18 @@
   "round": "C R001",
   "branch": "ama/parallel-c-r001/h02",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-  "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
+  "head": "195cec7bf358e3ace42d1dde0b6174a653565279",
   "head_semantics": "Immutable implementation HEAD tested by CI. The report-only child commit cannot embed its own hash; coordinator receives its exact SHA separately via readback/buzon.",
   "functional_baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "source_anchors": {
     "H02_PROMPT.md": "4b04241639c3469c5e6d58a9f38dfb8df94697af",
     "CONTRACT.json": "5a86ce1649cad706ce9b08ed392be8aad5235f2c",
-    "FIXTURES.json": "c238c4a16da8c6465a7c76d347bddcdc5e99ae5e"
+    "FIXTURES.json": "c238c4a16da8c6465a7c76d347bddcdc5e99ae5e",
+    "CONTRACT.v2.json": "b5dc79be7621193186e38afabb96e64c2eaccb96",
+    "CONTRACT.v2.WIRE.json": "a7b6eb5907cb68eff10e79065f67921200ec5550",
+    "CONTRACT.v2.REVERSE_WIRE.json": "494b5c676f27e35667bab67318307f7043c6feba"
   },
-  "status": "PASS_CI_ISOLATED_F2E_WITH_EXPLICIT_RESIDUES; READY_FOR_H00_INDEPENDENT_REVIEW; NOT_PRODUCTION_READY",
+  "status": "PASS_ISOLATED_CONTRACT_V2_RATIFIED_WIRE; READY_FOR_H00_INDEPENDENT_REVIEW; INTEGRATION_PENDING; NOT_PRODUCTION_READY",
   "scope": {
     "assigned_nodes": 41,
     "guards": 8,
@@ -22,45 +25,63 @@
   "files": [
     {
       "path": "source/app/rio_pey_codi/ama_h02.py",
-      "git_blob": "26888357192f95b5817a4df3b1f885cbc65c033f",
-      "sha256": "482894cbdbe6d426e8a4a5f43ab854c57bf2bcd9f4bbe5686380b6aafda775b4",
-      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+      "git_blob": "98956378204ff1d624935ac48d9cedf85990a149",
+      "sha256": "8ca31afc3a27001be324504adc9d1519c44943ec181f5fd61aa57c5ec231e805",
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h02/index.html",
-      "git_blob": "cfdde4c585ecc3e6895133a0d9e5340e55643907",
-      "sha256": "a615bb05886bf11a1446b594d4b48536c2bbb2479c99d46a4a35ad1911debc7d",
-      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+      "git_blob": "13db24ff1468553a785a62563e27043b2b47042d",
+      "sha256": "d4ffd93ee5d0e7d9cddfd70e93f5293e434cb079691339329e68708b8d8312db",
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
     },
     {
       "path": "source/app/tests/ama_h02/harness.py",
-      "git_blob": "8553ecc4c85f982768d92aa27fde09fcbf6d2103",
-      "sha256": "5e5eb2d4bd952181785633ac210ae3665c7152cad60e0ccf38bfb9d6cc93efa8",
-      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+      "git_blob": "13acdcb17d200ab614d698b2f441573a9756a0be",
+      "sha256": "418ef07f1d9f47630f37abb8e9ced23c76c488d051c3b57bfa8f0c75778a4ba3",
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
     },
     {
       "path": "source/app/tests/ama_h02/test_browser.py",
       "git_blob": "348a49ee3f4b08687ad4a9815066e6eb78879003",
       "sha256": "801ff5038bff534e1b2d0ab0d6c425601e0d73b7bd6213a1f537a938de0ed8ec",
-      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
     },
     {
       "path": "source/app/tests/ama_h02/test_buyer.py",
       "git_blob": "3780b5f3c5a5023ee4dcd1ecd22d0a746e403186",
       "sha256": "b467d5230838b4e800a38bd377f760472b7fdc7fb44efc6e5371973e453d15c6",
-      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
     },
     {
       "path": "ama/parallel/r001/h02/migrations/001.sql",
       "git_blob": "eba0c3319116e6814820a21b33388f7e0eedd320",
       "sha256": "c37338789f2597f8f6120acf1bdcb725ddb0b397385247b8fcd92843cc532c2d",
-      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
     },
     {
       "path": ".github/workflows/ama-parallel-h02.yml",
       "git_blob": "08f45558e081ac633a717fccea7b38a8f476885f",
       "sha256": "0efe0503593531c62e47c2b70709ebc59eb76f6d0ad2d3ac44747c3185d9c56c",
-      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_review_delta03.py",
+      "git_blob": "1ff2199d808fc3d644ba6184ee70770312af1e67",
+      "sha256": "ee48b5c362fbeef244b38c7bdc3f17db63284b04b5fd10b72c360322760bafed",
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_review_delta04.py",
+      "git_blob": "b76084fa7c14889cab37e02aae36888f0c3e3bbc",
+      "sha256": "abbc7d84e2e50638b2586e0eaea676f3ba149753af8c37ccac6a51c752e573b5",
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_contract_v2.py",
+      "git_blob": "ab628e82da2800e17313936d1629fdd4439d8a9c",
+      "sha256": "43ff999ff8f150c27b9211156249cd9a5c41e89e33448da42ff034d80c834e88",
+      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
     }
   ],
   "report_files": [
@@ -107,7 +128,7 @@
     ]
   },
   "ports": {
-    "exports": "Buyer(ports).order_ports() -> orders.create_draft/get/list/transition; caller owns uow and commit",
+    "exports": "Buyer(ports).order_ports() -> orders.create_draft/get/list/transition, carts.list, cart_snapshot, h02.reverse_authorization; all require non-null caller-owned uow; no commit by H02 export.",
     "imports": [
       "catalog.list_offers",
       "catalog.get_offer",
@@ -115,7 +136,9 @@
       "catalog.commit",
       "wishes.obligations",
       "logistics.quote",
-      "payment.simulate"
+      "payment.simulate",
+      "catalog.reverse_consumption",
+      "h02.authorize_rfq_award"
     ],
     "fixture_only_release": "catalog.release tested for expiry, H02 confirm holds and consumes within same transaction; no persistent pending hold created by H02",
     "coordinator_extensions": {
@@ -123,7 +146,10 @@
       "h02.clock": "optional callable UTC now",
       "h02.sandbox_enabled": "explicit boolean true only in isolated sandbox; default deny confirmation",
       "h02.simulation_enabled": "explicit boolean true only for synthetic simulation; default deny payment",
-      "h02.authorize_rfq": "explicit authorized origin-and-lines adapter; fail closed if absent; H00/H04 integration not observed"
+      "h02.authorize_rfq_award": "Trusted H00 server adapter (principal,{origin_id,price_snapshot},uow) -> {authorized:true,owner_id,origin_id,price_snapshot,expires_at}; verify authoritative staged H04 award/quote, actor, revision, deadline and allocation in same uow. Missing adapter 503; v1 boolean not accepted. Snapshot exactly ratified wire; deep copy request and compare canonical digest.",
+      "catalog.reverse_consumption": "Bind actual H01 port with H00 reverse_authorize callback to H02 export h02.reverse_authorization. Callback checks locked authoritative order/group, owner, exact original allocation; historical replay requires committed cancellation receipt; H01 independently enforces original consumed reservation and cumulative bound. Fixture equivalent tested; actual cross-module locks/wiring pending.",
+      "carts.list": "scope own; cursor cart_id, limit 1–100; six-field projection, updated_at UTC or null legacy; excludes deleted before pagination.",
+      "cart_snapshot": "own OPEN cart actual row; 404 foreign/deleted, 409 non-open; exact cart_id/owner_id/revision and offer_id/qty/expected_revision lines."
     },
     "identity": "principal_dependency must derive dict from server session, enforce CSRF on mutations, allow anonymous catalog, never trust identity from request body"
   },
@@ -138,39 +164,40 @@
       "ama_h02_fixture_offer",
       "ama_h02_fixture_hold"
     ],
-    "notes": "H00 owns migration order and package data; no legacy migration or shared files changed."
+    "notes": "H00 owns migration order and package data; no legacy migration or shared files changed. V2 uses existing JSON resource/hold data for accepted price_snapshot, reversals and updated_at; legacy missing timestamps project null, no DDL delta. H01 actual reversal migration owned by H01/H00."
   },
   "ui": {
     "location": "source/app/rio_pey_codi/static/ama/h02/index.html",
     "run": "cd source/app && python -m pip install -e '.[test]' && AMA_H02_FIXTURE=1 AMA_H02_DB=sqlite:///./h02-isolated-demo.db PYTHONPATH=tests/ama_h02 python -m uvicorn harness:standalone --factory --host 127.0.0.1 --port 8762",
     "url": "http://127.0.0.1:8762/",
-    "path": "guest search -> Add fictitious offer -> choose fixture buyer A -> login -> choose pickup -> quote -> explicit acceptance -> confirm -> optional simulated payment -> reload -> orders; second separate browser context buyer B cannot see order"
+    "path": "guest search -> Add fictitious offer -> choose fixture buyer A -> login -> choose pickup -> quote -> explicit acceptance -> confirm -> optional simulated payment -> reload -> orders; second separate browser context buyer B cannot see order; order detail -> explicitly choose eligible group -> confirm cancellation -> partial stock credit -> reload -> cancel remaining eligible group (synthetic fixture only)"
   },
   "test_command": "cd source/app && python -m pytest -q -ra tests/ama_h02 --junitxml=h02-junit.xml",
   "ci": {
     "event": "push",
     "workflow": ".github/workflows/ama-parallel-h02.yml",
-    "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
-    "run_id": 49694224603,
-    "job_id": 153075305520,
+    "head": "195cec7bf358e3ace42d1dde0b6174a653565279",
+    "run_id": 49702237815,
+    "job_id": 153102125700,
     "status": "completed",
     "conclusion": "success",
-    "tests": 11,
-    "passed": 11,
+    "tests": 26,
+    "passed": 26,
     "failed": 0,
     "skipped": 0,
     "warnings": 1,
-    "duration_seconds": 3.41,
+    "duration_seconds": 15.95,
     "runner": "GitHub Actions with Chromium + isolated PostgreSQL 16 service + SQLite file DB",
     "artifact": {
-      "id": 16952567416,
+      "id": 16956050923,
       "name": "h02-isolated-test-receipts",
-      "bytes": 1937,
-      "sha256": "212e0563d52fa45c10758aaae1a7dc1367c523c2ec3a11d6f1b4eacc75deac13"
+      "bytes": 2457,
+      "sha256": "6344cdefd69152429f06f2983d791f11e7ce020dbf1b9c4c7fde930908631371",
+      "digest_source": "GitHub artifact API; ZIP not independently downloaded/rehashed in H02"
     },
     "receipts": {
-      "h02-junit.xml": "5770f19c1e7fe1d71053a1d3698c04e73f4187ef0de162bb0f3fd90068dc1620",
-      "h02-tests.txt": "ea54265daaa83656dcbfbcbe1ad63b903facb51f9d95f623bcb8c935e8dc3f74"
+      "h02-junit.xml": "9dee758ee1c0184296b4588d3fcb41da6fef8dbb366c3ad3796604cb50a7a88e",
+      "h02-tests.txt": "0c2d21e9a3fc0cb68e896ff79f42d11e645cf0e15072b19c5d44752200420d2a"
     },
     "history": [
       {
@@ -195,6 +222,104 @@
         "passed": 9,
         "failed": 0,
         "correction": "SQLite direct outer-transaction DML, PostgreSQL nested savepoint retained"
+      },
+      {
+        "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
+        "run_id": 49694224603,
+        "job_id": 153075305520,
+        "passed": 11,
+        "failed": 0,
+        "artifact": {
+          "id": 16952567416,
+          "name": "h02-isolated-test-receipts",
+          "bytes": 1937,
+          "sha256": "212e0563d52fa45c10758aaae1a7dc1367c523c2ec3a11d6f1b4eacc75deac13"
+        },
+        "receipts": {
+          "h02-junit.xml": "5770f19c1e7fe1d71053a1d3698c04e73f4187ef0de162bb0f3fd90068dc1620",
+          "h02-tests.txt": "ea54265daaa83656dcbfbcbe1ad63b903facb51f9d95f623bcb8c935e8dc3f74"
+        }
+      },
+      {
+        "head": "9d834ef64cec76fa309c3efc3320c1b26bedfc5c",
+        "run_id": 49700291609,
+        "job_id": 153095673025,
+        "passed": 14,
+        "failed": 0,
+        "artifact": {
+          "id": 16954746815,
+          "name": "h02-isolated-test-receipts",
+          "bytes": 2075,
+          "sha256": "b2bd676c1773be092cb4a47826c907f396d6307c1137470e6b5d70a364c09ea1",
+          "digest_source": "GitHub artifact API; ZIP not independently downloaded/rehashed in H02"
+        },
+        "receipts": {
+          "h02-junit.xml": "0741e4f17e64db20ca081917db8b5754bb9ede33420694c0b3d318f5fd979776",
+          "h02-tests.txt": "d63c31bc4c70d77c65b55e74c69346d578a4bd68fb5fd9d78d9f2be1048f5bba"
+        }
+      },
+      {
+        "head": "f21c98f2a1f3748ae3ef825652ba14f0b2510e5c",
+        "run_id": 49700856772,
+        "job_id": 153097564849,
+        "passed": 20,
+        "failed": 0,
+        "artifact": {
+          "id": 16954952400,
+          "name": "h02-isolated-test-receipts",
+          "bytes": 2254,
+          "sha256": "81f5e4edcff1b1f19e16014aba64131ce01df944ffc983c967cdefe0188266dd",
+          "digest_source": "GitHub artifact API; ZIP not independently downloaded/rehashed in H02"
+        },
+        "receipts": {
+          "h02-junit.xml": "9edd5d5efea392455f935926f220ed91283b6a648ed985e2b431a0e9549370e5",
+          "h02-tests.txt": "b1280dc14d8afcb0b318b3e0da911d7114bc35a2a7de8cd4c42fc958a288b2f9"
+        }
+      },
+      {
+        "head": "847d4d36ebbe250a34db4f6eb22f5e720297a41d",
+        "run_id": 49701863889,
+        "conclusion": "success",
+        "note": "Backend-only intermediate; prior regression suite; superseded; not used to certify v2."
+      },
+      {
+        "head": "8037cd57a5d2e3935fa9b9b264ee8247303b7bea",
+        "run_id": 49701982163,
+        "job_id": 153101307120,
+        "passed": 24,
+        "failed": 1,
+        "skipped": 0,
+        "warnings": 1,
+        "duration_seconds": 8,
+        "conclusion": "failure",
+        "test": "test_pg_group_reverse_race_and_restart",
+        "cause": "SQLAlchemy str(engine.url) masks PG password, restart DSN rejected by fixture-only allowlist; correction reuses explicit AMA_H02_PG disposable DSN without weakening guard. Superseded, not summed."
+      },
+      {
+        "head": "51fa583b1ce0e7748c7db15120249388b2bf0a3c",
+        "run_id": 49702050987,
+        "job_id": 153101534011,
+        "passed": 25,
+        "failed": 1,
+        "skipped": 0,
+        "warnings": 1,
+        "duration_seconds": 11.91,
+        "conclusion": "failure",
+        "test": "test_pg_group_reverse_race_and_restart",
+        "cause": "SQLAlchemy str(engine.url) masks PG password, restart DSN rejected by fixture-only allowlist; correction reuses explicit AMA_H02_PG disposable DSN without weakening guard. Superseded, not summed."
+      },
+      {
+        "head": "94dee843796cb2e1d54bf56b34e9fe240b1c1c95",
+        "run_id": 49702194080,
+        "job_id": 153101981904,
+        "passed": 25,
+        "failed": 1,
+        "skipped": 0,
+        "warnings": 1,
+        "duration_seconds": 14.42,
+        "conclusion": "failure",
+        "test": "test_pg_group_reverse_race_and_restart",
+        "cause": "SQLAlchemy str(engine.url) masks PG password, restart DSN rejected by fixture-only allowlist; correction reuses explicit AMA_H02_PG disposable DSN without weakening guard. Superseded, not summed."
       }
     ]
   },
@@ -206,26 +331,29 @@
     "Cart copy/merge/history/restore/archive/reopen/delete; strict positive integers",
     "Two merchant groups; seller projection and cross-group denial",
     "Direct order ports caller-owned transaction, draft cancellation without stock decrement",
-    "Unknown obligations/port deny; explicit sandbox/simulation gate; CSRF negative"
+    "Unknown obligations/port deny; explicit sandbox/simulation gate; CSRF negative",
+    "Delta03: real HTTP Chromium select/move/remove/reload/second buyer; isolated SQLite removal and atomic subset move incl authorization, stale, replay, forced rollback, restart and stock invariance. Prior PostgreSQL stock/replay race regression remains in same green run; PostgreSQL move race not targeted.",
+    "Delta04: exact metadata/budget limits, buyer notes and seller projection privacy, positive quantities, server-authoritative explicit save, 30-entry history and selected clear, two frozen offer cursor pages and exact DTO, delivery/pickup and changed-quote rollback, Chromium editor/reload. 20 green tests including preceding suite.",
+    "Delta05: six v2 tests cover RFQ negotiated price vs catalog, tampered award/actor/total/alias/expiry denial and caller rollback, own cart projection+pagination+legacy timestamp, exact group stock reversal and historical replay, processing/payment/forged allocation denial, PG concurrent exact/distinct keys and rollback/restart, Chromium explicit cancellation of two groups and reload. 26 green tests, v1 regressions included."
   ],
   "residues": [
-    "No actual H01/H03/H04/H05 adapter integration; H00 must bind shared uow, principal/CSRF, ports and real sandbox gates; LIVE_NOT_OBSERVED.",
+    "Actual H01/H03/H04/H05 adapters and integrated shared uow, principal/CSRF, award authority, reverse_authorize and lock ordering unobserved in H02; H00 owns composition; no integrated PASS claimed.",
     "Public cart publication and public projections are not implemented in H02; private-by-default only, public filter can be empty. H03 owns wish-publication behavior.",
     "Active-cart selection is browser sessionStorage per user, not server-synchronized across devices. Guest pre-auth selection is only an in-memory JavaScript array; reload/navigation/reopening or browser restart before login discards it; no anonymous persistence or recovery promised. Browser test covers add then login without reload, not persistence before login.",
     "Catalog sort is client-side per page, not global server-side sorting. History bounded to 30 snapshots; restore restores lines only. Not all 41 nodes or 17 transitions individually tested.",
-    "No post-consumption cancellation/restock: missing frozen restock port; only unconsumed draft cancellation. No permanent H02 hold before confirmation, expiry/release is fixture evidence; no external fulfillment.",
-    "Existing CART draft blocks duplicate origin; no separate existing-draft-to-confirm path. RFQ authorization adapter and actual RFQ integration unobserved.",
+    "V2 confirmed unpaid unprocessed group cancellation/reversal is tested in isolated fixture, including PG same-key replay, distinct-key conflict, rollback and restart. Paid, processing, ready and completed groups are conservatively denied; no refund, actual fulfillment or cross-module concurrency proof. No permanent H02 hold before confirmation.",
+    "Existing CART draft blocks duplicate origin; no separate existing-draft-to-confirm path. RFQ v2 trusted award adapter tested in isolated fixed fixture, actual H04 staged award authority wiring unobserved. RFQ draft contains merchandise snapshot, no fulfillment or logistics settlement.",
     "UI integration session/CSRF contract must be wired by H00; test fixture sessions are not production auth. No standalone visual/mobile accessibility audit beyond tested browser path.",
-    "SQLite concurrency parity not asserted; PostgreSQL race test applies only isolated fixture adapter. All production, data, providers and payments excluded."
+    "SQLite concurrency parity not asserted; isolated PG group reversal/race/rollback/restart and stock replay tests passed; PG cart move and cross-module deadlock/fulfillment race not specifically observed. All real providers, data and payments excluded."
   ],
   "review_required": "H00 verify allowlist and immutable tested head, integrate additive module and independently run actual isolated adapters. Claude review transaction/privacy/coverage and residues. No main, production, real data, real payments or deployments.",
   "coverage_review": {
     "schema": "AMA_H02_NODE_TEST_TRACE/1",
-    "round": "C R001 review delta 02",
-    "source_comment_id": 7756249036,
+    "round": "C R001 review delta 05/06",
+    "source_comment_id": 7756716254,
     "inventory_ref": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-    "tested_head": "3020d362043773d3fec94bd9257e1036decfc3e8",
-    "run_id": 49694224603,
+    "tested_head": "195cec7bf358e3ace42d1dde0b6174a653565279",
+    "run_id": 49702237815,
     "test_source_path_prefix": "source/app/tests/ama_h02/",
     "test_aliases": {
       "B": "test_browser.py::test_browser_real_http",
@@ -238,7 +366,22 @@
       "M": "test_buyer.py::test_multimerchant_projection_and_missing_gate",
       "U": "test_buyer.py::test_unknown_obligations_and_catalog_projection",
       "L": "test_buyer.py::test_cart_history_and_lifecycle",
-      "O": "test_buyer.py::test_order_ports_caller_owned_transaction"
+      "O": "test_buyer.py::test_order_ports_caller_owned_transaction",
+      "R": "test_review_delta03.py::test_remove_one_line_isolated_and_persistent",
+      "T": "test_review_delta03.py::test_move_subset_atomic_replay_and_restart",
+      "X": "test_review_delta03.py::test_select_move_remove_real_http",
+      "D4A": "test_review_delta04.py::test_metadata_exact_budget_and_private_notes",
+      "D4B": "test_review_delta04.py::test_quantity_line_note_save_and_seller_projection",
+      "D4H": "test_review_delta04.py::test_history_limit_sort_and_selected_clear",
+      "D4C": "test_review_delta04.py::test_catalog_projection_and_pagination",
+      "D4D": "test_review_delta04.py::test_delivery_quote_modes_and_revalidation",
+      "D4F": "test_review_delta04.py::test_editor_metadata_quantity_notes_and_bulk_ui",
+      "V2A": "test_contract_v2.py::test_rfq_v2_accepted_price_authority_and_rollback",
+      "V2C": "test_contract_v2.py::test_carts_list_projection_pagination_legacy_timestamp",
+      "V2R": "test_contract_v2.py::test_group_reverse_exact_and_rollback",
+      "V2N": "test_contract_v2.py::test_reverse_denies_processing_paid_and_forged_allocation",
+      "V2P": "test_contract_v2.py::test_pg_group_reverse_race_and_restart",
+      "V2B": "test_contract_v2.py::test_browser_explicit_group_cancel_and_reload"
     },
     "classification": {
       "DIRECT": "Specific observable assertion or exercised vertical path for a scoped node behavior, not full node certification.",
@@ -246,14 +389,14 @@
       "NONE": "No targeted assertion found in the 11 previously executed tests; not a claim code is absent."
     },
     "counts": {
-      "DIRECT": 20,
-      "PARTIAL": 18,
-      "NONE": 3
+      "DIRECT": 33,
+      "PARTIAL": 8,
+      "NONE": 0
     },
     "node_count": 41,
-    "unique_tests": 11,
-    "new_tests_executed": 0,
-    "method": "Reviewed exact frozen inventory and test source at tested head; classified manually by assertion/path, verified set equality deterministically. Existing CI success anchors tests; no new execution, no production or integrated certification.",
+    "unique_tests": 26,
+    "new_tests_executed": 6,
+    "method": "Preserved previous 41-node inventory; re-audited all 13 promotions from Delta04 per Claude #7757123212. Ten retained with direct assertion anchors; three compound nodes conservatively returned to PARTIAL. V2 obligations tracked separately; no inflation from new tests.",
     "nodes": [
       {
         "id": "BUY",
@@ -284,10 +427,11 @@
         "status": "PARTIAL",
         "tests": [
           "B",
-          "V"
+          "V",
+          "D4C"
         ],
-        "evidence": "Search text Producto yields offer-a and browser Add.",
-        "residue": "Combined filters, sort order and cursor pagination not asserted; client sort per page."
+        "evidence": "Combined query/category, exact two-item cursor pagination and bounds 422; earlier browser search.",
+        "residue": "Global ordering and larger fixture pagination unobserved; client sort per page."
       },
       {
         "id": "BUY.CATALOG.PRODUCT",
@@ -296,10 +440,12 @@
         "tests": [
           "V",
           "Q",
-          "P"
+          "P",
+          "D4C"
         ],
-        "evidence": "GET offer detail asserts stock count.",
-        "residue": "Full public product/seller detail and UI navigation not asserted."
+        "evidence": "Full exact frozen public DTO returned for both offers; missing offer 404; prior stock readback.",
+        "residue": "Dedicated detail UI navigation and seller catalog link not independently tested.",
+        "reaudit": "Product DTO assertion exists; seller detail/navigation as named compound behavior untested."
       },
       {
         "id": "BUY.CATALOG.ADD",
@@ -349,10 +495,12 @@
       {
         "id": "CART.SELECT",
         "label": "Seleccionar carrito activo",
-        "status": "NONE",
-        "tests": [],
-        "evidence": "No targeted test switching active carts.",
-        "residue": "Browser sessionStorage by user; server sync absent."
+        "status": "DIRECT",
+        "tests": [
+          "X"
+        ],
+        "evidence": "Chromium HTTP switches between two carts, selected cart persists after reload in same browser context; second buyer sees no carts.",
+        "residue": "Cross-device active selection is not server synchronized; guest pre-login selection volatile."
       },
       {
         "id": "CART.OPEN",
@@ -361,43 +509,55 @@
         "tests": [
           "V",
           "U",
-          "B"
+          "B",
+          "X",
+          "D4A",
+          "D4F"
         ],
-        "evidence": "Cross-owner GET 404; GET cart equality after denied clear; browser shows line.",
-        "residue": "Opening alternate cart and independent summary not asserted."
+        "evidence": "Two cart selection and separate data readbacks; owner-only, after restart and browser reload.",
+        "residue": "Independent aggregate summary beyond lines/metadata not asserted.",
+        "reaudit": "Cart retrieval and isolation directly asserted; independent aggregate summary is untested."
       },
       {
         "id": "CART.EDIT",
         "label": "Editor de carrito",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "G",
-          "L"
+          "L",
+          "D4F"
         ],
-        "evidence": "API edit operations succeed or deny.",
-        "residue": "Full editor interaction not exercised in Chromium."
+        "evidence": "Chromium updates general data, +/minus/direct qty, line note, selected clear, reload; API readback.",
+        "residue": "Not every editor action tested in browser.",
+        "reaudit": "test_review_delta04.py:215-245 (browser mutation + reload and persisted outcome)"
       },
       {
         "id": "CART.EDIT.INFO",
         "label": "Datos generales",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "L",
-          "G"
+          "G",
+          "D4A",
+          "D4F"
         ],
-        "evidence": "info mutation 200; stale info 409.",
-        "residue": "Exact name/notes/budget readback and UI not individually asserted."
+        "evidence": "Exact name, notes, budget updates; stale/foreign/invalid denial, replay and restart; UI reload.",
+        "residue": "Separate goal field absent; notes hold synthetic objective.",
+        "reaudit": "test_review_delta04.py:33-42,234-236"
       },
       {
         "id": "CART.EDIT.NAME",
         "label": "Renombrar",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "L",
-          "G"
+          "G",
+          "D4A",
+          "D4F"
         ],
-        "evidence": "info with name Proyecto succeeds; stale info rejected.",
-        "residue": "Assert persisted renamed value and reload."
+        "evidence": "Renamed name readback, blank rejected, stale denied, persists across reload/restart.",
+        "residue": "No full cross-device UI audit.",
+        "reaudit": "test_review_delta04.py:33,49,215,234"
       },
       {
         "id": "CART.EDIT.NOTES",
@@ -405,20 +565,26 @@
         "status": "PARTIAL",
         "tests": [
           "L",
-          "V"
+          "V",
+          "D4A",
+          "D4F"
         ],
-        "evidence": "info accepts notes; seller projection excludes quote and line note.",
-        "residue": "Private cart notes/goal persistence and leakage checks not explicit."
+        "evidence": "Exact private note, overlength/foreign/seller access denied; reload/restart persistence.",
+        "residue": "No dedicated goal field and no public cart projection; H03 composition unobserved.",
+        "reaudit": "Private note directly asserted; distinct purchase objective field absent, compound node incomplete."
       },
       {
         "id": "CART.EDIT.BUDGET",
         "label": "Presupuesto orientativo",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
-          "L"
+          "L",
+          "D4A",
+          "D4F"
         ],
-        "evidence": "info accepts 50000.",
-        "residue": "Exact round-trip and invalid/fractional boundary tests absent."
+        "evidence": "Exact integer 12551, 0 and 1e9 accepted; negative, overflow, fractional, boolean, string and null rejected; UI reload.",
+        "residue": "Ceiling is implementation bound; no public or integrated behavior.",
+        "reaudit": "test_review_delta04.py:33,40-42,49,236"
       },
       {
         "id": "CART.EDIT.LINES",
@@ -447,20 +613,26 @@
       {
         "id": "CART.EDIT.QTY",
         "label": "Aumentar, disminuir o escribir cantidad",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
-          "G"
+          "G",
+          "D4B",
+          "D4F"
         ],
-        "evidence": "Zero, boolean and overstock quantity rejected.",
-        "residue": "Positive change and UI increment/decrement not asserted."
+        "evidence": "Positive changes to 5 then 2; 6 exceeds stock, invalid numeric values rejected; UI +/- and direct input.",
+        "residue": "Actual H01 adapter and concurrent cart qty edits unobserved.",
+        "reaudit": "test_review_delta04.py:58,63,218-223"
       },
       {
         "id": "CART.EDIT.REMOVE",
         "label": "Quitar artículo seleccionado",
-        "status": "NONE",
-        "tests": [],
-        "evidence": "No explicit remove operation test.",
-        "residue": "UI/API branch present; positive, negative and persistence unobserved."
+        "status": "DIRECT",
+        "tests": [
+          "R",
+          "X"
+        ],
+        "evidence": "Single-line removal leaves other line/cart intact; foreign, stale and missing denied; exact replay, history, DB restart and unchanged stock; Chromium Quitar.",
+        "residue": "Integrated adapters and real identities not observed."
       },
       {
         "id": "CART.EDIT.REPLACE",
@@ -475,23 +647,27 @@
       {
         "id": "CART.EDIT.LINE_NOTE",
         "label": "Nota privada por artículo",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "L",
-          "V"
+          "V",
+          "D4B",
+          "D4F"
         ],
-        "evidence": "line_note mutation succeeds; seller line note excluded.",
-        "residue": "Exact buyer note persistence and other identity denial not asserted."
+        "evidence": "Exact note survives restart and checkout; foreign/overlength denied, seller detail and list omit note; UI reload.",
+        "residue": "Integrated privacy audit pending.",
+        "reaudit": "test_review_delta04.py:68,87,92-99,232-237"
       },
       {
         "id": "CART.EDIT.SORT",
         "label": "Ordenar por prioridad, vendedor o categoría",
         "status": "PARTIAL",
         "tests": [
-          "L"
+          "L",
+          "D4H"
         ],
-        "evidence": "sort field name returns success.",
-        "residue": "Ordering of multiple distinct lines and seller/category/priority not asserted."
+        "evidence": "Two distinct lines deterministically sorted by name, merchant, category; invalid field denied.",
+        "residue": "Priority sorting not implemented; browser ordering not asserted."
       },
       {
         "id": "CART.EDIT.REPRICE",
@@ -508,18 +684,23 @@
         "label": "Selección múltiple y organización",
         "status": "PARTIAL",
         "tests": [
-          "G"
+          "G",
+          "X",
+          "D4F"
         ],
-        "evidence": "Copy/merge API exercised.",
-        "residue": "Explicit multi-selection and partial subset UI not asserted."
+        "evidence": "Copy/merge, subset move and selected clear exercised via API/UI.",
+        "residue": "Multiple simultaneously selected distinct lines not specifically tested."
       },
       {
         "id": "CART.EDIT.MOVE",
         "label": "Mover artículos a otro carrito",
-        "status": "NONE",
-        "tests": [],
-        "evidence": "No move operation assertion.",
-        "residue": "API/UI code present; transactional source/target move unobserved."
+        "status": "DIRECT",
+        "tests": [
+          "T",
+          "X"
+        ],
+        "evidence": "Subset move conserves quantity, increments both revisions and histories; stale/foreign/invalid selection denied; injected stale remaining source rolls back both writes; exact replay/restart and stock unchanged; Chromium move.",
+        "residue": "Concurrent move under PostgreSQL not targeted; fixture SQLite path only; integrated adapters not observed."
       },
       {
         "id": "CART.EDIT.COPY",
@@ -554,35 +735,42 @@
       {
         "id": "CART.EDIT.CLEAR",
         "label": "Vaciar selección con confirmación",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "L",
           "U",
-          "G"
+          "G",
+          "D4H",
+          "D4F"
         ],
-        "evidence": "Whole clear leaves no lines; missing obligations 503 and unchanged cart; other buyer 404.",
-        "residue": "Partial selected clear not asserted."
+        "evidence": "Selected clear preserves other line, confirm=false denied, history and restart, UI action and stock invariant.",
+        "residue": "Multiple simultaneous selected lines not independently asserted.",
+        "reaudit": "test_review_delta04.py:122-124,241-246"
       },
       {
         "id": "CART.EDIT.HISTORY",
         "label": "Historial y versiones",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
-          "L"
+          "L",
+          "D4H"
         ],
-        "evidence": "Last history index restores earlier offer.",
-        "residue": "Ordering, bounds, metadata, persistence and 30-entry truncation not asserted."
+        "evidence": "33 metadata edits yield exact last 30 snapshots in order; out-of-range restore denied; selected clear snapshot and restart.",
+        "residue": "Restore only lines, not metadata; no full browser history audit.",
+        "reaudit": "test_review_delta04.py:115-127,131"
       },
       {
         "id": "CART.EDIT.SAVE",
         "label": "Guardar cambios con control de revisión",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "G",
-          "L"
+          "L",
+          "D4B"
         ],
-        "evidence": "Stale info 409; edit actions use expected_revision.",
-        "residue": "Explicit op=save and independent revision/readback not tested."
+        "evidence": "Explicit save increments rev; server overrides forged client price/name/merchant; duplicate/stale/foreign denied, replay and restart.",
+        "residue": "No dedicated full-list save UI; concurrent save not targeted.",
+        "reaudit": "test_review_delta04.py:77-87,91"
       },
       {
         "id": "CART.EDIT.RESTORE",
@@ -641,14 +829,16 @@
       {
         "id": "CHECKOUT.DELIVERY",
         "label": "Datos de entrega y cotización logística",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "B",
           "Q",
-          "E"
+          "E",
+          "D4D"
         ],
-        "evidence": "Synthetic PICKUP quote and expiry rejected.",
-        "residue": "DELIVERY alternatives and destination validation not individually asserted; real logistics excluded."
+        "evidence": "Pickup 0 and delivery 5000 across two merchants; exact totals, destination allowlist, guest/foreign denial, changed quote 409 with rollback and retry.",
+        "residue": "Only two frozen synthetic modes; no actual provider, address, or alternative combinations.",
+        "reaudit": "test_review_delta04.py:165-181"
       },
       {
         "id": "CHECKOUT.REVIEW",
@@ -702,19 +892,52 @@
         "evidence": "Receipt state, reload/order list, buyer isolation, seller projection, draft cancellation and restart.",
         "residue": "External fulfillment, cancellation after consumption and provider tracking absent."
       }
-    ]
+    ],
+    "previous_review": {
+      "head": "0338c86fd4568921704c786a507755a17f63640b",
+      "counts": {
+        "DIRECT": 23,
+        "PARTIAL": 18,
+        "NONE": 0
+      },
+      "source_comment_id": 7756716254,
+      "run_id": 49700291609,
+      "previous_review": {
+        "head": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0",
+        "counts": {
+          "DIRECT": 20,
+          "PARTIAL": 18,
+          "NONE": 3
+        },
+        "source_comment_id": 7756249036,
+        "run_id": 49694224603
+      }
+    },
+    "reaudit": {
+      "source_comment_id": 7757123212,
+      "prior_counts": {
+        "DIRECT": 36,
+        "PARTIAL": 5,
+        "NONE": 0
+      },
+      "promotions_reaudited": 13,
+      "retained": 10,
+      "demoted": 3,
+      "demotion_reason": "Stricter compound-node principal behavior criterion, not regression or removal of existing evidence. No new certification claimed.",
+      "prior_artifacts_independent_reviewer": "Claude reported downloads and matching digests for 16954746815 and 16954952400; attributed to Claude, not H02 independent rehash."
+    }
   },
   "review_followup": {
     "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249036",
     "disposition": {
       "guest_selection": "DOCUMENTED_LIMIT",
       "node_mapping": "PERSISTED_TRACE_NOT_FULL_CERTIFICATION",
-      "stock_after_consumption": "HOLD_CONTRACT_V2_H00"
+      "stock_after_consumption": "V2_IMPLEMENTED_ISOLATED_COMPOSITION_PENDING"
     },
-    "stock_risk": "Current confirmation atomically consumes reservation and creates CONFIRMED_SIMULATED order with payment NOT_ATTEMPTED. Abandonment may retain stock. catalog.release v1 is only HELD/EXPIRED; cannot assume restock for CONSUMED. H02 permits cancellation only of DRAFT, before consumption.",
+    "stock_risk": "Historical v1 retained stock after consumption; v2 explicit group reversal eligible only confirmed/unpaid/unprocessed, no implicit timer or refund. Actual H01 port wiring and shared PG locks pending.",
     "contract_request": {
       "owner": "H00",
-      "status": "PROPOSED_NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "status": "OPTION_A_ADOPTED_AND_ISOLATED_TESTED",
       "options": [
         "A: explicit catalog.restock/reverse_consumption port owned by H01, atomic with H02 cancellation in caller-owned uow; immutable order/group/reservation/line provenance and exactly-once operation id; only eligible unfulfilled sandbox groups, no real payment/fulfillment.",
         "B: delayed consume with persisted HELD reservation and explicit expiry/release rules; define confirmation/payment and order states, race semantics and compatibility with existing contract."
@@ -728,6 +951,50 @@
         "multi-merchant partial-group cancellation and original reservation provenance defined",
         "fail closed if restock dependency absent; no real settlement or shipment"
       ]
+    },
+    "delta03": {
+      "source_comment_id": 7756716254,
+      "claude_report": "Claude verified Delta02 trace and recommended option A as more auditable; H00 decides.",
+      "status": "THREE_NONE_NODES_NOW_DIRECT_SCOPED_EVIDENCE",
+      "contract_status": "HOLD_CONTRACT_V2_H00",
+      "implementation_code_changed": false,
+      "tests_added": 3,
+      "ci_run": 49700291609
+    },
+    "delta04": {
+      "status": "V1_REGRESSION_PASS_V2_IMPLEMENTATION_PENDING",
+      "contract_v2": {
+        "commit": "d7494df971da9eb5e26632020b34d9dc8785531f",
+        "blob": "b5dc79be7621193186e38afabb96e64c2eaccb96",
+        "source_comment_id": 7756846423,
+        "wire_reconciliation_comment": 7756880308,
+        "required": [
+          "RFQ accepted merchandise pricing and trusted provenance",
+          "carts.list own-only with updated_at and deterministic pagination",
+          "group cancellation and reverse_consumption same uow"
+        ],
+        "implementation": "NOT_IMPLEMENTED",
+        "next": "Implement and test v2 in H02 isolated fixtures; H00 owns shared wiring and integration."
+      },
+      "tests_added": 6,
+      "ci_run": 49700856772,
+      "implementation_code_changed": false
+    },
+    "delta05_06": {
+      "status": "V2_ISOLATED_CI_PASS_HANDOFF_READY",
+      "source_comment_id": 7757123212,
+      "contract": {
+        "commit": "d7494df971da9eb5e26632020b34d9dc8785531f",
+        "wire": "ccb2a00f867842dcf8bd7019b4e8b4a17c77fe37",
+        "reverse_wire": "dd29587b2acec09941584b7023e9d2036ad53d1f"
+      },
+      "tests_added": 6,
+      "ci_run": 49702237815,
+      "implementation_code_changed": true,
+      "scope": "synthetic sandbox fixture only",
+      "integration": "NOT_OBSERVED",
+      "admission": "H00_PENDING",
+      "independent_review": "REQUESTED"
     }
   }
 }

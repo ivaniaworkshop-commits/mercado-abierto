@@ -18,7 +18,7 @@ def test_unwired_reversal_is_denied_and_v1_checkout_default_closed():
                     h01.catalog_ports()["catalog.reverse_consumption"](p,{},s)
                 assert e.value.status_code==503
             assert stock(a)==before
-            assert a.get(A+"/carts").status_code==503
+            assert a.get(A+"/carts").json()["items"]==[]
     finally:
         close()
 
@@ -31,6 +31,6 @@ def test_h05_v2_reads_with_endpoint_owned_session():
                 rr=a.get(A+"/"+route)
                 assert rr.status_code==200,rr.text
                 assert rr.json()["items"]==[]
-            assert a.post(A+"/return",json={"target":"CART","cart_id":"unknown"},headers=head(sa)).status_code==503
+            assert a.post(A+"/return",json={"target":"CART","cart_id":"unknown"},headers=head(sa)).status_code==404
     finally:
         close()

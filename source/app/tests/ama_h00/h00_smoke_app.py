@@ -3,6 +3,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import os
+from contextvars import ContextVar
+from copy import deepcopy
 from datetime import datetime, timezone, timedelta
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse
@@ -61,7 +63,8 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False):
             db.execute(insert(h01.offers).values(**values))
     mailer = Mailer(EmailConfig(mode="memory"))
     accounts = AccountService(sessions, mailer, cookie_secure=True, self_signup_no_email=False)
-    principal = h05.make_principal_dependency(accounts)
+    grants = {}
+    principal = h05.make_principal_dependency(accounts, grants=lambda uid: grants.get(uid, {}))
     def public_principal(request: Request):
         try:
             return principal(request)
@@ -71,16 +74,23 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False):
             if e.status_code == 401 and request.method == "GET" and public and not request.cookies.get("rio_sid"):
                 return {"user_id":None,"roles":[],"merchant_ids":[],"is_authenticated":False}
             raise
+    operation_clock = ContextVar("ama_h00_clock", default=None)
     def clock():
-        return datetime.now(timezone.utc)
+        slot=operation_clock.get()
+        if slot is None:
+            return datetime.now(timezone.utc)
+        if not slot:
+            slot.append(datetime.now(timezone.utc))
+        return slot[0]
     def unavailable(*args, **kwargs):
         raise HTTPException(503, "v2 composition gate closed")
     ports = {"h01.uow":domain_sessions.begin,"h01.clock":clock,"h02.uow":domain_sessions.begin,"h02.clock":clock,
         "h02.sandbox_enabled":enable_checkout is True,"h02.simulation_enabled":False,
         "h03.session_factory":domain_sessions,"h03.mode":"TEST_ONLY","h03.cart_snapshot":unavailable,
         "h04.session_factory":domain_sessions,"h04.clock":clock,"account.service":accounts}
-    ports.update(h01.catalog_ports(clock))
-    ports.update(h02.Buyer(ports).order_ports())
+    buyer_ports=h02.Buyer(ports).order_ports()
+    ports.update(buyer_ports)
+    ports.update(h01.catalog_ports(clock, reverse_authorize=buyer_ports["h02.reverse_authorization"]))
     ports.update(h03.build_read_ports(session_factory=domain_sessions))
     ports["rfq.list"] = lambda p,b,s: h04.list_rfq(p,b,s,now=clock())
     if enable_checkout is True:
@@ -113,24 +123,67 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False):
                     "expires_at":(clock()+timedelta(minutes=5)).isoformat(),"revision":1,"mode":"SIMULATED"}
         ports["wishes.obligations"] = obligations
         ports["logistics.quote"] = synthetic_logistics
-    # V1 H04 pricing cannot preserve accepted price; deny even if called by valid actor.
-    ports["orders.create_draft"] = unavailable
-    ports["h02.authorize_rfq"] = unavailable
+    def authorize_award(p,b,s):
+        if s is None or enable_checkout is not True:
+            raise HTTPException(503,"RFQ bridge closed")
+        rid=b["origin_id"]
+        row=s.execute(select(h04.rfqs).where(h04.rfqs.c.id==rid).with_for_update()).mappings().first()
+        if not row:
+            raise HTTPException(404,"award unavailable")
+        r=row["body"]
+        if r["owner_id"]!=h02.actor(p) or r["state"]!="AWARDED":
+            raise HTTPException(403,"award not authorized")
+        award=r.get("award") or {}
+        snap=award.get("price_snapshot")
+        if (award.get("pricing_bridge")!="V2_PENDING" or not isinstance(snap,dict)
+                or h04.hash_json(snap)!=h04.hash_json(b["price_snapshot"])
+                or row["revision"]!=r["revision"] or snap["award_revision"]!=r["revision"]):
+            raise HTTPException(409,"award provenance mismatch")
+        quote=next((q for q in r["offers"] if q["offer_id"]==snap["quote_id"]),None)
+        if (not quote or quote["state"]!="ACCEPTED" or quote["revision"]!=snap["quote_revision"]
+                or quote["request_revision"]!=r["request_revision"]):
+            raise HTTPException(409,"quote provenance mismatch")
+        lines=[dict(offer_id=x["offer_id"],qty=x["qty"],expected_revision=x["expected_revision"],
+                    unit_price_minor=x["price_minor"],line_total_minor=x["qty"]*x["price_minor"])
+               for x in sorted(quote["lines"],key=lambda x:x["offer_id"])]
+        if (h04.hash_json(lines)!=h04.hash_json(snap["lines"]) or snap["currency"]!="MXN"
+                or sum(x["line_total_minor"] for x in lines)!=snap["quote_total_minor"]
+                or award["merchandise_total_minor"]!=snap["quote_total_minor"]
+                or award["logistics_minor"]!=quote["logistics_minor"]
+                or award["total_minor"]!=quote["total_minor"]
+                or quote["total_minor"]!=snap["quote_total_minor"]+quote["logistics_minor"]):
+            raise HTTPException(409,"award amount mismatch")
+        expiry=min(datetime.fromisoformat(x.replace("Z","+00:00")) for x in (r["deadline"],quote["valid_until"]))
+        if expiry<=clock():
+            raise HTTPException(409,"award expired")
+        return {"authorized":True,"owner_id":r["owner_id"],"origin_id":rid,
+                "price_snapshot":deepcopy(snap),"expires_at":expiry.isoformat()}
+    if enable_checkout is True:
+        ports["h02.authorize_rfq_award"]=authorize_award
+        ports["h03.cart_snapshot"]=buyer_ports["cart_snapshot"]
+    else:
+        ports["orders.create_draft"]=unavailable
+        ports["h02.authorize_rfq_award"]=unavailable
     # H05 v2 owns its endpoint read session; no coordinator fallback wrapper.
     app = FastAPI(title="AMA H00 TEST ONLY", docs_url=None, redoc_url=None, openapi_url=None)
     @app.middleware("http")
     async def cache_control(request, call_next):
-        response = await call_next(request)
-        response.headers["Cache-Control"] = "no-store"
-        return response
+        token=operation_clock.set([])
+        try:
+            response = await call_next(request)
+            response.headers["Cache-Control"] = "no-store"
+            return response
+        finally:
+            operation_clock.reset(token)
     app.state.h00_test_sessions = sessions
+    app.state.h00_test_grants = grants
     app.include_router(router_for(accounts))
     for module in (h01,h02,h03,h04):
         app.include_router(module.build_router(ports=ports,principal_dependency=public_principal))
     app.include_router(h05.build_router(ports=ports,principal_dependency=principal))
     @app.get("/", response_class=HTMLResponse)
     def home():
-        return "<h1>AMA · sandbox de composición</h1><p>V1, pruebas aisladas; no producción ni pagos.</p>" + "".join(f'<p><a href="/ama/{h}/">{h}</a></p>' for h in ("h01","h02","h03","h04","h05"))
+        return "<h1>AMA · sandbox de composición</h1><p>V2, pruebas aisladas; no producción ni pagos.</p>" + "".join(f'<p><a href="/ama/{h}/">{h}</a></p>' for h in ("h01","h02","h03","h04","h05"))
     app.mount("/ama", StaticFiles(directory=STATIC, html=True), name="ama")
     def close():
         engine.dispose()
