@@ -30,5 +30,15 @@
 </section>
 <section><h2>3 · Operador de prueba</h2><button id="cases">Casos</button>
 <label>ID de caso <input id="case"></label><button id="dismiss">Desestimar reporte</button><button id="moderate">Retirar por reporte</button></section>
+<section><h2>4 · Conciliación sintética</h2>
+<p>Un movimiento de prueba distinto se registra como no aplicado. No es dinero recibido ni disponible.</p>
+<label>Contribución origen <input id="origin"></label><label>Movimiento ficticio <input id="movement" value="sim-extra-1"></label>
+<label>Importe excedente ficticio en centavos <input id="excess" type="number" value="500" min="1" step="1"></label>
+<button id="observe-excess" data-testid="observe-excess">Operador: registrar movimiento sintético</button>
+<label>Destino de revisión <select id="target"><option value="test-offer-a">Artículo A</option><option value="test-offer-b">Artículo B</option></select></label>
+<label><input type="checkbox" id="excess-consent"> Consentimiento ficticio para esta decisión e importe</label>
+<button id="review-excess" data-testid="review-excess">Pagador: revisar reasignación (HOLD)</button>
+<button id="return-excess" data-testid="return-excess">Pagador: solicitar devolución (HOLD)</button>
+<button id="reconcile" data-testid="reconcile">Consultar conciliación</button></section>
 <section aria-live="polite"><h2>Respuesta de prueba</h2><pre id="output" data-testid="output"></pre></section>
 <script src="app.js"></script></body></html>
