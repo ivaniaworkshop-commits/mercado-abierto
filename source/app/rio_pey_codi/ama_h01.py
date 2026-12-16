@@ -170,11 +170,14 @@ def catalog_ports(clock=now, *, reverse_authorize=None):
             for prev in u.execute(select(reversals).where(reversals.c.reservation_id==r["reservation_id"])).mappings():
                 if prev["order_id"]!=x["order_id"] or prev["actor"]!=a: fail(409,"reservation provenance conflict")
                 for l in json.loads(prev["lines"]): used[l["offer_id"]]=used.get(l["offer_id"],0)+l["qty"]
+            validated=[]
             for l in lines:
                 oid,qty=l["offer_id"],l["qty"]
                 o=row(u,offers,offer_id=oid)
                 if not o or qty+used.get(oid,0)>consumed.get(oid,0): fail(409,"reversal exceeds consumption")
                 if o["stock"]+qty>2147483647: fail(409,"stock overflow")
+                validated.append((oid,qty,o))
+            for oid,qty,o in validated:
                 u.execute(update(offers).where(offers.c.offer_id==oid).values(stock=o["stock"]+qty,revision=o["revision"]+1))
                 event(u,row(u,offers,offer_id=oid),"REVERSED")
             u.execute(insert(reversals).values(order_id=x["order_id"],group_id=x["group_id"],reservation_id=r["reservation_id"],actor=a,lines=canon(lines)))

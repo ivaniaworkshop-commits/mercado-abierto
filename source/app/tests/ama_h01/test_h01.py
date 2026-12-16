@@ -247,3 +247,32 @@ def test_reverse_denials_rollback_restart_and_race(db):
         with TestClient(app2) as c:
             assert c.post(P+"/reverse_consumption",json=a,headers=A).status_code==404
     finally:e2.dispose()
+
+
+def test_reverse_trusted_allocation_and_no_partial_credit(db):
+    from rio_pey_codi.ama_h01 import reversals
+    _,e,_=db;p=PRINCIPALS["test-buyer-a"];base=_consumed_pair(e,catalog_ports(),p)
+    a=dict(base,group_id="group-a",lines=[{"offer_id":"test-offer-a","qty":2}],operation_id="authorized")
+    eligibility={"state":"UNFULFILLED","revision":1}
+    def authority(principal,request,u):
+        # Independently fixed group allocation, not echoed caller values.
+        if principal["user_id"]!="test-buyer-a" or eligibility!={"state":"UNFULFILLED","revision":1}:return {"authorized":False}
+        if any(request[k]!=a[k] for k in ("order_id","group_id","reservation_id","lines")):return {"authorized":False}
+        return {"authorized":True,"actor":"test-buyer-a",**{k:a[k] for k in ("order_id","group_id","reservation_id","lines")}}
+    cp=catalog_ports(reverse_authorize=authority)
+    for bad,change in ((dict(a,group_id="foreign-group"),None),(dict(a,lines=[{"offer_id":"test-offer-b","qty":1}]),None),(a,{"revision":2}),(a,{"state":"FULFILLED"})):
+        eligibility.update(state="UNFULFILLED",revision=1)
+        if change:eligibility.update(change)
+        with pytest.raises(HTTPException) as ex:
+            with e.begin() as u:cp["catalog.reverse_consumption"](p,bad,u)
+        assert ex.value.status_code==403
+    # Even a faulty trusted adapter cannot exceed original consumption.
+    bad=dict(a,group_id="invalid-multi",operation_id="invalid-multi",lines=[{"offer_id":"test-offer-a","qty":2},{"offer_id":"test-offer-b","qty":2}])
+    with e.begin() as u:
+        with pytest.raises(HTTPException) as ex:catalog_ports(reverse_authorize=_reverse_fixture)["catalog.reverse_consumption"](p,bad,u)
+        assert ex.value.status_code==409
+        assert row(u,offers,offer_id="test-offer-a")["stock"]==3
+        assert row(u,offers,offer_id="test-offer-b")["stock"]==2
+        assert not u.execute(select(reversals)).all()
+    eligibility.update(state="UNFULFILLED",revision=1)
+    with e.begin() as u:assert cp["catalog.reverse_consumption"](p,a,u)["state"]=="REVERSED"
