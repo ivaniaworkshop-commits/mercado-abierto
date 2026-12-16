@@ -170,27 +170,77 @@ def test_unreviewed_catalog_name_blocks_publication(env):
     assert q.status_code==409 and q.json()["detail"]=="privacy_review_required"
     assert get(c,f"/{w}",B).status_code==404
 
-def test_legacy_unreviewed_snapshot_denied_on_http_and_export(env):
+def test_legacy_unreviewed_snapshot_denied_on_http_and_export(env,caplog):
     from sqlalchemy import update
     from rio_pey_codi.ama_h03 import build_read_ports
-    from fastapi import HTTPException
     app,c,_=env
     w,rev=publish(c)
-    # Simulate pre-guard stored data on the disposable DB only.
     secret="Texto sintetico anterior no revisado"
     with app.state.factory.begin() as s:
         old=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
         s.execute(update(publications).where(publications.c.id==old["id"]).values(snapshot={**old["snapshot"],"story":secret}))
-    for path in [f"/{w}","/list"]:
-        q=get(c,path,B)
-        assert q.status_code==409 and secret not in q.text
+    q=get(c,f"/{w}",B)
+    assert q.status_code==409 and secret not in q.text
+    q=get(c,"/list",B)
+    assert q.status_code==200 and q.json()["items"]==[] and secret not in q.text
     q=post(c,f"/{w}/review",dict(expected_revision=rev,amount_minor=100),B)
     assert q.status_code==409 and secret not in q.text
     with app.state.factory() as s:
         ports=build_read_ports(session_factory=app.state.factory)
-        with pytest.raises(HTTPException) as ex:
-            ports["wishes.list"]({"user_id":B,"is_authenticated":True},{"scope":"public"},s)
-        assert ex.value.status_code==409 and ex.value.detail=="privacy_review_required"
+        result=ports["wishes.list"]({"user_id":B,"is_authenticated":True},{"scope":"public"},s)
+        assert result=={"items":[],"next_cursor":None}
         assert s.execute(select(ledger)).all()==[]
-    # Owner can still withdraw the blocked snapshot without exposing it.
+    assert "h03_public_snapshot_excluded" in caplog.text
+    assert secret not in caplog.text
     assert post(c,f"/{w}/withdraw",dict(expected_revision=rev)).status_code==200
+
+def test_public_list_filters_before_pagination_on_both_surfaces(env,caplog):
+    from sqlalchemy import insert
+    from rio_pey_codi.ama_h03 import build_read_ports,wishes
+    app,c,_=env
+    original,_=publish(c)
+    secret="Texto sintetico que debe quedar excluido"
+    with app.state.factory.begin() as s:
+        w=s.execute(select(wishes).where(wishes.c.id==original)).mappings().one()
+        p=s.execute(select(publications).where(publications.c.wish_id==original)).mappings().one()
+        # Deterministic order: invalid before, between, and after valid records.
+        # Also reject a missing publication, mismatched linkage, and malformed JSON.
+        for n,kind in enumerate(["text","missing","valid","wrong_wish","valid","malformed","wrong_link"],1):
+            wid=f"{n:032x}"; pid=f"{n+100:032x}"
+            snap={**p["snapshot"],"wish_id":wid}
+            if kind=="text":snap["story"]=secret
+            if kind=="wrong_wish":snap["wish_id"]=original
+            if kind=="malformed":snap=[secret]
+            if kind!="missing":
+                s.execute(insert(publications).values(id=pid,wish_id=original if kind=="wrong_link" else wid,snapshot=snap))
+            s.execute(insert(wishes).values(id=wid,cart_id=f"synthetic-cart-{n}",owner_id=w["owner_id"],revision=1,
+                state="PUBLISHED_TEST",draft=w["draft"],publication_id=pid))
+    expected=sorted([original,f"{3:032x}",f"{5:032x}"])
+    principal={"user_id":B,"is_authenticated":True}
+    def walk(fetch):
+        seen=[];cursor=None
+        for _ in range(4):
+            out=fetch(cursor)
+            assert secret not in str(out)
+            seen.extend(x["wish_id"] for x in out["items"])
+            assert len(out["items"])==1
+            nxt=out["next_cursor"]
+            if nxt is None:break
+            assert nxt==seen[-1] and (cursor is None or nxt>cursor)
+            cursor=nxt
+        assert seen==expected
+    def http(cursor):
+        q=get(c,"/list?limit=1"+("&cursor="+cursor if cursor else ""),B)
+        assert q.status_code==200,q.text
+        return q.json()
+    walk(http)
+    with app.state.factory() as s:
+        port=build_read_ports(session_factory=app.state.factory)["wishes.list"]
+        walk(lambda cursor:port(principal,{"scope":"public","limit":1,"cursor":cursor},s))
+    assert get(c,"/list?query=Texto%20sintetico",B).json()["items"]==[]
+    assert get(c,f"/{1:032x}",B).status_code==409
+    assert get(c,f"/{2:032x}",B).status_code==503
+    assert get(c,f"/{6:032x}",B).status_code==409
+    assert get(c,f"/{7:032x}",B).status_code==503
+    assert "privacy_review_required" in caplog.text and "publication_missing" in caplog.text
+    assert secret not in caplog.text
