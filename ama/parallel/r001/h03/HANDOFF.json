@@ -6,7 +6,7 @@
   "branch": "ama/parallel-c-r001/h03",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "8f5d03187ea917a51563a025f949fd7f15ef3168",
+  "head": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
   "head_semantics": "R006 test-only candidate; application identical to R003/R005; CI terminal required before admission.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
@@ -66,9 +66,9 @@
     },
     {
       "path": "source/app/tests/ama_h03/test_h03.py",
-      "git_blob": "0280f3c90b082dcf76aef693936429c680269ef6",
-      "bytes": 25326,
-      "sha256": "b8a34ab652f7819485f50ffd4378678907d39b3b15031dc5290a72a3c8cbb71f"
+      "git_blob": "fa3e69064fa38b7f412fea6cb584870a97914bd8",
+      "bytes": 25331,
+      "sha256": "ebfc83df2f89464304a8e93cab098f94604183679474d9a6a571dda1a02ef670"
     },
     {
       "path": "source/app/tests/ama_h03/test_policy.py",
@@ -192,8 +192,9 @@
       }
     ],
     "latest": {
-      "commit": "8f5d03187ea917a51563a025f949fd7f15ef3168",
-      "run_id": 49702263692,
+      "commit": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
+      "run_id": 49702458287,
+      "job_id": 153102860479,
       "status": "in_progress",
       "conclusion": null,
       "expected_additional_cases_per_engine": 4,
@@ -278,13 +279,28 @@
       {
         "commit": "cd1a8645ea01d4c441e5ebd36142f9464f090a00",
         "run_id": 49702191134,
-        "status": "in_progress",
-        "note": "superseded by consistent synthetic historical ledger fixture"
+        "job_id": 153101971968,
+        "status": "completed",
+        "conclusion": "success",
+        "note": "superseded by consistent historical ledger fixture"
       },
       {
         "commit": "8f5d03187ea917a51563a025f949fd7f15ef3168",
         "run_id": 49702263692,
-        "status": "in_progress"
+        "job_id": 153102214182,
+        "status": "completed",
+        "conclusion": "failure",
+        "sqlite_pass": 92,
+        "sqlite_fail": 1,
+        "postgres": "skipped",
+        "cause": "NameError uuid4 not defined in newly seeded fixture; fixed to uuid.uuid4 in final candidate"
+      },
+      {
+        "commit": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
+        "run_id": 49702458287,
+        "job_id": 153102860479,
+        "status": "in_progress",
+        "conclusion": null
       }
     ]
   },
