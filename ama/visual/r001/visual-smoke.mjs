@@ -62,6 +62,7 @@ try {
   await buyer.locator('.receipt').waitFor();
   assert.match(await buyer.locator('.receipt').innerText(),/CONFIRMED_SIMULATED/);
   await shot('buyer');
+  console.log('SCENE PASS '+viewport.width+' buyer');
   const seller=await module('seller');
   await seller.locator('[data-view="catalog"]').click();
   await seller.locator('[data-action="new"]').click();
@@ -72,6 +73,7 @@ try {
   await seller.locator('[data-testid="save-offer"]').click();
   await seller.locator('#productGrid').getByText('Cuaderno R005 DEMO',{exact:true}).waitFor();
   await shot('seller');
+  console.log('SCENE PASS '+viewport.width+' seller');
   const wish=await module('wish');
   await wish.locator('#examples button').first().click();
   await wish.locator('#amount').fill('5000');
@@ -86,6 +88,7 @@ try {
   await wish.locator('#receipt').click();
   assert.match(await wish.locator('#contribution-status').innerText(),/AMA-VISUAL-1/);
   await shot('wish');
+  console.log('SCENE PASS '+viewport.width+' wish');
   const rfq=await module('rfq');
   await rfq.locator('#actor').selectOption('buyer');
   await rfq.locator('[data-view="mine"]').click();
@@ -93,13 +96,16 @@ try {
   await rfq.locator('.comparison table').waitFor();
   assert.equal(await rfq.locator('.comparison th').count(),3);
   await shot('rfq');
+  console.log('SCENE PASS '+viewport.width+' rfq');
   const account=await module('account');
-  await account.locator('#app [data-go="login"]').click();
+  await account.getByRole('button',{name:'Iniciar sesión DEMO',exact:true}).click();
   await account.locator('[data-act="login"]').click();
   await account.locator('#screen').getByText('Tu actividad reciente').waitFor();
   await shot('account');
+  console.log('SCENE PASS '+viewport.width+' account');
   await account.locator('header [data-go="market-buy"]').click();
   await page.locator('iframe[data-module="buyer"]').waitFor({state:'visible'});
+  assert.equal(await page.locator('#current').innerText(),'Comprar');
   assert.match(await buyer.locator('.receipt').innerText(),/CONFIRMED_SIMULATED/);
   console.log('COMMERCIAL DEMO PASS '+viewport.width+' · 5 local scenes and account navigation');
   assert.deepEqual(network,[]);
