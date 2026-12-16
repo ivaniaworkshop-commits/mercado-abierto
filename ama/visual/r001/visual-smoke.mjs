@@ -21,6 +21,8 @@ try {
    await frame.locator('body').waitFor({state:'visible'});
    const body=await frame.locator('body').innerText();
    assert.ok(body.trim().length>120,id+' empty view');
+   assert.equal(await frame.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--green').trim()),'#087f68',id+' shared theme');
+   assert.equal(await frame.locator('#ama-shared-theme').count(),1);
    assert.equal(await page.locator('#current').innerText(),{buyer:'Comprar',seller:'Vender',wish:'Deseos',rfq:'Cotizar',account:'Mi cuenta'}[id]);
    await page.screenshot({path:'visual-evidence/'+id+'-'+viewport.width+'.png',fullPage:true});
   }
@@ -32,9 +34,23 @@ try {
   assert.equal(await page.locator('#present').getAttribute('aria-pressed'),'true');
   await page.locator('nav [data-to="home"]').click();
   assert.equal(await page.locator('#home').isVisible(),true);
+  await page.locator('#startTour').click();
+  assert.equal(await page.locator('#current').innerText(),'Comprar');
+  assert.equal(await page.locator('#sceneTime').innerText(),'00:08–00:26 · guía');
+  assert.equal(await page.locator('#narrative').isVisible(),true);
+  await page.screenshot({path:'visual-evidence/presentation-'+viewport.width+'.png',fullPage:true});
+  for(const [id,interval] of [['seller','00:26–00:41'],['wish','00:41–00:58'],['rfq','00:58–01:13'],['account','01:13–01:25']]){
+   await page.locator('#next').click();
+   assert.equal(await page.locator('#sceneTime').innerText(),interval+' · guía');
+   assert.equal(await page.locator('iframe[data-module="'+id+'"]').isVisible(),true);
+  }
+  assert.equal(await page.locator('#next').isDisabled(),true);
+  await page.locator('#present').click();
+  assert.equal(await page.locator('#narrative').isVisible(),false);
+  assert.ok(await page.locator('html').evaluate(e=>e.scrollWidth<=innerWidth+1),'shell horizontal overflow');
   assert.deepEqual(network,[]);
   assert.deepEqual(errors,[]);
   await page.close();
-  console.log('VISUAL PASS viewport '+viewport.width+' · five module loads and presentation navigation');
+  console.log('VISUAL PASS viewport '+viewport.width+' · five module loads, shared theme, guided presentation and zero external requests');
  }
 } finally {await browser.close()}
