@@ -1,0 +1,48 @@
+{
+  "schema": "AMA_DEMO_DELIVERY_RECEIPT/1",
+  "state": "PACKAGE_CREATED_CI_VERIFIED",
+  "run_id": 49687968635,
+  "job_id": 153054054981,
+  "packaged_commit": "ccaf2d7d8ee0f7eaee9b1a1ff93d55f1704ce1d2",
+  "implementation_ci": 49685708724,
+  "implementation_commit": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+  "artifact": {
+    "id": 16950066165,
+    "name": "AMA-R020B-DEMO-DELIVERY",
+    "bytes": 45660,
+    "zip_sha256_reported": "sha256:b4699cf966bda78768f81bc52df1693fa84ce3493e690c932e4b6b42d595dea2",
+    "expires_at": "2027-01-15T00:55:32Z",
+    "url": "https://github.com/ivaniaworkshop-commits/mercado-abierto/actions/runs/49687968635/artifacts/16950066165"
+  },
+  "files": [
+    {
+      "path": "index.html",
+      "sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd"
+    },
+    {
+      "path": "README.md",
+      "sha256": "a1c2f61e08fbca22253f77baa30bbf26b219de4c16b803336529c372a9862f6f"
+    },
+    {
+      "path": "EVIDENCE.json",
+      "sha256": "3fc5a4c8e13b5fcc49421653e1a1541783c216b4a33ac313eabeef7a82f3c6d5"
+    },
+    {
+      "path": "PROVENANCE.json",
+      "sha256": "8dea32a2e991d1f71b30e4d6d39bf8692cb81aa77d72a555f2c46277511bed66"
+    },
+    {
+      "path": "SCOPE_AND_PENDING.json",
+      "sha256": "8be755e0847cb1b5339c9cfea953f36cc0452d6ef96e89ca4461e89922fb66e5"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "sha256": "7d7b3fa20c540c3bed6355b099cb194c6df9030cae7f405c703ab9d6fa549fdc"
+    }
+  ],
+  "limitations": [
+    "Artifact ZIP digest reported by GitHub; not independently downloaded/rehashed here.",
+    "Demo only. R020B independent review pending; no deployment or main promotion.",
+    "Inherited 46 partial/absent nodes remain open; not a complete production system."
+  ]
+}
