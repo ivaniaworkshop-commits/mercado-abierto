@@ -40,5 +40,14 @@
 <button id="review-excess" data-testid="review-excess">Pagador: revisar reasignación (HOLD)</button>
 <button id="return-excess" data-testid="return-excess">Pagador: solicitar devolución (HOLD)</button>
 <button id="reconcile" data-testid="reconcile">Consultar conciliación</button></section>
+<section id="remediation-panel" hidden><h2>5 · Remediación de publicación ficticia</h2>
+<p>La revisión no publica ni mueve fondos. El titular corrige el borrador y revalida; publicar requiere otra confirmación.</p>
+<div id="remediation-ops" hidden><button id="remediation-scan">Operador: detectar casos</button>
+<button id="remediation-queue">Operador: consultar cola</button></div>
+<div id="remediation-owner" hidden><button id="remediation-own">Titular: consultar casos del deseo</button></div>
+<div id="remediation-items" aria-label="Casos de remediación"></div>
+<p id="remediation-selected" aria-live="polite"></p>
+<button id="remediation-review" disabled hidden>Operador: revisar caso seleccionado</button>
+<button id="remediation-revalidate" disabled hidden>Titular: revalidar corrección</button></section>
 <section aria-live="polite"><h2>Respuesta de prueba</h2><pre id="output" data-testid="output"></pre></section>
 <script src="app.js"></script></body></html>

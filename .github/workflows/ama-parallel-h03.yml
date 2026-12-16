@@ -41,7 +41,7 @@ jobs:
         if: always()
         run: |
           git rev-parse HEAD > h03-evidence/HEAD
-          sha256sum source/app/rio_pey_codi/ama_h03*.py source/app/rio_pey_codi/static/ama/h03/* source/app/tests/ama_h03/*.py > h03-evidence/SHA256SUMS
+          sha256sum source/app/rio_pey_codi/ama_h03*.py source/app/rio_pey_codi/static/ama/h03/* source/app/tests/ama_h03/*.py ama/parallel/r001/h03/migrations/*.sql > h03-evidence/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
