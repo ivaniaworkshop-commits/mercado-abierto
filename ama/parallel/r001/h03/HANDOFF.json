@@ -7,7 +7,7 @@
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "head": "54a330107cc01f0a8512af1397270ef271e0d6cf",
-  "head_semantics": "R003 candidate; terminal CI required before admission; metadata-only envelope follows.",
+  "head_semantics": "Exact R003 source/test candidate with terminal CI success; metadata-only envelope follows; independent review not implied.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -195,9 +195,25 @@
       "commit": "54a330107cc01f0a8512af1397270ef271e0d6cf",
       "run_id": 49700297089,
       "job_id": 153095691354,
-      "status": "in_progress",
-      "conclusion": null,
-      "observed_counts": null
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": 82,
+      "postgres": 80,
+      "observed_counts": 162,
+      "log_summary": [
+        "82 passed, 1 warning in 5.33s",
+        "80 passed, 1 warning in 3.16s"
+      ],
+      "artifacts": [
+        {
+          "id": 16955426007,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 3094,
+          "digest": "sha256:14576bd14ea615576dfff0ddb4218978dbfb3331a716363e9bb1885147f35e55",
+          "expired": false,
+          "digest_source": "GitHub metadata; independent download pending"
+        }
+      ]
     },
     "regression": {
       "run": 49694098782,
@@ -265,16 +281,21 @@
         "commit": "0ceb38f4ed9adaf3397101bb2ddcc9513ae1efee",
         "run_id": 49700261447,
         "job_id": 153095572726,
-        "status": "in_progress",
-        "observed_sqlite_step": "failure",
-        "postgres_step": "skipped",
-        "suspected_cause": "previous test expected whole-list 409; terminal log not yet accessible"
+        "status": "completed",
+        "conclusion": "failure",
+        "sqlite_pass": 80,
+        "sqlite_fail": 1,
+        "postgres": "skipped",
+        "cause": "Observed log: test_legacy_unreviewed_snapshot_denied_on_http_and_export assertion 200 == 409 at line 186; old R002 whole-list assertion conflicted with intended R003 behavior.",
+        "fix": "54a330107cc01f0a8512af1397270ef271e0d6cf",
+        "verified_corrected_run": 49700297089
       },
       {
         "commit": "54a330107cc01f0a8512af1397270ef271e0d6cf",
         "run_id": 49700297089,
         "job_id": 153095691354,
-        "status": "in_progress"
+        "status": "completed",
+        "conclusion": "success"
       }
     ]
   },
@@ -287,10 +308,10 @@
     "Namespace global lock prioritizes correctness; no scale benchmark. SQL migration proposal not directly exercised; Claude delivery review of R001 received; line-by-line audit and R002 review pending.",
     "Cart adapter and session factory additions require H00 integration; no cross-worker import. Owner authorization, CSRF and package-data registration must be wired by H00.",
     "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
-    "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 CI pending."
+    "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 exact candidate CI success; independent delta review pending."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "Observe exact R003 candidate CI terminal, reconcile first run and artifact, review independently. H00 owns contract v2, integration and privacy approval; no promotion.",
+  "next": "H00 admission for exact R003 tested candidate; Claude independent review and artifact verification. Contract v2 and integration owned by H00; no real payment or production promotion.",
   "round": "R003_PUBLIC_LIST_ISOLATION",
   "supersedes": {
     "head": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
