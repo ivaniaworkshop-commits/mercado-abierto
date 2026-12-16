@@ -134,3 +134,152 @@ def test_fixture_principal_rejected(tmp_path):
     with pytest.raises(ValueError,match="AccountService"):
         build_router(ports=ports,principal_dependency=lambda: {"user_id":"test-buyer-a"})
     sessions.kw["bind"].dispose()
+
+
+# R002: focused regressions requested by Claude in rio#387, comment 7756250924.
+# All principals, tokens, grants and addresses are synthetic within the harness.
+def test_seller_grant_without_membership_denied(tmp_path):
+    app,sessions,mail,grants,_=make_app(tmp_path/"seller.sqlite")
+    try:
+        with TestClient(app) as a, TestClient(app) as b:
+            signup(a,mail,"a@example.com")
+            signup(b,mail,"b@example.com")
+            pa=a.get(P+"/profile").json()
+            foreign=b.get(P+"/profile").json()["memberships"][0]["id"]
+            grants[pa["user_id"]]={"seller_merchant_ids":[foreign]}
+            p=a.get(P+"/principal").json()
+            assert p["roles"]==["BUYER"] and p["merchant_ids"]==[]
+            assert a.get(P+"/ops").status_code==403
+            # Positive control: explicit grant to an actual owner membership.
+            own=pa["memberships"][0]["id"]
+            grants[pa["user_id"]]={"seller_merchant_ids":[own,foreign]}
+            p=a.get(P+"/principal").json()
+            assert set(p["roles"])=={"BUYER","SELLER"}
+            assert p["merchant_ids"]==[own]
+    finally:
+        sessions.kw["bind"].dispose()
+
+
+def test_operator_truthy_string_does_not_grant_authority(tmp_path):
+    app,sessions,mail,grants,_=make_app(tmp_path/"operator.sqlite")
+    try:
+        with TestClient(app) as a:
+            signup(a,mail,"a@example.com")
+            uid=a.get(P+"/profile").json()["user_id"]
+            for invalid in ("true", "True", 1, "1", None, False):
+                grants[uid]={"operator":invalid}
+                assert a.get(P+"/principal").json()["roles"]==["BUYER"]
+                assert a.get(P+"/ops").status_code==403
+            # Positive control: only literal boolean True grants OPERATOR.
+            grants[uid]={"operator":True}
+            assert a.get(P+"/principal").json()["roles"]==["OPERATOR"]
+            assert a.get(P+"/ops").status_code==200
+            assert a.get(P+"/profile").status_code==403
+    finally:
+        sessions.kw["bind"].dispose()
+
+
+def test_expired_reset_token_rejected_repeatedly_without_password_change(tmp_path):
+    from rio_pey_codi.models import OneTimeToken
+    from rio_pey_codi.identity import sha
+    app,sessions,mail,_,_=make_app(tmp_path/"recovery.sqlite")
+    try:
+        with TestClient(app) as a:
+            signup(a,mail,"a@example.com")
+            assert a.post("/v1/auth/reset-request",json={"email":"a@example.com"}).status_code==200
+            expired=token(mail,"a@example.com","reset")
+            with sessions.begin() as db:
+                row=db.get(OneTimeToken,sha(expired))
+                assert row is not None and row.purpose=="reset" and row.used_at is None
+                row.expires_at=now()-1
+            for _ in range(2):
+                assert a.post("/v1/auth/reset-confirm",json={"token":expired,"password":NEW_PASSWORD}).status_code==400
+                assert a.get(P+"/profile").status_code==200
+            with sessions() as db:
+                assert db.get(OneTimeToken,sha(expired)).used_at is None
+            assert a.post("/v1/auth/login",json={"email":"a@example.com","password":NEW_PASSWORD}).status_code==401
+            assert a.post("/v1/auth/login",json={"email":"a@example.com","password":PASSWORD}).status_code==200
+            assert a.post("/v1/auth/reset-request",json={"email":"a@example.com"}).status_code==200
+            fresh=token(mail,"a@example.com","reset")
+            assert fresh!=expired
+            assert a.post("/v1/auth/reset-confirm",json={"token":fresh,"password":NEW_PASSWORD}).status_code==200
+            assert a.post("/v1/auth/reset-confirm",json={"token":fresh,"password":NEW_PASSWORD}).status_code==400
+            assert a.get(P+"/profile").status_code==401
+            assert a.post("/v1/auth/login",json={"email":"a@example.com","password":NEW_PASSWORD}).status_code==200
+    finally:
+        sessions.kw["bind"].dispose()
+
+
+def test_csrf_bound_to_session_even_for_same_account(tmp_path):
+    app,sessions,mail,_,_=make_app(tmp_path/"csrf.sqlite")
+    try:
+        with TestClient(app) as a, TestClient(app) as b:
+            sa=signup(a,mail,"a@example.com")
+            sb=signup(b,mail,"b@example.com")
+            body={"label":"CSRF test","destination":"TEST-CSRF"}
+            assert sa["csrf_token"]!=sb["csrf_token"]
+            assert a.post(P+"/addresses",json=body,headers=headers(sb)).status_code==403
+            assert b.post(P+"/addresses",json=body,headers=headers(sa)).status_code==403
+            assert a.get(P+"/addresses").json()["items"]==[]
+            assert b.get(P+"/addresses").json()["items"]==[]
+            assert a.post(P+"/addresses",json=body,headers=headers(sa)).status_code==200
+            # Same user, different login: identity equality is not session equality.
+            with TestClient(app) as another:
+                login=another.post("/v1/auth/login",json={"email":"a@example.com","password":PASSWORD})
+                assert login.status_code==200
+                sc=login.json()
+                assert sc["csrf_token"]!=sa["csrf_token"]
+                assert another.post(P+"/addresses",json=body,headers=headers(sa)).status_code==403
+                assert another.post(P+"/addresses",json=body,headers=headers(sc)).status_code==200
+                assert len(another.get(P+"/addresses").json()["items"])==2
+    finally:
+        sessions.kw["bind"].dispose()
+
+
+def test_session_cookie_attributes_https_and_local_http(tmp_path):
+    from http.cookies import SimpleCookie
+    for secure in (True,False):
+        app,sessions,mail,_,_=make_app(tmp_path/("cookie-https.sqlite" if secure else "cookie-http.sqlite"),cookie_secure=secure)
+        try:
+            url="https://testserver" if secure else "http://testserver"
+            with TestClient(app,base_url=url) as a:
+                def check(response, *, deleted=False):
+                    jar=SimpleCookie()
+                    for value in response.headers.get_list("set-cookie"):
+                        jar.load(value)
+                    morsel=jar["rio_sid"]
+                    assert bool(morsel["httponly"]) is True
+                    assert bool(morsel["secure"]) is secure
+                    assert morsel["samesite"].lower()=="lax"
+                    assert morsel["path"]=="/"
+                    assert morsel["domain"]==""
+                    assert int(morsel["max-age"])==0 if deleted else int(morsel["max-age"])>0
+                assert request_signup(a,"a@example.com").status_code==201
+                verify=a.post("/v1/auth/verify-email",json={"token":token(mail,"a@example.com")})
+                assert verify.status_code==200
+                check(verify)
+                login=a.post("/v1/auth/login",json={"email":"a@example.com","password":PASSWORD})
+                assert login.status_code==200
+                check(login)
+                assert a.get(P+"/profile").status_code==200
+                if secure:
+                    # Cookie jar must not forward a Secure cookie over HTTP.
+                    assert a.get("http://testserver"+P+"/profile").status_code==401
+                logout=a.post("/v1/auth/logout",headers=headers(login.json()))
+                assert logout.status_code==200
+                check(logout,deleted=True)
+                assert a.get(P+"/profile").status_code==401
+        finally:
+            sessions.kw["bind"].dispose()
+
+
+def test_missing_frozen_cart_list_port_fails_closed(tmp_path):
+    app,sessions,mail,_,ports=make_app(tmp_path/"cart-port.sqlite")
+    try:
+        with TestClient(app) as a:
+            signup(a,mail,"a@example.com")
+            assert a.get(P+"/carts").status_code==200
+            ports.pop("carts.list")
+            assert a.get(P+"/carts").status_code==503
+    finally:
+        sessions.kw["bind"].dispose()
