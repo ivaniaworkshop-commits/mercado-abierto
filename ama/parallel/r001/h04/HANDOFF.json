@@ -2,13 +2,13 @@
   "schema": "AMA_PARALLEL_HANDOFF/1",
   "module": "H04",
   "domain": "rfq",
-  "status": "ISOLATED_FUNCTIONAL_CI_PASS_READY_FOR_H00_REVIEW_NOT_PROMOTED",
+  "status": "ISOLATED_V2_CANDIDATE_CI_PASS_WIRE_RATIFICATION_AND_INTEGRATION_PENDING",
   "repository": "ivaniaworkshop-commits/mercado-abierto",
   "branch": "ama/parallel-c-r001/h04",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline_functional": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "ee2fbaf9d93adcb21fd9015bcce60c2113376155",
-  "head_semantics": "Exact CI-tested R002 code commit; successor changes HANDOFF only. Historical R001 handoff at 6823ab51bd32a2ee7ba751f1cac15538d981c169; superseded for admission.",
+  "head": "2937aa0205def2f22cc2885243def7639e20a080",
+  "head_semantics": "Exact CI-tested R004 v2 candidate; documentary successor changes HANDOFF only. R002 final preserved at ff43476dd7a51fcc5213be5527ebd8a6adf24be1.",
   "source_blobs": {
     "prompt": "64cec44d72ee3546c1af72da4739f652efe5bc20",
     "contract": "5a86ce1649cad706ce9b08ed392be8aad5235f2c",
@@ -30,7 +30,7 @@
     "SELL.QUOTES.OFFER"
   ],
   "node_count": 12,
-  "node_coverage_scope": "12/12 frozen node IDs mapped to specific test trajectories in README R002. Seven executed test functions cover multiple nodes; no independent 12-requirement certification. Shared integration, native identity and production not observed.",
+  "node_coverage_scope": "12 frozen node IDs traced in README. 14 executed pytest cases (including 5 parametrized response mismatch cases); not 14 unique requirements or 12 individually certified nodes.",
   "files": [
     {
       "path": ".github/workflows/ama-parallel-h04.yml",
@@ -40,9 +40,9 @@
     },
     {
       "path": "ama/parallel/r001/h04/README.md",
-      "git_blob": "69114f127f5453e21fefcfc0964c08763c50fc78",
-      "bytes": 3847,
-      "sha256": "70a65c85649981eb05010ab12735b2a69e3651da9553f35db93632e33fd61b1b"
+      "git_blob": "11618e3283eed5d21449215350e17f63d0f48326",
+      "bytes": 5204,
+      "sha256": "d4b0b4915b5868372c3d31d3ad1b829c814ff702ee3322a3345f1395163f7ae4"
     },
     {
       "path": "ama/parallel/r001/h04/migrations/001.sql",
@@ -52,9 +52,9 @@
     },
     {
       "path": "source/app/rio_pey_codi/ama_h04.py",
-      "git_blob": "adca8d447ffe4897f025b8b1e4a9f189cd8bc57c",
-      "bytes": 17016,
-      "sha256": "8bc17bfbf01b2a22afb7d7e6cdfe603850e2767a811758e61970e21ca98efcf3"
+      "git_blob": "81171bd8dbd3508717560a5dd19de084f486db16",
+      "bytes": 18740,
+      "sha256": "5ea488bd87d9b2d8a8f9d1ddc656c79161f12d57428fb854215993af8b0958dd"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h04/index.html",
@@ -70,9 +70,9 @@
     },
     {
       "path": "source/app/tests/ama_h04/harness.py",
-      "git_blob": "861402827b28c8ba70158102493e5d2a1d646a1a",
-      "bytes": 2590,
-      "sha256": "0a78104fcf6c586a46e3411e7cd6a613218021b211bebab963e2d931a20afda7"
+      "git_blob": "05b4c5e363c599180d49c072c5fe852458c23e94",
+      "bytes": 4030,
+      "sha256": "c881f82e7497b5dd3c2cfd40bc793e674421d3ba47e641459372a3eae54796ba"
     },
     {
       "path": "source/app/tests/ama_h04/test_browser.py",
@@ -82,9 +82,9 @@
     },
     {
       "path": "source/app/tests/ama_h04/test_http.py",
-      "git_blob": "f3a9da1ad5ffe6cf335d99cb1ad3241ecfe1c461",
-      "bytes": 8798,
-      "sha256": "055a494a348d9f2745969f9c731291710cc8366f500042b5e9e5ee0a37644220"
+      "git_blob": "b5b71068ca13526d3fa5f80fec3f8775fe34c03f",
+      "bytes": 12048,
+      "sha256": "0e056d5daa6f01ca940fd2eace6870d01e654bd21795485dece802dccb9e3005"
     },
     {
       "path": "source/app/tests/ama_h04/test_pg.py",
@@ -114,7 +114,7 @@
   },
   "ports": {
     "exports": [
-      "rfq.list -> list_rfq(principal,payload,uow); requires caller read session; optional keyword-only now (defaults UTC real); bind same injected clock when using synthetic integration time; original three-argument calling convention preserved."
+      "rfq.list -> list_rfq(principal,payload,uow,now=shared_clock()); same non-null caller uow; keyword-only now mandatory for execution, missing clock 503; H00 binds three-argument export to the same injected h04.clock used by router."
     ],
     "imports": [
       "catalog.get_offer",
@@ -125,7 +125,7 @@
       "h04.session_factory -> SQLAlchemy Session factory; added local wiring key because frozen contract leaves DB acquisition unspecified",
       "h04.clock -> optional timezone-aware clock"
     ],
-    "award_to_draft": "Single caller-owned transaction, payload {origin_type:RFQ,origin_id,lines:[{offer_id,qty,expected_revision}],operation_id}; draft state/id/revision checked; quote total preserved in award, no debit or reservation/commit; price snapshot transfer not in frozen order port."
+    "award_to_draft": "V2 orders.create_draft accepts origin_type RFQ, origin_id, operation_id and exact snapshot fields; response must include matching award_id, currency MXN, integer merchandise_total_minor and exact price_snapshot, plus valid DRAFT order id/revision. No fallback v1. H04 persists full accepted quote and logistics separately. Actual H02 adapter not observed."
   },
   "schema_migration": {
     "tables": [
@@ -168,19 +168,19 @@
       "conclusion": "success"
     },
     "final": {
-      "commit": "ee2fbaf9d93adcb21fd9015bcce60c2113376155",
-      "run_id": 49697120655,
-      "job_id": 153085053770,
-      "artifact_id": 16952589350,
-      "artifact_bytes": 1282,
-      "artifact_sha256": "f80928f17bcc268aa6b3b0ebcd3a734ea48d3a49f331ca24b5c22f8b16e56459",
-      "passed": 7,
+      "commit": "2937aa0205def2f22cc2885243def7639e20a080",
+      "run_id": 49700953737,
+      "job_id": 153097890322,
+      "artifact_id": 16954989065,
+      "artifact_bytes": 1405,
+      "artifact_sha256": "c3d8532e031d73cec6edf089feb7bcd0e90b34db1c57195b030b549fe7f1941c",
+      "passed": 14,
       "failed": 0,
       "skipped": 0,
       "warnings": 1,
-      "seconds": 4.49,
+      "seconds": 4.47,
       "conclusion": "success",
-      "observed_at_utc": "2026-12-16T01:57:57Z",
+      "observed_at_utc": "2026-12-16T02:24:10Z",
       "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
       "receipt_files": [
         "head.txt",
@@ -188,7 +188,7 @@
         "test.log",
         "SHA256SUMS.txt"
       ],
-      "artifact_verification": "Artifact ID, size, digest and successful upload/log observed; ZIP not independently downloaded/rehashed."
+      "artifact_verification": "GitHub API digest, size and upload log observed; ZIP independent download/recalculation not observed for R004."
     },
     "cases": [
       "test_vertical: seller A/B, comparison, clarification, explicit award, same-key replay/mismatch, competing loser, cancel denied after award, restart and fulfillment",
@@ -197,9 +197,12 @@
       "test_private_and_catalog_guards: private 404 regardless revision, public cross-owner 403, stock and catalog revision denial, competing merchant clarification denied",
       "test_browser_vertical: separate Chromium contexts, create/publish/offers/compare/confirm/award/reload/fulfillment and another buyer denial; R002 additional seller browse, edit, publish, own list OPEN, deadline boundary, public exclusion, own/detail EXPIRED, cancel and CANCELLED",
       "test_postgresql_concurrent_awards: two simultaneous competing keys one winner/one conflict; exact concurrent replay same result; total two fixture orders for two requests",
-      "test_expiry_read_projection_and_cursor: boundary before/exact deadline, public filtering before limit, own/detail EXPIRED, private projection, exported frozen port with same synthetic clock, denied award, untouched stored body and zero orders, restart readback."
+      "test_expiry_read_projection_and_cursor: boundary before/exact deadline, public filtering before limit, own/detail EXPIRED, private projection, exported frozen port with same synthetic clock, denied award, untouched stored body and zero orders, restart readback.",
+      "test_v2_negotiated_price_snapshot_and_restart: price differs from catalog, merchandise/logistics total, injected HTTP price rejected, other buyer denied, exact replay/changed payload, one order and matching snapshot, restart.",
+      "test_v2_adapter_mismatch_rolls_back (five modes v1, total, snapshot, currency, award): 503 and rollback staged RFQ/order/receipt; retry same key succeeds.",
+      "test_shared_clock_missing_fails_closed: list/detail/mutation 503, state unchanged, retry after restoring clock succeeds."
     ],
-    "count_semantics": "7 pytest functions on R002 final; R001 4 and 6 and R002 preliminary 7 are historical; never sum runs or equate to unique requirements.",
+    "count_semantics": "14 collected pytest cases at exact R004 commit; prior 4/6/7/7 counts are historical and not summed.",
     "r001_final": {
       "commit": "7aceb9f8bd5194d9f97c3bae9f77814f8341d01d",
       "run_id": 49694058401,
@@ -237,27 +240,52 @@
       "seconds": 4.2,
       "conclusion": "success",
       "observed_at_utc": "2026-12-16T01:57:32Z"
+    },
+    "r002_final": {
+      "commit": "ee2fbaf9d93adcb21fd9015bcce60c2113376155",
+      "run_id": 49697120655,
+      "job_id": 153085053770,
+      "artifact_id": 16952589350,
+      "artifact_bytes": 1282,
+      "artifact_sha256": "f80928f17bcc268aa6b3b0ebcd3a734ea48d3a49f331ca24b5c22f8b16e56459",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 4.49,
+      "conclusion": "success",
+      "observed_at_utc": "2026-12-16T01:57:57Z",
+      "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
+      "receipt_files": [
+        "head.txt",
+        "junit.xml",
+        "test.log",
+        "SHA256SUMS.txt"
+      ],
+      "artifact_verification": "Artifact ID, size, digest and successful upload/log observed; ZIP not independently downloaded/rehashed."
     }
   },
   "limits": [
     "No main, production deployment, actual accounts, personal data, payments, real inventory, external providers or other worker branch reads.",
     "Integrated principal/CSRF and actual H02 order/price bridge NOT_OBSERVED; no real commercial settlement or fulfillment.",
-    "Quote price transfer requires H00/H02 contract resolution: accepted quote total stored separately; frozen orders.create_draft carries only offer_id/qty/expected_revision.",
     "Partial adjudication deliberately not enabled by FULL_ONLY policy; future partial support requires new scope.",
     "UI line editors currently JSON structured inputs; H00 can improve UX without changing semantics.",
     "Read-time expiry visibility corrected; no timer/live refresh until re-query; persisted OPEN and exact historical receipts intentionally unchanged. Quote-specific validity remains mutation-guarded; R002 focuses RFQ deadline.",
     "No shared migration or root/package registration; H00 owns composition.",
     "One dependency warning; versions not pinned by this module beyond project constraints; H00 review.",
-    "EXPIRED is a derived read projection state, not persisted workflow transition; H00 must accommodate it and bind rfq.list to router clock for synthetic-time integration if applicable."
+    "R004 v2 candidate preserves quote merchandise price through fixture with exact snapshot; H02 accepts proposed wire; H00 ratification and trusted integrated adapter/authorization still pending.",
+    "EXPIRED is derived at query time; shared clock required, no default clock fallback; actual H00 composition not observed.",
+    "No migration of historical V1 award data to V2 asserted; H00 must preserve or explicitly reconcile legacy records."
   ],
-  "next": "H00 rebase admission on R002 exact tested SHA, verify report-only successor, review EXPIRED projection and align clock, resolve CONTRACT v2 pricing bridge and compose adapters/auth; run integrated CI. Claude review R002. No promotion authorized.",
-  "round": "R002",
+  "next": "H00 ratifies wire, composes trusted H02 adapter and single shared clock, verifies integrated rollback/provenance and F2E. Claude independently reviews R004 candidate. No promotion.",
+  "round": "R004",
   "node_test_trace": {
     "path": "ama/parallel/r001/h04/README.md",
     "heading": "Matriz nodo → prueba",
     "nodes": 12,
-    "pytest_functions": 7,
-    "semantics": "Traceability, not independently counted requirements"
+    "pytest_functions": 10,
+    "semantics": "14 collected pytest cases, including five variants from a single parameterized function; 10 distinct test functions, not 14 requirements",
+    "pytest_cases": 14
   },
   "review": {
     "source_comment_id": 7756250310,
@@ -270,5 +298,35 @@
     "contract_owner": "H00",
     "contract_v2": "PENDING; no unilateral pricing patch",
     "new_independent_review": "PENDING"
+  },
+  "contract_v2": {
+    "owner": "H00",
+    "commit": "d7494df971da9eb5e26632020b34d9dc8785531f",
+    "path": "docs/ama/parallel/r001/CONTRACT.v2.json",
+    "blob": "b5dc79be7621193186e38afabb96e64c2eaccb96",
+    "authorization_comment": 7756846423,
+    "wire_proposal_comment": 7756856370,
+    "h02_candidate_agreement": 7756880308,
+    "wire_ratification_h00": "NOT_OBSERVED",
+    "snapshot_fields": [
+      "award_id",
+      "award_revision",
+      "quote_id",
+      "quote_revision",
+      "currency",
+      "quote_total_minor",
+      "lines"
+    ],
+    "quote_total_minor": "Merchandise only (candidate interpretation); logistics and full commercial total separate in H04 award",
+    "award_id": "operation_id",
+    "award_revision": "resulting RFQ revision",
+    "quote_id": "quote proposal ID, not catalog offer ID",
+    "staging": "same caller-owned transaction after CAS; H00 trusted adapter checks provenance; no commit before matching draft; rollback on discrepancy"
+  },
+  "review_r003": {
+    "source_comment_id": 7756717365,
+    "artifact": "R002 ZIP SHA-256 match reported by Claude",
+    "coordination_comment": 7756792778,
+    "reviewer_identity": "not independently cryptographically authenticated"
   }
 }
