@@ -101,3 +101,61 @@ def test_v2_postgresql_persistence_and_owner_isolation(tmp_path):
             assert a.get(P+"/carts").json()["items"][0]["cart_id"]=="test-cart-a"
     finally:
         sessions.kw["bind"].dispose()
+
+
+def test_wire_cart_timestamp_preserves_unknown_and_rejects_invalid(tmp_path):
+    app,sessions,mail,_,ports=make_app(tmp_path/"wire-timestamp.sqlite")
+    original=ports["carts.list"]
+    observed={"value":None}
+    def adapter(p,payload,uow):
+        result=original(p,payload,uow)
+        for row in result["items"]:
+            row["updated_at"]=observed["value"]
+        return result
+    ports["carts.list"]=adapter
+    try:
+        with TestClient(app) as a:
+            signup(a,mail,"a@example.com")
+            for value in (None,"2026-12-15T00:00:00Z","2026-12-15T00:00:00.123456+00:00"):
+                observed["value"]=value
+                result=a.get(P+"/carts")
+                assert result.status_code==200
+                assert result.json()["items"][0]["updated_at"]==value
+            for value in (0,1760000000,True,"","2026-12-15","2026-12-15T00:00:00",
+                          "2026-12-15T00:00:00-06:00","2026-12-15T00:00:00-00:00",
+                          "2026-02-30T00:00:00Z","2026-12-15 00:00:00Z","unknown"):
+                observed["value"]=value
+                result=a.get(P+"/carts")
+                assert result.status_code==503
+                assert "items" not in result.json()
+            observed["value"]=None
+            assert a.post(P+"/return",json={"target":"CART","cart_id":"test-cart-a"},
+                          headers=headers(a.get("/v1/auth/me").json())).json()["auto_execute"] is False
+    finally:
+        sessions.kw["bind"].dispose()
+
+
+def test_wire_account_read_ports_receive_endpoint_uow(tmp_path):
+    app,sessions,mail,_,ports=make_app(tmp_path/"wire-uow.sqlite")
+    seen=[]
+    def wrap(name,original):
+        def adapter(p,payload,uow):
+            assert uow is not None
+            assert uow.get_bind() is sessions.kw["bind"]
+            seen.append((name,uow))
+            return original(p,payload,uow)
+        return adapter
+    routes=[("orders.list","/orders"),("orders.get","/orders/test-order-a"),
+            ("wishes.list","/wishes"),("rfq.list","/rfqs"),("carts.list","/carts")]
+    for name,_ in routes:
+        ports[name]=wrap(name,ports[name])
+    try:
+        with TestClient(app) as a:
+            signup(a,mail,"a@example.com")
+            for name,route in routes:
+                assert a.get(P+route).status_code==200
+                assert seen[-1][0]==name
+                assert not seen[-1][1].in_transaction()
+            assert len({id(db) for _,db in seen})==len(routes)
+    finally:
+        sessions.kw["bind"].dispose()
