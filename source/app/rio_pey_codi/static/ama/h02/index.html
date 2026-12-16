@@ -11,7 +11,7 @@
 <script>
 "use strict";
 const $=id=>document.getElementById(id), prefix="/api/ama/v1/buyer";
-let active=null, reviewed=null, order=null, identity=null, fixture=false, guestSelection=[], allCarts=[], cursor=null, nextCursor=null, addIntent=null;
+let active=null, reviewed=null, order=null, identity=null, fixture=false, guestSelection=[], allCarts=[], cursor=null, nextCursor=null, addIntent=null, cartGen=0;
 const selected=()=>Array.from(document.querySelectorAll("#cart input[data-offer]:checked")).map(x=>x.dataset.offer);
 function status(msg){$("status").textContent=msg}
 function showOrder(value){
@@ -67,12 +67,34 @@ function summary(c){
  $("cartSummary").textContent="Líneas: "+lines.length+" · Unidades: "+units+" · Subtotal: "+subtotal+" centavos (sin entrega)";
 }
 
+function cartCurrent(g,owner){return g===cartGen&&owner===identity}
+function clearCart(){
+ active=null;reviewed=null;$("cart").replaceChildren();$("history").replaceChildren();$("notes").value="";$("budget").value="0";$("review").textContent="";summary(null)
+}
+async function loadCart(id,g,owner){
+ if(!cartCurrent(g,owner))return;
+ if(!id){clearCart();return}
+ if(active?.id!==id)clearCart();
+ console.debug("H02 cart load",g,id);
+ const value=await request("/carts/"+id);
+ if(!cartCurrent(g,owner)||$("cartSelect").value!==id){console.debug("H02 cart stale",g,id);return}
+ const keep=active?.id===id&&active.revision===value.revision?selected():[];
+ if(active?.id!==id||active.revision!==value.revision){reviewed=null;$("review").textContent=""}
+ active=value;renderCart();
+ for(const check of $("cart").querySelectorAll("input[data-offer]"))check.checked=keep.includes(check.dataset.offer);
+ console.debug("H02 cart applied",g,id)
+}
+async function reloadCart(){const g=++cartGen;await loadCart($("cartSelect").value,g,identity)}
 async function carts(){
- allCarts=await request("/carts");const params=new URLSearchParams({state:$("cartFilter").value,q:$("cartSearch").value});const xs=await request("/carts?"+params);$("cartSelect").replaceChildren();$("target").replaceChildren();
+ const g=++cartGen,owner=identity;
+ const params=new URLSearchParams({state:$("cartFilter").value,q:$("cartSearch").value});
+ const all=await request("/carts");if(!cartCurrent(g,owner))return;
+ const xs=await request("/carts?"+params);if(!cartCurrent(g,owner))return;
+ allCarts=all;$("cartSelect").replaceChildren();$("target").replaceChildren();
  for(const c of xs){const opt=node($("cartSelect"),"option",c.name+" · "+c.state);opt.value=c.id}
- const remembered=active?.id||sessionStorage.getItem("h02-active:"+identity);if(remembered&&xs.some(x=>x.id===remembered))$("cartSelect").value=remembered;
+ const remembered=active?.id||sessionStorage.getItem("h02-active:"+owner);if(remembered&&xs.some(x=>x.id===remembered))$("cartSelect").value=remembered;
  for(const c of allCarts.filter(c=>c.state==="OPEN")){const opt=node($("target"),"option",c.name);opt.value=c.id}
- if(xs.length){active=await request("/carts/"+$("cartSelect").value);renderCart()}else{active=null;reviewed=null;$("cart").replaceChildren();$("history").replaceChildren();$("notes").value="";$("budget").value="0";$("review").textContent="";summary(null)}
+ await loadCart($("cartSelect").value,g,owner)
 }
 async function newCart(){active=await request("/carts",{name:$("cartName").value});await carts()}
 async function edit(b){if(!active)throw Error("Elige carrito");active=await request("/carts/"+active.id+"/edit",{expected_revision:active.revision,...b});reviewed=null;$("review").textContent="";renderCart()}
@@ -82,7 +104,7 @@ function renderCart(){
  $("notes").value=active.notes;$("budget").value=active.budget_minor;summary(active);
  for(const l of active.lines){let d=node($("cart"),"div",l.name+" × "+l.qty+" · "+l.price_minor+" centavos ");let check=document.createElement("input");check.type="checkbox";check.dataset.offer=l.offer_id;check.setAttribute("aria-label","Seleccionar "+l.name);d.append(check);let qty=document.createElement("input");qty.type="number";qty.min=1;qty.value=l.qty;qty.setAttribute("aria-label","Cantidad de "+l.name);d.append(qty,button("Cambiar cantidad",()=>edit({op:"qty",offer_id:l.offer_id,qty:Number(qty.value)})));let note=document.createElement("input");note.value=l.note;note.setAttribute("aria-label","Nota de "+l.name);d.append(note,button("Guardar nota",()=>edit({op:"line_note",offer_id:l.offer_id,note:note.value})));let repl=document.createElement("input");repl.placeholder="ID oferta alternativa";d.append(repl,button("Sustituir",async()=>{const p=await request("/catalog/"+encodeURIComponent(repl.value));if(window.confirm("¿Sustituir por "+p.name+"?"))await edit({op:"replace",offer_id:l.offer_id,replacement_id:p.offer_id,offer_revision:p.revision,confirm:true})}));d.append(button("+",()=>edit({op:"qty",offer_id:l.offer_id,qty:l.qty+1})));d.append(button("−",()=>edit(l.qty===1?{op:"remove",offer_id:l.offer_id}:{op:"qty",offer_id:l.offer_id,qty:l.qty-1})));d.append(button("Quitar",()=>edit({op:"remove",offer_id:l.offer_id})))}
 }
-$("find").onclick=guard(async()=>{cursor=null;await catalog()});$("nextPage").onclick=guard(async()=>{cursor=nextCursor;await catalog()});$("catalogOrder").onchange=guard(catalog);$("cartFilter").onchange=guard(carts);$("cartFind").onclick=guard(carts);$("new").onclick=guard(newCart);$("reload").onclick=guard(async()=>{active=await request("/carts/"+$("cartSelect").value);renderCart()});
+$("find").onclick=guard(async()=>{cursor=null;await catalog()});$("nextPage").onclick=guard(async()=>{cursor=nextCursor;await catalog()});$("catalogOrder").onchange=guard(catalog);$("cartFilter").onchange=guard(carts);$("cartFind").onclick=guard(carts);$("new").onclick=guard(newCart);$("reload").onclick=guard(reloadCart);
 $("cartSelect").onchange=$("reload").onclick;
 $("saveInfo").onclick=guard(()=>edit({op:"info",name:$("cartName").value,notes:$("notes").value,budget_minor:Number($("budget").value)}));
 $("reprice").onclick=guard(()=>edit({op:"reprice"}));
@@ -100,6 +122,6 @@ $("pay").onclick=guard(async()=>{if(!order)throw Error("Elige pedido");showOrder
 $("orders").onclick=guard(async()=>{const result=await request("/orders");$("orderSelect").replaceChildren();for(const o of result.items){const option=node($("orderSelect"),"option",o.state+" · "+o.order_id);option.value=o.order_id}$("receipt").textContent=JSON.stringify(result,null,2)});
 $("orderDetail").onclick=guard(async()=>{const id=$("orderSelect").value;if(!id)throw Error("Selecciona pedido");showOrder(await request("/orders/"+id))});
 $("cancelDraft").onclick=guard(async()=>{if(!order)throw Error("Elige pedido");const id=$("cancelGroup").value;if(!id)throw Error("Elige grupo elegible");if(!window.confirm("¿Cancelar exclusivamente este grupo?"))return;showOrder(await request("/orders/"+order.order_id+"/transition",{group_id:id,expected_revision:order.revision,next_state:"CANCELLED"}));await catalog()});
-$("login").onclick=guard(async()=>{let previous=identity;identity=(await request("/fixture/session/"+$("who").value,{},true)).user_id;$("identity").textContent=identity;if(previous&&previous!==identity){closeChoice();$("cartSearch").value="";$("cartFilter").value="ALL";active=null;order=null;reviewed=null;guestSelection=[];$("cancelGroup").replaceChildren();$("receipt").textContent="";$("review").textContent=""}await carts();if(guestSelection.length){if(!active)await newCart();for(const p of guestSelection)await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision});guestSelection=[]}});
+$("login").onclick=guard(async()=>{let previous=identity;++cartGen;identity=(await request("/fixture/session/"+$("who").value,{},true)).user_id;$("identity").textContent=identity;if(previous&&previous!==identity){closeChoice();$("cartSearch").value="";$("cartFilter").value="ALL";active=null;order=null;reviewed=null;guestSelection=[];$("cancelGroup").replaceChildren();$("receipt").textContent="";$("review").textContent=""}await carts();if(guestSelection.length){if(!active)await newCart();for(const p of guestSelection)await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision});guestSelection=[]}});
 (async()=>{try{const r=await fetch("/fixture/session");if(r.ok){fixture=true;$("fixture").hidden=false;identity=(await r.json()).user_id;$("identity").textContent=identity||"Visitante";if(identity)await carts()}else{identity=(await request("/session")).user_id;if(identity)await carts()}}catch(e){}try{await catalog()}catch(e){status(e.message)}})();
 </script></html>
