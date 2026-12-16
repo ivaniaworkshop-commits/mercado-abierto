@@ -6,8 +6,8 @@
   "branch": "ama/parallel-c-r001/h03",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
-  "head_semantics": "Exact R006 source/test candidate with terminal CI success; test-only delta; metadata envelope follows.",
+  "head": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
+  "head_semantics": "Exact R007 candidate with terminal CI success; documentation envelope follows; no admission implied.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -30,9 +30,9 @@
     },
     {
       "path": "source/app/rio_pey_codi/ama_h03.py",
-      "git_blob": "e91ab7a88d6e53bb5443d1beb6db7034452dc417",
-      "bytes": 34956,
-      "sha256": "3a742ebc5fc27bbde3d641bfbacd6254c750df6cb26df29d20dd2cac638b69b4"
+      "git_blob": "9a40d1f1d7c8d4836185cac6ca0dbf64e58bdfa1",
+      "bytes": 40621,
+      "sha256": "cc4847f80225f53f56c0ce42f707373f9e915e628e3b622490586d26a8353e3b"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
@@ -66,19 +66,25 @@
     },
     {
       "path": "source/app/tests/ama_h03/test_h03.py",
-      "git_blob": "fa3e69064fa38b7f412fea6cb584870a97914bd8",
-      "bytes": 25331,
-      "sha256": "ebfc83df2f89464304a8e93cab098f94604183679474d9a6a571dda1a02ef670"
+      "git_blob": "ceab7847f1929fd8b1f505764bf26b326bc1963e",
+      "bytes": 31728,
+      "sha256": "613854ec3fe3f0160f8b8f2a8752f7a84f662a3437003b9a6dcde00d027747a0"
     },
     {
       "path": "source/app/tests/ama_h03/test_policy.py",
       "git_blob": "7cc9adb04a38dd06ce4c7e30633a1da64a14e9ec",
       "bytes": 3792,
       "sha256": "bc10d232cefc22cc9127108d87ccc0b09d7472fa23bc659159e6ffe3d8a89442"
+    },
+    {
+      "path": "ama/parallel/r001/h03/migrations/002_remediation_postgres.sql",
+      "git_blob": "96442ca89d06ce5e31b9f5cfae651930dfa4a7e8",
+      "bytes": 501,
+      "sha256": "c5509707810c852f2b3d2d8decc45333641d26ece291c44b224d2626be661d0f"
     }
   ],
   "readback": {
-    "method": "SHA256 recomputed from GitHub base64 bytes for changed test file; retained R005 records for unchanged files.",
+    "method": "SHA256 recomputed for all 12 files from exact GitHub base64 bytes; SHA256 implementation checked against empty and abc vectors; 9 unchanged file digests matched prior receipts.",
     "shared_files_changed": 0
   },
   "assigned_nodes": [
@@ -112,7 +118,9 @@
       "/obligations/{cart_id}",
       "/{wid}/receipt/{cid}",
       "/ops/cases",
-      "/{wid}/reconcile"
+      "/{wid}/reconcile",
+      "/ops/remediation",
+      "/{wid}/remediation"
     ],
     "post": [
       "/draft",
@@ -123,7 +131,10 @@
       "/{wid}/report",
       "/{wid}/moderate",
       "/{wid}/excess",
-      "/{wid}/excess-review"
+      "/{wid}/excess-review",
+      "/ops/remediation/scan",
+      "/{wid}/remediation/{rid}/review",
+      "/{wid}/remediation/{rid}/revalidate"
     ],
     "ports_required": [
       "h03.mode=TEST_ONLY",
@@ -148,12 +159,14 @@
       "ama_h03_contributions",
       "ama_h03_cases",
       "ama_h03_excess_movements",
-      "ama_h03_idempotency"
+      "ama_h03_idempotency",
+      "ama_h03_remediation"
     ],
     "migration": "ama/parallel/r001/h03/migrations/001_postgres.sql",
     "migration_status": "PROPOSAL; not applied directly; CI uses SQLAlchemy metadata and DDL events on disposable databases",
     "locking": "single namespace lock; PostgreSQL row lock; SQLite BEGIN IMMEDIATE; append-only UPDATE/DELETE triggers",
-    "rollback": "disable router and export evidence first; destructive drop only on disposable sandbox"
+    "rollback": "disable router and export evidence first; destructive drop only on disposable sandbox",
+    "remediation_migration": "ama/parallel/r001/h03/migrations/002_remediation_postgres.sql"
   },
   "ui": {
     "url": "http://127.0.0.1:8073/h03/",
@@ -192,27 +205,27 @@
       }
     ],
     "latest": {
-      "commit": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
-      "run_id": 49702458287,
-      "job_id": 153102860479,
+      "commit": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
+      "run_id": 49704182835,
+      "job_id": 153108620048,
       "status": "completed",
       "conclusion": "success",
-      "sqlite": 93,
-      "postgres": 91,
-      "observed_counts": 184,
-      "additional_cases_per_engine": 4,
+      "sqlite": 96,
+      "postgres": 94,
+      "observed_counts": 190,
+      "additional_cases_per_engine": 3,
       "log_summary": [
-        "93 passed, 1 warning in 5.71s",
-        "91 passed, 1 warning in 2.62s"
+        "96 passed, 1 warning in 7.81s",
+        "94 passed, 1 warning in 4.82s"
       ],
       "artifacts": [
         {
-          "id": 16955532389,
+          "id": 16956393322,
           "name": "ama-h03-evidence",
-          "size_in_bytes": 3650,
-          "digest": "sha256:6c4e11119863c0b81e0170b388e044d0aae3fce1839d16c55e6ee7af8716dac5",
+          "size_in_bytes": 3845,
+          "digest": "sha256:9a5bd9f431919a2eabe97da262b461ef68927cfa366f0e0b0c1fa471fe2043ef",
           "expired": false,
-          "digest_source": "GitHub metadata; independent download pending"
+          "digest_source": "GitHub artifact metadata linked to exact run and head; independent ZIP rehash pending"
         }
       ]
     },
@@ -318,7 +331,32 @@
         "status": "completed",
         "conclusion": "success"
       }
-    ]
+    ],
+    "previous_latest_r006": {
+      "commit": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
+      "run_id": 49702458287,
+      "job_id": 153102860479,
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": 93,
+      "postgres": 91,
+      "observed_counts": 184,
+      "additional_cases_per_engine": 4,
+      "log_summary": [
+        "93 passed, 1 warning in 5.71s",
+        "91 passed, 1 warning in 2.62s"
+      ],
+      "artifacts": [
+        {
+          "id": 16955532389,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 3650,
+          "digest": "sha256:6c4e11119863c0b81e0170b388e044d0aae3fce1839d16c55e6ee7af8716dac5",
+          "expired": false,
+          "digest_source": "GitHub metadata; independent download pending"
+        }
+      ]
+    }
   },
   "risks_and_residues": [
     "Sandbox only. Actual identity/consent, real money, provider, production, shared integration LIVE_NOT_OBSERVED.",
@@ -331,15 +369,17 @@
     "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
     "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 exact candidate CI success; independent delta review pending.",
     "R005 tests only; preview digest remains unsigned and not proof of human issuance, beneficiary consent is fixture attestation only; UOW proof is isolated local caller transaction, not proof of cross-module composition. CI exact R005 success observed; independent review pending.",
-    "R006 only synthetic test delta, no new payment endpoint execution in the four new tests. Historical confirmed/excess fixture seeded consistently and checked unchanged on return HOLD. Reconciliation missing-order negative uses fixture adapter, not integrated H02. CI exact R006 success observed; independent R006 artifact review pending."
+    "R006 only synthetic test delta, no new payment endpoint execution in the four new tests. Historical confirmed/excess fixture seeded consistently and checked unchanged on return HOLD. Reconciliation missing-order negative uses fixture adapter, not integrated H02. CI exact R006 success observed; independent R006 artifact review pending.",
+    "No UI for new queue yet; API only. Explicit scan is full-table sandbox operation, no scheduling or throughput claim. Invalid technical IDs require separate repair. Direct migration application and browser F2E queue unverified.",
+    "Independent review and integration H00 pending. Existing R006 evidence retained in tests.latest. No real data, payment, provider, deploy or main."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "H00 explicitly admit R006 test-only delta or retain selected R005; decide remediation queue ownership and semantics. Claude review R006 terminal evidence. No new application work absent material delta.",
-  "round": "R006_FOCUSED_REMAINING_NODES",
+  "next": "H00 review exact candidate; Claude independently verify artifact and contrast implementation; UI and direct migration remain unverified; no promotion.",
+  "round": "R007_RESTRICTED_REMEDIATION_QUEUE",
   "supersedes": {
-    "head": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
-    "handoff_blob": "d7d32af2a1fba7d853e56dcfb9a803e3f70344f4",
-    "handoff_commit": "24db287a76d50faf1babba90d2ab619ede7f1638"
+    "head": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
+    "handoff_commit": "8412a868ffa7e64313a77ac9ed1d22dbb8fea720",
+    "handoff_blob": "8280633b183b5e34a6877280b05f449ac32ed7d4"
   },
   "review": {
     "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249638",
@@ -459,23 +499,26 @@
     },
     "base_handoff": "8412a868ffa7e64313a77ac9ed1d22dbb8fea720",
     "head": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
-    "state": "CANDIDATE_PERSISTED_CI_NOT_TERMINAL",
+    "state": "CI_TERMINAL_PASS_READY_FOR_H00_REVIEW",
     "admitted_snapshot_unchanged": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
     "files": [
       {
         "path": "source/app/rio_pey_codi/ama_h03.py",
         "git_blob": "9a40d1f1d7c8d4836185cac6ca0dbf64e58bdfa1",
-        "sha256": "PENDING_CI_OR_INDEPENDENT_REHASH"
+        "bytes": 40621,
+        "sha256": "cc4847f80225f53f56c0ce42f707373f9e915e628e3b622490586d26a8353e3b"
       },
       {
         "path": "source/app/tests/ama_h03/test_h03.py",
         "git_blob": "ceab7847f1929fd8b1f505764bf26b326bc1963e",
-        "sha256": "PENDING_CI_OR_INDEPENDENT_REHASH"
+        "bytes": 31728,
+        "sha256": "613854ec3fe3f0160f8b8f2a8752f7a84f662a3437003b9a6dcde00d027747a0"
       },
       {
         "path": "ama/parallel/r001/h03/migrations/002_remediation_postgres.sql",
         "git_blob": "96442ca89d06ce5e31b9f5cfae651930dfa4a7e8",
-        "sha256": "PENDING_CI_OR_INDEPENDENT_REHASH"
+        "bytes": 501,
+        "sha256": "c5509707810c852f2b3d2d8decc45333641d26ece291c44b224d2626be661d0f"
       }
     ],
     "allowed_paths": 13,
@@ -484,14 +527,21 @@
       {
         "commit": "f2f168e1dc19445f8d41ef7431f856c6ea4998c6",
         "run": 49704122157,
-        "status": "in_progress",
-        "note": "superseded by replay route binding and additional test"
+        "job": 153108414542,
+        "status": "completed",
+        "conclusion": "success",
+        "sqlite": 95,
+        "postgres": 93,
+        "note": "Superseded by replay route binding and third test; do not sum runs"
       },
       {
         "commit": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
         "run": 49704182835,
-        "status": "queued",
-        "conclusion": null
+        "job": 153108620048,
+        "status": "completed",
+        "conclusion": "success",
+        "sqlite": 96,
+        "postgres": 94
       }
     ],
     "new_api": {
@@ -520,17 +570,18 @@
     "tests": {
       "new_cases_per_engine": 3,
       "expected_total_if_all_pass": 190,
-      "status": "NOT_OBSERVED",
+      "status": "PASS_ISOLATED",
       "cases": [
         "operator/owner authorization, no public or read-port writes, scan/review replay, stale revision, restart, manual republish",
         "funded case HOLD with unchanged ledger",
         "missing publication, concurrent scan deduplication, invalid correction denial"
-      ]
+      ],
+      "observed_total": 190
     },
     "residues": [
       "No UI for new queue yet; API only. Explicit scan is full-table sandbox operation, no scheduling or throughput claim. Invalid technical IDs require separate repair. Direct migration application and browser F2E queue unverified.",
       "Independent review and integration H00 pending. Existing R006 evidence retained in tests.latest. No real data, payment, provider, deploy or main."
     ],
-    "next": "Observe exact candidate terminal CI, fix failures if any, rehash artifacts/changed files, complete handoff and report H00/Claude; no unilateral composition."
+    "next": "H00 review exact candidate; Claude independently verify artifact and contrast implementation; UI and direct migration remain unverified; no promotion."
   }
 }
