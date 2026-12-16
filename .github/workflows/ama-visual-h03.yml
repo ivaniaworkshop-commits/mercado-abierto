@@ -1,0 +1,46 @@
+name: AMA H03 visual sandbox
+on:
+  push:
+    branches: [ama/visual-r001/h03]
+    paths: ['source/app/**', '.github/workflows/ama-visual-h03.yml']
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e 'source/app[test]' playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Check JS syntax and package assets
+        run: |
+          node --check source/app/rio_pey_codi/static/ama/h03/visual.js
+          python -m pip wheel --no-deps source/app -w wheelhouse
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile(next(Path("wheelhouse").glob("*.whl"))) as z:
+              for f in ("index.html","app.js","visual.js","visual.css"):
+                  assert "rio_pey_codi/static/ama/h03/"+f in z.namelist(), f
+          PY
+      - name: Visual and existing H03 fixture regressions
+        run: |
+          mkdir -p h03-visual-evidence
+          git rev-parse HEAD > h03-visual-evidence/HEAD
+          PYTHONPATH=source/app:source/app/tests python -m pytest -q source/app/tests/ama_h03 --junitxml=h03-visual-evidence/worker.xml
+      - name: Composed AccountService browser regression
+        if: always()
+        run: |
+          mkdir -p h03-visual-evidence
+          timeout --signal=TERM --kill-after=8s 90s python -m pytest -q source/app/tests/ama_h00/test_browser_composed.py::test_browser_wish_obligation_blocks_checkout_real_session --junitxml=h03-visual-evidence/composed.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h03-visual-preview-and-tests
+          path: h03-visual-evidence/
