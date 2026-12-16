@@ -1,0 +1,49 @@
+name: AMA parallel H03 sandbox
+on:
+  push:
+    branches: ['ama/parallel-c-r001/h03']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolated-f2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: h03
+          POSTGRES_PASSWORD: h03_fixture_only
+          POSTGRES_DB: h03_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U h03 -d h03_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PYTHONPATH: source/app:source/app/tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e 'source/app[test]' playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: SQLite API and browser F2E
+        run: |
+          mkdir -p h03-evidence
+          python -m pytest -q source/app/tests/ama_h03 --junitxml=h03-evidence/sqlite.xml
+      - name: PostgreSQL API and concurrent ledger
+        env:
+          H03_TEST_DATABASE_URL: postgresql+psycopg://h03:h03_fixture_only@127.0.0.1:5432/h03_test
+        run: python -m pytest -q source/app/tests/ama_h03/test_h03.py --junitxml=h03-evidence/postgres.xml
+      - name: Evidence
+        if: always()
+        run: |
+          git rev-parse HEAD > h03-evidence/HEAD
+          sha256sum source/app/rio_pey_codi/ama_h03*.py source/app/rio_pey_codi/static/ama/h03/* source/app/tests/ama_h03/*.py > h03-evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ama-h03-evidence
+          path: h03-evidence/
