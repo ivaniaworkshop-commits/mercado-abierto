@@ -1,0 +1,25 @@
+{
+  "schema": "AMA_H00_PROCESS_RESTART_CORRECTION_R028/1",
+  "parent": "0fc2dc6756995de15ac714c242f19e29df4ad34b",
+  "prior_run": 49719743904,
+  "prior_pg_job": 153160136332,
+  "prior_conclusion": "8 PASS 1 FAIL; all other 10 jobs success",
+  "cause": {
+    "observed": "After successful restart and preceding readback assertions, cancelled-order pay returned 409 rather than expected 503",
+    "source": "source/app/rio_pey_codi/ama_h02.py:524-531",
+    "classification": "H00_TEST_EXPECTATION_ERROR",
+    "contract": "409 simulation not accepted for invalid order state; 503 simulation gate closed for otherwise eligible confirmed order"
+  },
+  "correction": "Separate both status/detail checks: 503 on confirmed order before cancellation; 409 on cancelled order after fresh process. No product or authorization change. Preserve all other assertions and final direct SQL readback.",
+  "artifact": {
+    "id": 16963781955,
+    "bytes": 3343,
+    "digest": "sha256:d39322c748b0f56ba6d1d84f6023362435d48212ccfe7beb3195ab494fd36daa",
+    "rehash": "NOT_OBSERVED_H00"
+  },
+  "residues": [
+    "Full corrected test pending; final SQL readback not reached in failed run",
+    "H02 teardown isolated CI success, HANDOFF not yet observed",
+    "No production, external providers or live payments"
+  ]
+}

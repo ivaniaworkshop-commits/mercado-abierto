@@ -384,6 +384,11 @@ def test_real_http_process_restart_retains_race_and_reversal(tmp_path):
             assert stock(winner)["stock_available"]==1
             assert order["state"]=="CONFIRMED_SIMULATED" and order["payment"]=="NOT_ATTEMPTED"
             oid=order["order_id"]
+            # Confirmed order is eligible for the simulation-state check, but the
+            # simulation adapter gate remains closed in this fixture.
+            denied=winner.post(P+"/checkout/pay",json={"order_id":oid,"expected_revision":order["revision"],
+                "accept_simulation":True},headers=head(session))
+            assert (denied.status_code,denied.json().get("detail"))==(503,"simulation gate closed")
             path=P+"/orders/"+oid+"/transition"
             cancellation={"expected_revision":order["revision"],"group_id":order["groups"][0]["group_id"],
                           "next_state":"CANCELLED"}
@@ -401,8 +406,10 @@ def test_real_http_process_restart_retains_race_and_reversal(tmp_path):
             assert a.post(P+"/checkout/confirm",json={**body,"total_minor":50201},headers=head(sa,confirm_key)).status_code==409
             assert b.get(A+"/orders/"+oid).status_code==404
             assert ok(b.get(A+"/orders"))["items"]==[]
-            assert a.post(P+"/checkout/pay",json={"order_id":oid,"expected_revision":cancelled["revision"],
-                "accept_simulation":True},headers=head(sa)).status_code==503
+            # Cancellation is a state denial, checked before the simulation gate.
+            denied=a.post(P+"/checkout/pay",json={"order_id":oid,"expected_revision":cancelled["revision"],
+                "accept_simulation":True},headers=head(sa))
+            assert (denied.status_code,denied.json().get("detail"))==(409,"simulation not accepted")
             assert stock(a)["stock_available"]==5
     resumed,_,stop=make_smoke_app(enable_checkout=True,pg_test=True,resume_schema=schema)
     try:
