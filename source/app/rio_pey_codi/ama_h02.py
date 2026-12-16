@@ -1,0 +1,445 @@
+"""AMA H02 isolated buyer module. No production or payment adapter is installed here."""
+import hashlib
+import json
+from datetime import datetime, timezone, timedelta
+from uuid import uuid4
+from fastapi import APIRouter, Depends, HTTPException, Request
+from sqlalchemy import Table, Column, String, Integer, JSON, MetaData, select, insert, update
+from sqlalchemy.exc import IntegrityError
+
+metadata = MetaData()
+resources = Table("ama_h02_resource", metadata,
+    Column("id", String(64), primary_key=True), Column("kind", String(24), nullable=False),
+    Column("owner", String(128), nullable=False, index=True),
+    Column("revision", Integer, nullable=False), Column("data", JSON, nullable=False))
+receipts = Table("ama_h02_idempotency", metadata,
+    Column("actor", String(128), primary_key=True), Column("action", String(160), primary_key=True),
+    Column("key", String(128), primary_key=True), Column("digest", String(64), nullable=False),
+    Column("response", JSON, nullable=False))
+origins = Table("ama_h02_order_origin", metadata,
+    Column("origin_type", String(16), primary_key=True),
+    Column("origin_id", String(64), primary_key=True),
+    Column("order_id", String(64), nullable=False, unique=True))
+
+def fail(code, message):
+    raise HTTPException(code, message)
+
+def strict_int(n, lo=1, hi=1000000):
+    if type(n) is not int or not lo <= n <= hi:
+        fail(422, "invalid integer")
+    return n
+
+def string(v, limit=200, empty=False):
+    if not isinstance(v, str) or len(v) > limit or (not empty and not v.strip()):
+        fail(422, "invalid string")
+    return v
+
+def actor(p, buyer=True):
+    if not p or not p.get("is_authenticated") or not p.get("user_id"):
+        fail(401, "session required")
+    if buyer and "BUYER" not in p.get("roles", []):
+        fail(403, "buyer required")
+    return p["user_id"]
+
+def digest(v):
+    return hashlib.sha256(json.dumps(v, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+
+def utcnow():
+    return datetime.now(timezone.utc)
+
+def iso(t):
+    return t.isoformat()
+
+def read(s, ident, kind, owner=None, lock=False):
+    q = select(resources).where(resources.c.id == ident, resources.c.kind == kind)
+    if owner is not None:
+        q = q.where(resources.c.owner == owner)
+    if lock:
+        q = q.with_for_update()
+    r = s.execute(q).mappings().first()
+    if r is None:
+        fail(404, "resource unavailable")
+    return dict(r)
+
+def dto(r):
+    return {"id": r["id"], "revision": r["revision"], **r["data"]}
+
+def create(s, kind, owner, data):
+    r = dict(id=uuid4().hex, kind=kind, owner=owner, revision=1, data=data)
+    s.execute(insert(resources).values(**r))
+    return r
+
+def save(s, r, data):
+    rev = r["revision"]
+    result = s.execute(update(resources).where(resources.c.id == r["id"], resources.c.revision == rev)
+                       .values(revision=rev+1, data=data))
+    if result.rowcount != 1:
+        fail(409, "stale revision")
+    return {**r, "revision": rev+1, "data": data}
+
+def expect(r, body):
+    if strict_int(body.get("expected_revision"), 1, 2147483647) != r["revision"]:
+        fail(409, "stale revision")
+
+def once(s, p, action, key, body, fn):
+    who = actor(p, buyer=False)
+    key = string(key, 128)
+    h = digest(body)
+    q = select(receipts).where(receipts.c.actor == who, receipts.c.action == action, receipts.c.key == key)
+    previous = s.execute(q).mappings().first()
+    if previous:
+        if previous["digest"] != h:
+            fail(409, "idempotency mismatch")
+        return previous["response"]
+    # Insert before side effects; unique constraint serializes conflicting keys.
+    s.execute(insert(receipts).values(actor=who, action=action, key=key, digest=h, response={}))
+    result = fn()
+    s.execute(update(receipts).where(receipts.c.actor == who, receipts.c.action == action,
+                                    receipts.c.key == key).values(response=result))
+    return result
+
+class Buyer:
+    def __init__(self, ports):
+        self.ports = ports
+        self.clock = ports.get("h02.clock", utcnow)
+
+    def call(self, name, p, payload, s):
+        f = self.ports.get(name)
+        if not callable(f):
+            fail(503, "port unavailable: " + name)
+        result = f(p, payload, s)
+        if not isinstance(result, dict):
+            fail(503, "invalid port response")
+        return result
+
+    def obligations(self, p, cart, s):
+        d = self.call("wishes.obligations", p, {"cart_id": cart}, s)
+        if any(type(d.get(k)) is not int or d[k] != 0 for k in ("pending_minor", "confirmed_minor", "unapplied_minor")) or d.get("has_open_case") is not False:
+            fail(409, "obligations or unresolved reconciliation")
+
+    def offer(self, p, ident, s):
+        d = self.call("catalog.get_offer", p, {"offer_id": string(ident, 128)}, s)
+        if d.get("offer_id") != ident or d.get("published") is not True:
+            fail(404, "offer unavailable")
+        return {k: d[k] for k in ("offer_id","merchant_id","name","description","category","unit","price_minor","stock_available","revision","published","image_ref")}
+
+    def snapshots(self, p, lines, s, reprice=False):
+        if not isinstance(lines, list) or len(lines) > 100:
+            fail(422, "invalid line list")
+        result, seen = [], set()
+        for line in lines:
+            if not isinstance(line, dict):
+                fail(422, "invalid line")
+            o = self.offer(p, line.get("offer_id"), s)
+            if o["offer_id"] in seen:
+                fail(422, "duplicate offer")
+            seen.add(o["offer_id"])
+            qty = strict_int(line.get("qty"))
+            if qty > strict_int(o["stock_available"],0):
+                fail(409,"insufficient stock")
+            if not reprice and strict_int(line.get("expected_revision"),1,2147483647) != o["revision"]:
+                fail(409,"stale offer")
+            result.append({"offer_id":o["offer_id"],"merchant_id":o["merchant_id"],"name":o["name"],
+                "unit":o["unit"],"category":o["category"],"qty":qty,
+                "expected_revision":strict_int(o["revision"],1,2147483647),
+                "price_minor":strict_int(o["price_minor"],1,1000000000),
+                "note":string(line.get("note",""),500,True)})
+        return result
+
+    def new_cart(self, p, b, s):
+        who=actor(p)
+        if len(s.execute(select(resources.c.id).where(resources.c.kind=="cart",resources.c.owner==who)).all()) >= 100:
+            fail(409,"cart limit")
+        d={"name":string(b.get("name"),120),"notes":"","budget_minor":0,
+           "visibility":"PRIVATE","state":"OPEN","lines":[],"history":[]}
+        return dto(create(s,"cart",who,d))
+
+    def edit_cart(self,p,ident,b,s):
+        r=read(s,ident,"cart",actor(p),True); expect(r,b)
+        d=dict(r["data"]); op=b.get("op")
+        if d["state"]=="DELETED" or (d["state"]!="OPEN" and op!="reopen"):
+            fail(409,"cart not editable")
+        self.obligations(p,ident,s)
+        if op in ("clear","archive","delete","restore","replace","merge","move","copy","duplicate") and b.get("confirm") is not True:
+            fail(422,"explicit confirmation required")
+        old={k:v for k,v in d.items() if k!="history"}
+        lines=[dict(l) for l in d["lines"]]
+        if op=="info":
+            d.update(name=string(b.get("name",d["name"]),120),notes=string(b.get("notes",d["notes"]),1000,True),
+                     budget_minor=strict_int(b.get("budget_minor",d["budget_minor"]),0,1000000000))
+        elif op in ("add","qty","remove","replace","line_note"):
+            offer_id=string(b.get("offer_id"),128)
+            existing=next((l for l in lines if l["offer_id"]==offer_id),None)
+            if op=="add":
+                qty=strict_int(b.get("qty"))
+                if existing:
+                    if existing["expected_revision"]!=b.get("offer_revision"):
+                        fail(409,"stale line")
+                    existing["qty"]+=qty
+                else:
+                    lines.append({"offer_id":offer_id,"qty":qty,"expected_revision":b.get("offer_revision")})
+            elif existing is None:
+                fail(404,"line unavailable")
+            elif op=="qty":
+                existing["qty"]=strict_int(b.get("qty"))
+            elif op=="remove":
+                lines.remove(existing)
+            elif op=="line_note":
+                existing["note"]=string(b.get("note"),500,True)
+            else:
+                lines.remove(existing)
+                lines.append({"offer_id":string(b.get("replacement_id"),128),"qty":existing["qty"],
+                              "expected_revision":b.get("offer_revision"),"note":existing["note"]})
+        elif op=="save":
+            lines=b.get("lines")
+        elif op=="sort":
+            field=b.get("field")
+            if field not in ("name","merchant_id","category"):
+                fail(422,"invalid sort")
+            lines.sort(key=lambda l:l[field])
+        elif op=="reprice":
+            pass
+        elif op=="clear":
+            ids=b.get("offer_ids")
+            if ids is None: lines=[]
+            elif isinstance(ids,list) and all(isinstance(i,str) for i in ids):
+                lines=[l for l in lines if l["offer_id"] not in ids]
+            else: fail(422,"invalid selection")
+        elif op=="restore":
+            idx=strict_int(b.get("history_index"),0,len(d["history"])-1)
+            old_version=d["history"][idx]
+            lines=old_version["lines"]
+        elif op in ("archive","delete","reopen"):
+            if op=="delete":
+                if s.execute(select(origins.c.order_id).where(origins.c.origin_type=="CART",origins.c.origin_id==ident)).first():
+                    fail(409,"order history exists")
+            d["state"]={"archive":"ARCHIVED","delete":"DELETED","reopen":"OPEN"}[op]
+        elif op=="duplicate":
+            copied={**d,"name":string(b.get("name",d["name"]+" copia"),120),"history":[],"lines":self.snapshots(p,lines,s)}
+            return dto(create(s,"cart",r["owner"],copied))
+        elif op in ("move","copy","merge"):
+            target_id=string(b.get("target_id"),64)
+            if target_id==ident: fail(409,"same cart")
+            target=read(s,target_id,"cart",r["owner"],True)
+            if strict_int(b.get("target_revision"),1,2147483647)!=target["revision"] or target["data"]["state"]!="OPEN":
+                fail(409,"target stale or closed")
+            self.obligations(p,target_id,s)
+            selected=b.get("offer_ids",[l["offer_id"] for l in lines])
+            if not isinstance(selected,list) or not selected or any(i not in {l["offer_id"] for l in lines} for i in selected):
+                fail(422,"invalid selection")
+            if op=="merge" and set(selected)!={l["offer_id"] for l in lines}:
+                fail(422,"merge requires all lines")
+            t=dict(target["data"])
+            combined={l["offer_id"]:dict(l) for l in t["lines"]}
+            for l in lines:
+                if l["offer_id"] not in selected: continue
+                e=combined.get(l["offer_id"])
+                if e:
+                    if e["expected_revision"]!=l["expected_revision"] or e["note"]!=l["note"]:
+                        fail(409,"incompatible line")
+                    e["qty"]+=l["qty"]
+                else: combined[l["offer_id"]]=dict(l)
+            t["history"]=(t["history"]+[{k:v for k,v in t.items() if k!="history"}])[-30:]
+            t["lines"]=self.snapshots(p,list(combined.values()),s)
+            updated=save(s,target,t)
+            if op=="copy": return {"source":dto(r),"target":dto(updated)}
+            lines=[l for l in lines if l["offer_id"] not in selected]
+            if op=="merge": d["state"]="ARCHIVED"
+            d["lines"]=self.snapshots(p,lines,s)
+            d["history"]=(d["history"]+[old])[-30:]
+            return {"source":dto(save(s,r,d)),"target":dto(updated)}
+        else: fail(422,"unknown cart operation")
+        d["lines"]=lines if op in ("archive","delete") else self.snapshots(p,lines,s,reprice=op=="reprice")
+        d["history"]=(d["history"]+[old])[-30:]
+        return dto(save(s,r,d))
+
+    def quote(self,p,b,s):
+        r=read(s,string(b.get("cart_id"),64),"cart",actor(p),True); expect(r,b)
+        if r["data"]["state"]!="OPEN": fail(409,"cart closed")
+        self.obligations(p,r["id"],s)
+        lines=self.snapshots(p,r["data"]["lines"],s)
+        if not lines: fail(422,"empty cart")
+        mode=b.get("delivery_mode")
+        destination=b.get("synthetic_destination_id")
+        if mode not in ("PICKUP","DELIVERY") or destination not in ("test-destination-a","test-destination-b"):
+            fail(422,"choose synthetic delivery")
+        quote=self.call("logistics.quote",p,{"lines":lines,"delivery_mode":mode,"synthetic_destination_id":destination},s)
+        if quote.get("mode")!="SIMULATED": fail(503,"simulation required")
+        expiry=datetime.fromisoformat(quote["expires_at"].replace("Z","+00:00"))
+        if expiry<=self.clock(): fail(409,"expired quote")
+        cost=strict_int(quote["cost_minor"],0,1000000000)
+        data={"cart_id":r["id"],"cart_revision":r["revision"],"lines":lines,
+              "delivery_mode":mode,"synthetic_destination_id":destination,"quote":quote,
+              "total_minor":sum(l["qty"]*l["price_minor"] for l in lines)+cost,"state":"REVIEW"}
+        return dto(create(s,"quote",r["owner"],data))
+
+    def create_draft(self,p,b,s):
+        who=actor(p); typ=b.get("origin_type"); ident=string(b.get("origin_id"),64)
+        if typ not in ("CART","RFQ"): fail(422,"invalid origin")
+        lines=self.snapshots(p,b.get("lines"),s)
+        if not lines: fail(422,"empty order")
+        if typ=="CART":
+            cart=read(s,ident,"cart",who,True)
+            if cart["data"]["state"]!="OPEN" or cart["data"]["lines"]!=lines: fail(409,"cart changed")
+            self.obligations(p,ident,s)
+        else:
+            # RFQ authorization must be proven by the coordinator's adapter, not by user input.
+            if self.call("h02.authorize_rfq",p,{"origin_id":ident,"lines":lines},s).get("authorized") is not True:
+                fail(403,"RFQ origin not authorized")
+        groups=[{"group_id":uuid4().hex,"merchant_id":m,"state":"DRAFT"} for m in sorted({l["merchant_id"] for l in lines})]
+        order=create(s,"order",who,{"origin_type":typ,"origin_id":ident,"lines":lines,"groups":groups,"state":"DRAFT"})
+        s.execute(insert(origins).values(origin_type=typ,origin_id=ident,order_id=order["id"]))
+        return {"order_id":order["id"],"state":"DRAFT","revision":1}
+
+    def confirm(self,p,b,s):
+        who=actor(p)
+        q=read(s,string(b.get("quote_id"),64),"quote",who,True); expect(q,b)
+        d=q["data"]
+        if d["state"]!="REVIEW" or b.get("accept") is not True:
+            fail(409,"review acceptance required")
+        if datetime.fromisoformat(d["quote"]["expires_at"].replace("Z","+00:00"))<=self.clock(): fail(409,"quote expired")
+        if strict_int(b.get("total_minor"),1,100000000000000)!=d["total_minor"]: fail(409,"total changed")
+        cart=read(s,d["cart_id"],"cart",who,True)
+        if cart["revision"]!=d["cart_revision"] or cart["data"]["state"]!="OPEN": fail(409,"cart changed")
+        self.obligations(p,cart["id"],s)
+        lines=self.snapshots(p,d["lines"],s)
+        if lines!=d["lines"]: fail(409,"offer changed")
+        # Re-quote using the same frozen delivery selection; compare material fields.
+        current=self.call("logistics.quote",p,{"lines":lines,"delivery_mode":d["delivery_mode"],
+                   "synthetic_destination_id":d["synthetic_destination_id"]},s)
+        if current.get("mode")!="SIMULATED" or any(current.get(k)!=d["quote"].get(k) for k in ("groups","cost_minor","revision")):
+            fail(409,"delivery changed")
+        draft=self.create_draft(p,{"origin_type":"CART","origin_id":cart["id"],"lines":lines},s)
+        order=read(s,draft["order_id"],"order",who,True)
+        op=order["id"]
+        reservation=self.call("catalog.reserve",p,{"lines":[{k:l[k] for k in ("offer_id","qty","expected_revision")} for l in lines],
+                    "expires_at":d["quote"]["expires_at"],"operation_id":op+":reserve"},s)
+        if reservation.get("state")!="HELD": fail(409,"reservation not held")
+        consumed=self.call("catalog.commit",p,{"reservation_id":reservation["reservation_id"],"operation_id":op+":commit"},s)
+        if consumed.get("state")!="CONSUMED": fail(409,"reservation not consumed")
+        # No payment port invoked; separate explicitly simulated action.
+        result=save(s,order,{**order["data"],"state":"CONFIRMED_SIMULATED","groups":[{**g,"state":"CONFIRMED_SIMULATED"} for g in order["data"]["groups"]],
+                   "total_minor":d["total_minor"],"quote":d["quote"],"reservation_id":reservation["reservation_id"],"payment":"NOT_ATTEMPTED"})
+        save(s,q,{**d,"state":"CONSUMED"})
+        save(s,cart,{**cart["data"],"state":"ORDERED"})
+        return self.project(p,result)
+
+    def project(self,p,r):
+        who=actor(p,False); d=r["data"]
+        if r["owner"]==who:
+            return {"order_id":r["id"],"revision":r["revision"],**d}
+        mids=set(p.get("merchant_ids",[])) if "SELLER" in p.get("roles",[]) else set()
+        groups=[g for g in d["groups"] if g["merchant_id"] in mids]
+        if not groups: fail(404,"order unavailable")
+        lines=[{k:l[k] for k in ("offer_id","merchant_id","name","qty","price_minor","unit")} for l in d["lines"] if l["merchant_id"] in mids]
+        return {"order_id":r["id"],"revision":r["revision"],"groups":groups,"lines":lines,"state":d["state"]}
+
+    def get_order(self,p,b,s):
+        return self.project(p,read(s,string(b.get("order_id"),64),"order"))
+
+    def list_orders(self,p,b,s):
+        who=actor(p,False); scope=b.get("scope")
+        if scope not in ("buyer","seller"): fail(422,"invalid scope")
+        if scope=="seller" and "SELLER" not in p.get("roles",[]): fail(403,"seller required")
+        limit=strict_int(b.get("limit",50),1,100)
+        q=select(resources).where(resources.c.kind=="order").order_by(resources.c.id)
+        if scope=="buyer": q=q.where(resources.c.owner==who)
+        cursor=b.get("cursor")
+        if cursor: q=q.where(resources.c.id>string(cursor,64))
+        visible=[]
+        for r in s.execute(q).mappings():
+            if scope=="seller" and not any(g["merchant_id"] in p.get("merchant_ids",[]) for g in r["data"]["groups"]): continue
+            visible.append(self.project(p,dict(r)))
+            if len(visible)>limit: break
+        return {"items":visible[:limit],"next_cursor":visible[limit-1]["order_id"] if len(visible)>limit else None}
+
+    def transition(self,p,b,s):
+        who=actor(p,False); r=read(s,string(b.get("order_id"),64),"order",lock=True)
+        self.project(p,r); expect(r,b)
+        d=dict(r["data"]); groups=[dict(g) for g in d["groups"]]
+        g=next((g for g in groups if g["group_id"]==b.get("group_id")),None)
+        if g is None: fail(404,"group unavailable")
+        state=b.get("next_state")
+        if r["owner"]==who:
+            # No restock port exists for consumed inventory; only unconsumed draft cancellation.
+            if state!="CANCELLED" or g["state"]!="DRAFT": fail(409,"cancellation unavailable after consumption")
+        elif "SELLER" not in p.get("roles",[]) or g["merchant_id"] not in p.get("merchant_ids",[]):
+            fail(404,"group unavailable")
+        elif (g["state"],state) not in (("CONFIRMED_SIMULATED","PROCESSING_SIMULATED"),("PROCESSING_SIMULATED","READY_SIMULATED"),("READY_SIMULATED","COMPLETED_SIMULATED")):
+            fail(409,"transition denied")
+        g["state"]=state; d["groups"]=groups
+        states={g["state"] for g in groups}
+        d["state"]=next(iter(states)) if len(states)==1 else "MIXED_SIMULATED"
+        return self.project(p,save(s,r,d))
+
+    def pay(self,p,b,s):
+        r=read(s,string(b.get("order_id"),64),"order",actor(p),True); expect(r,b)
+        d=r["data"]
+        if d["state"]!="CONFIRMED_SIMULATED" or d["payment"]!="NOT_ATTEMPTED" or b.get("accept_simulation") is not True:
+            fail(409,"simulation not accepted")
+        # Dedicated test-only adapter, explicitly denied when gate is absent.
+        if self.ports.get("h02.simulation_enabled") is not True:
+            fail(503,"simulation gate closed")
+        x=self.call("payment.simulate",p,{"subject_type":"ORDER","subject_id":r["id"],"amount_minor":d["total_minor"],"operation_id":r["id"]+":simulate"},s)
+        if x.get("state")!="SIMULATED_ONLY" or x.get("bank_settlement")!="NOT_VERIFIED":
+            fail(503,"invalid simulation response")
+        return self.project(p,save(s,r,{**d,"payment":"SIMULATED_ONLY","simulation":x}))
+
+    def order_ports(self):
+        def mutation(name, fn):
+            return lambda p,b,s: once(s,p,name,b.get("operation_id"),b,lambda:fn(p,b,s))
+        return {"orders.create_draft":mutation("orders.create_draft",self.create_draft),
+                "orders.get":self.get_order,"orders.list":self.list_orders,
+                "orders.transition":mutation("orders.transition",self.transition)}
+
+def build_router(*,ports,principal_dependency):
+    service=Buyer(ports)
+    router=APIRouter(prefix="/api/ama/v1/buyer")
+    def run(p,fn):
+        factory=ports.get("h02.uow")
+        if not callable(factory): fail(503,"uow unavailable")
+        try:
+            with factory() as s:
+                return fn(s)
+        except IntegrityError:
+            fail(409,"transaction conflict")
+    def mutate(request,p,action,body,fn):
+        return run(p,lambda s:once(s,p,action,request.headers.get("Idempotency-Key"),body,lambda:fn(s)))
+    @router.get("/catalog")
+    def catalog(q:str="",category:str="",cursor:str|None=None,limit:int=20,p=Depends(principal_dependency)):
+        return run(p,lambda s:service.call("catalog.list_offers",p,{"query":q,"category":category,"cursor":cursor,"limit":strict_int(limit,1,100)},s))
+    @router.get("/catalog/{ident}")
+    def product(ident:str,p=Depends(principal_dependency)):
+        return run(p,lambda s:service.offer(p,ident,s))
+    @router.get("/carts")
+    def carts(p=Depends(principal_dependency)):
+        who=actor(p)
+        return run(p,lambda s:[dto(dict(r)) for r in s.execute(select(resources).where(resources.c.owner==who,resources.c.kind=="cart")).mappings() if r["data"]["state"]!="DELETED"])
+    @router.get("/carts/{ident}")
+    def cart(ident:str,p=Depends(principal_dependency)):
+        return run(p,lambda s:dto(read(s,ident,"cart",actor(p))))
+    @router.post("/carts")
+    def new(request:Request,b:dict,p=Depends(principal_dependency)):
+        return mutate(request,p,"cart.new",b,lambda s:service.new_cart(p,b,s))
+    @router.post("/carts/{ident}/edit")
+    def edit(ident:str,request:Request,b:dict,p=Depends(principal_dependency)):
+        return mutate(request,p,"cart.edit:"+ident,b,lambda s:service.edit_cart(p,ident,b,s))
+    @router.post("/checkout/quote")
+    def quote(request:Request,b:dict,p=Depends(principal_dependency)):
+        return mutate(request,p,"checkout.quote",b,lambda s:service.quote(p,b,s))
+    @router.post("/checkout/confirm")
+    def confirm(request:Request,b:dict,p=Depends(principal_dependency)):
+        return mutate(request,p,"checkout.confirm",b,lambda s:service.confirm(p,b,s))
+    @router.post("/checkout/pay")
+    def pay(request:Request,b:dict,p=Depends(principal_dependency)):
+        return mutate(request,p,"checkout.pay",b,lambda s:service.pay(p,b,s))
+    @router.get("/orders")
+    def orders(scope:str="buyer",cursor:str|None=None,limit:int=50,p=Depends(principal_dependency)):
+        return run(p,lambda s:service.list_orders(p,{"scope":scope,"cursor":cursor,"limit":limit},s))
+    @router.get("/orders/{ident}")
+    def order(ident:str,p=Depends(principal_dependency)):
+        return run(p,lambda s:service.get_order(p,{"order_id":ident},s))
+    @router.post("/orders/{ident}/transition")
+    def transition(ident:str,request:Request,b:dict,p=Depends(principal_dependency)):
+        return mutate(request,p,"order.transition:"+ident,b,lambda s:service.transition(p,{**b,"order_id":ident},s))
+    return router
