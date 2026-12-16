@@ -1,0 +1,93 @@
+{
+  "schema": "AMA_PARALLEL_CONTRACT/2",
+  "base": {
+    "commit": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+    "path": "docs/ama/parallel/r001/CONTRACT.json",
+    "immutable": true
+  },
+  "mode": "ADDITIVE_AMENDMENT; sandbox only; v1 retained unless explicitly amended",
+  "rules": [
+    "H00 owns composition. Workers use isolated synthetic fixtures. No main, deploy, real payments, real identities or data.",
+    "Missing v2 adapter 503; no silent fallback. All composed read and write exports share non-null caller-owned SQLAlchemy uow, including wishes.obligations/list and rfq.list; no internal commit/network/fallback session."
+  ],
+  "ports": {
+    "orders.create_draft": {
+      "owner": "H02",
+      "producer": "H04",
+      "input": "V1 plus RFQ award_id, award_revision, quote_id, quote_revision, currency MXN, quote_total_minor, lines with unit_price_minor and line_total_minor; CART remains catalog-priced.",
+      "rules": "Trusted H00 adapter only, never raw HTTP price. Validate award/quote provenance, ownership, revision, expiration and availability; exact integer multiplication/sum, unique lines. Persist immutable accepted merchandise price separately from logistics. No catalog fallback for RFQ.",
+      "output": "V1 plus award_id,merchandise_total_minor,currency,price_snapshot; no debit or commit",
+      "tests": [
+        "catalog price differs from quote",
+        "tampered total/award/actor denied",
+        "exact replay, changed payload 409",
+        "atomic rollback and reload"
+      ]
+    },
+    "carts.list": {
+      "owner": "H02",
+      "consumer": "H05",
+      "input": "{scope:own,cursor,limit}",
+      "output": "{items:[{cart_id,name,state,revision,line_count,updated_at}],next_cursor}",
+      "rules": "Own-only server principal, deterministic pagination, explicit allowlist; no notes/address/session data.",
+      "tests": [
+        "two owners, anonymous 401, invalid pagination 422, missing adapter 503, restart"
+      ]
+    },
+    "catalog.reverse_consumption": {
+      "owner": "H01",
+      "consumer": "H02",
+      "input": "{order_id,group_id,reservation_id,lines:[{offer_id,qty}],operation_id}",
+      "rules": "H02 verifies ownership, expected revision, eligible unfulfilled group and exact original allocation. H01 validates original consumption and cumulative reversal <= consumed, unique order/group/reservation provenance, deterministic locking, exact-once stock credit. Trusted H00 adapter only, no raw restock HTTP endpoint. Cancel and reverse atomically in one uow. catalog.release stays HELD-only; no refunds or real fulfillment.",
+      "output": "{state:REVERSED,order_id,group_id,reservation_id,lines}",
+      "tests": [
+        "eligible cancellation restores exactly once",
+        "race/replay and foreign/stale/fulfilled denial",
+        "multi-seller group isolation, PG rollback and restart"
+      ]
+    }
+  },
+  "invariants": {
+    "clock": "One injected timezone-aware UTC clock; router h04.clock and rfq.list same source, capture once per composed operation. Deadline <= now EXPIRED, public exclusion before pagination, no mutation.",
+    "identity": "Secure default true, explicit loopback-only test exception, reject insecure non-local configuration. HttpOnly, SameSite=Lax, session-bound CSRF, no-store private/errors, existing AccountService and explicit server grants.",
+    "privacy": "H03 filter incompatible public records before pagination, restricted diagnostic, never leak record; owner remediation remains possible."
+  },
+  "decisions": {
+    "stock": "A explicit reversal chosen over B global HELD timer for auditability; abandoned unconsumed draft does not restock. Persistent hold expiration separate residue.",
+    "price": "preserve accepted price",
+    "clock": "single shared UTC source"
+  },
+  "owners": {
+    "H01": [
+      "reverse_consumption",
+      "positive orders/cash negatives"
+    ],
+    "H02": [
+      "RFQ pricing",
+      "carts.list",
+      "group cancellation",
+      "SELECT/REMOVE/MOVE tests"
+    ],
+    "H03": [
+      "read uow",
+      "public invalid snapshot filter"
+    ],
+    "H04": [
+      "award snapshot",
+      "clock"
+    ],
+    "H05": [
+      "carts.list consumer",
+      "secure cookie/PG tests"
+    ],
+    "H00": [
+      "trusted wiring",
+      "clock",
+      "migrations",
+      "package-data",
+      "shell",
+      "integrated F2E"
+    ]
+  },
+  "state": "CONTRACT_PUBLISHED_IMPLEMENTATION_PENDING"
+}

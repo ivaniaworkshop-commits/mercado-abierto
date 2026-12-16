@@ -1,0 +1,41 @@
+{
+  "scope": "synthetic gate checks in JS orchestration isolate, Node CLI not executed",
+  "tests": [
+    {
+      "name": "green",
+      "pass": true
+    },
+    {
+      "name": "red",
+      "pass": true
+    },
+    {
+      "name": "pending",
+      "pass": true
+    },
+    {
+      "name": "wrong SHA",
+      "pass": true
+    },
+    {
+      "name": "wrong workflow",
+      "pass": true
+    },
+    {
+      "name": "code after test",
+      "pass": true
+    },
+    {
+      "name": "foreign path",
+      "pass": true
+    },
+    {
+      "name": "nonancestor",
+      "pass": true
+    },
+    {
+      "name": "incomplete",
+      "pass": true
+    }
+  ]
+}
