@@ -171,7 +171,8 @@
       "name": "ama-h05-evidence",
       "bytes": 2303,
       "provider_reported_sha256": "28b2fd6ad2e8f4dfc99cbf42280c46fa5cc03b58a7ad142b5a562624283d87fc",
-      "independent_zip_readback": false
+      "independent_zip_readback": "CLAUDE_REPORTED_MATCH",
+      "independent_zip_readback_source": 7756717940
     },
     "prior_ci": {
       "run": 49693998750,
@@ -195,7 +196,7 @@
     "Full retention, support deletion/consent and production privacy policy remain open; address deletion and minimal write receipts implemented.",
     "H00 must mount UI, register router and migrations, enforce no-store for all auth/errors, and map safe symbolic return into shared shell. Manual memory email only in in-process harness; no HTTP debug outbox.",
     "Browser test does not independently exercise all 19 nodes or every negative path; 10 pytest cases with many assertions are not 19 node-specific passes.",
-    "Secure cookie requires correct HTTPS service configuration by H00; TestClient verified headers/HTTP withholding, not deployed TLS/browser SameSite semantics. Independent ZIP byte verification remains open."
+    "Secure cookie requires correct HTTPS service configuration by H00; TestClient verified headers/HTTP withholding, not deployed TLS/browser SameSite semantics. Claude reports independent ZIP digest match for R002 artifact 16953341312; H05 has not independently recalculated the ZIP."
   ],
   "limits": {
     "main_write": false,
@@ -203,7 +204,7 @@
     "real_data": false,
     "real_payment": false,
     "real_provider": false,
-    "independent_review": "R001_DELIVERY_REVIEW_RECEIVED_R002_REVIEW_PENDING",
+    "independent_review": "R001_R002_DELIVERY_REVIEW_RECEIVED_FULL_AUDIT_PENDING",
     "cross_thread_dependency": false
   },
   "node_count": 19,
@@ -246,7 +247,21 @@
         "owner": "H00 CONTRACT v2"
       }
     ],
-    "r002_re_review": "PENDING_CLAUDE"
+    "r002_re_review": "DELIVERY_REVIEW_RECEIVED",
+    "r002_evidence": {
+      "comment_id": 7756717940,
+      "url": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756717940",
+      "reviewer_attribution": "Claude, as attributed in mailbox; separate account identity not established",
+      "reviewed_six_tests": true,
+      "artifact": {
+        "id": 16953341312,
+        "bytes": 2303,
+        "sha256": "28b2fd6ad2e8f4dfc99cbf42280c46fa5cc03b58a7ad142b5a562624283d87fc",
+        "status": "MATCH_REPORTED_BY_REVIEWER",
+        "local_recalculation_by_h05": false
+      },
+      "scope": "Delivery and six regression tests; not full audit"
+    }
   },
   "history": [
     {
@@ -302,6 +317,153 @@
       "harness_only_conclusion": "success",
       "tested_head": "8e410a78980045fa3e5c2518fa13a0ccb7f32e44",
       "run": 49697005868
+    },
+    {
+      "round": "R003",
+      "type": "REVIEW_EVIDENCE_RECONCILIATION",
+      "previous_final_head": "0a923d7f4b37b6a900d22e92580a90edfa005529",
+      "previous_final_head_ci": {
+        "run": 49697220955,
+        "job": 153085395126,
+        "conclusion": "success",
+        "passed": 10,
+        "failed": 0,
+        "warning_count": 1,
+        "seconds": 8.27,
+        "artifact": {
+          "id": 16953717923,
+          "bytes": 2308,
+          "provider_reported_sha256": "08ba8953d546712de8bdd936b197054bda6fdd79434382961444c4e8bcbca75e",
+          "independent_zip_readback": false
+        }
+      },
+      "source_comment": 7756717940,
+      "browser_expansion": "NOT_WRITTEN_PLATFORM_CONTROL_BLOCKED",
+      "functional_delta": 0
     }
-  ]
+  ],
+  "integration_acceptance_candidate": {
+    "owner": "H00",
+    "status": "PENDING_NOT_AUTHORIZED_FOR_PROMOTION",
+    "requirement": "Secure-by-default session cookie policy for non-local environments; explicitly permitted isolated HTTP local mode only; verify configuration and actual HTTPS integration. Do not change shared AccountService from H05.",
+    "source_comment": 7756717940,
+    "existing_contract_v2_residue": "carts.list"
+  },
+  "node_evidence_matrix": {
+    "semantics": "Mapping of observed R002 cases to node behavior, not comprehensive requirement coverage. API means direct HTTP through TestClient; BROWSER means Chromium local HTTP. None means no dedicated endpoint/UI assertion in the observed suite.",
+    "snapshot": "8e410a78980045fa3e5c2518fa13a0ccb7f32e44",
+    "rows": [
+      [
+        "AUTH",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "AUTH.SIGNUP",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "AUTH.LOGIN",
+        "API",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_expired_reset_token_rejected_repeatedly_without_password_change"
+      ],
+      [
+        "AUTH.VERIFY",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "AUTH.RESET",
+        "API",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_expired_reset_token_rejected_repeatedly_without_password_change"
+      ],
+      [
+        "AUTH.RETURN",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "ACCOUNT",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "ACCOUNT.PROFILE",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "ACCOUNT.CARTS",
+        "API",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_missing_frozen_cart_list_port_fails_closed"
+      ],
+      [
+        "ACCOUNT.ORDERS",
+        "API",
+        "test_identity_privacy_csrf_replay_restart"
+      ],
+      [
+        "ACCOUNT.ORDER",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "ACCOUNT.ADDRESS",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart",
+        "test_csrf_bound_to_session_even_for_same_account"
+      ],
+      [
+        "ACCOUNT.WISHES",
+        "API",
+        "test_identity_privacy_csrf_replay_restart"
+      ],
+      [
+        "ACCOUNT.RFQS",
+        "API",
+        "test_identity_privacy_csrf_replay_restart"
+      ],
+      [
+        "ACCOUNT.SECURITY",
+        "NONE_DIRECT_ENDPOINT_ASSERTION",
+        "Underlying session/CSRF/cookie behavior tested; /security UI/endpoint direct test remains open."
+      ],
+      [
+        "ACCOUNT.LOGOUT",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart",
+        "test_session_cookie_attributes_https_and_local_http"
+      ],
+      [
+        "HELP",
+        "API",
+        "test_identity_privacy_csrf_replay_restart"
+      ],
+      [
+        "HELP.SUPPORT",
+        "API+BROWSER",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_two_browser_contexts_ui_api_db_restart"
+      ],
+      [
+        "OPS",
+        "API",
+        "test_identity_privacy_csrf_replay_restart",
+        "test_operator_truthy_string_does_not_grant_authority"
+      ]
+    ]
+  }
 }
