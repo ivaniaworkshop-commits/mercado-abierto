@@ -1,0 +1,123 @@
+{
+  "schema": "AMA_PARALLEL_H00/1",
+  "baseline": {
+    "base_commit": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+    "source": "ama/demo/r020/index.html",
+    "git_blob": "9bcbe97206b0da3b55c43af07a32ec69e201aadd",
+    "sha256": "8a399c60e7f15d12ce217db8af98f78cd4552852777581f326807c8c5d4a7acc",
+    "acceptance": {
+      "run": 49691035244,
+      "jobs": [
+        153064509137,
+        153064509514,
+        153064509667,
+        153064509761,
+        153064509792,
+        153064509880
+      ],
+      "status": "COMPLETED_SUCCESS_OBSERVED",
+      "historical": 447,
+      "privacy": 224,
+      "classifier": 64,
+      "oracle": 7,
+      "total": 742
+    },
+    "f2e": {
+      "run": 49691035333,
+      "job": 153064509620,
+      "status": "COMPLETED_SUCCESS_OBSERVED",
+      "checks": 30,
+      "scope": "same browser HTTP native localStorage; not independent accounts"
+    },
+    "combined_checks": 772,
+    "not_unique_requirements": true
+  },
+  "workers": [
+    {
+      "id": "H01",
+      "name": "Vendedor y catálogo",
+      "branch": "ama/parallel-c-r001/h01",
+      "prompt": "docs/ama/parallel/r001/H01_PROMPT.md",
+      "count": {
+        "total": 10,
+        "basic": 4,
+        "partial": 3,
+        "absent": 3,
+        "guards": 3,
+        "transitions": 4
+      },
+      "status": "PREPARED_NOT_STARTED",
+      "depends_on_workers": []
+    },
+    {
+      "id": "H02",
+      "name": "Comprador, carrito y pedido",
+      "branch": "ama/parallel-c-r001/h02",
+      "prompt": "docs/ama/parallel/r001/H02_PROMPT.md",
+      "count": {
+        "total": 41,
+        "basic": 33,
+        "partial": 7,
+        "absent": 1,
+        "guards": 8,
+        "transitions": 17
+      },
+      "status": "PREPARED_NOT_STARTED",
+      "depends_on_workers": []
+    },
+    {
+      "id": "H03",
+      "name": "Deseos, aportaciones y conciliación",
+      "branch": "ama/parallel-c-r001/h03",
+      "prompt": "docs/ama/parallel/r001/H03_PROMPT.md",
+      "count": {
+        "total": 19,
+        "basic": 8,
+        "partial": 6,
+        "absent": 5,
+        "guards": 6,
+        "transitions": 8
+      },
+      "status": "PREPARED_NOT_STARTED",
+      "depends_on_workers": []
+    },
+    {
+      "id": "H04",
+      "name": "Cotizaciones",
+      "branch": "ama/parallel-c-r001/h04",
+      "prompt": "docs/ama/parallel/r001/H04_PROMPT.md",
+      "count": {
+        "total": 12,
+        "basic": 8,
+        "partial": 2,
+        "absent": 2,
+        "guards": 2,
+        "transitions": 8
+      },
+      "status": "PREPARED_NOT_STARTED",
+      "depends_on_workers": []
+    },
+    {
+      "id": "H05",
+      "name": "Cuenta, seguridad y soporte",
+      "branch": "ama/parallel-c-r001/h05",
+      "prompt": "docs/ama/parallel/r001/H05_PROMPT.md",
+      "count": {
+        "total": 19,
+        "basic": 2,
+        "partial": 7,
+        "absent": 10,
+        "guards": 6,
+        "transitions": 9
+      },
+      "status": "PREPARED_NOT_STARTED",
+      "depends_on_workers": []
+    }
+  ],
+  "contract": "docs/ama/parallel/r001/CONTRACT.json",
+  "inventory": "docs/ama/parallel/r001/INVENTORY.json",
+  "fixture": "docs/ama/parallel/r001/FIXTURES.json",
+  "shared_authority": "H00",
+  "promotion": "HOLD",
+  "readiness": "C target; all worker code execution sandbox only"
+}

@@ -1,0 +1,14 @@
+# Instrucciones comunes AMA · PARALELO C R001
+Base funcional congelada: f81eded0059a3170922c12fbaebcd980c5a2e02c (772 comprobaciones observadas en 2 CI; no requisitos únicos). Repositorio: ivaniaworkshop-commits/mercado-abierto. Lee `docs/ama/parallel/r001/INVENTORY.json`, `CONTRACT.json`, `FIXTURES.json` y tu prompt en el commit de arranque H00 indicado por el coordinador. Trabaja exclusivamente tu rama; no leas/esperes resultados de otros ejecutores. No edites archivos compartidos, main, despliegue, secretos, datos reales, proveedores o cobros. Usa FastAPI/SQLAlchemy existente y adaptadores de fixture congelados, no nueva plataforma. H00 integra y autoriza promoción separadamente. No mezcles presencia de código, prueba local y producción. Entrega primero P0 vertical UI/API/DB, después P1. Si una dependencia externa falta, prueba contrato con fixture y marca LIVE_NOT_OBSERVED, no bloqueo del trabajo local. Cada delta: pruebas positivas/negativas, persistencia/reinicio, aislado, CI, recibos y readback. No declarar PASS sin ejecución. Publica un comentario nuevo en rio #387: Para: H00 y Claude; Tema: AMA C R001 · Hxx; Estado: commit exacto, delta, comandos, CI/job/artefacto; Bloqueo: concreto; Siguiente paso: independiente. Verifica ID contra listado. No esperar autorización de otro hilo para continuar en tu alcance. No activar operaciones reales.
+
+## H01 — Vendedor y catálogo
+Rama exclusiva: `ama/parallel-c-r001/h01`. Rutas autorizadas: `source/app/rio_pey_codi/ama_h01*.py`, `source/app/rio_pey_codi/static/ama/h01/**`, `source/app/tests/ama_h01/**`, `ama/parallel/r001/h01/migrations/**`, `ama/parallel/r001/h01/**`, `.github/workflows/ama-parallel-h01.yml`.
+
+Nodos asignados (10): SELL, SELL.ACTIVATE, SELL.STORE, SELL.STORE.INFO, SELL.CATALOG, SELL.CATALOG.NEW, SELL.CATALOG.EDIT, SELL.ORDERS, SELL.CASH, SELL.MARKET.
+
+1. P0: recuperar y reutilizar catalog authority R013, alta R020; formulario claramente visible con foto raster sintética, descripción, categoría, SKU, unidad, precio, stock y visibilidad. Backend de tienda/oferta con dueño y edición versionada.
+2. P0: ofrecer catálogo público allowlist y puertos get/list/reserve/release/commit con atomicidad, idempotencia y casos de sobreventa en BD aislada; no depende de H02.
+3. P1: ficha de tienda, edición y retiro, historial de inventario, pedidos del vendedor (puerto orders.* fixture), caja/reportes de solo lectura con estados SIMULATED_ONLY. No tocar RFQ/OFFER ni ejecutar cobros.
+4. F2E: vendedor A crea y edita producto con imagen de fixture, comprador/guest lo ve, vendedor B no puede editar, retirada desaparece, reinicio conserva, reserva simultánea no sobrevende.
+
+Entrega `ama/parallel/r001/h01/HANDOFF.json` con base, head, archivos exactos, API/puertos, esquema/migración, cómo abrir UI, pruebas ejecutadas y resultados, hashes, riesgos, residuos y límites. Tu rama debe poder ejecutarse desde base + tus cambios sin los demás hilos.

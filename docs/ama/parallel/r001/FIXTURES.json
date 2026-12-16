@@ -1,0 +1,147 @@
+{
+  "schema": "AMA_PARALLEL_FIXTURE/1",
+  "mode": "TEST_ONLY",
+  "principals": [
+    {
+      "user_id": "test-buyer-a",
+      "roles": [
+        "BUYER"
+      ],
+      "merchant_ids": [],
+      "is_authenticated": true
+    },
+    {
+      "user_id": "test-buyer-b",
+      "roles": [
+        "BUYER"
+      ],
+      "merchant_ids": [],
+      "is_authenticated": true
+    },
+    {
+      "user_id": "test-seller-a",
+      "roles": [
+        "BUYER",
+        "SELLER"
+      ],
+      "merchant_ids": [
+        "test-merchant-a"
+      ],
+      "is_authenticated": true
+    },
+    {
+      "user_id": "test-seller-b",
+      "roles": [
+        "BUYER",
+        "SELLER"
+      ],
+      "merchant_ids": [
+        "test-merchant-b"
+      ],
+      "is_authenticated": true
+    },
+    {
+      "user_id": "test-operator",
+      "roles": [
+        "OPERATOR"
+      ],
+      "merchant_ids": [],
+      "is_authenticated": true
+    },
+    {
+      "user_id": null,
+      "roles": [],
+      "merchant_ids": [],
+      "is_authenticated": false
+    }
+  ],
+  "offers": [
+    {
+      "offer_id": "test-offer-a",
+      "merchant_id": "test-merchant-a",
+      "name": "Producto ficticio A",
+      "description": "Descripción de prueba",
+      "category": "Juguetes",
+      "unit": "pieza",
+      "price_minor": 12550,
+      "stock_available": 5,
+      "revision": 1,
+      "published": true,
+      "image_ref": null
+    },
+    {
+      "offer_id": "test-offer-b",
+      "merchant_id": "test-merchant-b",
+      "name": "Producto ficticio B",
+      "description": "Descripción de prueba",
+      "category": "Papelería",
+      "unit": "paquete",
+      "price_minor": 9000,
+      "stock_available": 3,
+      "revision": 1,
+      "published": true,
+      "image_ref": null
+    }
+  ],
+  "cart": {
+    "cart_id": "test-cart-a",
+    "owner_id": "test-buyer-a",
+    "revision": 1,
+    "lines": [
+      {
+        "offer_id": "test-offer-a",
+        "qty": 2,
+        "expected_revision": 1
+      }
+    ],
+    "visibility": "PRIVATE"
+  },
+  "wish": {
+    "wish_id": "test-wish-a",
+    "cart_id": "test-cart-a",
+    "owner_id": "test-buyer-a",
+    "revision": 1,
+    "target_minor": 25100,
+    "confirmed_minor": 0,
+    "pending_minor": 0,
+    "state": "PUBLISHED_TEST"
+  },
+  "rfq": {
+    "rfq_id": "test-rfq-a",
+    "owner_id": "test-buyer-a",
+    "revision": 1,
+    "lines": [
+      {
+        "requested_product_id": "test-requested-a",
+        "qty": 2,
+        "spec": "Artículo ficticio"
+      }
+    ],
+    "state": "OPEN"
+  },
+  "order": {
+    "order_id": "test-order-a",
+    "owner_id": "test-buyer-a",
+    "revision": 1,
+    "state": "DRAFT",
+    "lines": [
+      {
+        "offer_id": "test-offer-a",
+        "merchant_id": "test-merchant-a",
+        "qty": 2,
+        "price_minor": 12550
+      }
+    ]
+  },
+  "negative": [
+    "guest",
+    "cross-owner",
+    "stale revision",
+    "idempotent replay",
+    "same key different payload",
+    "stock insufficient",
+    "unknown dependency",
+    "no real provider",
+    "data survives restart"
+  ]
+}

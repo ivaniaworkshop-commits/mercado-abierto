@@ -1,0 +1,246 @@
+{
+  "schema": "AMA_PARALLEL_CONTRACT/1",
+  "scope": "C target, implement and test in isolated sandbox only; real provider/payment, production, accounts, secrets and actual personal data explicitly out of execution scope",
+  "base": {
+    "base_commit": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+    "source": "ama/demo/r020/index.html",
+    "git_blob": "9bcbe97206b0da3b55c43af07a32ec69e201aadd",
+    "sha256": "8a399c60e7f15d12ce217db8af98f78cd4552852777581f326807c8c5d4a7acc",
+    "acceptance": {
+      "run": 49691035244,
+      "jobs": [
+        153064509137,
+        153064509514,
+        153064509667,
+        153064509761,
+        153064509792,
+        153064509880
+      ],
+      "status": "COMPLETED_SUCCESS_OBSERVED",
+      "historical": 447,
+      "privacy": 224,
+      "classifier": 64,
+      "oracle": 7,
+      "total": 742
+    },
+    "f2e": {
+      "run": 49691035333,
+      "job": 153064509620,
+      "status": "COMPLETED_SUCCESS_OBSERVED",
+      "checks": 30,
+      "scope": "same browser HTTP native localStorage; not independent accounts"
+    },
+    "combined_checks": 772,
+    "not_unique_requirements": true
+  },
+  "branch_prefix": "ama/parallel-c-r001/",
+  "shared_write_owner": "H00",
+  "architecture": "modular FastAPI monolith extending source/app; no five competing backends; code snapshot and tested demo immutable reference",
+  "modules": {
+    "H01": {
+      "name": "Vendedor y catálogo",
+      "domain": "seller",
+      "goal": "tienda, producto, foto, stock, catálogo, pedidos vendedor y caja de lectura",
+      "branch": "ama/parallel-c-r001/h01",
+      "prefix": "/api/ama/v1/seller",
+      "backend_files": "source/app/rio_pey_codi/ama_h01*.py",
+      "ui": "source/app/rio_pey_codi/static/ama/h01/**",
+      "tests": "source/app/tests/ama_h01/**",
+      "migrations": "ama/parallel/r001/h01/migrations/**",
+      "reports": "ama/parallel/r001/h01/**",
+      "workflow": ".github/workflows/ama-parallel-h01.yml",
+      "entrypoint": "build_router(*, ports, principal_dependency) -> fastapi.APIRouter",
+      "database_prefix": "ama_h01_"
+    },
+    "H02": {
+      "name": "Comprador, carrito y pedido",
+      "domain": "buyer",
+      "goal": "búsqueda, carrito, reserva, logística, pedido y seguimiento",
+      "branch": "ama/parallel-c-r001/h02",
+      "prefix": "/api/ama/v1/buyer",
+      "backend_files": "source/app/rio_pey_codi/ama_h02*.py",
+      "ui": "source/app/rio_pey_codi/static/ama/h02/**",
+      "tests": "source/app/tests/ama_h02/**",
+      "migrations": "ama/parallel/r001/h02/migrations/**",
+      "reports": "ama/parallel/r001/h02/**",
+      "workflow": ".github/workflows/ama-parallel-h02.yml",
+      "entrypoint": "build_router(*, ports, principal_dependency) -> fastapi.APIRouter",
+      "database_prefix": "ama_h02_"
+    },
+    "H03": {
+      "name": "Deseos, aportaciones y conciliación",
+      "domain": "wish",
+      "goal": "publicaciones, consentimiento, aportes simulados, obligaciones, moderación y conciliación",
+      "branch": "ama/parallel-c-r001/h03",
+      "prefix": "/api/ama/v1/wish",
+      "backend_files": "source/app/rio_pey_codi/ama_h03*.py",
+      "ui": "source/app/rio_pey_codi/static/ama/h03/**",
+      "tests": "source/app/tests/ama_h03/**",
+      "migrations": "ama/parallel/r001/h03/migrations/**",
+      "reports": "ama/parallel/r001/h03/**",
+      "workflow": ".github/workflows/ama-parallel-h03.yml",
+      "entrypoint": "build_router(*, ports, principal_dependency) -> fastapi.APIRouter",
+      "database_prefix": "ama_h03_"
+    },
+    "H04": {
+      "name": "Cotizaciones",
+      "domain": "rfq",
+      "goal": "solicitudes, propuestas por línea, comparación, adjudicación, cancelación y entrega",
+      "branch": "ama/parallel-c-r001/h04",
+      "prefix": "/api/ama/v1/rfq",
+      "backend_files": "source/app/rio_pey_codi/ama_h04*.py",
+      "ui": "source/app/rio_pey_codi/static/ama/h04/**",
+      "tests": "source/app/tests/ama_h04/**",
+      "migrations": "ama/parallel/r001/h04/migrations/**",
+      "reports": "ama/parallel/r001/h04/**",
+      "workflow": ".github/workflows/ama-parallel-h04.yml",
+      "entrypoint": "build_router(*, ports, principal_dependency) -> fastapi.APIRouter",
+      "database_prefix": "ama_h04_"
+    },
+    "H05": {
+      "name": "Cuenta, seguridad y soporte",
+      "domain": "account",
+      "goal": "identidad, sesión, roles, perfiles, direcciones privadas, historial y soporte",
+      "branch": "ama/parallel-c-r001/h05",
+      "prefix": "/api/ama/v1/account",
+      "backend_files": "source/app/rio_pey_codi/ama_h05*.py",
+      "ui": "source/app/rio_pey_codi/static/ama/h05/**",
+      "tests": "source/app/tests/ama_h05/**",
+      "migrations": "ama/parallel/r001/h05/migrations/**",
+      "reports": "ama/parallel/r001/h05/**",
+      "workflow": ".github/workflows/ama-parallel-h05.yml",
+      "entrypoint": "build_router(*, ports, principal_dependency) -> fastapi.APIRouter",
+      "database_prefix": "ama_h05_"
+    }
+  },
+  "write_rules": [
+    "Workers may only write their exclusive paths, including their own workflow. All other files read-only. No shared file edits, no main, no deploy, no external payment, no production data.",
+    "H00 alone integrates router registration, shared models, package-data, migrations/Alembic order, shell/navigation, adapter wiring and integrated CI. Module SQL migrations are separate proposals; no worker alters legacy migration chain.",
+    "Each module builds and runs against its own fixture adapters and isolated DB. Never fetch another worker branch as prerequisite. Missing cross-module behavior must use the frozen fixture contract, not a production stub.",
+    "Expose actual UI and API; prove positive/negative flow and reload. Source present or mock interface passing is not live behavior."
+  ],
+  "data": {
+    "ids": "opaque stable strings, globally unique within entity; never derive identity from email or display name",
+    "money": "strict integer minor units (MXN cents); no float; positive amount where required; checked arithmetic",
+    "qty": "strict positive integer; stock integer >=0; stock changes server-authoritative",
+    "revision": "integer >=1; expected_revision required on mutation of existing resource; stale 409",
+    "time": "UTC RFC3339, clock injected in tests",
+    "principal": "server-derived {user_id:string|null, roles:string[], merchant_ids:string[], is_authenticated:bool}; never take identity from body/query; fixture dependency only in tests",
+    "errors": {
+      "400": "malformed",
+      "401": "no session",
+      "403": "not authorized",
+      "404": "unavailable or private",
+      "409": "stale/conflict/idempotency mismatch",
+      "422": "invalid data",
+      "503": "dependency unavailable or gate closed"
+    },
+    "idempotency": "Idempotency-Key per authenticated actor + action; canonical request hash; exact replay same response without side effect, changed payload 409",
+    "tx": "All write ports receive one caller-owned SQLAlchemy transaction/session uow. No port commits, network calls or fallback auth within a transaction. H00 composes actual adapters; tests may use isolated deterministic transaction fixtures.",
+    "public_projection": "explicit allowlist, never expose private notes, PII, session, credentials or other owners' resources"
+  },
+  "ports": {
+    "identity.principal": {
+      "owner": "H05",
+      "input": "Request + requires_csrf flag (true for mutation)",
+      "output": "Principal or 401/403; use existing AccountService.session(request, csrf=...) with safe mapping"
+    },
+    "catalog.get_offer": {
+      "owner": "H01",
+      "input": {
+        "offer_id": "string"
+      },
+      "output": {
+        "offer_id": "string",
+        "merchant_id": "string",
+        "name": "string",
+        "description": "string",
+        "category": "string",
+        "unit": "string",
+        "price_minor": "int",
+        "stock_available": "int",
+        "revision": "int",
+        "published": "bool",
+        "image_ref": "string|null"
+      }
+    },
+    "catalog.list_offers": {
+      "owner": "H01",
+      "input": "query, category, cursor, limit",
+      "output": "items of Offer public DTO + next_cursor"
+    },
+    "catalog.reserve": {
+      "owner": "H01",
+      "input": "{lines:[{offer_id,qty,expected_revision}], expires_at, operation_id}",
+      "output": "{reservation_id,state:HELD,lines,expires_at}; atomic availability check, same op replay, no oversell"
+    },
+    "catalog.release": {
+      "owner": "H01",
+      "input": "{reservation_id,operation_id}",
+      "output": "{state:RELEASED|EXPIRED}; no double release"
+    },
+    "catalog.commit": {
+      "owner": "H01",
+      "input": "{reservation_id,operation_id}",
+      "output": "{state:CONSUMED}; decrement exactly once; only sandbox order confirmation; no real fulfillment"
+    },
+    "orders.create_draft": {
+      "owner": "H02",
+      "input": "{origin_type:CART|RFQ,origin_id,lines:[{offer_id,qty,expected_revision}],operation_id}",
+      "output": "{order_id,state:DRAFT,revision}; no debit/commit"
+    },
+    "orders.get": {
+      "owner": "H02",
+      "input": "{order_id}",
+      "output": "authorized order projection incl groups, state, revision, line price snapshots; seller sees own lines only"
+    },
+    "orders.list": {
+      "owner": "H02",
+      "input": "{scope:buyer|seller,cursor,limit}",
+      "output": "authorized list; no private address in seller list"
+    },
+    "orders.transition": {
+      "owner": "H02",
+      "input": "{order_id,group_id,expected_revision,next_state,operation_id}",
+      "output": "updated authorized projection; no real shipment in tests"
+    },
+    "wishes.obligations": {
+      "owner": "H03",
+      "input": "{cart_id}",
+      "output": "{pending_minor,confirmed_minor,unapplied_minor,has_open_case}; conservative deny if unknown"
+    },
+    "wishes.list": {
+      "owner": "H03",
+      "input": "{scope:own|public,cursor,limit}",
+      "output": "allowlisted own/public projections"
+    },
+    "rfq.list": {
+      "owner": "H04",
+      "input": "{scope:own|public,cursor,limit}",
+      "output": "allowlisted RFQ projections"
+    },
+    "payment.simulate": {
+      "owner": "H00",
+      "input": "{subject_type:ORDER|CONTRIBUTION,subject_id,amount_minor,operation_id}",
+      "output": "{simulation_id,state:SIMULATED_ONLY,bank_settlement:NOT_VERIFIED}; real execution always DENY in this package"
+    },
+    "logistics.quote": {
+      "owner": "H02",
+      "input": "{lines,delivery_mode,synthetic_destination_id}",
+      "output": "{quote_id,groups,cost_minor,expires_at,revision,mode:SIMULATED}; no real addresses/providers"
+    }
+  },
+  "port_call": "ports[operation](principal, payload, uow) -> dictionary; pure read uow may be None in isolated fixture. Adapters injected by H00; do not import another worker's modules. All cross-module error paths tested.",
+  "ui": "Standalone same-origin HTML/JS/CSS per module, data-testid stable, fetch module prefix; module README includes exact run command and click path. Do not alter global demo, root nav or other workers' DOM. H00 mounts UI in shared shell.",
+  "db": "Each owns own tables with explicit namespace; no FK into unmerged worker schema in branch; cross-entity stable ID as string, validated through ports. SQL proposals and rollback notes required; PostgreSQL isolated concurrency tests for stock/order/ledger; SQLite is a limited test fallback.",
+  "fixture_policy": "Only synthetic fixture identities, products and addresses; no outgoing network except dependency install in CI. Real providers always blocked. Test auth injection must fail closed outside harness.",
+  "integration": {
+    "order": "Arrival order; never require workers to merge each other. Coordinator verifies path allowlist, ancestry, test receipts and contract compatibility, integrates additive modules, wires ports, runs all modules plus F2E with actual isolated backend.",
+    "acceptance": [
+      "Per-module E2E UI→API→DB→reload with isolated identities",
+      "Own tests plus unauthorized/cross-tenant/stale/idempotent cases",
+      "Immutable commit, changed-file allowlist, commands, receipt hashes, open residues",
+      "Independent Claude review by topic; no production promotion without separate verified authority"
+    ]
+  }
+}

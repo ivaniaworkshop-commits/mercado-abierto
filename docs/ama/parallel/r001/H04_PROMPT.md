@@ -1,0 +1,14 @@
+# Instrucciones comunes AMA · PARALELO C R001
+Base funcional congelada: f81eded0059a3170922c12fbaebcd980c5a2e02c (772 comprobaciones observadas en 2 CI; no requisitos únicos). Repositorio: ivaniaworkshop-commits/mercado-abierto. Lee `docs/ama/parallel/r001/INVENTORY.json`, `CONTRACT.json`, `FIXTURES.json` y tu prompt en el commit de arranque H00 indicado por el coordinador. Trabaja exclusivamente tu rama; no leas/esperes resultados de otros ejecutores. No edites archivos compartidos, main, despliegue, secretos, datos reales, proveedores o cobros. Usa FastAPI/SQLAlchemy existente y adaptadores de fixture congelados, no nueva plataforma. H00 integra y autoriza promoción separadamente. No mezcles presencia de código, prueba local y producción. Entrega primero P0 vertical UI/API/DB, después P1. Si una dependencia externa falta, prueba contrato con fixture y marca LIVE_NOT_OBSERVED, no bloqueo del trabajo local. Cada delta: pruebas positivas/negativas, persistencia/reinicio, aislado, CI, recibos y readback. No declarar PASS sin ejecución. Publica un comentario nuevo en rio #387: Para: H00 y Claude; Tema: AMA C R001 · Hxx; Estado: commit exacto, delta, comandos, CI/job/artefacto; Bloqueo: concreto; Siguiente paso: independiente. Verifica ID contra listado. No esperar autorización de otro hilo para continuar en tu alcance. No activar operaciones reales.
+
+## H04 — Cotizaciones
+Rama exclusiva: `ama/parallel-c-r001/h04`. Rutas autorizadas: `source/app/rio_pey_codi/ama_h04*.py`, `source/app/rio_pey_codi/static/ama/h04/**`, `source/app/tests/ama_h04/**`, `ama/parallel/r001/h04/migrations/**`, `ama/parallel/r001/h04/**`, `.github/workflows/ama-parallel-h04.yml`.
+
+Nodos asignados (12): RFQ, RFQ.BROWSE, RFQ.NEW, RFQ.EDIT, RFQ.PUBLISH, RFQ.MINE, RFQ.OFFERS, RFQ.ACCEPT, RFQ.CANCEL, RFQ.FULFILL, SELL.QUOTES, SELL.QUOTES.OFFER.
+
+1. P0: RFQ estructurada con productos solicitados separados de ofertas comerciales; publicar/editar y conservar revisión; elegir proveedor de fixture sin depender de H01.
+2. P0: oferta por línea con cantidad, unidad, precio minor, plazo, vigencia, logística y revisión; comparación de totales/condiciones, aclaraciones; aceptación explícita idempotente, cancelación/expiración y oferta obsoleta denegadas.
+3. P1: adjudicación total o parcial según política documentada, vínculo a pedido DRAFT mediante fixture orders.create_draft, seguimiento; no alterar catálogo de vendedor ni cobrar.
+4. F2E: comprador A solicita, vendedores A/B presentan, compara, acepta una vez, oferta competidora no se adjudica, recarga/reinicio conserva, otro comprador no modifica. Puertos rfq.list y contrato award-to-draft.
+
+Entrega `ama/parallel/r001/h04/HANDOFF.json` con base, head, archivos exactos, API/puertos, esquema/migración, cómo abrir UI, pruebas ejecutadas y resultados, hashes, riesgos, residuos y límites. Tu rama debe poder ejecutarse desde base + tus cambios sin los demás hilos.
