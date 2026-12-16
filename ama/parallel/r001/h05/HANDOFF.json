@@ -4,9 +4,9 @@
   "branch": "ama/parallel-c-r001/h05",
   "base_functional": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-  "head": "8e8f4851cf11847c8199dd455b07cd4754ddbe0f",
-  "head_semantics": "Immutable green R009 test-only snapshot; R007 remains explicit H00 admission candidate. Subsequent documentary commits record evidence.",
-  "state": "V2_WIRE_PASS_ISOLATED_R009_PRIVACY_REVOCATION_REGRESSION",
+  "head": "b864992b0c1199f68e9195697772e993823d1a46",
+  "head_semantics": "Immutable green R012 test-only snapshot; H00 frozen sandbox pin remains R007. Later documentary commits record evidence.",
+  "state": "V2_WIRE_PASS_ISOLATED_R012_SQLITE_POSTGRESQL_PRIVACY_REVOCATION",
   "frozen_sources": {
     "prompt": "61ba5e7d066d7045f7290288ff21cc178420d175",
     "inventory": "804f74a08dfd3846d1f6d7070df93176ac3fd93b",
@@ -112,19 +112,19 @@
     },
     {
       "path": "source/app/tests/ama_h05/test_r009_revocation_privacy.py",
-      "git_blob_sha": "a497f7d7446757a7340ccd7ec9850486e8ede1d4",
-      "bytes": 7156,
-      "sha256": "a0bef008ba90cd5025239ee3a4f74186bf1fa0b001deca9476265c3a1ca47fa9"
+      "git_blob_sha": "be044b6d15251610fc8dfcdc6f475e9ce19ef575",
+      "bytes": 9546,
+      "sha256": "8e061e11c9423d7ff1645308ff2e10c99d1d69910243eac7f9af15f1d9c9e9e7"
     }
   ],
   "changed_file_count": 15,
   "scope_check": {
-    "ahead": 41,
+    "ahead": 44,
     "behind": 0,
     "all_paths_exclusive": true,
     "shared_files_changed": false,
     "total_paths_including_handoff": 16,
-    "r009_delta_paths": [
+    "r012_delta_paths": [
       "source/app/tests/ama_h05/test_r009_revocation_privacy.py"
     ],
     "functional_python_js_files_modified": 0,
@@ -215,26 +215,22 @@
     "command": "cd source/app && python -m pytest -q tests/ama_h05 --junitxml=../../h05-evidence/junit.xml",
     "installation": "python -m pip install -e '.[test]' playwright; python -m playwright install --with-deps chromium",
     "status": "COMPLETED_SUCCESS_OBSERVED",
-    "passed": 22,
+    "passed": 24,
     "failed": 0,
     "warning_count": 1,
-    "seconds": 13.92,
+    "seconds": 19.81,
     "warning": "Starlette TestClient httpx deprecation (not a failed assertion)",
-    "run": 49705875091,
-    "job": 153114244114,
+    "run": 49707948216,
+    "job": 153121126227,
     "artifact": {
-      "id": 16957566618,
+      "id": 16957899313,
       "name": "ama-h05-evidence",
-      "bytes": 2888,
-      "provider_reported_sha256": "d8176e09c94054e14188df79bc1bbf783e417ededa9cb891384673b63a90aa9d",
-      "independent_zip_readback": false,
-      "reviewer_reported_match": {
-        "comment_id": 7757626918,
-        "attribution": "Claude via shared mailbox; separate account identity not independently established"
-      }
+      "bytes": 2910,
+      "provider_reported_sha256": "c3968ad0638766f76aef96c374bdaae8224290cc1ac32ff835458b85e902fe08",
+      "independent_zip_readback": false
     },
     "prior_ci": {
-      "round": "R009",
+      "round": "R012",
       "runs": []
     },
     "coverage": [
@@ -246,7 +242,8 @@
       "R005 WIRE historical null preservation, UTC strings preserved exactly, eleven invalid projections rejected; five read-port UOWs non-null, correct bind, distinct per endpoint and closed after response.",
       "R006 PostgreSQL concurrent address creation exact replay (two sessions same synthetic owner, one row/receipt); competing edits at same expected revision (one 200, one 409); winner replay, persisted revision and receipt count verified.",
       "R007: direct security API incl anonymous denial, cookie policy, role separation, logout/expiry; Chromium security view and logout; SQLite/PG direct migration SQL up/down/reapply, schema and ORM readback of synthetic rows.",
-      "R009 SQLite: two same-account sessions and pending reset tokens revoked; other account unaffected; post-restart denial and token replay denial; exact receipt replay scoped by actor/action with four rows and operator denial."
+      "R009 SQLite: two same-account sessions and pending reset tokens revoked; other account unaffected; post-restart denial and token replay denial; exact receipt replay scoped by actor/action with four rows and operator denial.",
+      "R012: both R009 regression cases executed on SQLite and PostgreSQL 16; generated schema per PostgreSQL case, same schema across app/engine recreation, fixture-only cleanup."
     ],
     "skipped": 0
   },
@@ -259,7 +256,8 @@
     "ACCOUNT.SECURITY direct API and Chromium PASS; no comprehensive acceptance of all 19 nodes or deployed HTTPS.",
     "Production privacy, consent, support retention/deletion, actual providers and H00 integrated acceptance pending.",
     "R007 ZIP digest independently rehashed MATCH as reported by Claude #7757369309; no H05 local ZIP rehash; separate account identity unestablished.",
-    "R009 additional privacy/revocation cases are SQLite-only; PG counterpart and full composed suites not accredited by this receipt. R009 ZIP rehash MATCH reported by Claude #7757626918; no H05 own ZIP rehash."
+    "R009 original receipt SQLite-only; R012 now verifies the same two cases in PostgreSQL 16. R009 ZIP rehash MATCH reported by Claude #7757626918; R012 ZIP independent rehash pending.",
+    "H00 R011 all eight jobs passed; worker suites on composed tree use R007 pin for H05, not R012. No claim of full integrated browser or migration acceptance."
   ],
   "limits": {
     "main_write": false,
@@ -1545,11 +1543,182 @@
         "status": "completed",
         "conclusion": "success"
       }
+    },
+    {
+      "round": "R012",
+      "type": "POSTGRESQL_PARITY_REGRESSION",
+      "previous_snapshot": {
+        "head": "8e8f4851cf11847c8199dd455b07cd4754ddbe0f",
+        "state": "V2_WIRE_PASS_ISOLATED_R009_PRIVACY_REVOCATION_REGRESSION",
+        "tests": {
+          "command": "cd source/app && python -m pytest -q tests/ama_h05 --junitxml=../../h05-evidence/junit.xml",
+          "installation": "python -m pip install -e '.[test]' playwright; python -m playwright install --with-deps chromium",
+          "status": "COMPLETED_SUCCESS_OBSERVED",
+          "passed": 22,
+          "failed": 0,
+          "warning_count": 1,
+          "seconds": 13.92,
+          "warning": "Starlette TestClient httpx deprecation (not a failed assertion)",
+          "run": 49705875091,
+          "job": 153114244114,
+          "artifact": {
+            "id": 16957566618,
+            "name": "ama-h05-evidence",
+            "bytes": 2888,
+            "provider_reported_sha256": "d8176e09c94054e14188df79bc1bbf783e417ededa9cb891384673b63a90aa9d",
+            "independent_zip_readback": false,
+            "reviewer_reported_match": {
+              "comment_id": 7757626918,
+              "attribution": "Claude via shared mailbox; separate account identity not independently established"
+            }
+          },
+          "prior_ci": {
+            "round": "R009",
+            "runs": []
+          },
+          "coverage": [
+            "Real signup, unverified login denial, one-time verification, two distinct merchant memberships, forged identity headers denied, owner resources and cross-owner 404, CSRF missing/wrong, stale revision, idempotent replay and conflict, address delete, symbolic return, support, explicit grants, expiry, logout/replay, password reset/revocation, persistence",
+            "Two independent Chromium browser contexts, UI signup and verify, address create, own/cross order, safe cart return, support, reload, HTTP server restart and persistent DB, logout isolation",
+            "Fixture principal injection rejected; fixture aliases only in tests",
+            "R002 targeted pytest: grant-only foreign seller denied; non-boolean operator rejected; expired reset replay rejects without mutation; CSRF bound to session even for same user; cookie policy verify/login/logout in HTTP and HTTPS-configured TestClient; missing carts.list 503",
+            "R004 v2 cart projection pagination/own isolation/anonymous denial/missing adapter 503/non-null UOW closed after materialization; secure config fail-closed and explicit loopback exception; PostgreSQL 16 replay/isolation/restart",
+            "R005 WIRE historical null preservation, UTC strings preserved exactly, eleven invalid projections rejected; five read-port UOWs non-null, correct bind, distinct per endpoint and closed after response.",
+            "R006 PostgreSQL concurrent address creation exact replay (two sessions same synthetic owner, one row/receipt); competing edits at same expected revision (one 200, one 409); winner replay, persisted revision and receipt count verified.",
+            "R007: direct security API incl anonymous denial, cookie policy, role separation, logout/expiry; Chromium security view and logout; SQLite/PG direct migration SQL up/down/reapply, schema and ORM readback of synthetic rows.",
+            "R009 SQLite: two same-account sessions and pending reset tokens revoked; other account unaffected; post-restart denial and token replay denial; exact receipt replay scoped by actor/action with four rows and operator denial."
+          ],
+          "skipped": 0
+        },
+        "scope_check": {
+          "ahead": 41,
+          "behind": 0,
+          "all_paths_exclusive": true,
+          "shared_files_changed": false,
+          "total_paths_including_handoff": 16,
+          "r009_delta_paths": [
+            "source/app/tests/ama_h05/test_r009_revocation_privacy.py"
+          ],
+          "functional_python_js_files_modified": 0,
+          "migration_files_modified": 0,
+          "manifest_blob_readback": 15
+        },
+        "changed_files": [
+          {
+            "path": ".github/workflows/ama-parallel-h05.yml",
+            "git_blob_sha": "a5fa0e7b252cf6e7a8b54bc9ab8f757a766b10b9",
+            "bytes": 2495,
+            "sha256": "c96fd6aee04778751eca9ee76417c4e6e91d4db3cdfa227f5ee8aba3aa871dca"
+          },
+          {
+            "path": "ama/parallel/r001/h05/migrations/001_down.sql",
+            "git_blob_sha": "2c9002490b04fe58bac93699dbb778d2445bd9de",
+            "bytes": 161,
+            "sha256": "77c64e1a3ab5e36f073b816722803c74f29c14f3310f88df961d8b5bc14f5a74"
+          },
+          {
+            "path": "ama/parallel/r001/h05/migrations/001_up.sql",
+            "git_blob_sha": "d6da4f25c28502e0f15b3acd1ba9b009e42505e5",
+            "bytes": 867,
+            "sha256": "b14585e71a276bf47cb31e7b2a3258fe4ed2be0579d79300bdc35e7a9820950c"
+          },
+          {
+            "path": "ama/parallel/r001/h05/README.md",
+            "git_blob_sha": "67917893a5526aac5ead21ed64b339d9d2f8f9f4",
+            "bytes": 4661,
+            "sha256": "09f4c476956debde207ea4b0df0efa9c13478e8a9dd57572b723628a5653e88f"
+          },
+          {
+            "path": "source/app/rio_pey_codi/ama_h05.py",
+            "git_blob_sha": "b60b0c8c3a210321acd72d17fbc0fb6f0b7aa3a2",
+            "bytes": 15119,
+            "sha256": "b1899d183960f63c7760097aaf9b5d452fbc6851f7de5f2159a05fe7a9df3443"
+          },
+          {
+            "path": "source/app/rio_pey_codi/static/ama/h05/account.js",
+            "git_blob_sha": "3fbe55ad4b3777cbf5d697c1f3f2c8a10ad66415",
+            "bytes": 3925,
+            "sha256": "960777db57dcb4dc679b42d0087a5acdc9fe2889c2fe6318f06bb541025a21dc"
+          },
+          {
+            "path": "source/app/rio_pey_codi/static/ama/h05/index.html",
+            "git_blob_sha": "b0f949fa512060262512f74c8a69a88d671da58b",
+            "bytes": 4218,
+            "sha256": "5c6e5ae5a266ae0d5c4e40d73cc4921b6bf1c89b11fa159d2a6e049a6bdc49a4"
+          },
+          {
+            "path": "source/app/rio_pey_codi/static/ama/h05/style.css",
+            "git_blob_sha": "fc1040dbf961b38059fa020ca0b1212c50b9a85a",
+            "bytes": 780,
+            "sha256": "92a6396a8593784a2dedb9e1a22630c3096e9d41d61489c460543ee1ae379238"
+          },
+          {
+            "path": "source/app/tests/ama_h05/harness.py",
+            "git_blob_sha": "c2b388ab3aa3987fead4af2c5147880be1ffeca8",
+            "bytes": 3883,
+            "sha256": "8cf7b5a438785e0662620ccdff37de967c23b9d7c3e1722a8ee1ed64f7e8fe3d"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_account.py",
+            "git_blob_sha": "e134fe214bd63c39b4d4d9238d31c25a2baabbd6",
+            "bytes": 15633,
+            "sha256": "d15d4250e6808b8ed3a4f6b8ef45828dfec2bbf6b358419a1d03cfa6f5782961"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_browser.py",
+            "git_blob_sha": "748902b26359944e895f6a7d037291731aac62b4",
+            "bytes": 4334,
+            "sha256": "83f99d28c04bfbdbdbb8c8409b4da66c7dce5fd182c225dd65becf043fdf5dbe"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_contract_v2.py",
+            "git_blob_sha": "2bccdca93e9572c133fd5a44df207227ea466c0b",
+            "bytes": 7609,
+            "sha256": "ccbcc12048bfb4c1793958c13aa90a13dcb897fe278b36229fde66af8be6a1ba"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_pg_concurrency.py",
+            "git_blob_sha": "0c81e2163283e93d36d85cf9b9203574d0a7e6c9",
+            "bytes": 3348,
+            "sha256": "fb941e59527c3501d6ff4ad731a8d32a4bcbf20f601e09afd2986236b58441d3"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_r007_security_migrations.py",
+            "git_blob_sha": "17fe45308e16000f572a496fe68472f9281ff400",
+            "bytes": 7550,
+            "sha256": "d5d7915482e704df5b31ca797d25bca12115371c596d79c2a67821a3a3d5013c"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_r009_revocation_privacy.py",
+            "git_blob_sha": "a497f7d7446757a7340ccd7ec9850486e8ede1d4",
+            "bytes": 7156,
+            "sha256": "a0bef008ba90cd5025239ee3a4f74186bf1fa0b001deca9476265c3a1ca47fa9"
+          }
+        ],
+        "risks": [
+          "H02 own-only projection and actual adapter cursor semantics are trusted composition inputs; fixture-only proof in H05. No real adapter integration observed.",
+          "Secure config gate rejects insecure H05 principal initialization; actual shared auth router config and deployed TLS/browser cookie semantics are H00 responsibility. Local HTTP exception explicit only.",
+          "All read ports use caller session; trusted adapters must not commit or open separate sessions; no integrated UOW verification.",
+          "WIRE requires RFC3339 UTC or null; H05 rejects other values without fallback. H02 historical/null persistence and actual timestamp producer not observed. Safe return checks first 50 owned results only; otherwise fail closed.",
+          "PG address concurrency one observed scenario; cross-module lock order remains H00 scope. Direct SQL migrations isolated PASS; integrated chain and migration of existing production data not tested.",
+          "ACCOUNT.SECURITY direct API and Chromium PASS; no comprehensive acceptance of all 19 nodes or deployed HTTPS.",
+          "Production privacy, consent, support retention/deletion, actual providers and H00 integrated acceptance pending.",
+          "R007 ZIP digest independently rehashed MATCH as reported by Claude #7757369309; no H05 local ZIP rehash; separate account identity unestablished.",
+          "R009 additional privacy/revocation cases are SQLite-only; PG counterpart and full composed suites not accredited by this receipt. R009 ZIP rehash MATCH reported by Claude #7757626918; no H05 own ZIP rehash."
+        ]
+      },
+      "tested_head": "b864992b0c1199f68e9195697772e993823d1a46",
+      "run": 49707948216,
+      "interim_documentary_ci": {
+        "head": "1a8385fce07c216e1b939812ecae81d43bdc60ae",
+        "run": 49707999224,
+        "status": "completed",
+        "conclusion": "success"
+      }
     }
   ],
   "integration_acceptance_candidate": {
     "owner": "H00",
-    "status": "R007_ADMITTED_SANDBOX_COMPOSED_SUITE_PASS_GLOBAL_HOLD",
+    "status": "R007_ADMITTED_SANDBOX_COMPOSED_SUITE_PASS_H00_R011_GLOBAL_PASS",
     "requirement": "Set shared AccountService cookie_secure=True outside explicit loopback tests; wire trusted H02 carts.list and other read ports using same UOW; app-wide no-store; actual HTTPS and integration acceptance pending.",
     "source_comment": 7756846423,
     "wire_source_comment": 7756957146,
@@ -1599,6 +1768,23 @@
         "provider_reported_sha256": "fe319fa82dd03674ac0f138ae661dd592a177ca9990ce497c68f69553bc03742"
       },
       "global_blocker": "H04 test_pg PostgreSQL fixture authentication failure; no H05 regression observed"
+    },
+    "h00_r011": {
+      "comment_id": 7757834970,
+      "freeze_comment": 7757876778,
+      "head": "59353a088a4209b24b4cdd99c57a4daf2160daa5",
+      "run": 49708039907,
+      "conclusion": "success",
+      "jobs_passed": 8,
+      "h05_job": 153121432615,
+      "h05_passed": 20,
+      "h05_seconds": 17.01,
+      "h05_artifact": {
+        "id": 16958950592,
+        "bytes": 1043,
+        "provider_reported_sha256": "b491443bd385411d09c2f9227ce27a05207f3bed2fbaf90461e1fe190975d7fe"
+      },
+      "scope": "R007 pin only; R012 not admitted. H00 owns sandbox migration consolidation and browser F2E."
     }
   },
   "node_evidence_matrix": {
@@ -1880,7 +2066,7 @@
     "method": "GitHub base64 raw bytes; JS SHA256 empty and abc test vectors PASS"
   },
   "r012_candidate": {
-    "state": "PERSISTED_CI_NOT_TERMINALLY_VERIFIED",
+    "state": "CI_SUCCESS_OBSERVED_NOT_ADMITTED",
     "head": "b864992b0c1199f68e9195697772e993823d1a46",
     "blob": "be044b6d15251610fc8dfcdc6f475e9ce19ef575",
     "path": "source/app/tests/ama_h05/test_r009_revocation_privacy.py",
@@ -1890,10 +2076,22 @@
         "id": 49707948216,
         "status": "in_progress",
         "conclusion": null
+      },
+      {
+        "id": 49707948216,
+        "status": "completed",
+        "conclusion": "success"
       }
     ],
     "expected_total_cases": 24,
-    "observed_passed": null,
-    "scope": "Test-only parameterization SQLite/PG for both R009 cases. Dedicated generated schema per case, exact loopback/fixture DB/user checks and no incoming DSN query, verified database/current_user/current_schema and empty tables, same schema across engine recreation, cleanup only own created schema. No app/DDL/production changes; preserve H00 R007 pin."
+    "observed_passed": 24,
+    "scope": "Test-only parameterization SQLite/PG for both R009 cases. Dedicated generated schema per case, exact loopback/fixture DB/user checks and no incoming DSN query, verified database/current_user/current_schema and empty tables, same schema across engine recreation, cleanup only own created schema. No app/DDL/production changes; preserve H00 R007 pin.",
+    "artifact": {
+      "id": 16957899313,
+      "name": "ama-h05-evidence",
+      "bytes": 2910,
+      "provider_reported_sha256": "c3968ad0638766f76aef96c374bdaae8224290cc1ac32ff835458b85e902fe08",
+      "independent_zip_readback": false
+    }
   }
 }
