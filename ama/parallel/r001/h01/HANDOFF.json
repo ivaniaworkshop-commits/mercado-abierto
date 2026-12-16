@@ -1,0 +1,42 @@
+{
+  "schema": "AMA_H01_HANDOFF/1",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "branch": "ama/parallel-c-r001/h01",
+  "head": "SELF_REFERENCE_NOT_POSSIBLE; resolve containing commit via git log",
+  "state": "CANDIDATE_PENDING_EXECUTION",
+  "api": "/api/ama/v1/seller",
+  "ports": [
+    "catalog.get_offer",
+    "catalog.list_offers",
+    "catalog.reserve",
+    "catalog.release",
+    "catalog.commit"
+  ],
+  "uow": "ports[h01.uow] context factory",
+  "migration": "migrations/README.md",
+  "ui": "/api/ama/v1/seller/ui",
+  "tests": [
+    "pytest source/app/tests/ama_h01/test_h01.py",
+    "python source/app/tests/ama_h01/f2e.py"
+  ],
+  "results": "NOT_OBSERVED until CI receipt",
+  "risks": [
+    "serial write gate throughput",
+    "fixture authentication only",
+    "R020 contact guard subset",
+    "expiry cleanup lazy",
+    "H00 CSRF and integration pending"
+  ],
+  "limits": "NO production, real payments or providers; no other workers",
+  "files": [
+    ".github/workflows/ama-parallel-h01.yml",
+    "ama/parallel/r001/h01/HANDOFF.json",
+    "ama/parallel/r001/h01/README.md",
+    "ama/parallel/r001/h01/migrations/README.md",
+    "source/app/rio_pey_codi/ama_h01.py",
+    "source/app/rio_pey_codi/static/ama/h01/index.html",
+    "source/app/tests/ama_h01/f2e.py",
+    "source/app/tests/ama_h01/harness.py",
+    "source/app/tests/ama_h01/test_h01.py"
+  ]
+}

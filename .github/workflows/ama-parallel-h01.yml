@@ -1,0 +1,57 @@
+name: AMA C R001 H01 sandbox
+on:
+  push:
+    branches: ['ama/parallel-c-r001/h01']
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e 'source/app[test]' playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: SQLite HTTP and ports
+        run: |
+          mkdir -p h01-evidence
+          PYTHONPATH=source/app/tests/ama_h01 python -m pytest -q source/app/tests/ama_h01/test_h01.py --junitxml=h01-evidence/sqlite.xml
+      - name: PostgreSQL concurrency and restart
+        env:
+          AMA_H01_POSTGRES: postgresql+psycopg://fixture:fixture-only@localhost:5432/fixture
+        run: PYTHONPATH=source/app/tests/ama_h01 python -m pytest -q source/app/tests/ama_h01/test_h01.py --junitxml=h01-evidence/postgres.xml
+      - name: Browser F2E
+        run: |
+          set -o pipefail
+          python source/app/tests/ama_h01/f2e.py | tee h01-evidence/f2e.log
+      - name: Exact source hashes
+        if: always()
+        run: |
+          mkdir -p h01-evidence
+          git rev-parse HEAD > h01-evidence/HEAD
+          git diff --name-only a94779d8820ab8a8e8741e0ea96b7d50ac17f51a HEAD > h01-evidence/files.txt
+          while IFS= read -r p; do sha256sum "$p"; done < h01-evidence/files.txt > h01-evidence/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AMA-H01-evidence
+          path: h01-evidence/
