@@ -44,10 +44,10 @@
     {title:"Kit creativo",story:"Un proyecto ficticio de papelería y herramientas para explorar nuevas ideas.",lines:[{offer_id:"test-offer-b"}],target_minor:85000,funding:{confirmed_minor:25000,pending_minor:10000,unapplied_minor:0}},
     {title:"Juguetes para aprender",story:"Una colección ilustrativa para actividades de imaginación y juego.",lines:[{offer_id:"test-offer-a"}],target_minor:120000,funding:{confirmed_minor:0,pending_minor:0,unapplied_minor:0}}
   ];
-  let rows=[],cursor=null,query="",marketLoaded=false,marketEpoch=0,entries=[],selectedDetail=null,contributionWish=null;
+  let rows=[],cursor=null,query="",marketLoaded=false,marketEpoch=0,entries=[],selectedDetail=null;
   const clear=(id,msg)=>{$(id).replaceChildren(el("p","empty",msg));};
   function renderExamples(){const cat=$("category").value;$("examples").replaceChildren(...examples.filter(r=>cat==="all"||category(r)===cat).map(r=>card(r,{example:true}))); }
-  function resetSelection(){selectedDetail=null;contributionWish=null;clear("detail-card","Selecciona una publicación para ver sus detalles.");clear("preview-card","Solicita una vista previa al motor.");clear("contribution-status","Sin aportación seleccionada.");}
+  function resetSelection(){selectedDetail=null;clear("detail-card","Selecciona una publicación para ver sus detalles.");clear("preview-card","Solicita una vista previa al motor.");clear("contribution-status","Sin aportación seleccionada.");}
   function renderMarket(){
     const cat=$("category").value,filtered=rows.filter(r=>cat==="all"||category(r)===cat);
     $("results").replaceChildren(...filtered.map(r=>card(r,{onOpen:()=>{
@@ -75,7 +75,7 @@
   function showContribution(x){
     const box=$("contribution-status");box.replaceChildren(tag(x.state),el("p","money-summary",valid(x.amount_minor)?fmt(x.amount_minor):"Importe no informado"),el("p","hint",x.state==="PENDING"?"Reserva pendiente. No liquidada.":x.state==="CONFIRMED"?"Confirmación exclusivamente simulada; liquidación no verificada.":x.state==="UNAPPLIED"?"Movimiento no aplicado, sujeto a conciliación. No es devolución.":"Estado informado por el motor; no acredita liquidación bancaria."));
     const id=x.contribution_id||x.id;
-    if(typeof id==="string"){$("receipt-id").value=id;contributionWish=wid();}
+    if(typeof id==="string"){$("receipt-id").value=id;}
   }
   function record(action,x){
     if(!x||x.error)return;
@@ -86,12 +86,12 @@
     }));
   }
   const moneySummary=()=>{const n=Number($("amount").value);$("amount-summary").textContent=valid(n)&&n>0?"Importe a reservar: "+fmt(n)+" · sin liquidación bancaria":"Introduce un importe positivo en centavos.";};
-  let busy=false;
+  let busy=false, editorEpoch=0;
   function wrap(id){
     const node=$(id),original=node?.onclick;if(typeof original!=="function")return;
     node.onclick=async e=>{
       if(busy)return;
-      busy=true;const before=contextEpoch,actor=currentActor(),selected=wid();
+      busy=true;const before=contextEpoch,actor=currentActor(),selected=wid(),editAt=editorEpoch;
       try{
         await original.call(node,e);
         if(before!==contextEpoch||actor!==currentActor())return;
@@ -107,9 +107,9 @@
         if(id==="list"){rows=Array.isArray(x.items)?x.items:[];cursor=x.next_cursor;query=$("search").value;marketEpoch++;marketLoaded=true;renderMarket();}
         if(id==="detail"){selectedDetail=x;$("detail-card").replaceChildren(card(x,{detail:true}));}
         if(id==="draft"){clear("preview-card","Borrador guardado. Solicita nueva vista previa.");$("cart").placeholder="";}
-        if(id==="preview"&&x.snapshot)$("preview-card").replaceChildren(card(x.snapshot,{detail:true,preview:true}));
+        if(id==="preview"&&x.snapshot){if(editAt!==editorEpoch){invalidatePreview();}else $("preview-card").replaceChildren(card(x.snapshot,{detail:true,preview:true}));}
         if(id==="publish"){clear("preview-card","Publicación confirmada por el motor. Actualiza el mercado para verla.");rows=[];cursor=null;marketLoaded=false;renderMarket();}
-        if(id==="own"&&Array.isArray(x.items))renderOwner(x.items);
+        if(id==="own"&&Array.isArray(x.items)){if(selected!==wid())resetSelection();renderOwner(x.items);}
         if(id==="review"||id==="pay"||id==="receipt"){showContribution(x);if(selectedDetail&&selected===wid()&&id!=="receipt")$("detail-card").append(el("p","hint","Saldos de la consulta anterior: pulsa Ver detalle para actualizar."));}
         if(id==="withdraw"){resetSelection();rows=[];cursor=null;marketLoaded=false;renderMarket();clear("owner-cards","Publicación retirada. Consulta Mis deseos para actualizar obligaciones.");}
         record(id,x);
@@ -127,7 +127,7 @@
   };
   $("amount").addEventListener("input",moneySummary);
   for(const b of document.querySelectorAll("[data-amount]"))b.onclick=()=>{$("amount").value=b.dataset.amount;moneySummary();};
-  function invalidatePreview(){token=null;$("publish").disabled=true;clear("preview-card","Campos modificados. Guarda el borrador y solicita otra vista previa.");}
+  function invalidatePreview(){editorEpoch++;token=null;$("publish").disabled=true;clear("preview-card","Campos modificados. Guarda el borrador y solicita otra vista previa.");}
   for(const id of ["cart","title","story","beneficiary","note","consent"]){
     $(id).addEventListener("input",()=>{if(id==="beneficiary")$("consent").checked=false;invalidatePreview();});
   }
