@@ -232,3 +232,50 @@ def test_reversal_replay_after_application_and_engine_recreation():
                 assert len(db.execute(select(h02.receipts).where(h02.receipts.c.key=="restart-reversal")).all())==1
     finally:
         stop()
+
+
+def test_consolidated_sql_chain_and_guarded_reapply():
+    from pathlib import Path
+    from sqlalchemy.exc import DBAPIError
+    from h00_migrations import STEPS, DOWN, guard, sql_file, assert_schema, apply_chain
+    root=Path(__file__).resolve().parents[4]
+    app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True,pg_sql_migrations=True)
+    try:
+        engine=app.state.h00_test_sessions.kw["bind"]
+        with TestClient(app,base_url="https://testserver") as a, TestClient(app,base_url="https://testserver") as b:
+            sa,sb=sign(a,mail,"h00-migrate-owner"),sign(b,mail,"h00-migrate-contributor")
+            order=confirmed_order(a,sa)
+            cart=ok(add(a,sa,new_cart(a,sa)))
+            wish=ok(a.post(W+"/draft",json={"expected_revision":0,"cart_id":cart["id"],"title":"Deseo de ejemplo","story":"Lectura ficticia","beneficiary":"self","consent":True},headers=head(sa)))
+            path=W+"/"+wish["wish_id"]
+            preview=ok(a.get(path+"/preview"))
+            pub=ok(a.post(path+"/publish",json={"expected_revision":wish["revision"],"preview_token":preview["preview_token"],"confirm":True},headers=head(sa)))
+            pending=ok(b.post(path+"/review",json={"expected_revision":pub["revision"],"amount_minor":100},headers=head(sb)))
+            assert pending["state"]=="PENDING"
+            with engine.begin() as conn:
+                guard(conn)
+                assert assert_schema(conn)==24
+                assert [x[0] for x in conn.exec_driver_sql("SELECT step FROM ama_h00_migration_receipt ORDER BY ordinal")]==[x[0] for x in STEPS]
+                baseline=conn.exec_driver_sql("SELECT * FROM ama_h03_ledger ORDER BY id").fetchall()
+                assert len(baseline)==1
+                sql_file(conn,root,DOWN)
+                assert conn.exec_driver_sql("SELECT to_regclass('ama_h03_remediation')").scalar_one() is None
+                sql_file(conn,root,"h03/migrations/002_remediation_postgres.sql")
+                assert assert_schema(conn)==24
+                assert conn.exec_driver_sql("SELECT * FROM ama_h03_ledger ORDER BY id").fetchall()==baseline
+                conn.exec_driver_sql("INSERT INTO ama_h03_remediation(id,wish_id,publication_ref,reason,state) VALUES ('fixture-row',%s,'fixture-ref','publication_missing','OPEN')",(wish["wish_id"],))
+            with pytest.raises(DBAPIError,match="remediation_evidence_retained"):
+                with engine.begin() as conn: sql_file(conn,root,DOWN)
+            with pytest.raises(DBAPIError,match="append_only"):
+                with engine.begin() as conn: conn.exec_driver_sql("UPDATE ama_h03_ledger SET amount_minor=2")
+            with pytest.raises(RuntimeError,match="must be unmigrated"):
+                apply_chain(engine,root)
+            with engine.connect() as conn:
+                assert conn.exec_driver_sql("SELECT count(*) FROM ama_h03_remediation").scalar_one()==1
+                assert conn.exec_driver_sql("SELECT * FROM ama_h03_ledger ORDER BY id").fetchall()==baseline
+                assert conn.exec_driver_sql("SELECT count(*) FROM ama_h00_migration_receipt").scalar_one()==6
+            assert ok(a.get(A+"/orders/"+order["order_id"]))==order
+            assert stock(a)["stock_available"]==3
+            assert ok(a.get(A+"/wishes"))["items"][0]["wish_id"]==wish["wish_id"]
+    finally:
+        close()

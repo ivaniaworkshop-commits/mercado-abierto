@@ -21,7 +21,9 @@ from rio_pey_codi import ama_h01 as h01, ama_h02 as h02, ama_h03 as h03, ama_h04
 
 ROOT = Path(__file__).resolve().parents[4]
 STATIC = Path(h01.__file__).parent / "static" / "ama"
-def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None, resume_schema=None):
+def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None, resume_schema=None, pg_sql_migrations=False):
+    if pg_sql_migrations is True and pg_test is not True:
+        raise RuntimeError('SQL migration fixture requires PostgreSQL')
     if resume_schema is not None and (pg_test is not True or not re.fullmatch(r'ama_h00_[0-9a-f]{32}',resume_schema)):
         raise RuntimeError('invalid isolated resume schema')
     gate_label=ContextVar('ama_h00_pg_gate_label',default=None)
@@ -72,11 +74,16 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None, 
     if fixture["mode"] != "TEST_ONLY":
         raise RuntimeError("fixture required")
     if resume_schema is None:
-        h01.initialize(engine)
-        for metadata in (h02.metadata, h03.metadata, h04.metadata, h05.H05Base.metadata):
-            metadata.create_all(engine)
+        if pg_sql_migrations is True:
+            from h00_migrations import apply_chain
+            apply_chain(engine,ROOT)
+        else:
+            h01.initialize(engine)
+            for metadata in (h02.metadata, h03.metadata, h04.metadata, h05.H05Base.metadata):
+                metadata.create_all(engine)
         with sessions.begin() as db:
-            db.execute(insert(h03.lock).values(id=1))
+            if pg_sql_migrations is not True:
+                db.execute(insert(h03.lock).values(id=1))
             for p in fixture["principals"]:
                 for merchant in p["merchant_ids"]:
                     db.execute(insert(h01.stores).values(merchant_id=merchant, owner_id=p["user_id"], name="Tienda ficticia", description="", revision=1))

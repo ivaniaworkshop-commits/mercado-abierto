@@ -1,0 +1,31 @@
+{
+  "schema": "AMA_H00_COMPOSITION_R012/1",
+  "prior": {
+    "sha": "59353a088a4209b24b4cdd99c57a4daf2160daa5",
+    "run": 49708039907,
+    "jobs_pass": 8,
+    "jobs_fail": 0,
+    "pytest_pass": 294,
+    "pytest_skip": 3,
+    "gate_blobs": 56,
+    "workers": {
+      "h01": 24,
+      "h02": 26,
+      "h03": 192,
+      "h04": 16,
+      "h05": 20
+    },
+    "h00": {
+      "smoke": 9,
+      "pg": 7
+    },
+    "review": "R011 terminal logs read"
+  },
+  "pins": "R011 unchanged",
+  "delta": "Consolidated fixture migration path: H01 metadata plus H02/H03/H04/H05 exact SQL under one transaction; H03 002 last. Validate schema columns, type affinity, PK, indexes, unique constraints; receipt with source SHA256 for SQL steps, no fake SQL hash for metadata. Real composed order and pending wish obligation on migrated schema; guarded 002 down/reapply, deny down with retained queue, ledger immutability and repeat chain fail closed. New CI pending.",
+  "limits": [
+    "No existing production database or Alembic integration touched. Legacy Base metadata still created by harness.",
+    "No full downgrade: H03 002 down only with empty queue; others destructive and not authorized.",
+    "No production promotion, full browser or 103-node certification."
+  ]
+}
