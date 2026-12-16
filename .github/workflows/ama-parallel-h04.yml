@@ -8,8 +8,26 @@ jobs:
   h04:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: h04
+          POSTGRES_PASSWORD: h04
+          POSTGRES_DB: h04_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U h04 -d h04_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      H04_PG: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -23,8 +41,9 @@ jobs:
           python -m pytest tests/ama_h04 -q --junitxml=../../h04-evidence/junit.xml | tee ../../h04-evidence/test.log
       - if: always()
         run: |
+          mkdir -p h04-evidence
           git rev-parse HEAD > h04-evidence/head.txt
-          cd h04-evidence && sha256sum *.txt *.xml *.log > SHA256SUMS.txt
+          cd h04-evidence && find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

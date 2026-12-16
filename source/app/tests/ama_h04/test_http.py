@@ -92,7 +92,7 @@ def test_guards(env):
     send(c,A,"POST",path+"/accept",award(r,r["offers"][-1]),status=409)
     r=send(c,A,"POST",path+"/cancel",{"expected_revision":5})
     assert r["state"]=="CANCELLED"
-    send(c,SA,"POST",path+"/offers",quote(6),status=409)
+    send(c,SA,"POST",path+"/offers",quote(6),status=404)
     with engine.connect() as s: assert s.scalar(select(func.count()).select_from(orders))==0
 def test_port_rollback(env):
     c,_,engine,ports,_=env
@@ -104,3 +104,26 @@ def test_port_rollback(env):
     assert send(c,A,"GET",path)==r
     ports["orders.create_draft"]=fn
     assert send(c,A,"POST",path+"/accept",award(r),key="retry")["state"]=="AWARDED"
+
+def test_private_and_catalog_guards(env):
+    c,_,engine,ports,_=env
+    draft=send(c,A,"POST","",request())
+    path="/"+draft["rfq_id"]
+    for revision in [1,99]:
+        send(c,B,"PUT",path,{**request(),"expected_revision":revision},status=404)
+    send(c,B,"GET",path,status=404)
+    assert send(c,B,"GET","?scope=own")["items"]==[]
+    assert send(c,B,"GET","?scope=public")["items"]==[]
+    send(c,A,"POST",path+"/publish",{"expected_revision":1})
+    send(c,B,"PUT",path,{**request(),"expected_revision":99},status=403)
+    fn=ports["catalog.get_offer"]
+    ports["catalog.get_offer"]=lambda p,payload,s:{**fn(p,payload,s),"stock_available":1}
+    send(c,SA,"POST",path+"/offers",quote(2),status=409)
+    ports["catalog.get_offer"]=fn
+    send(c,SA,"POST",path+"/offers",quote(2))
+    r=send(c,A,"GET",path)
+    send(c,SB,"POST",path+"/clarifications",{"expected_revision":3,"offer_id":r["offers"][0]["offer_id"],"text":"not my offer"},status=404)
+    ports["catalog.get_offer"]=lambda p,payload,s:{**fn(p,payload,s),"revision":2}
+    send(c,A,"POST",path+"/accept",award(r),status=409)
+    assert send(c,A,"GET",path)==r
+    with engine.connect() as s: assert s.scalar(select(func.count()).select_from(orders))==0

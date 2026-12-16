@@ -94,7 +94,7 @@ def projection(p, r):
     if r["state"] not in ("OPEN","AWARDED"):
         deny(404,"unavailable")
     result=public(r)
-    merchants = val(p,"merchant_ids") or [] if val(p,"is_authenticated") and "SELLER" in (val(p,"roles") or []) else []
+    merchants = (val(p,"merchant_ids") or []) if val(p,"is_authenticated") and "SELLER" in (val(p,"roles") or []) else []
     if merchants:
         result["offers"]=[o for o in r["offers"] if o["merchant_id"] in merchants]
     return result
@@ -148,6 +148,7 @@ def build_router(*, ports, principal_dependency):
     def mutate(p,key,action,b,rid,operation):
         uid=actor(p)
         if not key or len(key)>128: deny(422,"Idempotency-Key required")
+        if action=="offer": seller(p,b.merchant_id)
         digest=hash_json([rid,b.model_dump(mode="json")])
         k=hash_json([uid,action,key])
         try:
@@ -159,6 +160,16 @@ def build_router(*, ports, principal_dependency):
                 s.execute(insert(receipts).values(key=k,digest=digest,body={}))
                 r=read(s,rid) if rid else None
                 if r is not None:
+                    if uid != r["owner_id"] and r["state"] not in ("OPEN","AWARDED"):
+                        deny(404,"unavailable")
+                    if action in ("edit","publish","cancel","accept"):
+                        owner(p,r)
+                    elif action=="offer" and uid==r["owner_id"]:
+                        deny(403,"self offer")
+                    elif action=="clarify" and uid!=r["owner_id"]:
+                        merchants=val(p,"merchant_ids") or []
+                        target=next((o for o in r["offers"] if o["offer_id"]==b.offer_id and o["merchant_id"] in merchants),None)
+                        if target is None or "SELLER" not in (val(p,"roles") or []): deny(404,"offer unavailable")
                     expected=b.expected_revision
                     if expected!=r["revision"]: deny(409,"stale RFQ revision")
                     # CAS acquires a write lock before external draft port; rollback on failure.
@@ -290,6 +301,6 @@ def build_router(*, ports, principal_dependency):
             owner(p,r)
             if not r["award"]: deny(404,"no award")
             order=port("orders.get",p,{"order_id":r["award"]["order_id"]},s)
-            if order.get("order_id")!=r["award"]["order_id"]: deny(503,"invalid order response")
+            if order.get("order_id")!=r["award"]["order_id"] or not isinstance(order.get("state"),str) or not order["state"] or type(order.get("revision")) is not int or order["revision"]<1: deny(503,"invalid order response")
             return {"award":r["award"],"order":{k:order[k] for k in ("order_id","state","revision") if k in order},"live":"NOT_OBSERVED"}
     return router
