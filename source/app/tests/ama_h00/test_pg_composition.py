@@ -280,3 +280,136 @@ def test_consolidated_sql_chain_and_guarded_reapply():
             assert ok(a.get(A+"/wishes"))["items"][0]["wish_id"]==wish["wish_id"]
     finally:
         close()
+
+
+def test_real_http_process_restart_retains_race_and_reversal(tmp_path):
+    """Distinct OS server processes, real HTTPS, same committed disposable PG schema."""
+    import json
+    import signal
+    import ssl
+    import subprocess
+    import sys
+    from pathlib import Path
+    from contextlib import contextmanager
+    import httpx
+
+    # Provision synthetic identities and the isolated schema once; children resume without seeds.
+    app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True)
+    try:
+        schema=app.state.h00_test_schema
+        with TestClient(app,base_url="https://testserver") as a, TestClient(app,base_url="https://testserver") as b:
+            sign(a,mail,"h00-process-a")
+            sign(b,mail,"h00-process-b")
+    finally:
+        close()
+    cert,key=tmp_path/"cert.pem",tmp_path/"key.pem"
+    subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1",
+        "-subj","/CN=127.0.0.1","-addext","subjectAltName=IP:127.0.0.1",
+        "-keyout",str(key),"-out",str(cert)],check=True,timeout=15,
+        stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    tls=ssl.create_default_context(cafile=str(cert))
+    helper=Path(__file__).with_name("h00_process_server.py")
+    @contextmanager
+    def running(label):
+        ready=tmp_path/(label+".json")
+        log=tmp_path/(label+".log")
+        with log.open("w") as out:
+            child=subprocess.Popen([sys.executable,str(helper),schema,str(ready),str(cert),str(key)],
+                stdout=out,stderr=subprocess.STDOUT)
+            try:
+                deadline=monotonic()+20
+                info=None
+                while monotonic()<deadline:
+                    assert child.poll() is None,"fixture server exited before ready"
+                    if ready.exists():
+                        info=json.loads(ready.read_text())
+                        assert info["pid"]==child.pid and info["schema"]==schema
+                        base="https://127.0.0.1:"+str(info["port"])
+                        try:
+                            with httpx.Client(verify=tls,trust_env=False,timeout=1) as probe:
+                                if probe.get(base+"/").status_code==200: break
+                        except httpx.TransportError:
+                            pass
+                    sleep(.05)
+                else:
+                    raise AssertionError("HTTPS fixture server readiness timeout")
+                assert info is not None
+                yield child.pid,base
+            finally:
+                if child.poll() is None:
+                    child.send_signal(signal.SIGTERM)
+                    try:
+                        child.wait(timeout=12)
+                    except subprocess.TimeoutExpired:
+                        child.kill()
+                        child.wait(timeout=5)
+                        raise AssertionError("SIGTERM shutdown timeout")
+                assert child.returncode in (0,-signal.SIGTERM),child.returncode
+        assert "Finished server process" in log.read_text(),"graceful shutdown not observed"
+
+    def client(base):
+        return httpx.Client(base_url=base,verify=tls,trust_env=False,timeout=12)
+    def login(c,label):
+        return ok(c.post("/v1/auth/login",json={"email":"h00-process-"+label+"@example.com",
+                                                "password":"fixture-only-passphrase"}))
+    def prepare(c,s):
+        cart=new_cart(c,s)
+        offer=stock(c)
+        cart=ok(c.post(P+"/carts/"+cart["id"]+"/edit",json={"op":"add","offer_id":"test-offer-a",
+            "qty":4,"offer_revision":offer["revision"],"expected_revision":cart["revision"]},headers=head(s)))
+        q=ok(c.post(P+"/checkout/quote",json={"cart_id":cart["id"],"expected_revision":cart["revision"],
+            "delivery_mode":"PICKUP","synthetic_destination_id":"test-destination-a"},headers=head(s)))
+        assert q["total_minor"]==50200
+        return {"quote_id":q["id"],"expected_revision":q["revision"],"accept":True,"total_minor":50200}
+
+    with running("first") as (pid1,base):
+        with client(base) as a,client(base) as b:
+            sa,sb=login(a,"a"),login(b,"b")
+            qa,qb=prepare(a,sa),prepare(b,sb)
+            ready=Barrier(2)
+            def confirm(c,s,q,k):
+                ready.wait(timeout=5)
+                return c.post(P+"/checkout/confirm",json=q,headers=head(s,k))
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                fa=pool.submit(confirm,a,sa,qa,"process-confirm-a")
+                fb=pool.submit(confirm,b,sb,qb,"process-confirm-b")
+                ra,rb=fa.result(timeout=20),fb.result(timeout=20)
+            assert sorted([ra.status_code,rb.status_code])==[200,409]
+            if ra.status_code==200:
+                winner,session,body,confirm_key,label,other=a,sa,qa,"process-confirm-a","a","b"
+                order=ra.json()
+            else:
+                winner,session,body,confirm_key,label,other=b,sb,qb,"process-confirm-b","b","a"
+                order=rb.json()
+            assert stock(winner)["stock_available"]==1
+            assert order["state"]=="CONFIRMED_SIMULATED" and order["payment"]=="NOT_ATTEMPTED"
+            oid=order["order_id"]
+            path=P+"/orders/"+oid+"/transition"
+            cancellation={"expected_revision":order["revision"],"group_id":order["groups"][0]["group_id"],
+                          "next_state":"CANCELLED"}
+            cancelled=ok(winner.post(path,json=cancellation,headers=head(session,"process-cancel")))
+            assert cancelled["state"]=="CANCELLED" and stock(winner)["stock_available"]==5
+
+    # Fresh operating-system PID, no reseed, no shared in-process app or engine.
+    with running("second") as (pid2,base):
+        assert pid2!=pid1
+        with client(base) as a,client(base) as b:
+            sa=login(a,label)
+            sb=login(b,other)
+            assert ok(a.get(A+"/orders/"+oid))==cancelled
+            assert ok(a.post(path,json=cancellation,headers=head(sa,"process-cancel")))==cancelled
+            assert a.post(P+"/checkout/confirm",json={**body,"total_minor":50201},headers=head(sa,confirm_key)).status_code==409
+            assert b.get(A+"/orders/"+oid).status_code==404
+            assert ok(b.get(A+"/orders"))["items"]==[]
+            assert a.post(P+"/checkout/pay",json={"order_id":oid,"expected_revision":cancelled["revision"],
+                "accept_simulation":True},headers=head(sa)).status_code==503
+            assert stock(a)["stock_available"]==5
+    resumed,_,stop=make_smoke_app(enable_checkout=True,pg_test=True,resume_schema=schema)
+    try:
+        with resumed.state.h00_test_sessions() as db:
+            assert len(db.execute(select(h01.reversals)).all())==1
+            assert len(db.execute(select(h02.receipts).where(h02.receipts.c.key=="process-cancel")).all())==1
+            assert len(db.execute(select(h01.reservations).where(h01.reservations.c.state=="CONSUMED")).all())==1
+            assert db.execute(select(h01.offers.c.stock).where(h01.offers.c.offer_id=="test-offer-a")).scalar_one()==5
+    finally:
+        stop()

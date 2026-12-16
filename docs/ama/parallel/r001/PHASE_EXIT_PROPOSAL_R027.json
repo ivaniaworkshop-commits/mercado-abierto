@@ -1,0 +1,51 @@
+{
+  "schema": "AMA_C_R001_PHASE_EXIT_PROPOSAL_R027/1",
+  "authority": "H00 proposed scoped sandbox exit; does not change frozen contract or certify full C",
+  "frozen_contract": "docs/ama/parallel/r001/CONTRACT.json",
+  "baseline": {
+    "sha": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
+    "run": 49718531420,
+    "jobs": "11/11 PASS",
+    "review_comment": 7759321210,
+    "external_rehash": "Claude reported 12/12 MATCH, account independence not established"
+  },
+  "required": [
+    {
+      "id": "P1",
+      "condition": "Exact pins, 5 modules, immutable provenance, all composed jobs green, artifacts and independent review",
+      "state": "PASS_SCOPED_R025"
+    },
+    {
+      "id": "P2",
+      "condition": "Actual isolated UI/API/DB/reload focal buyer, seller, RFQ, wish; negative identities, CSRF, closed payments",
+      "state": "PASS_SCOPED_R025; not all nodes"
+    },
+    {
+      "id": "P3",
+      "condition": "Actual process termination and fresh PID against same committed disposable PostgreSQL; competing HTTP checkout, cancellation replay, deny and direct DB readback",
+      "state": "NEW_TEST_PENDING_CI"
+    },
+    {
+      "id": "P4",
+      "condition": "Bounded H02 held-response teardown, injected failure before fulfill, no changes to product",
+      "state": "DELEGATED_H02"
+    },
+    {
+      "id": "P5",
+      "condition": "Every 103 node, 46 transition and 26 guard classified by evidence/partial/missing/deferred and remaining work; no full certification without exact assertions",
+      "state": "R023_PARTIAL; trace recovery H03 delegated"
+    },
+    {
+      "id": "P6",
+      "condition": "Final exact candidate green, readback, contrast; explicit outstanding gaps and authorization boundaries",
+      "state": "PENDING"
+    }
+  ],
+  "excluded_from_scoped_exit": [
+    "Production deployment, real accounts/data/payment providers, live bank settlement and real fulfillment",
+    "Completeness of 103 nodes and 46 transitions beyond tested cases; unresolved H02 D/E and pre-login selection persistence, public cart projection, H01 E require further contract; retain inventory and separate approval",
+    "PostgreSQL server restart, crash/power-loss durability, throughput, production migration parity and external TLS/network security"
+  ],
+  "rule": "A scoped sandbox milestone may be closed only after all required rows have explicit evidence and final review. Full contractual acceptance remains OPEN until adjudicated. No change to scope without user approval.",
+  "delegation_comment": 7759393451
+}
