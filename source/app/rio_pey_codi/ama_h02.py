@@ -169,8 +169,17 @@ class Buyer:
         return dto(create(s,"cart",who,d))
 
     def edit_cart(self,p,ident,b,s):
-        r=read(s,ident,"cart",actor(p),True); expect(r,b)
-        d=dict(r["data"]); op=b.get("op")
+        who=actor(p)
+        op=b.get("op")
+        if op in ("move","copy","merge"):
+            target_id=string(b.get("target_id"),64)
+            if target_id==ident: fail(409,"same cart")
+            # Acquire both owner-filtered locks in stable order before editing either cart.
+            locked=s.execute(select(resources.c.id).where(resources.c.kind=="cart",resources.c.owner==who,
+                resources.c.id.in_([ident,target_id])).order_by(resources.c.id).with_for_update()).all()
+            if len(locked)!=2: fail(404,"resource unavailable")
+        r=read(s,ident,"cart",who,True); expect(r,b)
+        d=dict(r["data"])
         if d["state"]=="DELETED" or (d["state"]!="OPEN" and op!="reopen"):
             fail(409,"cart not editable")
         self.obligations(p,ident,s)

@@ -131,6 +131,17 @@ def test_postgres_concurrent_stock(monkeypatch):
         results=list(pool.map(submit,[(a,qa),(b,qb)]))
     assert sorted(results)==[200,409]
     assert a.get(PREFIX+"/catalog/test-offer-a").json()["stock_available"]==1
+    # Same authenticated actor, exact same key/body and two concurrent clients.
+    a2=login(app)
+    q=quote(a,cart(a,1,"test-offer-b"))
+    body=confirm_body(q)
+    def replay(c):
+        return c.post(PREFIX+"/checkout/confirm",json=body,headers={**H,"Idempotency-Key":"concurrent-same-key"})
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses=list(pool.map(replay,[a,a2]))
+    assert [r.status_code for r in responses]==[200,200]
+    assert responses[0].json()==responses[1].json()
+    assert a.get(PREFIX+"/catalog/test-offer-b").json()["stock_available"]==2
 
 
 def test_multimerchant_projection_and_missing_gate(app):
@@ -162,3 +173,50 @@ def test_unknown_obligations_and_catalog_projection(app):
     del app.state.ports["wishes.obligations"]
     post(a,"/carts/"+x["id"]+"/edit",{"op":"clear","confirm":True,"expected_revision":x["revision"]},status=503)
     assert a.get(PREFIX+"/carts/"+x["id"]).json()==x
+
+
+def test_cart_history_and_lifecycle(app):
+    a=login(app); x=cart(a,1); path="/carts/"+x["id"]+"/edit"
+    def action(op,**kwargs):
+        nonlocal x
+        x=post(a,path,{"op":op,"expected_revision":x["revision"],**kwargs})
+        return x
+    action("info",name="Proyecto",notes="privado",budget_minor=50000)
+    action("line_note",offer_id="test-offer-a",note="nota por línea")
+    action("replace",offer_id="test-offer-a",replacement_id="test-offer-b",offer_revision=1,confirm=True)
+    assert x["lines"][0]["offer_id"]=="test-offer-b"
+    action("restore",history_index=len(x["history"])-1,confirm=True)
+    assert x["lines"][0]["offer_id"]=="test-offer-a"
+    action("sort",field="name")
+    copy=post(a,path,{"op":"duplicate","expected_revision":x["revision"],"confirm":True,"name":"Copia"})
+    assert copy["visibility"]=="PRIVATE" and copy["id"]!=x["id"]
+    action("archive",confirm=True)
+    assert [c["id"] for c in a.get(PREFIX+"/carts?state=ARCHIVED").json()]==[x["id"]]
+    action("reopen")
+    action("clear",confirm=True)
+    assert not x["lines"]
+    action("delete",confirm=True)
+    assert a.get(PREFIX+"/carts/"+x["id"]).status_code==404
+
+def test_order_ports_caller_owned_transaction(app):
+    a=login(app); x=cart(a,1)
+    p=FIX["principals"][0]; b=FIX["principals"][1]
+    s1=FIX["principals"][2]; s2=FIX["principals"][3]
+    ports=app.state.service.order_ports()
+    body={"origin_type":"CART","origin_id":x["id"],"lines":[{"offer_id":"test-offer-a","qty":1,"expected_revision":1}],"operation_id":"draft1"}
+    with app.state.ports["h02.uow"]() as s:
+        d=ports["orders.create_draft"](p,body,s)
+        assert d["state"]=="DRAFT"
+        assert ports["orders.create_draft"](p,body,s)==d
+    with app.state.ports["h02.uow"]() as s:
+        o=ports["orders.get"](s1,{"order_id":d["order_id"]},s)
+        assert o["lines"][0]["merchant_id"]=="test-merchant-a"
+        assert not ports["orders.list"](s2,{"scope":"seller","limit":10},s)["items"]
+        from fastapi import HTTPException
+        with pytest.raises(HTTPException) as e:
+            ports["orders.get"](b,{"order_id":d["order_id"]},s)
+        assert e.value.status_code==404
+    with app.state.ports["h02.uow"]() as s:
+        o=ports["orders.transition"](p,{"order_id":d["order_id"],"group_id":o["groups"][0]["group_id"],"expected_revision":d["revision"],"next_state":"CANCELLED","operation_id":"cancel1"},s)
+        assert o["state"]=="CANCELLED"
+    assert a.get(PREFIX+"/catalog/test-offer-a").json()["stock_available"]==5
