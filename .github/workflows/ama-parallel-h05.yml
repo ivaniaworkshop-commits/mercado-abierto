@@ -1,0 +1,47 @@
+name: AMA parallel H05 isolated account F2E
+on:
+  push:
+    branches: [ama/parallel-c-r001/h05]
+permissions:
+  contents: read
+jobs:
+  h05:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install sandbox test dependencies
+        working-directory: source/app
+        run: |
+          python -m pip install -e '.[test]' playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify H05 path ownership and hash source
+        shell: bash
+        run: |
+          mkdir -p h05-evidence
+          git diff --name-only a94779d8820ab8a8e8741e0ea96b7d50ac17f51a HEAD > h05-evidence/changed-files.txt
+          python - <<'PY'
+          import pathlib,re
+          for p in pathlib.Path("h05-evidence/changed-files.txt").read_text().splitlines():
+              assert re.fullmatch(r'(source/app/rio_pey_codi/ama_h05[^/]*\.py|source/app/rio_pey_codi/static/ama/h05/.+|source/app/tests/ama_h05/.+|ama/parallel/r001/h05/.+|\.github/workflows/ama-parallel-h05\.yml)',p),p
+          PY
+          while IFS= read -r path; do sha256sum "$path"; done < h05-evidence/changed-files.txt > h05-evidence/SHA256SUMS.txt
+          git rev-parse HEAD > h05-evidence/commit.txt
+      - name: Execute real AccountService and two-browser F2E
+        working-directory: source/app
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q tests/ama_h05 --junitxml=../../h05-evidence/junit.xml | tee ../../h05-evidence/pytest.txt
+      - name: Upload isolated evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ama-h05-evidence
+          path: h05-evidence/
+          if-no-files-found: error
