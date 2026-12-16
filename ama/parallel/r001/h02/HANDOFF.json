@@ -4,7 +4,7 @@
   "round": "C R001",
   "branch": "ama/parallel-c-r001/h02",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-  "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
+  "head": "9d834ef64cec76fa309c3efc3320c1b26bedfc5c",
   "head_semantics": "Immutable implementation HEAD tested by CI. The report-only child commit cannot embed its own hash; coordinator receives its exact SHA separately via readback/buzon.",
   "functional_baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "source_anchors": {
@@ -12,7 +12,7 @@
     "CONTRACT.json": "5a86ce1649cad706ce9b08ed392be8aad5235f2c",
     "FIXTURES.json": "c238c4a16da8c6465a7c76d347bddcdc5e99ae5e"
   },
-  "status": "PASS_CI_ISOLATED_F2E_WITH_EXPLICIT_RESIDUES; READY_FOR_H00_INDEPENDENT_REVIEW; NOT_PRODUCTION_READY",
+  "status": "PASS_CI_ISOLATED_F2E_WITH_EXPLICIT_RESIDUES; DELTA03_FOCUSED_REGRESSIONS_OBSERVED; READY_FOR_H00_INDEPENDENT_REVIEW; NOT_PRODUCTION_READY",
   "scope": {
     "assigned_nodes": 41,
     "guards": 8,
@@ -61,6 +61,12 @@
       "git_blob": "08f45558e081ac633a717fccea7b38a8f476885f",
       "sha256": "0efe0503593531c62e47c2b70709ebc59eb76f6d0ad2d3ac44747c3185d9c56c",
       "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_review_delta03.py",
+      "git_blob": "1ff2199d808fc3d644ba6184ee70770312af1e67",
+      "sha256": "ee48b5c362fbeef244b38c7bdc3f17db63284b04b5fd10b72c360322760bafed",
+      "sha256_source": "CI job 153095673025 stdout; checkout exact tested head"
     }
   ],
   "report_files": [
@@ -150,27 +156,28 @@
   "ci": {
     "event": "push",
     "workflow": ".github/workflows/ama-parallel-h02.yml",
-    "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
-    "run_id": 49694224603,
-    "job_id": 153075305520,
+    "head": "9d834ef64cec76fa309c3efc3320c1b26bedfc5c",
+    "run_id": 49700291609,
+    "job_id": 153095673025,
     "status": "completed",
     "conclusion": "success",
-    "tests": 11,
-    "passed": 11,
+    "tests": 14,
+    "passed": 14,
     "failed": 0,
     "skipped": 0,
     "warnings": 1,
-    "duration_seconds": 3.41,
+    "duration_seconds": 6.36,
     "runner": "GitHub Actions with Chromium + isolated PostgreSQL 16 service + SQLite file DB",
     "artifact": {
-      "id": 16952567416,
+      "id": 16954746815,
       "name": "h02-isolated-test-receipts",
-      "bytes": 1937,
-      "sha256": "212e0563d52fa45c10758aaae1a7dc1367c523c2ec3a11d6f1b4eacc75deac13"
+      "bytes": 2075,
+      "sha256": "b2bd676c1773be092cb4a47826c907f396d6307c1137470e6b5d70a364c09ea1",
+      "digest_source": "GitHub artifact API; ZIP not independently downloaded/rehashed in H02"
     },
     "receipts": {
-      "h02-junit.xml": "5770f19c1e7fe1d71053a1d3698c04e73f4187ef0de162bb0f3fd90068dc1620",
-      "h02-tests.txt": "ea54265daaa83656dcbfbcbe1ad63b903facb51f9d95f623bcb8c935e8dc3f74"
+      "h02-junit.xml": "0741e4f17e64db20ca081917db8b5754bb9ede33420694c0b3d318f5fd979776",
+      "h02-tests.txt": "d63c31bc4c70d77c65b55e74c69346d578a4bd68fb5fd9d78d9f2be1048f5bba"
     },
     "history": [
       {
@@ -195,6 +202,23 @@
         "passed": 9,
         "failed": 0,
         "correction": "SQLite direct outer-transaction DML, PostgreSQL nested savepoint retained"
+      },
+      {
+        "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
+        "run_id": 49694224603,
+        "job_id": 153075305520,
+        "passed": 11,
+        "failed": 0,
+        "artifact": {
+          "id": 16952567416,
+          "name": "h02-isolated-test-receipts",
+          "bytes": 1937,
+          "sha256": "212e0563d52fa45c10758aaae1a7dc1367c523c2ec3a11d6f1b4eacc75deac13"
+        },
+        "receipts": {
+          "h02-junit.xml": "5770f19c1e7fe1d71053a1d3698c04e73f4187ef0de162bb0f3fd90068dc1620",
+          "h02-tests.txt": "ea54265daaa83656dcbfbcbe1ad63b903facb51f9d95f623bcb8c935e8dc3f74"
+        }
       }
     ]
   },
@@ -206,7 +230,8 @@
     "Cart copy/merge/history/restore/archive/reopen/delete; strict positive integers",
     "Two merchant groups; seller projection and cross-group denial",
     "Direct order ports caller-owned transaction, draft cancellation without stock decrement",
-    "Unknown obligations/port deny; explicit sandbox/simulation gate; CSRF negative"
+    "Unknown obligations/port deny; explicit sandbox/simulation gate; CSRF negative",
+    "Delta03: real HTTP Chromium select/move/remove/reload/second buyer; isolated SQLite removal and atomic subset move incl authorization, stale, replay, forced rollback, restart and stock invariance. Prior PostgreSQL stock/replay race regression remains in same green run; PostgreSQL move race not targeted."
   ],
   "residues": [
     "No actual H01/H03/H04/H05 adapter integration; H00 must bind shared uow, principal/CSRF, ports and real sandbox gates; LIVE_NOT_OBSERVED.",
@@ -221,11 +246,11 @@
   "review_required": "H00 verify allowlist and immutable tested head, integrate additive module and independently run actual isolated adapters. Claude review transaction/privacy/coverage and residues. No main, production, real data, real payments or deployments.",
   "coverage_review": {
     "schema": "AMA_H02_NODE_TEST_TRACE/1",
-    "round": "C R001 review delta 02",
-    "source_comment_id": 7756249036,
+    "round": "C R001 review delta 03",
+    "source_comment_id": 7756716254,
     "inventory_ref": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-    "tested_head": "3020d362043773d3fec94bd9257e1036decfc3e8",
-    "run_id": 49694224603,
+    "tested_head": "9d834ef64cec76fa309c3efc3320c1b26bedfc5c",
+    "run_id": 49700291609,
     "test_source_path_prefix": "source/app/tests/ama_h02/",
     "test_aliases": {
       "B": "test_browser.py::test_browser_real_http",
@@ -238,7 +263,10 @@
       "M": "test_buyer.py::test_multimerchant_projection_and_missing_gate",
       "U": "test_buyer.py::test_unknown_obligations_and_catalog_projection",
       "L": "test_buyer.py::test_cart_history_and_lifecycle",
-      "O": "test_buyer.py::test_order_ports_caller_owned_transaction"
+      "O": "test_buyer.py::test_order_ports_caller_owned_transaction",
+      "R": "test_review_delta03.py::test_remove_one_line_isolated_and_persistent",
+      "T": "test_review_delta03.py::test_move_subset_atomic_replay_and_restart",
+      "X": "test_review_delta03.py::test_select_move_remove_real_http"
     },
     "classification": {
       "DIRECT": "Specific observable assertion or exercised vertical path for a scoped node behavior, not full node certification.",
@@ -246,14 +274,14 @@
       "NONE": "No targeted assertion found in the 11 previously executed tests; not a claim code is absent."
     },
     "counts": {
-      "DIRECT": 20,
+      "DIRECT": 23,
       "PARTIAL": 18,
-      "NONE": 3
+      "NONE": 0
     },
     "node_count": 41,
-    "unique_tests": 11,
-    "new_tests_executed": 0,
-    "method": "Reviewed exact frozen inventory and test source at tested head; classified manually by assertion/path, verified set equality deterministically. Existing CI success anchors tests; no new execution, no production or integrated certification.",
+    "unique_tests": 14,
+    "new_tests_executed": 3,
+    "method": "Preserves Delta02 classification for other 38 nodes; three NONE nodes reclassified based on three new targeted tests and terminal CI success on exact SHA. Not full node certification; no production or integrated execution.",
     "nodes": [
       {
         "id": "BUY",
@@ -349,10 +377,12 @@
       {
         "id": "CART.SELECT",
         "label": "Seleccionar carrito activo",
-        "status": "NONE",
-        "tests": [],
-        "evidence": "No targeted test switching active carts.",
-        "residue": "Browser sessionStorage by user; server sync absent."
+        "status": "DIRECT",
+        "tests": [
+          "X"
+        ],
+        "evidence": "Chromium HTTP switches between two carts, selected cart persists after reload in same browser context; second buyer sees no carts.",
+        "residue": "Cross-device active selection is not server synchronized; guest pre-login selection volatile."
       },
       {
         "id": "CART.OPEN",
@@ -457,10 +487,13 @@
       {
         "id": "CART.EDIT.REMOVE",
         "label": "Quitar artículo seleccionado",
-        "status": "NONE",
-        "tests": [],
-        "evidence": "No explicit remove operation test.",
-        "residue": "UI/API branch present; positive, negative and persistence unobserved."
+        "status": "DIRECT",
+        "tests": [
+          "R",
+          "X"
+        ],
+        "evidence": "Single-line removal leaves other line/cart intact; foreign, stale and missing denied; exact replay, history, DB restart and unchanged stock; Chromium Quitar.",
+        "residue": "Integrated adapters and real identities not observed."
       },
       {
         "id": "CART.EDIT.REPLACE",
@@ -516,10 +549,13 @@
       {
         "id": "CART.EDIT.MOVE",
         "label": "Mover artículos a otro carrito",
-        "status": "NONE",
-        "tests": [],
-        "evidence": "No move operation assertion.",
-        "residue": "API/UI code present; transactional source/target move unobserved."
+        "status": "DIRECT",
+        "tests": [
+          "T",
+          "X"
+        ],
+        "evidence": "Subset move conserves quantity, increments both revisions and histories; stale/foreign/invalid selection denied; injected stale remaining source rolls back both writes; exact replay/restart and stock unchanged; Chromium move.",
+        "residue": "Concurrent move under PostgreSQL not targeted; fixture SQLite path only; integrated adapters not observed."
       },
       {
         "id": "CART.EDIT.COPY",
@@ -702,7 +738,17 @@
         "evidence": "Receipt state, reload/order list, buyer isolation, seller projection, draft cancellation and restart.",
         "residue": "External fulfillment, cancellation after consumption and provider tracking absent."
       }
-    ]
+    ],
+    "previous_review": {
+      "head": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0",
+      "counts": {
+        "DIRECT": 20,
+        "PARTIAL": 18,
+        "NONE": 3
+      },
+      "source_comment_id": 7756249036,
+      "run_id": 49694224603
+    }
   },
   "review_followup": {
     "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249036",
@@ -728,6 +774,15 @@
         "multi-merchant partial-group cancellation and original reservation provenance defined",
         "fail closed if restock dependency absent; no real settlement or shipment"
       ]
+    },
+    "delta03": {
+      "source_comment_id": 7756716254,
+      "claude_report": "Claude verified Delta02 trace and recommended option A as more auditable; H00 decides.",
+      "status": "THREE_NONE_NODES_NOW_DIRECT_SCOPED_EVIDENCE",
+      "contract_status": "HOLD_CONTRACT_V2_H00",
+      "implementation_code_changed": false,
+      "tests_added": 3,
+      "ci_run": 49700291609
     }
   }
 }
