@@ -32,7 +32,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git hash-object ama/demo/r020/index.html)" = "7c460b2c07e0cc04564a861e75a3be808a9bef25"
+          test "$(git hash-object ama/demo/r020/index.html)" = "9bcbe97206b0da3b55c43af07a32ec69e201aadd"
           sha256sum ama/demo/r020/index.html
           python ama/demo/r020/F2E_SELLER_BUYER.py ama/demo/r020/index.html f2e-evidence
       - if: always()

@@ -19,7 +19,7 @@ jobs:
         batch: [privacy, regression-a, regression-b, regression-c, regression-d, regression-e]
     env:
       BATCH: ${{ matrix.batch }}
-      EXPECTED_BLOB: 7c460b2c07e0cc04564a861e75a3be808a9bef25
+      EXPECTED_BLOB: 9bcbe97206b0da3b55c43af07a32ec69e201aadd
     steps:
       - uses: actions/checkout@v4
         with:
