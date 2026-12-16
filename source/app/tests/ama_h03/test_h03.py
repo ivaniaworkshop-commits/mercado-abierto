@@ -450,7 +450,7 @@ def test_reconcile_foreign_order_denied_and_return_stays_hold(env):
         s.execute(insert(cases).values(id=case_id,wish_id=w,kind="EXCESS",state="OPEN",
             detail={"amount_minor":25,"decision":"HOLD","policy":"R005A.DELTA06"}))
         for kind,amount in [("RESERVED",100),("CONFIRMED",100),("EXCESS_UNAPPLIED",25)]:
-            s.execute(insert(ledger).values(id=uuid4().hex,wish_id=w,contribution_id=cid,actor_id=B,
+            s.execute(insert(ledger).values(id=uuid.uuid4().hex,wish_id=w,contribution_id=cid,actor_id=B,
                 offer_id="test-offer-a",kind=kind,amount_minor=amount,created_at="2026-12-15T00:00:00+00:00"))
         before=[dict(x) for x in s.execute(select(ledger).order_by(ledger.c.id)).mappings()]
     assert get(c,f"/{w}/reconcile?order_id=test-order-a",B).status_code==403
