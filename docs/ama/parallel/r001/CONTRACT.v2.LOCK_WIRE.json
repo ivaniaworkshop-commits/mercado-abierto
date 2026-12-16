@@ -1,0 +1,15 @@
+{
+  "schema": "AMA_PARALLEL_CONTRACT/2-LOCK-WIRE/1",
+  "scope": "candidate test-only; no production promotion",
+  "decision": "Coarse global PG transaction advisory lock before any local domain lock (65100,7001); chosen because existing worker implementations acquire locks in different orders and simply declaring an inventory-first order does not enforce it.",
+  "rules": [
+    "All composed H01–H04 domain Session instances acquire the same transaction-scoped advisory lock on first transaction begin, before worker-local row locks; nested savepoints inherit it. Never use session-scoped lock. No cross-domain commit or new session from a port. H05 account reads only and identity service do not take domain locks; do not call identity from a domain UOW.",
+    "For future fine-grained design retain deterministic order within entity families; do not claim global fine-grained order implemented. Lock timeout or DB error denies; no silent retry or unlock before commit.",
+    "No enabling reversal or RFQ until H02 V2 handoff, same-UOW authoritative wiring and regression. All writes outside test harness remain out of scope."
+  ],
+  "tests": [
+    "Two simultaneous checkout confirms, same two offers in opposite order, one success and one conflict, exactly one consumption; PG16 disposable service.",
+    "Reversal vs fulfillment, cart edit vs wish publish/contribution and rollback across modules remain pending."
+  ],
+  "tradeoff": "Serialization reduces concurrency and may create contention; acceptable for correctness-first sandbox, benchmark before production."
+}

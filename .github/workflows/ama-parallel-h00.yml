@@ -8,6 +8,7 @@ on:
       - 'ama/parallel/r001/h00/**'
 permissions:
   contents: read
+  actions: read
 jobs:
   smoke:
     runs-on: ubuntu-latest
@@ -19,7 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -e 'source/app[test]'
       - name: Isolated composed smoke
-        run: python -m pytest -q source/app/tests/ama_h00 --junitxml=h00-junit.xml
+        run: python -m pytest -q source/app/tests/ama_h00 --ignore=source/app/tests/ama_h00/test_pg_composition.py --junitxml=h00-junit.xml
       - name: Wheel package data
         run: |
           python -m pip wheel --no-deps source/app -w wheelhouse
@@ -38,3 +39,52 @@ jobs:
         with:
           name: h00-composition-evidence
           path: h00-junit.xml
+  admission:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Replay pinned admission via official API
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node ama/parallel/r001/h00/admission-ci.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h00-gate-evidence
+          path: h00-gate-evidence/
+  pg-composition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ama
+          POSTGRES_PASSWORD: ama
+          POSTGRES_DB: ama_h00_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ama -d ama_h00_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e 'source/app[test]'
+      - name: Isolated PG concurrent checkout
+        env:
+          H00_PG_TEST: '1'
+        run: python -m pytest -q source/app/tests/ama_h00/test_pg_composition.py --junitxml=h00-pg.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h00-pg-evidence
+          path: h00-pg.xml

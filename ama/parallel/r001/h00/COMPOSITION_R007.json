@@ -1,0 +1,38 @@
+{
+  "schema": "AMA_H00_R007/1",
+  "previous": {
+    "sha": "e2ec5f22f9ce9f051f8dbbb6525e3099a23a598e",
+    "run": 49702269969,
+    "job": 153102236694,
+    "tests": 6,
+    "wheel": 5,
+    "conclusion": "success",
+    "artifact": {
+      "id": 16955551773,
+      "bytes": 545,
+      "digest": "sha256:b64385c67ed4691a48ec49947ed5713d780f6ff9842bef4feab4d8a5678a0933",
+      "rehash": "NOT_OBSERVED"
+    }
+  },
+  "review": {
+    "comment": 7757121968,
+    "reported_artifacts": [
+      16954969295,
+      16954544190
+    ],
+    "identity": "ATTRIBUTED_NOT_CRYPTOGRAPHICALLY_BOUND"
+  },
+  "h02": {
+    "sha": "195cec7bf358e3ace42d1dde0b6174a653565279",
+    "run": 49702237815,
+    "status": "CI_SUCCESS_HANDOFF_NOT_OBSERVED",
+    "admitted": false
+  },
+  "new": "Gate runnable via Node CI with read-only token, pins and blobs exact. PG candidate coarse advisory lock with inverted-order test. New CI not observed yet; no claims of PG acceptance.",
+  "residues": [
+    "H02 V2 exact HANDOFF and new admission",
+    "Reversal vs fulfillment, cross-module obligations races, full migrations/browser",
+    "H03 durable moderation owner H03; implementation proposal pending",
+    "Prior artifacts Claude verification attributed; R006 artifact bytes not independently rehashed by H00"
+  ]
+}

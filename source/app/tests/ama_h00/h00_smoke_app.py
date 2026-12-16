@@ -2,24 +2,47 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
+import os
 from datetime import datetime, timezone, timedelta
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy import insert, select, exists
+from sqlalchemy import insert, select, exists, event, inspect
+from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.exc import SQLAlchemyError
 from uuid import uuid4
-from rio_pey_codi.models import database
+from rio_pey_codi.models import database, Base
 from rio_pey_codi.identity import AccountService, EmailConfig, Mailer, router_for
 from rio_pey_codi import ama_h01 as h01, ama_h02 as h02, ama_h03 as h03, ama_h04 as h04, ama_h05 as h05
 
 ROOT = Path(__file__).resolve().parents[4]
 STATIC = Path(h01.__file__).parent / "static" / "ama"
-def make_smoke_app(*, enable_checkout=False):
-    # New ephemeral SQLite file every instance. No caller DSN, no production wiring.
+def make_smoke_app(*, enable_checkout=False, pg_test=False):
+    # No caller DSN. PG is explicitly restricted to the disposable localhost CI service.
     tmp = TemporaryDirectory(prefix="ama-h00-test-")
-    sessions = database("sqlite:///" + str(Path(tmp.name) / "ama.sqlite"), auto_create=True)
-    engine = sessions.kw["bind"]
+    if pg_test is True:
+        if os.environ.get("H00_PG_TEST") != "1":
+            raise RuntimeError("explicit isolated PG test required")
+        sessions = database("postgresql+psycopg://ama:ama@127.0.0.1:5432/ama_h00_test", auto_create=False)
+        engine = sessions.kw["bind"]
+        if inspect(engine).get_table_names():
+            engine.dispose()
+            raise RuntimeError("PG fixture database must be empty")
+        Base.metadata.create_all(engine)
+    else:
+        sessions = database("sqlite:///" + str(Path(tmp.name) / "ama.sqlite"), auto_create=True)
+        engine = sessions.kw["bind"]
+    domain_sessions = sessions
+    if pg_test is True:
+        # Candidate coarse serialization: first statement in every domain transaction,
+        # before worker-local locks. Identity sessions stay separate and never call domains.
+        class DomainSession(Session):
+            pass
+        @event.listens_for(DomainSession, "after_begin")
+        def domain_gate(session, transaction, connection):
+            if transaction.parent is None:
+                connection.exec_driver_sql("SELECT pg_advisory_xact_lock(65100, 7001)")
+        domain_sessions = sessionmaker(engine, class_=DomainSession, expire_on_commit=False)
     fixture = json.loads((ROOT / "docs/ama/parallel/r001/FIXTURES.json").read_text())
     if fixture["mode"] != "TEST_ONLY":
         raise RuntimeError("fixture required")
@@ -52,13 +75,13 @@ def make_smoke_app(*, enable_checkout=False):
         return datetime.now(timezone.utc)
     def unavailable(*args, **kwargs):
         raise HTTPException(503, "v2 composition gate closed")
-    ports = {"h01.uow":sessions.begin,"h01.clock":clock,"h02.uow":sessions.begin,"h02.clock":clock,
+    ports = {"h01.uow":domain_sessions.begin,"h01.clock":clock,"h02.uow":domain_sessions.begin,"h02.clock":clock,
         "h02.sandbox_enabled":enable_checkout is True,"h02.simulation_enabled":False,
-        "h03.session_factory":sessions,"h03.mode":"TEST_ONLY","h03.cart_snapshot":unavailable,
-        "h04.session_factory":sessions,"h04.clock":clock,"account.service":accounts}
+        "h03.session_factory":domain_sessions,"h03.mode":"TEST_ONLY","h03.cart_snapshot":unavailable,
+        "h04.session_factory":domain_sessions,"h04.clock":clock,"account.service":accounts}
     ports.update(h01.catalog_ports(clock))
     ports.update(h02.Buyer(ports).order_ports())
-    ports.update(h03.build_read_ports(session_factory=sessions))
+    ports.update(h03.build_read_ports(session_factory=domain_sessions))
     ports["rfq.list"] = lambda p,b,s: h04.list_rfq(p,b,s,now=clock())
     if enable_checkout is True:
         original_obligations = ports["wishes.obligations"]
