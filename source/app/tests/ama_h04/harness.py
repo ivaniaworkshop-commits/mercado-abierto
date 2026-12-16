@@ -42,6 +42,8 @@ def make_app(url, now=None):
         if any(type(x["qty"]) is not int or type(x["unit_price_minor"]) is not int or
                type(x["line_total_minor"]) is not int or x["qty"]*x["unit_price_minor"]!=x["line_total_minor"] for x in snapshot["lines"]):
             raise HTTPException(409,"fixture line total")
+        ids=[x["offer_id"] for x in snapshot["lines"]]
+        if ids!=sorted(set(ids)): raise HTTPException(409,"fixture canonical line order")
         if sum(x["line_total_minor"] for x in snapshot["lines"])!=snapshot["quote_total_minor"]:
             raise HTTPException(409,"fixture quote total")
         existing=uow.execute(select(orders.c.body).where(orders.c.id==oid)).scalar_one_or_none()

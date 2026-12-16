@@ -235,3 +235,51 @@ def test_shared_clock_missing_fails_closed(env):
     ports["h04.clock"]=fn
     assert send(c,A,"GET",path)==r
     assert send(c,A,"POST",path+"/cancel",{"expected_revision":2},key="clock-retry")["state"]=="CANCELLED"
+
+
+def test_wire_canonical_multiline_snapshot(env):
+    c,_,engine,ports,_=env
+    catalog=ports["catalog.get_offer"]
+    def second_catalog(p,payload,uow):
+        if payload["offer_id"]=="test-offer-z":
+            return {**catalog(p,{"offer_id":"test-offer-a"},uow),"offer_id":"test-offer-z"}
+        return catalog(p,payload,uow)
+    ports["catalog.get_offer"]=second_catalog
+    req=request()
+    req["lines"]=[{"requested_product_id":"z","qty":1,"spec":"Fixture Z"},req["lines"][0]]
+    r=send(c,A,"POST","",req)
+    path="/"+r["rfq_id"]
+    r=send(c,A,"POST",path+"/publish",{"expected_revision":1})
+    q=quote(2)
+    q["lines"]=[{**q["lines"][0],"requested_product_id":"z","offer_id":"test-offer-z","qty":1,"price_minor":13},q["lines"][0]]
+    send(c,SA,"POST",path+"/offers",q)
+    before=send(c,A,"GET",path)
+    assert [x["offer_id"] for x in before["offers"][0]["lines"]]==["test-offer-z","test-offer-a"]
+    result=send(c,A,"POST",path+"/accept",award(before))
+    snap=result["award"]["price_snapshot"]
+    assert [x["offer_id"] for x in snap["lines"]]==["test-offer-a","test-offer-z"]
+    assert snap["quote_total_minor"]==2*12550+13
+    assert result["award"]["total_minor"]==snap["quote_total_minor"]+q["logistics_minor"]
+    with engine.connect() as session:
+        assert session.scalar(select(orders.c.body))["price_snapshot"]==snap
+
+
+def test_wire_adapter_cannot_mutate_authoritative_snapshot(env):
+    c,_,engine,ports,_=env
+    path,_=open_r(c)
+    send(c,SA,"POST",path+"/offers",quote(2))
+    before=send(c,A,"GET",path)
+    original=ports["orders.create_draft"]
+    def mutating_adapter(p,payload,uow):
+        result=original(p,payload,uow)
+        # Preserve total and top-level values, alter a nested revision through shared input.
+        payload["lines"][0]["expected_revision"]+=1
+        return result
+    ports["orders.create_draft"]=mutating_adapter
+    send(c,A,"POST",path+"/accept",award(before),key="wire-retry",status=503)
+    assert send(c,A,"GET",path)==before
+    with engine.connect() as session:
+        assert session.scalar(select(func.count()).select_from(orders))==0
+    ports["orders.create_draft"]=original
+    result=send(c,A,"POST",path+"/accept",award(before),key="wire-retry")
+    assert result["award"]["price_snapshot"]["lines"][0]["expected_revision"]==1

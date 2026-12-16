@@ -1,5 +1,6 @@
 """H04 isolated RFQ router; no live provider or payment calls."""
 from datetime import datetime, timezone
+from copy import deepcopy
 from hashlib import sha256
 import json
 from uuid import uuid4
@@ -296,13 +297,15 @@ def build_router(*, ports, principal_dependency):
             if not b.confirmed: deny(422,"explicit confirmation required")
             o=find_offer(r,b.offer_id)
             if o["state"]!="OFFERED" or o["revision"]!=b.offer_revision or o["request_revision"]!=r["request_revision"] or expired(o["valid_until"],n): deny(409,"stale or expired offer")
-            for line in o["lines"]: catalog_check(p,line,o["merchant_id"],s)
+            ordered=sorted(o["lines"],key=lambda x:x["offer_id"])
+            if len({x["offer_id"] for x in ordered})!=len(ordered): deny(409,"duplicate stored offer")
+            for line in ordered: catalog_check(p,line,o["merchant_id"],s)
             lines=[dict(offer_id=x["offer_id"],qty=x["qty"],expected_revision=x["expected_revision"],
-                        unit_price_minor=x["price_minor"],line_total_minor=x["qty"]*x["price_minor"]) for x in o["lines"]]
+                        unit_price_minor=x["price_minor"],line_total_minor=x["qty"]*x["price_minor"]) for x in ordered]
             merchandise=sum(x["line_total_minor"] for x in lines)
             if merchandise+o["logistics_minor"]!=o["total_minor"] or not 0<merchandise<=MAX_MINOR:
                 deny(409,"inconsistent stored quote")
-            # Candidate wire interpretation of CONTRACT.v2: quote_total_minor is merchandise only.
+            # Ratified CONTRACT.v2.WIRE: canonical merchandise snapshot, logistics separate.
             # Full accepted commercial total and logistics remain in the H04 award.
             snapshot=dict(award_id=k,award_revision=r["revision"]+1,quote_id=o["offer_id"],
                           quote_revision=o["revision"],currency="MXN",quote_total_minor=merchandise,lines=lines)
@@ -316,11 +319,12 @@ def build_router(*, ports, principal_dependency):
             # Stage provenance inside caller-owned transaction after CAS; no commit.
             # The trusted adapter can verify it with this same uow. Any failure rolls all back.
             s.execute(update(rfqs).where(rfqs.c.id==rid).values(body=r))
-            order=port("orders.create_draft",p,dict(origin_type="RFQ",origin_id=rid,operation_id=k,**snapshot),s)
+            expected_snapshot_hash=hash_json(snapshot)
+            order=port("orders.create_draft",p,dict(origin_type="RFQ",origin_id=rid,operation_id=k,**deepcopy(snapshot)),s)
             if order.get("state")!="DRAFT" or not isinstance(order.get("order_id"),str) or not order["order_id"] or type(order.get("revision")) is not int or order["revision"]<1: deny(503,"invalid draft response")
             if (order.get("award_id")!=k or order.get("currency")!="MXN" or
                 type(order.get("merchandise_total_minor")) is not int or order["merchandise_total_minor"]!=merchandise or
-                not isinstance(order.get("price_snapshot"),dict) or hash_json(order["price_snapshot"])!=hash_json(snapshot)):
+                not isinstance(order.get("price_snapshot"),dict) or hash_json(order["price_snapshot"])!=expected_snapshot_hash):
                 deny(503,"v2 draft price snapshot mismatch")
             r["award"].update(order_id=order["order_id"],order_state="DRAFT",order_revision=order["revision"],pricing_bridge="V2_SNAPSHOT_MATCH")
             return r
