@@ -1,0 +1,237 @@
+{
+  "schema": "AMA_H00_REGRESSION_RECEIPT_R026/1",
+  "tested_sha": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
+  "run": 49718531420,
+  "run_attempt": 1,
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 153156162564,
+      "name": "smoke",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156162970,
+      "name": "pg-composition",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156162975,
+      "name": "browser-composition (2)",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163038,
+      "name": "browser-composition (1)",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163045,
+      "name": "worker-on-composed (h01)",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163060,
+      "name": "worker-on-composed (h02)",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163065,
+      "name": "admission",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163106,
+      "name": "worker-on-composed (h03)",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163112,
+      "name": "worker-on-composed (h02-repeat)",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163126,
+      "name": "worker-on-composed (h04)",
+      "conclusion": "success"
+    },
+    {
+      "id": 153156163138,
+      "name": "worker-on-composed (h05)",
+      "conclusion": "success"
+    }
+  ],
+  "artifact_metadata": [
+    {
+      "id": 16963071615,
+      "name": "h00-composition-evidence",
+      "bytes": 625,
+      "provider_digest": "sha256:478fd4e8849c2d3b2f21187b653de016fa783075e2ec0c89c10f72fe7db4c944",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962954468,
+      "name": "h00-browser-evidence-2",
+      "bytes": 4683,
+      "provider_digest": "sha256:694fcfc741688b31b53907db62805140ea250e0ce700ef4c69cbb86ccf6ba5e5",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962846894,
+      "name": "h00-gate-evidence",
+      "bytes": 838,
+      "provider_digest": "sha256:15abb1f32ebbbf33f85aa1246a41f91ecfe5402fa6ddaafbd4d72c8b1f063d27",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962836992,
+      "name": "h00-worker-h02-repeat",
+      "bytes": 1275,
+      "provider_digest": "sha256:cb73ec0bf2d7a5d8b1dc6a7e402b846b2d8f256b3dd58937787dff451e9f7b91",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962767152,
+      "name": "h00-worker-h03",
+      "bytes": 3449,
+      "provider_digest": "sha256:90f0be6759e2a0e1c7a25434e36c080e9ca215ba1964a6a4b452c15e7e918807",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962609227,
+      "name": "h00-worker-h01",
+      "bytes": 2329,
+      "provider_digest": "sha256:afa4386e6594adc5fb691db49c85583dd1db81b7dadc0985de9eee2dceb2bd6c",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962517811,
+      "name": "h00-worker-h02",
+      "bytes": 1279,
+      "provider_digest": "sha256:f82374cedfd88b59f8e8adee78980cfe968f53e70627426c105bb59fe22f5ad9",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962399920,
+      "name": "h00-worker-h04",
+      "bytes": 764,
+      "provider_digest": "sha256:89cd4b01dff00b9912a5f5e4a55e368b077b7b6e10c14252423065fa25eb08c1",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962189254,
+      "name": "h00-pg-evidence",
+      "bytes": 550,
+      "provider_digest": "sha256:a1286ca8f6f0e12c0eeca2e255851aa5700865daf1a3fe23e7573e2711101201",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16962084518,
+      "name": "h00-browser-evidence-1",
+      "bytes": 4681,
+      "provider_digest": "sha256:1f6d46c9794f6941db8e926a0c8332c97786b7a544e946d5a295a28f40ad16bc",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    },
+    {
+      "id": 16961524123,
+      "name": "h00-worker-h05",
+      "bytes": 1136,
+      "provider_digest": "sha256:da43f4029c55c3074c2a6d4760dc58da5b4eacbc7d67dd4abe09eb9f893d735b",
+      "zip_rehash": "NOT_OBSERVED_H00"
+    }
+  ],
+  "counts": {
+    "jobs_pass": 11,
+    "pytest_pass_executions": 350,
+    "pytest_skipped_executions": 3,
+    "pytest_failed_executions": 0,
+    "unique_cases": "NOT_DEDUPLICATED",
+    "h01_f2e_scripts_pass": 2,
+    "h02": {
+      "jobs": [
+        153156163060,
+        153156163112
+      ],
+      "pass_per_run": [
+        34,
+        34
+      ],
+      "seconds": [
+        17.38,
+        21.03
+      ],
+      "forced_order_cases_per_run": 2
+    },
+    "browser": {
+      "jobs": [
+        153156163038,
+        153156162975
+      ],
+      "pass_per_run": [
+        4,
+        4
+      ],
+      "seconds_per_case": [
+        [
+          5.14,
+          3.33,
+          3.6,
+          4.59
+        ],
+        [
+          5.47,
+          5.77,
+          4.12,
+          5.18
+        ]
+      ]
+    },
+    "admission": {
+      "workers": 5,
+      "blobs": 59
+    },
+    "wheel_entrypoints": 5
+  },
+  "acceptance_delta": {
+    "supersedes": "docs/ama/parallel/r001/ACCEPTANCE_RECONCILIATION_R023.json",
+    "scope": "CART.EDIT.BULK only: supersede REGRESSION_OPEN for tested read-order scenario; no full-node promotion",
+    "node": "CART.EDIT.BULK",
+    "state": "COMPOSED_REGRESSION_RESOLVED_SCOPED",
+    "evidence": {
+      "path": "source/app/tests/ama_h02/test_review_delta16.py",
+      "test": "test_cart_load_generation_forced_out_of_order",
+      "line_start": 164,
+      "line_end": 226,
+      "original_bulk_test": "test_bulk_two_and_existing_filters_real_http",
+      "job_ids": [
+        153156163060,
+        153156163112
+      ]
+    },
+    "prior_counts": {
+      "nodes": 103,
+      "byOwner": {
+        "H00": 2,
+        "H02": 41,
+        "H03": 19,
+        "H05": 19,
+        "H04": 12,
+        "H01": 10
+      },
+      "worker_h02_direct_reported": 36,
+      "worker_h02_partial": 5,
+      "worker_h02_regression_open": 1,
+      "current_composed_focal": 52,
+      "current_chromium_focal": 46,
+      "fully_accepted": 0
+    },
+    "full_node_adjudicated": 0
+  },
+  "residues": [
+    "Latest artifact ZIP rehash independent pending; provider log/API digest matches observed, not own rehash",
+    "Held route teardown on failure not explicitly tested",
+    "All read/write races not proven",
+    "Full contractual acceptance 103 nodes and 46 transitions open",
+    "No main/deploy/production/real payments"
+  ]
+}
