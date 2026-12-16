@@ -27,6 +27,7 @@ with tempfile.TemporaryDirectory() as tmp:
             for name,val in {"name":"F2E ficticio","description":"Descripción de prueba","sku":"F2E","price":"125.50","stock":"5"}.items():page.locator("#offer [name="+name+"]").fill(val)
             page.get_by_test_id("save-offer").click();expect(page.locator("#notice")).to_have_text("Producto guardado")
             g.goto(url+"/ui");expect(g.locator("#public")).to_contain_text("F2E ficticio")
+            expect(g.locator("#public img")).to_be_visible();assert g.locator("#public img").evaluate("(img) => img.complete && img.naturalWidth === 96")
             bp.goto(url+"/ui");expect(bp.locator("#public")).to_contain_text("F2E ficticio")
             item=a.request.get(url+"/catalog").json()["items"][0]
             page.get_by_role("button",name="Editar F2E ficticio").click();page.locator("#offer [name=stock]").fill("8");page.get_by_test_id("save-offer").click();expect(page.locator("#notice")).to_have_text("Producto guardado")

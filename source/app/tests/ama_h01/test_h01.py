@@ -31,7 +31,10 @@ def test_api_and_restart(db):
         assert c.post(path,json=payload(),headers=h(A,"create")).json()==item
         assert c.post(path,json=payload(stock=4),headers=h(A,"create")).status_code==409
         public=c.get(P+"/catalog/"+oid).json();assert public["price_minor"]==12550 and "sku" not in public and "held" not in public
-        assert c.get(public["image_ref"]).headers["content-type"]=="image/png"
+        import hashlib
+        photo=c.get(public["image_ref"])
+        assert photo.headers["content-type"]=="image/png"
+        assert hashlib.sha256(photo.content).hexdigest()=="ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25"
         edit=payload(stock=8,expected_revision=1)
         assert c.put(P+"/offers/"+oid,json=edit,headers=h(B,"deny")).status_code==403
         assert c.put(P+"/offers/"+oid,json=edit,headers=h(A,"edit")).json()["revision"]==2

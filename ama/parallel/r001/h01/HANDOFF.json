@@ -38,5 +38,13 @@
     "source/app/tests/ama_h01/f2e.py",
     "source/app/tests/ama_h01/harness.py",
     "source/app/tests/ama_h01/test_h01.py"
-  ]
+  ],
+  "photo": {
+    "mode": "synthetic raster",
+    "width": 96,
+    "height": 72,
+    "bytes": 433,
+    "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
+    "local_png_decoder": "Pillow verify PASS; HTTP/browser pending"
+  }
 }

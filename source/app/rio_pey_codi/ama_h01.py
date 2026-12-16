@@ -17,7 +17,7 @@ reservations = Table("ama_h01_reservation", metadata, Column("reservation_id", S
 ops = Table("ama_h01_op", metadata, Column("key", String(64), primary_key=True), Column("digest", String(64), nullable=False), Column("response", Text, nullable=False))
 history = Table("ama_h01_history", metadata, Column("id", String(120), primary_key=True), Column("offer_id", String(120), nullable=False), Column("event", Text, nullable=False))
 IMAGE = "/api/ama/v1/seller/fixture-image.png"
-PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aP1sAAAAASUVORK5CYII=")
+PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAIAAACGBWc0AAABeElEQVR42u3cPQ4BYRDGcSvuoHIFjXvotFoXELVaXECr1bmHxhVUerUoXtls7Nrsx3yR/1RbCJNf5nmzg2x2uz8G1PcaQgAQQAABBBBA/1qjUN1sF7P3xekCUIXLfrdKF+swUpnjnXTZpVzrzcGXyQco0SSX4XhS88rn/ZYzuUiZAlWOTBOgj4GylLIAqo9SKyB7KUWgJkdMZyAzKXmghi5SQNrHuSRQ8ehtcasqBKQ0UAJAbUdGFUhcqhdQt5GxAZKKnsCddOqgJ5NG5UPkvGos59NoTKmZ1NjxfA2xixWZvKTyT0/NRFxW886MB6o4Mr+xzZvlTo/G4usOvdxppMkBSCN32iPjACSVO2MaB6BuuTNLUxSg5rlzGZkoQPW5i0ATBagydxFo3qtiqO0pjktQoIAFEEAAAQQQQAABBBAFEEAAAQQQQAABRAEEEEAAAfQbJfDDYc//uJm9JxOkUhkPFmCCAAIIIIAAAgggCiCAAAIIIID+q160/MKJUAD/dQAAAABJRU5ErkJggg==")
 PUBLIC = ("offer_id","merchant_id","name","description","category","unit","price_minor","revision","published","image_ref")
 
 def fail(code, detail): raise HTTPException(code, detail)
@@ -184,6 +184,7 @@ def build_router(*,ports,principal_dependency):
     @router.put("/store")
     def store_put(x:StoreInput,p=Depends(principal_dependency),key:str=Header(alias="Idempotency-Key")):
         seller(p,x.merchant_id); safe_text(x.name,x.description)
+        if not x.name.strip(): fail(422,"name required")
         with uow() as u:
             def work():
                 s=row(u,stores,merchant_id=x.merchant_id)
@@ -202,8 +203,10 @@ def build_router(*,ports,principal_dependency):
     @router.post("/stores/{merchant}/offers",status_code=201)
     def create(merchant:str,x:OfferInput,p=Depends(principal_dependency),key:str=Header(alias="Idempotency-Key")):
         safe_text(x.name,x.description,x.sku)
+        if not x.name.strip() or not x.sku.strip(): fail(422,"name and SKU required")
         if x.stock<1: fail(422,"initial stock must be positive")
         with uow() as u:
+            owned(u,p,merchant)
             def work():
                 owned(u,p,merchant)
                 if row(u,offers,merchant_id=merchant,sku=x.sku): fail(409,"duplicate SKU")
@@ -215,7 +218,11 @@ def build_router(*,ports,principal_dependency):
     @router.put("/offers/{oid}")
     def edit(oid:str,x:EditInput,p=Depends(principal_dependency),key:str=Header(alias="Idempotency-Key")):
         safe_text(x.name,x.description,x.sku)
+        if not x.name.strip() or not x.sku.strip(): fail(422,"name and SKU required")
         with uow() as u:
+            actor(p); before=row(u,offers,offer_id=oid)
+            if not before: fail(404,"offer unavailable")
+            owned(u,p,before["merchant_id"])
             def work():
                 actor(p); r=row(u,offers,offer_id=oid)
                 if not r: fail(404,"offer unavailable")
