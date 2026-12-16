@@ -1,4 +1,4 @@
-"""Disposable PG service; one scenario, no production or exhaustive interleaving claim."""
+"""Disposable PG service, bounded interleavings; no production claim."""
 import os
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier
@@ -43,5 +43,146 @@ def test_inverted_offer_order_concurrent_checkouts():
                 assert (rows["test-offer-a"]["stock"],rows["test-offer-b"]["stock"])==(3,1)
                 assert all(x["held"]==0 for x in rows.values())
                 assert len(db.execute(select(h01.reservations).where(h01.reservations.c.state=="CONSUMED")).all())==1
+    finally:
+        close()
+
+
+from threading import Event
+from time import monotonic, sleep
+from test_composed_checkout import add, stock
+from test_v2_paths import seller_fixture, W
+from rio_pey_codi import ama_h02 as h02, ama_h03 as h03
+
+pytestmark=pytest.mark.skipif(os.environ.get("H00_PG_TEST")!="1",reason="explicit disposable PG service only")
+
+class OrderedGate:
+    """Observe distinct backend PIDs and a real PG wait, not just overlapping threads."""
+    def __init__(self):
+        self.first=Event()
+        self.second=Event()
+        self.release=Event()
+        self.pids={}
+    def __call__(self,stage,label,connection):
+        if stage=="before":
+            self.pids[label]=connection.exec_driver_sql("SELECT pg_backend_pid()").scalar_one()
+            if label=="second": self.second.set()
+        elif stage=="after" and label=="first":
+            self.first.set()
+            if not self.release.wait(4): raise RuntimeError("fixture release timeout")
+    def race(self,app,first,second):
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            fa=pool.submit(first)
+            try:
+                assert self.first.wait(5),"first never acquired global lock"
+                fb=pool.submit(second)
+                assert self.second.wait(3),"second never reached global lock"
+                assert self.pids["first"]!=self.pids["second"]
+                deadline=monotonic()+2
+                observed=False
+                with app.state.h00_test_sessions.kw["bind"].connect() as conn:
+                    while monotonic()<deadline:
+                        blockers=conn.exec_driver_sql("SELECT pg_blocking_pids(%s)",(self.pids["second"],)).scalar_one()
+                        if self.pids["first"] in blockers:
+                            observed=True
+                            break
+                        sleep(.02)
+                assert observed,"PG lock wait not observed"
+            finally:
+                self.release.set()
+            return fa.result(timeout=15),fb.result(timeout=15)
+
+def marked(s,label,key):
+    return {**head(s,key),"X-H00-Test-Gate":label}
+
+def confirmed_order(a,sa):
+    cart=ok(add(a,sa,new_cart(a,sa)))
+    q=ok(a.post(P+"/checkout/quote",json={"cart_id":cart["id"],"expected_revision":cart["revision"],"delivery_mode":"PICKUP","synthetic_destination_id":"test-destination-a"},headers=head(sa)))
+    return ok(a.post(P+"/checkout/confirm",json={"quote_id":q["id"],"expected_revision":q["revision"],"accept":True,"total_minor":25100},headers=head(sa)))
+
+@pytest.mark.parametrize("cancel_first",[True,False])
+def test_actual_h01_h02_cancel_vs_processing(cancel_first):
+    gate=OrderedGate()
+    app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True,pg_gate_probe=gate)
+    try:
+        with TestClient(app,base_url="https://testserver") as a, TestClient(app,base_url="https://testserver") as b:
+            sa,sb=sign(a,mail,"h00-race-buyer"),sign(b,mail,"h00-race-seller")
+            merchant=seller_fixture(app,b,sb)
+            order=confirmed_order(a,sa)
+            assert stock(a)["stock_available"]==3
+            path=P+"/orders/"+order["order_id"]+"/transition"
+            common={"expected_revision":order["revision"],"group_id":order["groups"][0]["group_id"]}
+            cancel={**common,"next_state":"CANCELLED"}
+            process={**common,"next_state":"PROCESSING_SIMULATED"}
+            call_cancel=lambda label:a.post(path,json=cancel,headers=marked(sa,label,"cancel-race"))
+            call_process=lambda label:b.post(path,json=process,headers=marked(sb,label,"process-race"))
+            first,second=gate.race(app,lambda:(call_cancel if cancel_first else call_process)("first"),lambda:(call_process if cancel_first else call_cancel)("second"))
+            assert (first.status_code,second.status_code)==(200,409),(first.text,second.text)
+            final=ok(a.get(A+"/orders/"+order["order_id"]))
+            assert final["groups"][0]["state"]==("CANCELLED" if cancel_first else "PROCESSING_SIMULATED")
+            assert stock(a)["stock_available"]==(5 if cancel_first else 3)
+            with app.state.h00_test_sessions() as db:
+                reversals=db.execute(select(h01.reversals)).mappings().all()
+                assert len(reversals)==int(cancel_first)
+                if reversals: assert reversals[0]["group_id"]==common["group_id"]
+            if cancel_first:
+                assert ok(a.post(path,json=cancel,headers=head(sa,"cancel-race")))==first.json()
+                assert stock(a)["stock_available"]==5
+    finally:
+        close()
+
+@pytest.mark.parametrize("contribution_first",[True,False])
+def test_actual_h02_h03_checkout_vs_contribution(contribution_first):
+    gate=OrderedGate()
+    app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True,pg_gate_probe=gate)
+    try:
+        with TestClient(app,base_url="https://testserver") as a, TestClient(app,base_url="https://testserver") as b:
+            sa,sb=sign(a,mail,"h00-ob-owner"),sign(b,mail,"h00-ob-contributor")
+            cart=ok(add(a,sa,new_cart(a,sa)))
+            wish=ok(a.post(W+"/draft",json={"expected_revision":0,"cart_id":cart["id"],"title":"Deseo de ejemplo","story":"Lectura ficticia","beneficiary":"self","consent":True},headers=head(sa)))
+            path=W+"/"+wish["wish_id"]
+            preview=ok(a.get(path+"/preview"))
+            pub=ok(a.post(path+"/publish",json={"expected_revision":wish["revision"],"preview_token":preview["preview_token"],"confirm":True},headers=head(sa)))
+            q=ok(a.post(P+"/checkout/quote",json={"cart_id":cart["id"],"expected_revision":cart["revision"],"delivery_mode":"PICKUP","synthetic_destination_id":"test-destination-a"},headers=head(sa)))
+            confirm={"quote_id":q["id"],"expected_revision":q["revision"],"accept":True,"total_minor":25100}
+            contribution={"expected_revision":pub["revision"],"amount_minor":100}
+            c=lambda label:a.post(P+"/checkout/confirm",json=confirm,headers=marked(sa,label,"checkout-race"))
+            w=lambda label:b.post(path+"/review",json=contribution,headers=marked(sb,label,"contribution-race"))
+            first,second=gate.race(app,lambda:(w if contribution_first else c)("first"),lambda:(c if contribution_first else w)("second"))
+            assert (first.status_code,second.status_code)==(200,409),(first.text,second.text)
+            assert stock(a)["stock_available"]==(5 if contribution_first else 3)
+            assert len(ok(a.get(A+"/orders"))["items"])==int(not contribution_first)
+            with app.state.h00_test_sessions() as db:
+                contributions=db.execute(select(h03.contributions)).mappings().all()
+                assert len(contributions)==int(contribution_first)
+                assert len(db.execute(select(h03.ledger)).all())==int(contribution_first)
+                if contributions: assert contributions[0]["state"]=="PENDING"
+    finally:
+        close()
+
+def test_reversal_rolls_back_when_order_write_fails():
+    app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True)
+    try:
+        with TestClient(app,base_url="https://testserver") as a:
+            sa=sign(a,mail,"h00-rollback-buyer")
+            order=confirmed_order(a,sa)
+            engine=app.state.h00_test_sessions.kw["bind"]
+            # Fixture-only CHECK rejects the H02 order state after the real H01 reversal.
+            with engine.begin() as conn:
+                conn.exec_driver_sql("ALTER TABLE ama_h02_resource ADD CONSTRAINT h00_reject_cancel CHECK (kind <> 'order' OR data->>'state' <> 'CANCELLED')")
+            path=P+"/orders/"+order["order_id"]+"/transition"
+            payload={"expected_revision":order["revision"],"group_id":order["groups"][0]["group_id"],"next_state":"CANCELLED"}
+            key=head(sa,"rollback-retry")
+            rejected=a.post(path,json=payload,headers=key)
+            assert rejected.status_code==409,rejected.text
+            assert stock(a)["stock_available"]==3
+            assert ok(a.get(A+"/orders/"+order["order_id"]))==order
+            with app.state.h00_test_sessions() as db:
+                assert db.execute(select(h01.reversals)).all()==[]
+                assert not db.execute(select(h02.receipts).where(h02.receipts.c.key=="rollback-retry")).first()
+            with engine.begin() as conn:
+                conn.exec_driver_sql("ALTER TABLE ama_h02_resource DROP CONSTRAINT h00_reject_cancel")
+            cancelled=ok(a.post(path,json=payload,headers=key))
+            assert cancelled["state"]=="CANCELLED" and stock(a)["stock_available"]==5
+            assert ok(a.post(path,json=payload,headers=key))==cancelled
     finally:
         close()

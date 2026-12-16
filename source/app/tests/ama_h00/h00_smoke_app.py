@@ -13,23 +13,34 @@ from sqlalchemy import insert, select, exists, event, inspect
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.exc import SQLAlchemyError
 from uuid import uuid4
+from urllib.parse import quote
 from rio_pey_codi.models import database, Base
 from rio_pey_codi.identity import AccountService, EmailConfig, Mailer, router_for
 from rio_pey_codi import ama_h01 as h01, ama_h02 as h02, ama_h03 as h03, ama_h04 as h04, ama_h05 as h05
 
 ROOT = Path(__file__).resolve().parents[4]
 STATIC = Path(h01.__file__).parent / "static" / "ama"
-def make_smoke_app(*, enable_checkout=False, pg_test=False):
+def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None):
+    gate_label=ContextVar('ama_h00_pg_gate_label',default=None)
     # No caller DSN. PG is explicitly restricted to the disposable localhost CI service.
     tmp = TemporaryDirectory(prefix="ama-h00-test-")
     if pg_test is True:
         if os.environ.get("H00_PG_TEST") != "1":
             raise RuntimeError("explicit isolated PG test required")
-        sessions = database("postgresql+psycopg://ama:ama@127.0.0.1:5432/ama_h00_test", auto_create=False)
-        engine = sessions.kw["bind"]
-        if inspect(engine).get_table_names():
-            engine.dispose()
-            raise RuntimeError("PG fixture database must be empty")
+        dsn="postgresql+psycopg://ama:ama@127.0.0.1:5432/ama_h00_test"
+        admin=database(dsn,auto_create=False).kw["bind"]
+        if inspect(admin).get_table_names(schema="public"):
+            admin.dispose()
+            raise RuntimeError("PG fixture public schema must be empty")
+        schema="ama_h00_"+uuid4().hex
+        with admin.begin() as conn:
+            if conn.exec_driver_sql("SELECT current_database()").scalar_one()!="ama_h00_test":
+                raise RuntimeError("wrong fixture database")
+            conn.exec_driver_sql('CREATE SCHEMA "'+schema+'"')
+        admin.dispose()
+        # Each case has its own generated namespace; CI service disposal removes them.
+        sessions=database(dsn+"?options="+quote("-csearch_path="+schema,safe=""),auto_create=False)
+        engine=sessions.kw["bind"]
         Base.metadata.create_all(engine)
     else:
         sessions = database("sqlite:///" + str(Path(tmp.name) / "ama.sqlite"), auto_create=True)
@@ -43,7 +54,12 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False):
         @event.listens_for(DomainSession, "after_begin")
         def domain_gate(session, transaction, connection):
             if transaction.parent is None:
+                label=gate_label.get()
+                if pg_gate_probe is not None and label:
+                    pg_gate_probe("before",label,connection)
                 connection.exec_driver_sql("SELECT pg_advisory_xact_lock(65100, 7001)")
+                if pg_gate_probe is not None and label:
+                    pg_gate_probe("after",label,connection)
         domain_sessions = sessionmaker(engine, class_=DomainSession, expire_on_commit=False)
     fixture = json.loads((ROOT / "docs/ama/parallel/r001/FIXTURES.json").read_text())
     if fixture["mode"] != "TEST_ONLY":
@@ -169,11 +185,13 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False):
     @app.middleware("http")
     async def cache_control(request, call_next):
         token=operation_clock.set([])
+        gate_token=gate_label.set(request.headers.get("X-H00-Test-Gate") if pg_test is True and pg_gate_probe is not None else None)
         try:
             response = await call_next(request)
             response.headers["Cache-Control"] = "no-store"
             return response
         finally:
+            gate_label.reset(gate_token)
             operation_clock.reset(token)
     app.state.h00_test_sessions = sessions
     app.state.h00_test_grants = grants

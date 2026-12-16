@@ -1,0 +1,59 @@
+{
+  "schema": "AMA_H00_R009/1",
+  "prior": {
+    "sha": "247b423f763b95c34cd8815cb7e5c04e23ad4136",
+    "run": 49704066282,
+    "jobs": {
+      "smoke": 153108225579,
+      "pg": 153108225940,
+      "admission": 153108226030
+    },
+    "conclusion": "success",
+    "tests": {
+      "asgi": 9,
+      "pg": 1,
+      "wheel": 5,
+      "admitted": 5,
+      "blobs": 52,
+      "negative": "HOLD"
+    },
+    "artifacts": [
+      {
+        "id": 16957085605,
+        "digest": "sha256:bf03c8ef6906e2056b8338dcddf440f7b23f3f1638bb2a587daabb4617eb0f68",
+        "bytes": 877
+      },
+      {
+        "id": 16956965923,
+        "digest": "sha256:4537aff810098e45e3671cca79777ac9468531023ca64e49b3a497d9dee3c005",
+        "bytes": 372
+      },
+      {
+        "id": 16956901971,
+        "digest": "sha256:30fe37d973008e905e36cd78efec5b90d43943aa23095642d61f70c9421c50ec",
+        "bytes": 629
+      }
+    ],
+    "artifact_rehash": "NOT_OBSERVED"
+  },
+  "delta": {
+    "worker_pins": "R008 unchanged",
+    "pg_scenarios": [
+      "inverted offer order (regression)",
+      "cancel-first",
+      "processing-first",
+      "contribution-first",
+      "checkout-first",
+      "forced H02 cancellation failure after H01 reversal; rollback and retry"
+    ],
+    "method": "per-case generated schema in disposable fixed localhost CI database; before/after global lock probe only test harness; verify pg_blocking_pids and distinct PIDs; forced first winner; no production claims",
+    "status": "CANDIDATE_CI_PENDING"
+  },
+  "residues": [
+    "H03 remediation and H05 migration candidate admission",
+    "full migration consolidation",
+    "real browser end-to-end",
+    "103 node acceptance",
+    "independent review R008/R009"
+  ]
+}
