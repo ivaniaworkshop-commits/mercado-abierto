@@ -1,0 +1,49 @@
+name: AMA functional seller to buyer F2E
+on:
+  push:
+    branches: [ama/r020-publication-privacy]
+    paths:
+      - '.github/workflows/ama-f2e.yml'
+      - 'ama/demo/r020/F2E_SELLER_BUYER.py'
+permissions:
+  contents: read
+jobs:
+  f2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY' >> "$GITHUB_ENV"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              print('CHROMIUM_PATH='+p.chromium.executable_path)
+          PY
+      - name: Real HTTP native-storage seller-to-buyer journey
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo 'a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd  ama/demo/r020/index.html' | sha256sum -c -
+          python ama/demo/r020/F2E_SELLER_BUYER.py ama/demo/r020/index.html f2e-evidence
+      - if: always()
+        name: Hash evidence
+        run: |
+          mkdir -p f2e-evidence
+          cd f2e-evidence
+          find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AMA-F2E-SELLER-BUYER-${{ github.run_id }}
+          path: f2e-evidence/
+          if-no-files-found: error
