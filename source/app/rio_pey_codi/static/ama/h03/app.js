@@ -1,21 +1,35 @@
 "use strict";
 const $=id=>document.getElementById(id), prefix="/api/ama/v1/wish";
 let revision=0, token=null, cid=null, remediationSelection=null, contextEpoch=0;
+const fixtureMode=document.querySelector('meta[name="h03-fixture-mode"]')?.content==="test-only";
+let sessionPrincipal=null, sessionError=null;
+const currentActor=()=>fixtureMode?$("actor").value:(sessionPrincipal?.user_id||"");
+const currentRoles=()=>fixtureMode?(currentActor()==="test-operator"?["OPERATOR"]:currentActor()?["BUYER"]:[]):(sessionPrincipal?.roles||[]);
+const isOps=()=>currentRoles().includes("OPERATOR");
+const isBuyer=()=>currentRoles().includes("BUYER");
 const wid=()=>$("wish").value.trim();
 const path=tail=>"/"+encodeURIComponent(wid())+tail;
 const output=x=>$("output").textContent=JSON.stringify(x,null,2);
 function invalidate(){token=null;cid=null;$("publish").disabled=true;$("pay").disabled=true;}
 async function api(route,body){
-  const headers={"X-H03-Test-CSRF":"test-only"};
-  if($("actor").value)headers["X-H03-Test-Actor"]=$("actor").value;
-  let init={headers};
+  await principalReady;
+  if(sessionError)throw sessionError;
+  const headers={};
+  if(fixtureMode){headers["X-H03-Test-CSRF"]="test-only";if(currentActor())headers["X-H03-Test-Actor"]=currentActor();}
+  else if(body!==undefined){
+    if(!sessionPrincipal?.is_authenticated)throw new Error("401 session_required");
+    const csrf=document.querySelector('meta[name="csrf-token"]')?.content;
+    if(!csrf)throw new Error("403 csrf_token_required");
+    headers["X-CSRF-Token"]=csrf;
+  }
+  let init={headers,credentials:"same-origin",cache:"no-store"};
   if(body!==undefined){headers["Content-Type"]="application/json";headers["Idempotency-Key"]=crypto.randomUUID();init.method="POST";init.body=JSON.stringify(body);}
   const r=await fetch(prefix+route,init),x=await r.json();
   if(!r.ok)throw new Error(r.status+" "+JSON.stringify(x.detail));
   return x;
 }
 function bind(id, fn){$(id).onclick=async()=>{const epoch=contextEpoch;try{let x=await fn();if(epoch!==contextEpoch)return;if(x&&Number.isInteger(x.revision))revision=x.revision;output(x);}catch(e){if(epoch===contextEpoch)output({error:e.message});}};}
-$("actor").onchange=()=>{contextEpoch++;clearRemediation();remediationRole();invalidate();revision=0;$("detail-view").textContent="";$("output").textContent="";$("results").replaceChildren();};
+$("actor").onchange=()=>{if(!fixtureMode)return;contextEpoch++;clearRemediation();remediationRole();invalidate();revision=0;$("detail-view").textContent="";$("output").textContent="";$("results").replaceChildren();};
 $("wish").oninput=()=>{contextEpoch++;clearRemediation();invalidate();revision=0;};
 bind("draft",async()=>{clearRemediation();invalidate();let x=await api("/draft",{expected_revision:revision,cart_id:$("cart").value,title:$("title").value,story:$("story").value,beneficiary:$("beneficiary").value,consent:$("consent").checked,notes:{"test-offer-a":$("note").value}});$("wish").value=x.wish_id;return x;});
 bind("preview",async()=>{let x=await api(path("/preview"));token=x.preview_token;$("publish").disabled=false;return x;});
@@ -43,20 +57,20 @@ function clearRemediation(){
   $("remediation-revalidate").disabled=true;
 }
 function remediationRole(){
-  const actor=$("actor").value,ops=actor==="test-operator",buyer=actor==="test-buyer-a"||actor==="test-buyer-b";
+  const ops=isOps(),buyer=isBuyer();
   $("remediation-panel").hidden=!(ops||buyer);
   $("remediation-ops").hidden=$("remediation-review").hidden=!ops;
   $("remediation-owner").hidden=$("remediation-revalidate").hidden=!buyer;
 }
 async function remediationAction(fn){
-  const epoch=contextEpoch,actor=$("actor").value;
+  const epoch=contextEpoch,actor=currentActor();
   try{
     const x=await fn();
-    if(epoch!==contextEpoch||actor!==$("actor").value)return;
+    if(epoch!==contextEpoch||actor!==currentActor())return;
     output(x);
     if(Number.isInteger(x.revision))revision=x.revision;
     return x;
-  }catch(e){if(epoch===contextEpoch&&actor===$("actor").value)output({error:e.message});}
+  }catch(e){if(epoch===contextEpoch&&actor===currentActor())output({error:e.message});}
 }
 function showRemediation(x){
   clearRemediation();
@@ -67,8 +81,8 @@ function showRemediation(x){
     b.onclick=()=>{
       invalidate();$("wish").value=row.wish_id;revision=row.wish_revision;remediationSelection=row;
       $("remediation-selected").textContent=row.id+" · "+row.state+" · revisión "+revision;
-      $("remediation-review").disabled=row.state!=="OPEN"||$("actor").value!=="test-operator";
-      $("remediation-revalidate").disabled=row.state!=="CORRECTED"||$("actor").value==="test-operator";
+      $("remediation-review").disabled=row.state!=="OPEN"||!isOps();
+      $("remediation-revalidate").disabled=row.state!=="CORRECTED"||!isBuyer();
     };
     $("remediation-items").append(b);
   }
@@ -86,4 +100,20 @@ for(const [id,action] of [["remediation-review","review"],["remediation-revalida
     await remediationAction(()=>api(route,{expected_revision:rev}));
   };
 }
+$("actor").closest("label").hidden=!fixtureMode;
+$("actor").disabled=!fixtureMode;
 remediationRole();
+async function loadPrincipal(){
+  if(fixtureMode)return;
+  try{
+    const r=await fetch("/api/ama/v1/account/principal",{credentials:"same-origin",cache:"no-store"});
+    if(r.status===401){$("session-status").textContent="Invitado · sin sesión autenticada";return;}
+    if(!r.ok)throw new Error(r.status+" principal_unavailable");
+    const p=await r.json();
+    if(p.is_authenticated!==true||typeof p.user_id!=="string"||!p.user_id||!Array.isArray(p.roles)||!p.roles.every(x=>typeof x==="string"))throw new Error("503 invalid_principal");
+    sessionPrincipal=p;
+    $("session-status").textContent="Sesión autenticada · "+p.roles.join(", ");
+  }catch(e){sessionError=e;$("session-status").textContent="Autoridad no disponible";output({error:e.message});}
+  finally{remediationRole();}
+}
+const principalReady=loadPrincipal();

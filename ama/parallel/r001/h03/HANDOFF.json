@@ -6,8 +6,8 @@
   "branch": "ama/parallel-c-r001/h03",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "46e540459bc994a04bedfd815cdaec4ea69f68ce",
-  "head_semantics": "Exact terminal-tested candidate; documentary envelope only follows. H00 admission not implied.",
+  "head": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+  "head_semantics": "Exact terminal-tested candidate; documentary envelope only follows. Prior R008 remains admitted until H00 admits this candidate.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -36,15 +36,15 @@
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
-      "git_blob": "6c73765cbb627c8a8e1ea0f8ee55da21039ef91e",
-      "bytes": 6770,
-      "sha256": "45c66e3140a41e1f57f3b44d9161c3c7aa4dfd979ad8d87e0ee65db62e7b32cc"
+      "git_blob": "f574f1d8dc856acf48ce21f20d2fd8db2ff9dc0a",
+      "bytes": 8463,
+      "sha256": "56474c2557e4bbb7651b15175fc9bfdf50635dfd874b1c0ba9b24bbc7dbae082"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h03/index.html",
-      "git_blob": "b87354ebb98fc64965b8c7bc822f5edfc2e4b10c",
-      "bytes": 5257,
-      "sha256": "58e86ce05542cab8e7376b9cdd1abe621d47459725c74be12a67777062384664"
+      "git_blob": "c0c6c73b8b5706a56769eff4b95f1f422e6d5349",
+      "bytes": 5352,
+      "sha256": "188f82b5cc5d006e0cae2e2e963d8faf49fb3f8e29f46b134f4edf9783bf5dc4"
     },
     {
       "path": "source/app/tests/ama_h03/__init__.py",
@@ -54,15 +54,15 @@
     },
     {
       "path": "source/app/tests/ama_h03/harness.py",
-      "git_blob": "a76db4224a3157b5863399c7fa17511a0833be29",
-      "bytes": 3197,
-      "sha256": "4086b95b2276fec5be1747c04977dca5394050a3303ae290af3bd93649a103f7"
+      "git_blob": "eac7a61c5294fd43be8df677c4af7d6d75aa5a60",
+      "bytes": 5114,
+      "sha256": "2ebc17deb3d06ea1bc593dc4cced1a02d1fd4bff81e13ba755891b678352a5b5"
     },
     {
       "path": "source/app/tests/ama_h03/test_browser.py",
-      "git_blob": "e7fbff306383ebcdbd5d05be1192788e1058be0d",
-      "bytes": 9230,
-      "sha256": "10f9748238e6726db95978300e71f2fe1362ccf6f76ac3da2071c7a04ca3c5f5"
+      "git_blob": "9795f3b8537ed8179cdf3255440662d6e8340f90",
+      "bytes": 13627,
+      "sha256": "9806628138bd0495d3f6b1eaf5189aff8d87df9726a6b987fd707ad9b921df00"
     },
     {
       "path": "source/app/tests/ama_h03/test_h03.py",
@@ -90,9 +90,9 @@
     }
   ],
   "readback": {
-    "method": "SHA256 recomputed from exact GitHub base64 bytes; self-tested empty and abc vectors",
+    "method": "SHA256 recomputed from exact GitHub base64 bytes; empty and abc test vectors PASS; changed 4/4 branch and exact commit bytes MATCH; 9/9 unchanged SHA256 MATCH R008",
     "files": 13,
-    "unchanged_matching": 6,
+    "unchanged_matching": 9,
     "shared_files_changed": 0
   },
   "assigned_nodes": [
@@ -181,7 +181,8 @@
     "url": "http://127.0.0.1:8073/h03/",
     "command": "H03_TEST_MODE=1 H03_TEST_DATABASE_URL=sqlite:////tmp/ama-h03-disposable.db PYTHONPATH=source/app:source/app/tests python source/app/tests/ama_h03/harness.py",
     "steps": "owner: save/preview/publish; separate test buyer: list/detail/review/pay/receipt; reload; owner withdraw; operator report moderation; excess review HOLD",
-    "remediation": "Chromium isolated three contexts PASS: operator scan/review, owner correction/revalidate after reload, guest hidden until explicit publication, zero ledger writes."
+    "remediation": "Chromium isolated three contexts PASS: operator scan/review, owner correction/revalidate after reload, guest hidden until explicit publication, zero ledger writes.",
+    "session_mode": "Default without explicit harness-injected h03-fixture-mode meta: read authenticated principal from GET /api/ama/v1/account/principal; hide and disable actor selector, no fixture headers; mutation requires authenticated session and X-CSRF-Token from server document meta. Session test harness uses synthetic HttpOnly cookie only; H00 AccountService integration still pending."
   },
   "tests": {
     "commands": [
@@ -215,25 +216,25 @@
       }
     ],
     "latest": {
-      "commit": "46e540459bc994a04bedfd815cdaec4ea69f68ce",
-      "run_id": 49706035238,
-      "job_id": 153114790376,
+      "commit": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+      "run_id": 49710593305,
+      "job_id": 153129923697,
       "status": "completed",
       "conclusion": "success",
-      "sqlite": 97,
+      "sqlite": 98,
       "sqlite_skipped": 1,
       "postgres": 95,
-      "observed_counts": 192,
+      "observed_counts": 193,
       "log_summary": [
-        "97 passed, 1 skipped, 1 warning in 8.75s",
-        "95 passed, 1 warning in 5.06s"
+        "98 passed, 1 skipped, 1 warning in 12.95s",
+        "95 passed, 1 warning in 4.99s"
       ],
       "artifacts": [
         {
-          "id": 16956299693,
+          "id": 16959437953,
           "name": "ama-h03-evidence",
-          "size_in_bytes": 4142,
-          "digest": "sha256:b0074dfc086bf2a95eb07b479f4b15b91ff8076db55e4a9f7091af1b73bcfe7a",
+          "size_in_bytes": 4222,
+          "digest": "sha256:99a6be8590d625b0f70598f5539b3f3580455ca3a67bc45418c7d960d335d028",
           "expired": false,
           "digest_source": "GitHub upload log and API metadata agree; independent ZIP rehash pending"
         }
@@ -391,6 +392,31 @@
           "digest_source": "GitHub artifact metadata linked to exact run and head; independent ZIP rehash pending"
         }
       ]
+    },
+    "previous_latest_r008": {
+      "commit": "46e540459bc994a04bedfd815cdaec4ea69f68ce",
+      "run_id": 49706035238,
+      "job_id": 153114790376,
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": 97,
+      "sqlite_skipped": 1,
+      "postgres": 95,
+      "observed_counts": 192,
+      "log_summary": [
+        "97 passed, 1 skipped, 1 warning in 8.75s",
+        "95 passed, 1 warning in 5.06s"
+      ],
+      "artifacts": [
+        {
+          "id": 16956299693,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 4142,
+          "digest": "sha256:b0074dfc086bf2a95eb07b479f4b15b91ff8076db55e4a9f7091af1b73bcfe7a",
+          "expired": false,
+          "digest_source": "GitHub upload log and API metadata agree; independent ZIP rehash pending"
+        }
+      ]
     }
   },
   "risks_and_residues": [
@@ -407,11 +433,12 @@
     "R006 only synthetic test delta, no new payment endpoint execution in the four new tests. Historical confirmed/excess fixture seeded consistently and checked unchanged on return HOLD. Reconciliation missing-order negative uses fixture adapter, not integrated H02. CI exact R006 success observed; independent R006 artifact review pending.",
     "No UI for new queue yet; API only. Explicit scan is full-table sandbox operation, no scheduling or throughput claim. Invalid technical IDs require separate repair. Direct migration application and browser F2E queue unverified.",
     "Independent review and integration H00 pending. Existing R006 evidence retained in tests.latest. No real data, payment, provider, deploy or main.",
-    "R008 supersedes R007 UI/direct migration pending status; historical records retained. Independent ZIP rehash R007/R008 and H00 integration remain open."
+    "R008 supersedes R007 UI/direct migration pending status; historical records retained. Independent ZIP rehash R007/R008 and H00 integration remain open.",
+    "R009 supersedes the client-authentication gap only; new browser case uses isolated synthetic session harness, not the composed AccountService. H00 admission and actual composed browser evidence, plus independent ZIP rehash, remain pending. Prior migration and regression evidence R011/R012 retained."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "Freeze exact R008 candidate; request H00 admission and Claude independent review. No additional delta without material finding.",
-  "round": "R008_REMEDIATION_UI_MIGRATION",
+  "next": "Freeze tested R009 candidate and request H00 admission and Claude independent review; R008 pin remains admitted until H00 action. No further local changes without material finding.",
+  "round": "R009_COMPOSED_BROWSER_AUTHORITY",
   "supersedes": {
     "head": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
     "handoff_commit": "bd6cfba11356f4b588407dbabfa1d3b3b421c665",
@@ -699,5 +726,81 @@
       "total_pass": 192,
       "failed": 0
     }
+  },
+  "candidate_r009": {
+    "authority_comment": 7758020935,
+    "prior_admitted_snapshot": "f1c893d8d40fb54c7e38a02ebc492f9b9904ea33",
+    "commit": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+    "state": "CI_TERMINAL_PASS_READY_FOR_H00_REVIEW",
+    "files": [
+      {
+        "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
+        "git_blob": "f574f1d8dc856acf48ce21f20d2fd8db2ff9dc0a",
+        "bytes": 8463,
+        "sha256": "56474c2557e4bbb7651b15175fc9bfdf50635dfd874b1c0ba9b24bbc7dbae082"
+      },
+      {
+        "path": "source/app/rio_pey_codi/static/ama/h03/index.html",
+        "git_blob": "c0c6c73b8b5706a56769eff4b95f1f422e6d5349",
+        "bytes": 5352,
+        "sha256": "188f82b5cc5d006e0cae2e2e963d8faf49fb3f8e29f46b134f4edf9783bf5dc4"
+      },
+      {
+        "path": "source/app/tests/ama_h03/harness.py",
+        "git_blob": "eac7a61c5294fd43be8df677c4af7d6d75aa5a60",
+        "bytes": 5114,
+        "sha256": "2ebc17deb3d06ea1bc593dc4cced1a02d1fd4bff81e13ba755891b678352a5b5"
+      },
+      {
+        "path": "source/app/tests/ama_h03/test_browser.py",
+        "git_blob": "9795f3b8537ed8179cdf3255440662d6e8340f90",
+        "bytes": 13627,
+        "sha256": "9806628138bd0495d3f6b1eaf5189aff8d87df9726a6b987fd707ad9b921df00"
+      }
+    ],
+    "scope": "UI and isolated harness/test only; zero backend, SQL, workflow or shared file changes",
+    "positive": "Chromium synthetic session buyer draft and reload, operator scan, guest list; legacy fixture scenarios rerun",
+    "negative": "Hidden and disabled actor selector; changing DOM selector cannot gain operator role; fixture headers denied without session or correct CSRF, ignored for authenticated buyer even with valid CSRF; absent document token blocks UI POST; no ledger writes",
+    "failure_genealogy": [
+      {
+        "run_id": 49710391344,
+        "job_id": 153129269180,
+        "reported_head": "74ee9cddb4420eda297c5961c3e4caac402a",
+        "identifier_note": "Connector and log returned a 36-hex identifier; direct exact lookup 404/422; do not use as canonical SHA. Run ID/log are the failure anchors.",
+        "sqlite_pass": 97,
+        "sqlite_fail": 1,
+        "sqlite_skip": 1,
+        "postgres": "not run",
+        "cause": "label display:block overrode hidden attribute; selector disabled but visible",
+        "fix": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "artifact_id": 16959830304
+      }
+    ],
+    "ci": {
+      "commit": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+      "run_id": 49710593305,
+      "job_id": 153129923697,
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": 98,
+      "sqlite_skipped": 1,
+      "postgres": 95,
+      "observed_counts": 193,
+      "log_summary": [
+        "98 passed, 1 skipped, 1 warning in 12.95s",
+        "95 passed, 1 warning in 4.99s"
+      ],
+      "artifacts": [
+        {
+          "id": 16959437953,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 4222,
+          "digest": "sha256:99a6be8590d625b0f70598f5539b3f3580455ca3a67bc45418c7d960d335d028",
+          "expired": false,
+          "digest_source": "GitHub upload log and API metadata agree; independent ZIP rehash pending"
+        }
+      ]
+    },
+    "limits": "Session contract emulated in isolated harness; real composed AccountService principal and multi-module browser acceptance belong to H00. No real accounts/data/providers/payment/deploy."
   }
 }

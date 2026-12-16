@@ -191,3 +191,125 @@ def test_browser_rfq_to_account_awarded_price():
             ca.close();cb.close();browser.close()
     finally:
         close()
+
+
+def test_browser_seller_catalog_to_authenticated_buyer():
+    app,mail,close=make_smoke_app(enable_checkout=True)
+    try:
+        with serve(app) as base, sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True)
+            seller_ctx,buyer_ctx,guest_ctx=browser.new_context(),browser.new_context(),browser.new_context()
+            seller,buyer,guest=seller_ctx.new_page(),buyer_ctx.new_page(),guest_ctx.new_page()
+            profile=onboard(seller,base,mail,"seller-ui@example.com")
+            merchant=grant_seller(app,profile)
+            onboard(buyer,base,mail,"seller-ui-buyer@example.com")
+            seller.goto(base+"/ama/h01/")
+            browser_guard(seller,base)
+            seller.locator("#store [name=merchant_id]").fill(merchant)
+            click_wait(seller,"#mine","/seller/mine/"+merchant,method="GET")
+            expect(seller.locator("#items")).to_contain_text("Producto ficticio A")
+            seller.locator("#store [name=name]").fill("Tienda navegador")
+            click_wait(seller,"#store button","/seller/store",method="PUT")
+            expect(seller.locator("#notice")).to_have_text("Tienda guardada")
+            fields={"name":"Oferta navegador","description":"Artículo ficticio","sku":"UI-FIXTURE-001","price":"70.00","stock":"4"}
+            for k,v in fields.items(): seller.locator("#offer [name="+k+"]").fill(v)
+            new_offer=click_wait(seller,'[data-testid="save-offer"]',"/seller/stores/"+merchant+"/offers",201)
+            expect(seller.locator("#notice")).to_have_text("Producto guardado")
+            expect(seller.locator("#items")).to_contain_text("Oferta navegador")
+            buyer.goto(base+"/ama/h02/")
+            expect(buyer.get_by_test_id("add-"+new_offer["offer_id"])).to_be_visible()
+            expect(buyer.locator("#products")).to_contain_text("Oferta navegador · $70.00")
+            guest.goto(base+"/ama/h01/")
+            expect(guest.locator('meta[name="csrf-token"]')).to_have_count(0)
+            expect(guest.locator("#public")).to_contain_text("Oferta navegador")
+            guest.locator("#store [name=merchant_id]").fill(merchant)
+            click_wait(guest,"#mine","/seller/mine/"+merchant,401,method="GET")
+            expect(guest.locator("#notice")).to_have_text("HTTP 401")
+            # Browser-supplied actor header is not authorization, even with a real buyer cookie.
+            buyer.goto(base+"/ama/h01/")
+            browser_guard(buyer,base)
+            spoof=buyer.evaluate("""async (merchant) => {
+                const r=await fetch('/api/ama/v1/seller/store',{
+                    method:'PUT',headers:{'Content-Type':'application/json',
+                    'X-CSRF-Token':document.querySelector('meta[name="csrf-token"]').content,
+                    'Idempotency-Key':crypto.randomUUID(),'X-H03-Test-Actor':'test-operator'},
+                    body:JSON.stringify({merchant_id:merchant,name:'Alteración ficticia',description:'Prueba',expected_revision:2})});
+                return r.status;
+            }""",merchant)
+            assert spoof==403
+            seller.reload()
+            seller.locator("#store [name=merchant_id]").fill(merchant)
+            click_wait(seller,"#mine","/seller/mine/"+merchant,method="GET")
+            expect(seller.locator("#store [name=name]")).to_have_value("Tienda navegador")
+            expect(seller.locator("#items")).to_contain_text("Oferta navegador")
+            seller_ctx.close();buyer_ctx.close();guest_ctx.close();browser.close()
+    finally:
+        close()
+
+def test_browser_wish_obligation_blocks_checkout_real_session():
+    app,mail,close=make_smoke_app(enable_checkout=True)
+    try:
+        with serve(app) as base, sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True)
+            ca,cb,cg=browser.new_context(),browser.new_context(),browser.new_context()
+            a,b,g=ca.new_page(),cb.new_page(),cg.new_page()
+            onboard(a,base,mail,"wish-ui-owner@example.com")
+            onboard(b,base,mail,"wish-ui-contributor@example.com")
+            a.goto(base+"/ama/h02/")
+            expect(a.get_by_test_id("add-test-offer-a")).to_be_visible()
+            cart=click_wait(a,"#new","/buyer/carts")
+            expect(a.locator("#cart")).to_contain_text("Mi compra")
+            click_wait(a,'[data-testid="add-test-offer-a"]',"/carts/"+cart["id"]+"/edit")
+            expect(a.locator("#cart")).to_contain_text("Producto ficticio A")
+            a.goto(base+"/ama/h03/")
+            browser_guard(a,base)
+            expect(a.locator("#session-status")).to_contain_text("Sesión autenticada")
+            expect(a.locator("#actor")).to_be_hidden()
+            expect(a.locator("#actor")).to_be_disabled()
+            expect(a.locator('meta[name="h03-fixture-mode"]')).to_have_count(0)
+            a.locator("#cart").fill(cart["id"])
+            a.locator("#story").fill("Lectura ficticia")
+            a.locator("#consent").check()
+            wish=click_wait(a,"#draft","/wish/draft")
+            wid=wish["wish_id"]
+            expect(a.locator("#wish")).to_have_value(wid)
+            click_wait(a,"#preview","/wish/"+wid+"/preview",method="GET")
+            expect(a.locator("#publish")).to_be_enabled()
+            pub=click_wait(a,"#publish","/wish/"+wid+"/publish")
+            assert pub["state"]=="PUBLISHED_TEST"
+            expect(a.locator("#output")).to_contain_text("PUBLISHED_TEST")
+            g.goto(base+"/ama/h03/")
+            expect(g.locator("#session-status")).to_contain_text("Invitado")
+            expect(g.locator("#actor")).to_be_hidden()
+            click_wait(g,"#list","/wish/list",method="GET")
+            expect(g.locator("#results")).to_contain_text("Deseo de ejemplo")
+            b.goto(base+"/ama/h03/")
+            browser_guard(b,base)
+            expect(b.locator("#session-status")).to_contain_text("Sesión autenticada")
+            expect(b.locator("#actor")).to_be_hidden()
+            click_wait(b,"#list","/wish/list",method="GET")
+            click_wait(b,"#results button","/wish/"+wid,method="GET")
+            expect(b.locator("#detail-view")).to_contain_text(wid)
+            b.locator("#amount").fill("100")
+            pending=click_wait(b,"#review","/wish/"+wid+"/review")
+            assert pending["state"]=="PENDING"
+            expect(b.locator("#pay")).to_be_enabled()
+            click_wait(b,"#pay","/wish/"+wid+"/pay",503)
+            expect(b.locator("#output")).to_contain_text("503")
+            a.goto(base+"/ama/h02/")
+            expect(a.locator("#cart")).to_contain_text("Producto ficticio A")
+            a.locator("#mode").select_option("PICKUP")
+            click_wait(a,"#quote","/checkout/quote",409)
+            expect(a.locator("#status")).not_to_have_text("OK")
+            a.goto(base+"/ama/h05/")
+            expect(a.locator("#status")).to_have_text("Cuenta autenticada")
+            a.locator('[data-view="wishes"]').click()
+            expect(a.locator("#result")).to_contain_text(wid)
+            from rio_pey_codi import ama_h03 as h03
+            with app.state.h00_test_sessions() as db:
+                assert len(db.execute(select(h03.contributions)).all())==1
+                assert len(db.execute(select(h03.ledger)).all())==1
+                assert db.execute(select(h01.offers.c.stock).where(h01.offers.c.offer_id=="test-offer-a")).scalar_one()==5
+            ca.close();cb.close();cg.close();browser.close()
+    finally:
+        close()
