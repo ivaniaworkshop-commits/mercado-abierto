@@ -38,6 +38,6 @@ Trayectoria: comprador A → consentimiento → guardar → vista previa → con
 ## Evidencia
 - Run 49721447793 (pin anterior visual): 99 passed, 1 skipped + 1 browser compuesto passed; ZIP 16963843338.
 - Run 49721668226 (notas A/B y destinos dinámicos): 99 passed, 1 skipped + 1 browser compuesto passed; ZIP 16964331556 (614211 bytes, SHA256 API/log 4e0ff425d1c2e191c60173c7e80d111885f9b613557c44a95be3ccdc0e650569).
-- Run 49722218058: pin final con fotos IA; consultar estado terminal y artefacto antes de admitir. El test genera cuatro PNG y dos JUnit.
+- Run 49722218058: pin final con fotos IA terminal SUCCESS; job 153168245915, 99 passed/1 skipped/1 warning (22.35s) y 1 browser compuesto PASS (9.29s). ZIP 16965245291, 826435 bytes, SHA256 API/log MATCH 575418cbb6bdee9cf3b70fc13d6825199ea3ab0a1a93468470dfab4afd63815b; rehash independiente pendiente. El test genera cuatro PNG y dos JUnit; inspección visual independiente de los PNG no realizada.
 - Foto WebP: blob bf20ab744758e0c7e0aac46d7ea15aa77bc8aaba, 6454 bytes; SHA256 local dccd1ec614269749e47201fa267448585c1021337efeab3d06e478f24016b2b4; identidad git coincidente al crear.
 - No main, despliegue, dinero ni datos personales reales. No certifica aceptación contractual completa.
