@@ -69,6 +69,15 @@ def test_identity_privacy_csrf_replay_restart(tmp_path):
         assert b.put(path,json=change,headers=headers(sb)).status_code==404
         assert a.put(path,json=change,headers=headers(sa)).json()["revision"]==2
         assert a.put(path,json=change,headers=headers(sa)).status_code==409
+        extra=a.post(P+"/addresses",json={**payload,"label":"Eliminar"},headers=headers(sa)).json()
+        extra_path=P+"/addresses/"+extra["address_id"]
+        assert b.request("DELETE",extra_path,json={"expected_revision":1},headers=headers(sb)).status_code==404
+        assert a.request("DELETE",extra_path,json={"expected_revision":2},headers=headers(sa)).status_code==409
+        deletion=headers(sa,"delete-stable")
+        assert a.request("DELETE",extra_path,json={"expected_revision":1},headers=deletion).json()["state"]=="DELETED"
+        assert a.request("DELETE",extra_path,json={"expected_revision":1},headers=deletion).json()["state"]=="DELETED"
+        assert len(a.get(P+"/addresses").json()["items"])==1
+        assert a.get(P+"/profile").headers["cache-control"]=="no-store"
         assert a.post(P+"/return",json={"target":"https://example.com"},headers=headers(sa)).status_code==422
         assert b.post(P+"/return",json={"target":"CART","cart_id":"test-cart-a"},headers=headers(sb)).status_code==404
         assert a.post(P+"/return",json={"target":"DELIVERY","cart_id":"test-cart-a"},headers=headers(sa)).json()["auto_execute"] is False
@@ -117,3 +126,11 @@ def test_fixture_dependency_not_in_module():
     assert "from harness" not in source
     assert "test-buyer-" not in source
     assert "Mailer(" not in source
+
+def test_fixture_principal_rejected(tmp_path):
+    import pytest
+    from rio_pey_codi.ama_h05 import build_router
+    app,sessions,_,_,ports=make_app(tmp_path/"reject.sqlite")
+    with pytest.raises(ValueError,match="AccountService"):
+        build_router(ports=ports,principal_dependency=lambda: {"user_id":"test-buyer-a"})
+    sessions.kw["bind"].dispose()
