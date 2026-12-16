@@ -1,6 +1,7 @@
 """AMA H01 sandbox module. Caller-owned SQLAlchemy transaction for every port."""
 import base64, hashlib, json, re, unicodedata
 from datetime import datetime, timezone
+from copy import deepcopy
 from uuid import uuid4
 from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException, Header
@@ -150,12 +151,22 @@ def catalog_ports(clock=now, *, reverse_authorize=None):
             if not isinstance(oid,str) or not 1<=len(oid)<=120 or not oid.strip() or oid in seen: fail(422,"invalid reversal offer")
             seen.add(oid); lines.append({"offer_id":oid,"qty":strict_qty(l["qty"])})
         lines.sort(key=lambda l:l["offer_id"])
-        request={**x,"lines":lines}
+        x={**x,"lines":lines}
+        request=deepcopy(x)
         # H00/H02 must authorize exact immutable group allocation, ownership and eligibility.
         # Receipt-only historical replay is allowed by the trusted adapter, not by caller flags.
         expected={"authorized":True,"actor":a,"order_id":x["order_id"],"group_id":x["group_id"],"reservation_id":x["reservation_id"],"lines":lines}
-        auth=reverse_authorize(p,request,u)
-        if not isinstance(auth,dict) or auth.get("authorized") is not True or auth!=expected: fail(403,"reversal not authorized")
+        # Do not let a mutable adapter argument alias our allocation or idempotency payload.
+        adapter_principal=deepcopy(p); adapter_request=deepcopy(request)
+        principal_bytes=canon(adapter_principal); request_bytes=canon(adapter_request)
+        auth=reverse_authorize(adapter_principal,adapter_request,u)
+        try:
+            matched=(isinstance(auth,dict) and auth.get("authorized") is True
+                     and canon(auth)==canon(expected) and canon(adapter_request)==request_bytes
+                     and canon(adapter_principal)==principal_bytes)
+        except (TypeError,ValueError):
+            matched=False
+        if not matched: fail(403,"reversal not authorized")
         def work():
             r=row(u,reservations,reservation_id=x["reservation_id"])
             if not r or r["actor"]!=a: fail(404,"reservation unavailable")

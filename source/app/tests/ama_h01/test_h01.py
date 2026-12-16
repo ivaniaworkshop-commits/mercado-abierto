@@ -276,3 +276,103 @@ def test_reverse_trusted_allocation_and_no_partial_credit(db):
         assert not u.execute(select(reversals)).all()
     eligibility.update(state="UNFULFILLED",revision=1)
     with e.begin() as u:assert cp["catalog.reverse_consumption"](p,a,u)["state"]=="REVERSED"
+
+
+def test_reverse_adapter_alias_and_strict_receipt(db):
+    from copy import deepcopy
+    from rio_pey_codi.ama_h01 import reversals
+    _,e,_=db;p=deepcopy(PRINCIPALS["test-buyer-a"])
+    base=_consumed_pair(e,catalog_ports(),p)
+    a=dict(base,group_id="group-a",lines=[{"offer_id":"test-offer-a","qty":1}],operation_id="alias-test")
+    snapshot=deepcopy(a); principal=deepcopy(p)
+    def mutate_lines(p,x,u):
+        x["lines"][0]["qty"]=2
+        return _reverse_fixture(p,x,u)
+    def mutate_principal(p,x,u):
+        p["roles"].append("OPERATOR")
+        return _reverse_fixture(p,x,u)
+    def bool_quantity(p,x,u):
+        return dict(_reverse_fixture(p,x,u),lines=[{"offer_id":"test-offer-a","qty":True}])
+    for callback in (mutate_lines,mutate_principal,bool_quantity):
+        with pytest.raises(HTTPException) as ex:
+            with e.begin() as u:catalog_ports(reverse_authorize=callback)["catalog.reverse_consumption"](p,a,u)
+        assert ex.value.status_code==403
+        assert a==snapshot and p==principal
+        with e.begin() as u:
+            assert row(u,offers,offer_id="test-offer-a")["stock"]==3
+            assert not u.execute(select(reversals)).all()
+    with e.begin() as u:
+        assert catalog_ports(reverse_authorize=_reverse_fixture)["catalog.reverse_consumption"](p,a,u)["lines"]==a["lines"]
+        assert row(u,offers,offer_id="test-offer-a")["stock"]==4
+
+def test_reverse_durable_group_fixture_atomic_replay_and_fulfillment(db):
+    from sqlalchemy import MetaData,Table,Column,String,Integer,insert,update
+    from rio_pey_codi.ama_h01 import reversals
+    _,e,url=db;p=PRINCIPALS["test-buyer-a"];base=_consumed_pair(e,catalog_ports(),p)
+    md=MetaData()
+    groups=Table("ama_h01_test_group_authority",md,Column("group_id",String(120),primary_key=True),
+                 Column("order_id",String(120),nullable=False),Column("reservation_id",String(120),nullable=False),
+                 Column("owner",String(120),nullable=False),Column("offer_id",String(120),nullable=False),
+                 Column("qty",Integer,nullable=False),Column("state",String(20),nullable=False),Column("revision",Integer,nullable=False))
+    md.create_all(e)
+    a=dict(base,group_id="group-a",lines=[{"offer_id":"test-offer-a","qty":2}],operation_id="durable-cancel-a")
+    b=dict(base,group_id="group-b",lines=[{"offer_id":"test-offer-b","qty":1}],operation_id="durable-cancel-b")
+    def acquire(u,gid):
+        # Test-only synthetic H02 authority; lock group BEFORE H01 gate.
+        u.execute(update(groups).where(groups.c.group_id==gid).values(revision=groups.c.revision))
+        return row(u,groups,group_id=gid)
+    def authority(principal,request,u):
+        g=acquire(u,request["group_id"])
+        if not g or g["owner"]!=principal["user_id"]:return {"authorized":False}
+        fixed={"order_id":g["order_id"],"group_id":g["group_id"],"reservation_id":g["reservation_id"],
+               "lines":[{"offer_id":g["offer_id"],"qty":g["qty"]}]}
+        if any(request[k]!=v for k,v in fixed.items()):return {"authorized":False}
+        if g["state"]=="CANCELLED":
+            receipt=row(u,reversals,order_id=g["order_id"],group_id=g["group_id"])
+            if not receipt or receipt["reservation_id"]!=g["reservation_id"] or receipt["actor"]!=g["owner"]:return {"authorized":False}
+            import json
+            if json.loads(receipt["lines"])!=fixed["lines"]:return {"authorized":False}
+        elif g["state"]!="UNFULFILLED" or g["revision"]!=1:return {"authorized":False}
+        return {"authorized":True,"actor":g["owner"],**fixed}
+    cp=catalog_ports(reverse_authorize=authority)
+    def cancel(u,x):
+        result=cp["catalog.reverse_consumption"](p,x,u)
+        u.execute(update(groups).where(groups.c.group_id==x["group_id"],groups.c.state=="UNFULFILLED").values(state="CANCELLED",revision=2))
+        return result
+    try:
+        with e.begin() as u:
+            for x in (a,b):
+                u.execute(insert(groups).values(group_id=x["group_id"],order_id=x["order_id"],reservation_id=x["reservation_id"],
+                    owner=p["user_id"],offer_id=x["lines"][0]["offer_id"],qty=x["lines"][0]["qty"],state="UNFULFILLED",revision=1))
+        with pytest.raises(RuntimeError):
+            with e.begin() as u:
+                cancel(u,a)
+                raise RuntimeError("rollback both synthetic group and inventory")
+        with e.begin() as u:
+            assert row(u,groups,group_id="group-a")["state"]=="UNFULFILLED"
+            assert row(u,offers,offer_id="test-offer-a")["stock"]==3
+            assert not u.execute(select(reversals)).all()
+        with e.begin() as u:receipt=cancel(u,a)
+        app2,e2=make_app(url)
+        try:
+            with e2.begin() as u:
+                assert row(u,groups,group_id="group-a")["state"]=="CANCELLED"
+                assert cancel(u,a)==receipt
+                assert cancel(u,dict(a,operation_id="durable-new-key"))==receipt
+                assert row(u,offers,offer_id="test-offer-a")["stock"]==5
+                assert len(u.execute(select(reversals)).all())==1
+            with pytest.raises(HTTPException) as ex:
+                with e2.begin() as u:cancel(u,dict(a,lines=[{"offer_id":"test-offer-a","qty":1}]))
+            assert ex.value.status_code==403
+            with e2.begin() as u:
+                acquire(u,"group-b")
+                u.execute(update(groups).where(groups.c.group_id=="group-b").values(state="FULFILLED",revision=2))
+            with pytest.raises(HTTPException) as ex:
+                with e2.begin() as u:cancel(u,b)
+            assert ex.value.status_code==403
+            with e2.begin() as u:
+                assert row(u,offers,offer_id="test-offer-b")["stock"]==2
+                assert row(u,groups,group_id="group-b")["state"]=="FULFILLED"
+                assert len(u.execute(select(reversals)).all())==1
+        finally:e2.dispose()
+    finally:md.drop_all(e)
