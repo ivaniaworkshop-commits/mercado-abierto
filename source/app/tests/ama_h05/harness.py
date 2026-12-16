@@ -12,13 +12,13 @@ HERE = Path(__file__).resolve()
 FIXTURE = HERE.parents[4] / "docs/ama/parallel/r001/FIXTURES.json"
 STATIC = HERE.parents[2] / "rio_pey_codi/static/ama/h05"
 
-def make_app(db_path):
+def make_app(db_path, *, cookie_secure=False):
     fixture = json.loads(FIXTURE.read_text())
     assert fixture["mode"] == "TEST_ONLY"
     sessions = database("sqlite:///" + str(db_path), auto_create=True)
     H05Base.metadata.create_all(sessions.kw["bind"])
     mailer = Mailer(EmailConfig(mode="memory"))
-    accounts = AccountService(sessions, mailer, self_signup_no_email=False)
+    accounts = AccountService(sessions, mailer, cookie_secure=cookie_secure, self_signup_no_email=False)
     grants = {}
     principal = make_principal_dependency(accounts, grants=lambda uid: grants.get(uid, {}))
 
