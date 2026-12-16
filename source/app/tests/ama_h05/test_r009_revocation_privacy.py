@@ -1,5 +1,10 @@
-"""R009 isolated synthetic account regressions; no external services."""
-from sqlalchemy import select
+"""R009/R012 isolated synthetic account regressions; no external services."""
+import os
+import re
+import uuid
+import pytest
+from sqlalchemy import create_engine, inspect, select
+from sqlalchemy.engine import make_url
 from rio_pey_codi.ama_h05 import Address, Ticket, Receipt
 from rio_pey_codi.models import SessionRow, OneTimeToken
 from rio_pey_codi.identity import sha
@@ -7,9 +12,55 @@ from harness import make_app, TestClient
 from test_account import P, PASSWORD, NEW_PASSWORD, signup, headers, token
 
 
-def test_reset_all_sessions_and_unused_tokens_after_restart(tmp_path):
+@pytest.fixture(params=["sqlite", "postgresql"])
+def isolated_r009_database(request):
+    """One generated schema per PG case; same schema across app recreation."""
+    if request.param == "sqlite":
+        yield None
+        return
+    raw = os.environ.get("H05_TEST_DATABASE_URL")
+    if not raw:
+        pytest.skip("Explicit isolated H05 PostgreSQL service not configured")
+    parsed = make_url(raw)
+    if (parsed.get_backend_name() != "postgresql"
+            or parsed.host not in ("127.0.0.1", "localhost", "::1")
+            or parsed.database != "ama_h05_test"
+            or parsed.username != "h05_test" or parsed.query):
+        raise ValueError("Only the dedicated H05 local fixture database is allowed")
+    schema = "h05_r012_" + uuid.uuid4().hex
+    assert re.fullmatch(r"h05_r012_[0-9a-f]{32}", schema)
+    admin = create_engine(parsed)
+    scoped = None
+    created = False
+    try:
+        with admin.begin() as conn:
+            assert conn.exec_driver_sql("SELECT current_database()").scalar_one() == "ama_h05_test"
+            assert conn.exec_driver_sql("SELECT current_user").scalar_one() == "h05_test"
+            conn.exec_driver_sql("CREATE SCHEMA " + schema)
+        created = True
+        url = parsed.update_query_dict({"options": "-csearch_path=" + schema})
+        scoped = create_engine(url)
+        with scoped.connect() as conn:
+            assert conn.exec_driver_sql("SELECT current_schema()").scalar_one() == schema
+            assert inspect(conn).get_table_names() == []
+        scoped.dispose()
+        yield url.render_as_string(hide_password=False)
+    finally:
+        if scoped is not None:
+            scoped.dispose()
+        try:
+            if created:
+                with admin.begin() as conn:
+                    assert conn.exec_driver_sql("SELECT current_database()").scalar_one() == "ama_h05_test"
+                    assert conn.exec_driver_sql("SELECT current_user").scalar_one() == "h05_test"
+                    conn.exec_driver_sql("DROP SCHEMA " + schema + " CASCADE")
+        finally:
+            admin.dispose()
+
+
+def test_reset_all_sessions_and_unused_tokens_after_restart(tmp_path, isolated_r009_database):
     db_path = tmp_path / "reset-multi.sqlite"
-    app, sessions, mail, _, _ = make_app(db_path)
+    app, sessions, mail, _, _ = make_app(db_path, database_url=isolated_r009_database)
     payload = {"label": "Fixture A", "destination": "TEST-A"}
     try:
         with TestClient(app) as a, TestClient(app) as second, TestClient(app) as b:
@@ -43,7 +94,7 @@ def test_reset_all_sessions_and_unused_tokens_after_restart(tmp_path):
     finally:
         sessions.kw["bind"].dispose()
 
-    app2, sessions2, _, _, _ = make_app(db_path)
+    app2, sessions2, _, _, _ = make_app(db_path, database_url=isolated_r009_database)
     try:
         with TestClient(app2) as a, TestClient(app2) as second, TestClient(app2) as b:
             for client, cookie in zip((a, second, b), cookies):
@@ -65,9 +116,9 @@ def test_reset_all_sessions_and_unused_tokens_after_restart(tmp_path):
         sessions2.kw["bind"].dispose()
 
 
-def test_receipt_actor_action_namespace_after_restart(tmp_path):
+def test_receipt_actor_action_namespace_after_restart(tmp_path, isolated_r009_database):
     db_path = tmp_path / "receipt-privacy.sqlite"
-    app, sessions, mail, _, _ = make_app(db_path)
+    app, sessions, mail, _, _ = make_app(db_path, database_url=isolated_r009_database)
     key = "same-key"
     address_a = {"label": "A-only", "destination": "TEST-A"}
     address_b = {"label": "B-only", "destination": "TEST-B"}
@@ -92,7 +143,7 @@ def test_receipt_actor_action_namespace_after_restart(tmp_path):
             cookies = [c.cookies.get("rio_sid") for c in (a,b)]
     finally:
         sessions.kw["bind"].dispose()
-    app2, sessions2, _, grants, _ = make_app(db_path)
+    app2, sessions2, _, grants, _ = make_app(db_path, database_url=isolated_r009_database)
     try:
         with TestClient(app2) as a, TestClient(app2) as b:
             for client, cookie in zip((a,b),cookies):
