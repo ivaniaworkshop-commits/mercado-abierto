@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import re
 import unicodedata
 from uuid import uuid4
@@ -15,6 +16,7 @@ from sqlalchemy import (MetaData, Table, Column, String, Integer, BigInteger,
                         JSON, select, insert, update, text, event, DDL)
 from sqlalchemy.exc import SQLAlchemyError
 
+logger = logging.getLogger(__name__)
 PREFIX = "/api/ama/v1/wish"
 metadata = MetaData()
 lock = Table("ama_h03_lock", metadata, Column("id", Integer, primary_key=True))
@@ -171,6 +173,31 @@ def require_fixture_public_snapshot(snap):
             or any(type(line[k]) is not int for k in ("qty", "price_minor", "offer_revision"))):
             fail(409, "privacy_review_required")
 
+def validated_publication(s, w):
+    if w["state"] != "PUBLISHED_TEST":
+        fail(404, "wish_unavailable")
+    if not w["publication_id"]:
+        fail(503, "publication_missing")
+    pub = one(s, publications, (publications.c.id == w["publication_id"]) &
+              (publications.c.wish_id == w["id"]))
+    if not pub:
+        fail(503, "publication_missing")
+    require_fixture_public_snapshot(pub["snapshot"])
+    if pub["snapshot"]["wish_id"] != w["id"]:
+        fail(409, "privacy_review_required")
+    return pub
+
+def skip_incompatible_publication(exc, w):
+    """Only record-local validation failures may be skipped. Never log text or PII."""
+    if (exc.status_code, exc.detail) not in {
+        (409, "privacy_review_required"), (503, "publication_missing")
+    }:
+        return False
+    wid = w["id"]
+    safe_id = wid if isinstance(wid, str) and re.fullmatch(r"[0-9a-f]{32}", wid) else "invalid-id"
+    logger.warning("h03_public_snapshot_excluded wish_id=%s reason=%s", safe_id, exc.detail)
+    return True
+
 class Body(BaseModel):
     model_config = ConfigDict(extra="forbid")
 class Draft(Body):
@@ -307,12 +334,8 @@ def build_router(*, ports, principal_dependency):
                 "beneficiary":d["beneficiary"],"lines":lines,
                 "target_minor":sum(x["qty"]*x["price_minor"] for x in lines),"cart_revision":cart["revision"]}
     def public(s, w):
-        if w["state"] != "PUBLISHED_TEST" or not w["publication_id"]:
-            fail(404, "wish_unavailable")
-        pub = one(s, publications, publications.c.id == w["publication_id"])
-        if not pub: fail(503, "publication_missing")
+        pub = validated_publication(s,w)
         x = dict(pub["snapshot"])
-        require_fixture_public_snapshot(x)
         x.pop("cart_revision",None)
         x.update(publication_id=pub["id"],revision=w["revision"],state=w["state"],funding=obligations(s,w["id"]))
         return x
@@ -387,7 +410,14 @@ def build_router(*, ports, principal_dependency):
             if cursor: stmt=stmt.where(wishes.c.id>cursor)
             out=[]
             for w in s.execute(stmt).mappings():
-                a={"wish_id":w["id"],"state":w["state"],"revision":w["revision"],"draft":w["draft"],"funding":obligations(s,w["id"])} if scope=="own" else public(s,w)
+                if scope=="own":
+                    a={"wish_id":w["id"],"state":w["state"],"revision":w["revision"],"draft":w["draft"],"funding":obligations(s,w["id"])}
+                else:
+                    try:
+                        a=public(s,w)
+                    except HTTPException as exc:
+                        if skip_incompatible_publication(exc,w): continue
+                        raise
                 if query.casefold() in json.dumps(a,ensure_ascii=False).casefold(): out.append(a)
                 if len(out)>limit: break
             return {"items":out[:limit],"next_cursor":out[limit-1]["wish_id"] if len(out)>limit else None}
@@ -562,14 +592,18 @@ def build_read_ports(*, session_factory):
         stmt=stmt.where(wishes.c.owner_id==actor(principal)) if scope=="own" else stmt.where(wishes.c.state=="PUBLISHED_TEST")
         if payload.get("cursor"):stmt=stmt.where(wishes.c.id>payload["cursor"])
         items=[]
-        for w in uow.execute(stmt.limit(limit+1)).mappings():
+        # Filter before counting page slots; do not truncate the raw candidate set.
+        for w in uow.execute(stmt).mappings():
             if scope=="own":
                 items.append({"wish_id":w["id"],"state":w["state"],"revision":w["revision"],"title":w["draft"]["title"]})
             else:
-                pub=one(uow,publications,publications.c.id==w["publication_id"])
-                if not pub:fail(503,"publication_missing")
-                require_fixture_public_snapshot(pub["snapshot"])
+                try:
+                    pub=validated_publication(uow,w)
+                except HTTPException as exc:
+                    if skip_incompatible_publication(exc,w): continue
+                    raise
                 snap={k:v for k,v in pub["snapshot"].items() if k!="cart_revision"}
                 items.append(snap | {"publication_id":pub["id"],"revision":w["revision"],"state":w["state"]})
+            if len(items)>limit: break
         return {"items":items[:limit],"next_cursor":items[limit-1]["wish_id"] if len(items)>limit else None}
     return {"wishes.obligations":obligations_port,"wishes.list":list_port}
