@@ -2,8 +2,8 @@
   "schema": "AMA_H01_HANDOFF/1",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
-  "head": "SELF_REFERENCE_NOT_POSSIBLE; resolve containing commit via git log",
-  "state": "CANDIDATE_PENDING_EXECUTION",
+  "head": "101ecb3f7c79c358f29f638d83b1fb9bc3512ac3",
+  "state": "CANDIDATE_PERSISTED_READBACK_CI_PENDING",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -19,7 +19,15 @@
     "pytest source/app/tests/ama_h01/test_h01.py",
     "python source/app/tests/ama_h01/f2e.py"
   ],
-  "results": "NOT_OBSERVED until CI receipt",
+  "results": {
+    "state": "CI_IN_PROGRESS_AT_HANDOFF",
+    "local": "PNG decoder verified 96x72; application tests not executed locally",
+    "run_id": 49693863189,
+    "job_id": 153074089512,
+    "prior_superseded_run": 49693751976,
+    "artifact": "AMA-H01-evidence (not observed yet)",
+    "checks": "SQLite, PostgreSQL and browser F2E pending; no PASS claimed"
+  },
   "risks": [
     "serial write gate throughput",
     "fixture authentication only",
@@ -46,5 +54,28 @@
     "bytes": 433,
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
     "local_png_decoder": "Pillow verify PASS; HTTP/browser pending"
-  }
+  },
+  "head_semantics": "Executable candidate head; subsequent handoff-only commit is not the tested code head.",
+  "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+  "sha256_at_candidate": {
+    ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
+    "ama/parallel/r001/h01/HANDOFF.json": "f4f145322c8d5135b0fef9bb51072a7b0488f0eeccd2944bab90d450e2a374c8",
+    "ama/parallel/r001/h01/README.md": "152201df4adbf9bb29ed96904071211d0b3b7777ab19ec2e55ac76d4c554dd86",
+    "ama/parallel/r001/h01/migrations/README.md": "2271110e9268faa721d44409859af216f4ffacf8480a1dbf947cc0d0e234d508",
+    "source/app/rio_pey_codi/ama_h01.py": "9d5b5531a1eaad71d38c2d73d18ccbca96949f418e3edd6cf085496e3a16aa2f",
+    "source/app/rio_pey_codi/static/ama/h01/index.html": "1b4d109a75e4863b59fe1c7282d6f5e99a131e2d35906463119eebff2b660e91",
+    "source/app/tests/ama_h01/f2e.py": "2d5ea9a519b1affc04d7b11cb268af0789503cccdcbd68409d9366fe651832d0",
+    "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
+    "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
+  },
+  "residues": [
+    "CI terminal result and artifact not observed",
+    "Independent Claude review pending",
+    "H00 authenticated session/CSRF and shared router/migration integration",
+    "R020 classifier parity not implemented; conservative subset",
+    "Fixture photo only, no arbitrary uploads",
+    "R013 buyer-side reconciliation not owned by H01",
+    "No background expiry sweep; release/reserve lazy expiry, conservative held stock until cleanup",
+    "Migration is metadata-based proposal, not integrated Alembic"
+  ]
 }
