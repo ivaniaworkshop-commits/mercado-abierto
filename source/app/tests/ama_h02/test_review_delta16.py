@@ -162,6 +162,20 @@ def test_bulk_two_and_existing_filters_real_http(app):
 @pytest.mark.skipif(os.getenv("AMA_H02_BROWSER")!="1",reason="requires installed Chromium")
 @pytest.mark.parametrize("initial_is_target",[False,True],ids=["different-cart","same-cart"])
 def test_cart_load_generation_forced_out_of_order(app,initial_is_target):
+    _run_cart_load_generation(app,initial_is_target)
+
+
+class _IntentionalHeldRouteFailure(Exception):
+    pass
+
+
+@pytest.mark.skipif(os.getenv("AMA_H02_BROWSER")!="1",reason="requires installed Chromium")
+def test_cart_load_held_route_abort_on_failure(app):
+    with pytest.raises(_IntentionalHeldRouteFailure,match="before fulfill"):
+        _run_cart_load_generation(app,False,fail_before_fulfill=True)
+
+
+def _run_cart_load_generation(app,initial_is_target,*,fail_before_fulfill=False):
     """Hold the actual first GET response until newer selection and checks are visible."""
     from playwright.sync_api import sync_playwright, expect
     import json
@@ -175,6 +189,8 @@ def test_cart_load_generation_forced_out_of_order(app,initial_is_target):
     sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1];sock.listen()
     server=uvicorn.Server(uvicorn.Config(app,log_level="warning"))
     thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True);thread.start()
+    failure_started=None
+    aborted=False
     try:
         for _ in range(100):
             if server.started: break
@@ -182,48 +198,69 @@ def test_cart_load_generation_forced_out_of_order(app,initial_is_target):
         assert server.started
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True)
-            page=browser.new_context().new_page()
-            page.set_default_timeout(8000)
-            page.add_init_script("sessionStorage.setItem('h02-active:test-buyer-a',"+json.dumps(initial["id"])+")")
-            held=[]
-            def intercept(route):
-                if route.request.method=="GET" and not held:
-                    response=route.fetch(timeout=8000)
-                    assert response.status==200
-                    assert response.json()["id"]==initial["id"]
-                    held.append((route,response))
-                else:
-                    route.continue_()
-            page.route("**"+PREFIX+"/carts/"+initial["id"],intercept)
-            page.goto(f"http://127.0.0.1:{port}/")
-            page.get_by_test_id("login").click()
-            picker=page.get_by_test_id("cart-select")
-            expect(picker.locator("option")).to_have_count(2)
-            expect(picker).to_have_value(initial["id"])
-            # Pump the event loop until the first real HTTP response is held.
-            # This is an event condition, not a delay chosen to hide the race.
-            with page.expect_event("console",predicate=lambda m:m.text.startswith("H02 cart applied "),timeout=8000):
-                if initial_is_target:
-                    page.locator("#reload").click()
-                else:
-                    picker.select_option(x["id"])
-            assert len(held)==1
-            expect(page.locator("#cart h3")).to_have_text("Origen carrera · OPEN")
-            for i in IDS[:2]:
-                page.locator(f'#cart input[data-offer="{i}"]').check()
-            expect(page.locator("#cart input[data-offer]:checked")).to_have_count(2)
-            # Release unchanged old response after the latest load and selection.
-            with page.expect_event("console",predicate=lambda m:m.text.startswith("H02 cart stale ") and m.text.endswith(initial["id"]),timeout=8000):
-                route,response=held[0]
-                route.fulfill(response=response)
-            expect(picker).to_have_value(x["id"])
-            expect(page.locator("#cart h3")).to_have_text("Origen carrera · OPEN")
-            expect(page.locator("#cart input[data-offer]:checked")).to_have_count(2)
-            for i in IDS[:2]:
-                expect(page.locator(f'#cart input[data-offer="{i}"]')).to_be_checked()
-            expect(page.locator(f'#cart input[data-offer="{IDS[2]}"]')).not_to_be_checked()
-            assert page.evaluate("sessionStorage.getItem('h02-active:test-buyer-a')")==x["id"]
-            assert fetch(a,x)==x and fetch(a,y)==y and inventory(a)==baseline
-            browser.close()
+            pending=[]
+            try:
+                page=browser.new_context().new_page()
+                page.set_default_timeout(8000)
+                page.add_init_script("sessionStorage.setItem('h02-active:test-buyer-a',"+json.dumps(initial["id"])+")")
+                held=[]
+                def intercept(route):
+                    if route.request.method=="GET" and not held:
+                        pending.append(route)
+                        response=route.fetch(timeout=8000)
+                        assert response.status==200
+                        assert response.json()["id"]==initial["id"]
+                        held.append((route,response))
+                    else:
+                        route.continue_()
+                page.route("**"+PREFIX+"/carts/"+initial["id"],intercept)
+                page.goto(f"http://127.0.0.1:{port}/")
+                page.get_by_test_id("login").click()
+                picker=page.get_by_test_id("cart-select")
+                expect(picker.locator("option")).to_have_count(2)
+                expect(picker).to_have_value(initial["id"])
+                # Pump the event loop until the first real HTTP response is held.
+                # This is an event condition, not a delay chosen to hide the race.
+                with page.expect_event("console",predicate=lambda m:m.text.startswith("H02 cart applied "),timeout=8000):
+                    if initial_is_target:
+                        page.locator("#reload").click()
+                    else:
+                        picker.select_option(x["id"])
+                assert len(held)==1
+                expect(page.locator("#cart h3")).to_have_text("Origen carrera · OPEN")
+                for i in IDS[:2]:
+                    page.locator(f'#cart input[data-offer="{i}"]').check()
+                expect(page.locator("#cart input[data-offer]:checked")).to_have_count(2)
+                if fail_before_fulfill:
+                    failure_started=time.monotonic()
+                    raise _IntentionalHeldRouteFailure("before fulfill")
+                # Release unchanged old response after the latest load and selection.
+                with page.expect_event("console",predicate=lambda m:m.text.startswith("H02 cart stale ") and m.text.endswith(initial["id"]),timeout=8000):
+                    route,response=held[0]
+                    route.fulfill(response=response)
+                    pending.remove(route)
+                expect(picker).to_have_value(x["id"])
+                expect(page.locator("#cart h3")).to_have_text("Origen carrera · OPEN")
+                expect(page.locator("#cart input[data-offer]:checked")).to_have_count(2)
+                for i in IDS[:2]:
+                    expect(page.locator(f'#cart input[data-offer="{i}"]')).to_be_checked()
+                expect(page.locator(f'#cart input[data-offer="{IDS[2]}"]')).not_to_be_checked()
+                assert page.evaluate("sessionStorage.getItem('h02-active:test-buyer-a')")==x["id"]
+                assert fetch(a,x)==x and fetch(a,y)==y and inventory(a)==baseline
+            finally:
+                try:
+                    for route in pending:
+                        route.abort()
+                        aborted=True
+                finally:
+                    browser.close()
     finally:
-        server.should_exit=True;thread.join(5);sock.close()
+        server.should_exit=True
+        try:
+            thread.join(5)
+        finally:
+            sock.close()
+        if failure_started is not None:
+            assert aborted, "retained route must be explicitly aborted"
+            assert not thread.is_alive(), "fixture server must terminate"
+            assert time.monotonic()-failure_started < 10, "failure teardown exceeded 10s"
