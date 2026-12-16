@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMA | Mi cuenta</title><link rel="stylesheet" href="/ama/h05/style.css"><script defer src="/ama/h05/account.js"></script></head>
+<body><main>
+<header><small>AMA · Entorno de pruebas · Sin dinero ni datos reales</small><h1>Mi cuenta</h1></header>
+<section id="auth"><h2>Acceso</h2>
+<form id="signup" data-testid="signup"><h3>Crear cuenta</h3><label>Correo ficticio <input name="email" type="email" required></label><label>Contraseña de prueba <input name="password" type="password" minlength="12" required></label><label>Nombre de negocio ficticio <input name="business_name" minlength="2" required></label><button>Registrar</button></form>
+<form id="verify" data-testid="verify"><h3>Verificar correo</h3><label>Código de correo <input name="token" required autocomplete="off"></label><button>Verificar</button></form>
+<form id="login" data-testid="login"><h3>Iniciar sesión</h3><label>Correo <input name="email" type="email" required></label><label>Contraseña <input name="password" type="password" required></label><button>Entrar</button></form>
+<form id="reset-request" data-testid="reset-request"><h3>Recuperar acceso</h3><label>Correo <input name="email" type="email" required></label><button>Solicitar recuperación</button></form>
+<form id="reset-confirm" data-testid="reset-confirm"><label>Código <input name="token" autocomplete="off" required></label><label>Nueva contraseña de prueba <input name="password" type="password" minlength="12" required></label><button>Cambiar contraseña</button></form>
+</section>
+<section id="account" hidden><h2>Mi perfil y recursos</h2>
+<nav aria-label="Cuenta"><button data-view="profile">Perfil</button><button data-view="carts">Carritos</button><button data-view="orders">Pedidos</button><button data-view="wishes">Deseos</button><button data-view="rfqs">Cotizaciones</button><button data-view="security">Seguridad</button><button data-view="addresses">Direcciones</button><button data-view="support">Mis solicitudes</button><button data-view="ops">Operación interna</button><button id="logout" data-testid="logout">Cerrar sesión</button></nav>
+<form id="order" data-testid="order"><label>ID de pedido <input name="identifier" required></label><button>Consultar pedido</button></form>
+<form id="address" data-testid="address"><h3>Dirección ficticia</h3><label>Etiqueta <input name="label" required maxlength="80"></label><label>Destino de prueba <input name="destination" placeholder="TEST-ZONA-A" pattern="TEST-[A-Za-z0-9_-]{1,100}" required></label><button>Guardar</button></form>
+<form id="return" data-testid="return"><h3>Retomar selección sin ejecutar</h3><label>Destino <select name="target"><option>ACCOUNT</option><option>CART</option><option>DELIVERY</option><option>WISH</option></select></label><label>ID carrito <input name="cart_id"></label><button>Retomar</button></form>
+<form id="support" data-testid="support"><h3>Soporte de pruebas</h3><label>Categoría <select name="category"><option>ACCOUNT</option><option>ORDER</option><option>PRIVACY</option><option>OTHER</option></select></label><label>Mensaje ficticio <textarea name="message" maxlength="500" required></textarea></label><button>Crear solicitud</button></form>
+</section>
+<section><h2>Ayuda y privacidad</h2><p>Utiliza únicamente datos sintéticos. Nunca envíes contraseñas ni datos bancarios a soporte.</p><button data-view="help">Información de ayuda</button></section>
+<p id="status" data-testid="status" role="status" aria-live="polite"></p><pre id="result" data-testid="result" tabindex="0"></pre>
+</main></body></html>
