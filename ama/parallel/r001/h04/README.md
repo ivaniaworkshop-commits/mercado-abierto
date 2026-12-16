@@ -2,3 +2,27 @@
 Only synthetic isolated fixture. From repo root: pip install -e 'source/app[test]' playwright; python -m playwright install chromium; cd source/app; python -m pytest tests/ama_h04 -q.
 For manual local harness from source/app: PYTHONPATH=tests:. python -c 'import uvicorn; from ama_h04.harness import make_app; uvicorn.run(make_app("sqlite:///h04-test.sqlite")[0],host="127.0.0.1",port=8000)'. Only use test headers in isolated harness, never production. Browser F2E injects fixture headers into separate contexts. H00 mounts static/ama/h04/index.html, wires h04.session_factory and a real principal dependency with CSRF, and exports list_rfq as rfq.list. No edits to shared shell.
 Click create → publish → open as each seller → offer → buyer reload → compare → choose → confirm → accept → reload → fulfillment. Requested products have no commercial stock/price. Offer IDs and catalog IDs are distinct. Whole request award only; partial explicitly rejected. Different units may be compared only when requested unit unspecified; buyer must verify equivalence. Expiry is a deny on mutation, not an automatic persisted timer. Exact replay by actor/action/key, stale revision CAS and one transaction with draft port. Quote price is recorded in award; frozen order port does not carry it; order price bridge NOT_VERIFIED. No payment, stock mutation, provider or production. SQLite fallback for browser/HTTP; dedicated ephemeral PostgreSQL CI test (H04_PG=1) checks simultaneous competing awards and exact replay. Integrated identity/CSRF not evidenced; test headers are confined to harness. SQL migration proposal and rollback comments included.
+
+
+## R002 — respuesta a Claude #7756250310
+
+El estado EXPIRED se deriva al consultar (deadline <= reloj UTC, estado almacenado OPEN); no hay tarea programada ni escritura automática. Mercado público excluye vencidas antes de paginar; listado propio y detalle muestran EXPIRED. Los recibos idempotentes históricos conservan su respuesta original. Cancelación y renovación por edición siguen la política existente. La consulta exportada mantiene los tres argumentos congelados; un reloj de prueba puede ligarse mediante el argumento keyword-only now. En producción la consulta usa UTC real por defecto. H00 debe alinear reloj de integración si sustituye el reloj del router.
+
+### Matriz nodo → prueba (candidata; ejecución exacta en HANDOFF)
+
+| Nodo | Prueba HTTP / PG | Evidencia UI aislada |
+|---|---|---|
+| RFQ | test_vertical | test_browser_vertical: abrir pantalla, flujo |
+| RFQ.BROWSE | test_vertical; test_expiry_read_projection_and_cursor | browse, exclusión al vencer |
+| RFQ.NEW | test_vertical; test_guards | create, borrador |
+| RFQ.EDIT | test_guards | edit, cantidad y revisión |
+| RFQ.PUBLISH | test_vertical; test_private_and_catalog_guards | publish, visible en mercado |
+| RFQ.MINE | test_private_and_catalog_guards; test_expiry_read_projection_and_cursor | mine, OPEN/EXPIRED/CANCELLED |
+| RFQ.OFFERS | test_vertical | comparación de dos importes; aclaración HTTP |
+| RFQ.ACCEPT | test_vertical; test_port_rollback; test_postgresql_concurrent_awards | elegir/confirmar/aceptar y recargar |
+| RFQ.CANCEL | test_guards; test_vertical | cancelar vencida; rechazo a tercero |
+| RFQ.FULFILL | test_vertical | seguimiento DRAFT y recarga |
+| SELL.QUOTES | test_expiry_read_projection_and_cursor; test_private_and_catalog_guards | browse como vendedor y seleccionar solicitud |
+| SELL.QUOTES.OFFER | test_vertical; test_guards; test_private_and_catalog_guards | dos propuestas, contextos separados |
+
+Matriz 12/12 filas de trazabilidad, no 12 pruebas independientes ni certificación por nodo. Una prueba vertical cubre varios nodos. No se modifica el contrato de orders.create_draft; el puente de precio queda en H00 CONTRACT v2.

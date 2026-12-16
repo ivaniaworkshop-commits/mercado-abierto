@@ -99,7 +99,13 @@ def projection(p, r):
         result["offers"]=[o for o in r["offers"] if o["merchant_id"] in merchants]
     return result
 
-def list_rfq(p, payload, uow):
+def read_view(r, now):
+    """Derived read state only: no write, revision or receipt change."""
+    if r["state"] == "OPEN" and expired(r["deadline"], now):
+        return {**r, "state": "EXPIRED"}
+    return r
+
+def list_rfq(p, payload, uow, *, now=None):
     """Frozen rfq.list port; explicit scope and stable cursor."""
     scope=payload.get("scope")
     limit=payload.get("limit",20)
@@ -107,13 +113,15 @@ def list_rfq(p, payload, uow):
     if scope not in ("own","public") or type(limit) is not int or not 1 <= limit <= 100 or not isinstance(cursor,str):
         deny(422,"invalid listing")
     uid=actor(p) if scope=="own" else None
+    now=utc(now if now is not None else datetime.now(timezone.utc))
     rows=uow.execute(select(rfqs.c.body).where(rfqs.c.id > cursor).order_by(rfqs.c.id)).scalars()
     items=[]
     for r in rows:
+        view=read_view(r,now)
         if scope=="own" and r["owner_id"]==uid:
-            items.append(r)
-        elif scope=="public" and r["state"]=="OPEN":
-            items.append(public(r))
+            items.append(view)
+        elif scope=="public" and view["state"]=="OPEN":
+            items.append(public(view))
         if len(items)>limit:
             break
     return {"items":items[:limit],"next_cursor":items[limit-1]["rfq_id"] if len(items)>limit else None}
@@ -193,10 +201,10 @@ def build_router(*, ports, principal_dependency):
 
     @router.get("")
     def listing(scope:str="public", cursor:str="",limit:int=20,p=Depends(principal_dependency)):
-        with session() as s: return list_rfq(p,dict(scope=scope,cursor=cursor,limit=limit),s)
+        with session() as s: return list_rfq(p,dict(scope=scope,cursor=cursor,limit=limit),s,now=clock())
     @router.get("/{rid}")
     def detail(rid:str,p=Depends(principal_dependency)):
-        with session() as s: return projection(p,read(s,rid))
+        with session() as s: return read_view(projection(p,read(s,rid)),clock())
     @router.post("")
     def create(b:RequestBody,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
         def op(s,r,n,k):

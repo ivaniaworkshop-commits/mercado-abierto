@@ -40,7 +40,7 @@ def make_app(url, now=None):
         r=uow.execute(select(orders.c.body).where(orders.c.id==payload["order_id"])).scalar_one_or_none()
         if not r or r["owner_id"]!=p["user_id"]: raise HTTPException(404,"unavailable")
         return r
-    ports={"h04.session_factory":factory,"h04.clock":lambda:now[0] if now else datetime(2026,12,15,tzinfo=timezone.utc),"catalog.get_offer":catalog,"orders.create_draft":draft,"orders.get":get_order,"rfq.list":list_rfq}
+    ports={"h04.session_factory":factory,"h04.clock":lambda:now[0] if now else datetime(2026,12,15,tzinfo=timezone.utc),"catalog.get_offer":catalog,"orders.create_draft":draft,"orders.get":get_order,"rfq.list":lambda p,payload,uow:list_rfq(p,payload,uow,now=now[0] if now else datetime(2026,12,15,tzinfo=timezone.utc))}
     app.include_router(build_router(ports=ports,principal_dependency=principal))
     @app.get("/")
     def ui(): return FileResponse(BASE)

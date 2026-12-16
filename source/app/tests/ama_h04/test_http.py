@@ -4,6 +4,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 from sqlalchemy import select,func
 from .harness import make_app, orders
+from rio_pey_codi.ama_h04 import rfqs
 import pytest
 
 P="/api/ama/v1/rfq"
@@ -127,3 +128,42 @@ def test_private_and_catalog_guards(env):
     send(c,A,"POST",path+"/accept",award(r),status=409)
     assert send(c,A,"GET",path)==r
     with engine.connect() as s: assert s.scalar(select(func.count()).select_from(orders))==0
+
+
+def test_expiry_read_projection_and_cursor(env):
+    c,url,engine,ports,now=env
+    path,r=open_r(c)
+    send(c,SA,"POST",path+"/offers",quote(2))
+    before=send(c,A,"GET",path)
+    future=send(c,A,"POST","",{**request(),"deadline":"2027-01-02T00:00:00Z"})
+    future=send(c,A,"POST","/"+future["rfq_id"]+"/publish",{"expected_revision":1})
+    now[0]=datetime(2026,12,31,23,59,59,tzinfo=timezone.utc)
+    assert {x["rfq_id"] for x in send(c,B,"GET","?scope=public")["items"]}=={r["rfq_id"],future["rfq_id"]}
+    now[0]=datetime(2027,1,1,tzinfo=timezone.utc)
+    for who in (A,B,SA):
+        page=send(c,who,"GET","?scope=public&limit=1")
+        assert [x["rfq_id"] for x in page["items"]]==[future["rfq_id"]]
+        assert page["next_cursor"] is None
+    own=send(c,A,"GET","?scope=own")
+    expired_view=next(x for x in own["items"] if x["rfq_id"]==r["rfq_id"])
+    assert expired_view=={**before,"state":"EXPIRED"}
+    assert send(c,A,"GET",path)==expired_view
+    assert send(c,B,"GET",path)["state"]=="EXPIRED"
+    assert "offers" not in send(c,B,"GET",path)
+    assert send(c,SA,"GET",path)["state"]=="EXPIRED"
+    assert send(c,B,"GET","?scope=own")["items"]==[]
+    principal={"is_authenticated":True,"user_id":A,"roles":["BUYER"]}
+    with ports["h04.session_factory"]() as session:
+        assert ports["rfq.list"](principal,{"scope":"own","limit":20},session)==own
+        assert ports["rfq.list"](principal,{"scope":"public","limit":1},session)==page
+    send(c,A,"POST",path+"/accept",award(before),status=409)
+    with engine.connect() as s:
+        assert s.scalar(select(rfqs.c.body).where(rfqs.c.id==r["rfq_id"]))==before
+        assert s.scalar(select(func.count()).select_from(orders))==0
+    app,engine2,_=make_app(url,now)
+    try:
+        with TestClient(app) as other:
+            assert send(other,A,"GET",path)==expired_view
+            assert send(other,B,"GET","?scope=public&limit=1")==page
+    finally:
+        engine2.dispose()

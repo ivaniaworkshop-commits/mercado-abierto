@@ -1,4 +1,5 @@
 import json
+from datetime import datetime,timezone
 import threading
 import time
 import socket
@@ -7,7 +8,8 @@ import uvicorn
 from .harness import make_app
 
 def test_browser_vertical(tmp_path):
-    app,engine,_=make_app("sqlite:///"+str(tmp_path/"browser.sqlite"))
+    now=[datetime(2026,12,15,tzinfo=timezone.utc)]
+    app,engine,_=make_app("sqlite:///"+str(tmp_path/"browser.sqlite"),now)
     sock=socket.socket();sock.bind(("127.0.0.1",0));sock.listen(128)
     port=sock.getsockname()[1]
     server=uvicorn.Server(uvicorn.Config(app,log_level="warning"))
@@ -28,7 +30,7 @@ def test_browser_vertical(tmp_path):
             def data(pg):
                 return json.loads(pg.get_by_test_id("detail").inner_text())
             buyer=page("test-buyer-a");click(buyer,"create");rid=data(buyer)["rfq_id"];click(buyer,"publish")
-            a=page("test-seller-a");a.get_by_test_id("rid").fill(rid);click(a,"load");click(a,"offer")
+            a=page("test-seller-a");click(a,"browse");a.locator("#listing button").filter(has_text=rid).click();expect(a.get_by_test_id("status")).to_have_text("OK");click(a,"offer")
             b=page("test-seller-b");b.get_by_test_id("rid").fill(rid);click(b,"load")
             b.get_by_test_id("merchant").fill("test-merchant-b")
             b.get_by_test_id("lines").fill(json.dumps([{"requested_product_id":"test-requested-a","offer_id":"test-offer-b","expected_revision":1,"qty":2,"unit":"paquete","price_minor":9000}]))
@@ -42,6 +44,21 @@ def test_browser_vertical(tmp_path):
             click(buyer,"fulfillment");assert data(buyer)["order"]["state"]=="DRAFT"
             other=page("test-buyer-b");other.get_by_test_id("rid").fill(rid);click(other,"load");other.get_by_test_id("cancel").click()
             expect(other.get_by_test_id("status")).to_contain_text("403")
+            # Additional owner lifecycle, list visibility and exact deadline boundary.
+            buyer.get_by_test_id("deadline").fill("2027-01-01T00:00:00Z")
+            click(buyer,"create");second=data(buyer)["rfq_id"]
+            buyer.get_by_test_id("requested").fill(json.dumps([{"requested_product_id":"test-requested-a","qty":3,"spec":"Revisión ficticia","unit":None}]))
+            click(buyer,"edit");assert data(buyer)["lines"][0]["qty"]==3
+            assert data(buyer)["request_revision"]==2
+            click(buyer,"publish")
+            click(buyer,"mine");expect(buyer.locator("#listing")).to_contain_text(second+" · OPEN")
+            click(a,"browse");expect(a.locator("#listing")).to_contain_text(second+" · OPEN")
+            now[0]=datetime(2027,1,1,tzinfo=timezone.utc)
+            click(a,"browse");expect(a.locator("#listing")).not_to_contain_text(second)
+            click(buyer,"mine");expect(buyer.locator("#listing")).to_contain_text(second+" · EXPIRED")
+            click(buyer,"load");assert data(buyer)["state"]=="EXPIRED"
+            click(buyer,"cancel");assert data(buyer)["state"]=="CANCELLED"
+            click(buyer,"mine");expect(buyer.locator("#listing")).to_contain_text(second+" · CANCELLED")
             browser.close()
     finally:
         server.should_exit=True;thread.join(10);sock.close();engine.dispose()
