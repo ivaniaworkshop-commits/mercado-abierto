@@ -30,7 +30,7 @@ def test_browser_vertical(tmp_path):
             def data(pg):
                 return json.loads(pg.get_by_test_id("detail").inner_text())
             buyer=page("test-buyer-a");click(buyer,"create");rid=data(buyer)["rfq_id"];click(buyer,"publish")
-            a=page("test-seller-a");click(a,"browse");a.locator("#listing button").filter(has_text=rid).click();expect(a.get_by_test_id("status")).to_have_text("OK");click(a,"offer")
+            a=page("test-seller-a");click(a,"browse");a.locator("#listing button").filter(has_text=rid).click();expect(a.get_by_test_id("detail")).to_contain_text(rid);click(a,"offer")
             b=page("test-seller-b");b.get_by_test_id("rid").fill(rid);click(b,"load")
             b.get_by_test_id("merchant").fill("test-merchant-b")
             b.get_by_test_id("lines").fill(json.dumps([{"requested_product_id":"test-requested-a","offer_id":"test-offer-b","expected_revision":1,"qty":2,"unit":"paquete","price_minor":9000}]))
