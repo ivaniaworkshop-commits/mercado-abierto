@@ -99,6 +99,41 @@ def make_app(db_url, *, clock=now, simulation=True, overrides=None):
            "logistics.quote":quote,"payment.simulate":pay,"h02.simulation_enabled":simulation,
            "wishes.obligations":lambda p,b,s:{"pending_minor":0,"confirmed_minor":0,"unapplied_minor":0,"has_open_case":False},
            "h02.authorize_rfq":lambda p,b,s:{"authorized":p["user_id"]==FIX["rfq"]["owner_id"] and b["origin_id"]==FIX["rfq"]["rfq_id"]}}
+    # Independent fixed award fixture; never authorize by echoing the requested snapshot.
+    award={"award_id":"test-award-v2","award_revision":2,"quote_id":"test-quote-v2","quote_revision":1,
+           "currency":"MXN","quote_total_minor":16000,
+           "lines":[{"offer_id":"test-offer-a","qty":2,"expected_revision":1,"unit_price_minor":8000,"line_total_minor":16000}]}
+    award_expires=(clock()+timedelta(minutes=5)).isoformat()
+    def authorize_award(p,b,s):
+        if s is None: die(503,"fixture uow required")
+        if p["user_id"]!="test-buyer-a" or b["origin_id"]!="test-rfq-a": die(403,"award not owned")
+        return {"authorized":True,"owner_id":"test-buyer-a","origin_id":"test-rfq-a",
+                "price_snapshot":award,"expires_at":award_expires}
+    def reverse(p,b,s):
+        # Test-only H01 equivalent, verify actual locked H02 group, then original reservation.
+        authorization=Buyer(ports).reverse_authorization(p,b,s)
+        d=hold(p,b,s)
+        if d["state"]!="CONSUMED": die(409,"consumption required")
+        prior=dict(d.get("reversals",{}))
+        group=b["group_id"]
+        receipt={"state":"REVERSED",**{k:authorization[k] for k in ("order_id","group_id","reservation_id","lines")}}
+        if group in prior:
+            if prior[group]!=receipt: die(409,"reversal conflict")
+            return prior[group]
+        consumed={l["offer_id"]:l["qty"] for l in d["lines"]}
+        for rec in prior.values():
+            for l in rec["lines"]: consumed[l["offer_id"]]-=l["qty"]
+        for l in receipt["lines"]:
+            if l["qty"]>consumed.get(l["offer_id"],0): die(409,"reversal exceeds consumption")
+        for l in receipt["lines"]:
+            o=lock_offer(s,l["offer_id"])
+            o["stock_available"]+=l["qty"]; o["revision"]+=1
+            s.execute(update(offers).where(offers.c.id==l["offer_id"]).values(data=o))
+        prior[group]=receipt
+        s.execute(update(holds).where(holds.c.id==b["reservation_id"]).values(data={**d,"reversals":prior}))
+        return receipt
+    ports["h02.authorize_rfq_award"]=authorize_award
+    ports["catalog.reverse_consumption"]=reverse
     ports.update(overrides or {})
     def principal(request:Request):
         ident=request.cookies.get("ama_fixture")
