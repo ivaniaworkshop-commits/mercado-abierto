@@ -18,7 +18,7 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd pg_isready
+          --health-cmd 'pg_isready -U fixture -d fixture'
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -46,10 +47,15 @@ jobs:
       - name: Exact source hashes
         if: always()
         run: |
+          set -euo pipefail
           mkdir -p h01-evidence
+          git cat-file -e a94779d8820ab8a8e8741e0ea96b7d50ac17f51a^{commit}
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD > h01-evidence/HEAD
           git diff --name-only a94779d8820ab8a8e8741e0ea96b7d50ac17f51a HEAD > h01-evidence/files.txt
           while IFS= read -r p; do sha256sum "$p"; done < h01-evidence/files.txt > h01-evidence/SHA256SUMS.txt
+          test -s h01-evidence/SHA256SUMS.txt
+          sha256sum -c h01-evidence/SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
