@@ -156,3 +156,94 @@ def test_reports_dependency_and_projection(db):
             assert set(o)=={"order_id","state","lines"}
             assert o["lines"]==[FIX["order"]["lines"][0]]
         assert c.get(P+"/cash/test-merchant-a").json()=={"mode":"SIMULATED_ONLY","bank_settlement":"NOT_VERIFIED","orders":2,"draft_value_minor":25100}
+
+
+def test_expiry_boundary_and_historical_replay(db):
+    from rio_pey_codi.ama_h01 import reservations
+    _,e,_=db; p=PRINCIPALS["test-buyer-a"]
+    start=datetime(2026,1,1,tzinfo=timezone.utc); time=[start]
+    cp=catalog_ports(lambda:time[0])
+    x={"lines":[{"offer_id":"test-offer-a","qty":2,"expected_revision":1}],"expires_at":(start+timedelta(minutes=1)).isoformat(),"operation_id":"temporal-reserve"}
+    with e.begin() as u:r=cp["catalog.reserve"](p,x,u)
+    time[0]=start+timedelta(minutes=1)
+    y={"reservation_id":r["reservation_id"],"operation_id":"temporal-commit"}
+    with pytest.raises(HTTPException) as exc:
+        with e.begin() as u:cp["catalog.commit"](p,y,u)
+    assert exc.value.status_code==409
+    with e.begin() as u:
+        # Failed caller transaction rolls back the lazy expiry too; no consumption.
+        assert row(u,reservations,reservation_id=r["reservation_id"])["state"]=="HELD"
+        assert row(u,offers,offer_id="test-offer-a")["stock"]==5
+        assert cp["catalog.reserve"](p,x,u)==r  # historical receipt, not current state
+        y["operation_id"]="temporal-release"
+        assert cp["catalog.release"](p,y,u)=={"state":"EXPIRED"}
+        assert cp["catalog.release"](p,y,u)=={"state":"EXPIRED"}
+        assert row(u,offers,offer_id="test-offer-a")["held"]==0
+        assert row(u,offers,offer_id="test-offer-a")["stock"]==5
+        assert row(u,reservations,reservation_id=r["reservation_id"])["state"]=="EXPIRED"
+
+def _reverse_fixture(p,x,u):
+    return {"authorized":True,"actor":p["user_id"],**{k:x[k] for k in ("order_id","group_id","reservation_id","lines")}}
+
+def _consumed_pair(e,cp,p):
+    expiry=(datetime.now(timezone.utc)+timedelta(minutes=10)).isoformat()
+    with e.begin() as u:
+        r=cp["catalog.reserve"](p,{"lines":[{"offer_id":"test-offer-a","qty":2,"expected_revision":1},{"offer_id":"test-offer-b","qty":1,"expected_revision":1}],"expires_at":expiry,"operation_id":"pair"},u)
+        assert cp["catalog.commit"](p,{"reservation_id":r["reservation_id"],"operation_id":"pair-consume"},u)=={"state":"CONSUMED"}
+    return {"order_id":"test-order-reversal","reservation_id":r["reservation_id"]}
+
+def test_reverse_group_isolation_and_exact_once(db):
+    from rio_pey_codi.ama_h01 import reversals,reservations
+    _,e,_=db;p=PRINCIPALS["test-buyer-a"];cp=catalog_ports(reverse_authorize=_reverse_fixture)
+    base=_consumed_pair(e,cp,p)
+    a=dict(base,group_id="group-a",lines=[{"offer_id":"test-offer-a","qty":2}],operation_id="rev-a")
+    b=dict(base,group_id="group-b",lines=[{"offer_id":"test-offer-b","qty":1}],operation_id="rev-b")
+    with e.begin() as u:
+        assert row(u,offers,offer_id="test-offer-a")["stock"]==3
+        assert row(u,offers,offer_id="test-offer-b")["stock"]==2
+        ra=cp["catalog.reverse_consumption"](p,a,u)
+        assert ra==dict({k:a[k] for k in ("order_id","group_id","reservation_id","lines")},state="REVERSED")
+        assert cp["catalog.reverse_consumption"](p,a,u)==ra
+        assert cp["catalog.reverse_consumption"](p,dict(a,operation_id="rev-a-new"),u)==ra
+        assert row(u,offers,offer_id="test-offer-a")["stock"]==5
+        assert row(u,offers,offer_id="test-offer-b")["stock"]==2
+        assert row(u,reservations,reservation_id=base["reservation_id"])["state"]=="CONSUMED"
+    for bad in (dict(a,lines=[{"offer_id":"test-offer-a","qty":1}]),dict(a,operation_id="changed",lines=[{"offer_id":"test-offer-a","qty":1}]),dict(a,group_id="extra-a",operation_id="extra"),dict(b,order_id="another-order",operation_id="wrong-order")):
+        with pytest.raises(HTTPException) as ex:
+            with e.begin() as u:cp["catalog.reverse_consumption"](p,bad,u)
+        assert ex.value.status_code==409
+    with e.begin() as u:
+        assert cp["catalog.reverse_consumption"](p,b,u)["state"]=="REVERSED"
+        assert row(u,offers,offer_id="test-offer-b")["stock"]==3
+        assert len(u.execute(select(reversals)).all())==2
+
+def test_reverse_denials_rollback_restart_and_race(db):
+    from rio_pey_codi.ama_h01 import reversals
+    _,e,url=db;p=PRINCIPALS["test-buyer-a"];cp=catalog_ports(reverse_authorize=_reverse_fixture)
+    base=_consumed_pair(e,cp,p)
+    a=dict(base,group_id="group-a",lines=[{"offer_id":"test-offer-a","qty":2}],operation_id="reverse-race")
+    for port,who,want in ((catalog_ports(),p,503),(catalog_ports(reverse_authorize=lambda p,x,u:{"authorized":False}),p,403),(cp,PRINCIPALS["test-buyer-b"],404),(cp,PRINCIPALS[None],401)):
+        with pytest.raises(HTTPException) as ex:
+            with e.begin() as u:port["catalog.reverse_consumption"](who,a,u)
+        assert ex.value.status_code==want
+    with pytest.raises(RuntimeError):
+        with e.begin() as u:
+            assert cp["catalog.reverse_consumption"](p,a,u)["state"]=="REVERSED"
+            raise RuntimeError("synthetic order cancellation rollback")
+    with e.begin() as u:
+        assert row(u,offers,offer_id="test-offer-a")["stock"]==3
+        assert not u.execute(select(reversals)).all()
+    def run(i):
+        with e.begin() as u:return cp["catalog.reverse_consumption"](p,dict(a,operation_id="race-"+str(i)),u)
+    with ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(run,[1,2]))
+    assert results[0]==results[1]
+    app2,e2=make_app(url)
+    try:
+        with e2.begin() as u:
+            assert row(u,offers,offer_id="test-offer-a")["stock"]==5
+            assert len(u.execute(select(reversals)).all())==1
+            assert cp["catalog.reverse_consumption"](p,dict(a,operation_id="restart"),u)==results[0]
+            assert row(u,offers,offer_id="test-offer-a")["stock"]==5
+        with TestClient(app2) as c:
+            assert c.post(P+"/reverse_consumption",json=a,headers=A).status_code==404
+    finally:e2.dispose()
