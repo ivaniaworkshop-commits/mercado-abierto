@@ -7,7 +7,7 @@
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "head": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
-  "head_semantics": "Candidate source/test snapshot, not independently accepted; metadata-only envelope follows. Consult tests.latest and live CI before admission.",
+  "head_semantics": "Exact R002 functional source/test snapshot with terminal CI success; metadata-only envelope follows; no integration or independent code audit asserted.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -195,10 +195,26 @@
       "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
       "run_id": 49697016276,
       "job_id": 153084696367,
-      "status": "in_progress",
-      "conclusion": null,
-      "expected_additional_cases_per_engine": 5,
-      "observed_counts": null
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": 81,
+      "postgres": 79,
+      "observed_counts": 160,
+      "additional_cases_per_engine": 5,
+      "log_summary": [
+        "81 passed, 1 warning in 6.18s",
+        "79 passed, 1 warning in 3.44s"
+      ],
+      "artifacts": [
+        {
+          "id": 16954060510,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 3059,
+          "digest": "sha256:1c834ece6d68092308b9451293538d3c421c8a9efbae698e22be79e07faccae5",
+          "expired": false,
+          "digest_source": "GitHub metadata; ZIP not independently downloaded"
+        }
+      ]
     },
     "regression": {
       "run": 49694098782,
@@ -254,17 +270,20 @@
       {
         "commit": "40489b5576f003847828a93ae3178385f3a51d76",
         "run_id": 49696971565,
-        "status": "in_progress"
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "commit": "b95b89b53d9512d8a54109e0693fb37aea412bb1",
         "run_id": 49697001305,
-        "status": "in_progress"
+        "status": "completed",
+        "conclusion": "success"
       },
       {
         "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
         "run_id": 49697016276,
-        "status": "in_progress"
+        "status": "completed",
+        "conclusion": "success"
       }
     ]
   },
@@ -277,10 +296,10 @@
     "Namespace global lock prioritizes correctness; no scale benchmark. SQL migration proposal not directly exercised; Claude delivery review of R001 received; line-by-line audit and R002 review pending.",
     "Cart adapter and session factory additions require H00 integration; no cross-worker import. Owner authorization, CSRF and package-data registration must be wired by H00.",
     "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
-    "R002 fail-closed public snapshot guard intentionally rejects unreviewed text including catalog names. Existing incompatible snapshots cause 409 on public list/detail/port; owner withdrawal remains available. Only exact fixture literals allowed, not a general privacy approval or integrated H00 policy. No automatic content remediation. R002 CI pending at this cut."
+    "R002 fail-closed public snapshot guard intentionally rejects unreviewed text including catalog names. Existing incompatible snapshots cause 409 on public list/detail/port; owner withdrawal remains available. Only exact fixture literals allowed, not a general privacy approval or integrated H00 policy. No automatic content remediation. R002 exact candidate CI success observed; no independent code audit or privacy approval."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "Observe CI terminal for exact R002 SHA, reconcile intermediate runs and artifact, independent Claude/H00 review; H00 owns contract v2, integration and privacy review. Admission HOLD until exact candidate CI green.",
+  "next": "H00 validate exact R002 candidate and metadata-only envelope; Claude independent R002 review. H00 owns contract v2, integration and privacy review; no real payment or production promotion.",
   "round": "R002_PRIVACY_CONTRAST",
   "supersedes": {
     "head": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
