@@ -7,7 +7,7 @@
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "head": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
-  "head_semantics": "R006 test-only candidate; application identical to R003/R005; CI terminal required before admission.",
+  "head_semantics": "Exact R006 source/test candidate with terminal CI success; test-only delta; metadata envelope follows.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -195,10 +195,26 @@
       "commit": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
       "run_id": 49702458287,
       "job_id": 153102860479,
-      "status": "in_progress",
-      "conclusion": null,
-      "expected_additional_cases_per_engine": 4,
-      "observed_counts": null
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": 93,
+      "postgres": 91,
+      "observed_counts": 184,
+      "additional_cases_per_engine": 4,
+      "log_summary": [
+        "93 passed, 1 warning in 5.71s",
+        "91 passed, 1 warning in 2.62s"
+      ],
+      "artifacts": [
+        {
+          "id": 16955532389,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 3650,
+          "digest": "sha256:6c4e11119863c0b81e0170b388e044d0aae3fce1839d16c55e6ee7af8716dac5",
+          "expired": false,
+          "digest_source": "GitHub metadata; independent download pending"
+        }
+      ]
     },
     "regression": {
       "run": 49694098782,
@@ -299,8 +315,8 @@
         "commit": "9cf74fd65900ce58dca6f30f3a18a5043f1aac1e",
         "run_id": 49702458287,
         "job_id": 153102860479,
-        "status": "in_progress",
-        "conclusion": null
+        "status": "completed",
+        "conclusion": "success"
       }
     ]
   },
@@ -315,10 +331,10 @@
     "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
     "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 exact candidate CI success; independent delta review pending.",
     "R005 tests only; preview digest remains unsigned and not proof of human issuance, beneficiary consent is fixture attestation only; UOW proof is isolated local caller transaction, not proof of cross-module composition. CI exact R005 success observed; independent review pending.",
-    "R006 only synthetic test delta, no new payment endpoint execution in the four new tests. Historical confirmed/excess fixture seeded consistently and checked unchanged on return HOLD. Reconciliation missing-order negative uses fixture adapter, not integrated H02. CI pending."
+    "R006 only synthetic test delta, no new payment endpoint execution in the four new tests. Historical confirmed/excess fixture seeded consistently and checked unchanged on return HOLD. Reconciliation missing-order negative uses fixture adapter, not integrated H02. CI exact R006 success observed; independent R006 artifact review pending."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "Observe exact R006 terminal CI; H00 may retain already selected R005 snapshot until explicit admission of R006; no app change or production promotion.",
+  "next": "H00 explicitly admit R006 test-only delta or retain selected R005; decide remediation queue ownership and semantics. Claude review R006 terminal evidence. No new application work absent material delta.",
   "round": "R006_FOCUSED_REMAINING_NODES",
   "supersedes": {
     "head": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
@@ -415,7 +431,24 @@
         "test": "test_reconcile_foreign_order_denied_and_return_stays_hold"
       }
     ],
-    "current": "PENDING_CI",
+    "current": {
+      "direct": 19,
+      "partial": 0,
+      "none": 0,
+      "total": 19
+    },
     "classification": "DIRECT = isolated focal assertion, not complete certification"
+  },
+  "review_r006": {
+    "source_comment": 7757123978,
+    "reviewer": "Claude",
+    "scope": "Reported independent ZIP downloads and SHA256 match for R003 artifact 16955426007 and R005 artifact 16955326872; H03 did not independently repeat downloads",
+    "admission": {
+      "source_comment": 7757051395,
+      "selected_candidate": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
+      "state": "ADMITTED_FOR_COMPOSITION_BY_H00",
+      "r006": "NOT_YET_ADMITTED"
+    },
+    "residual": "Diagnostic warning is not a durable moderation queue. Propose H00 assign H03 owner for restricted remediation queue, dedup by wish/publication/reason, explicit operator review, owner correction, revision-safe revalidation; no automatic publication or external disclosure. Do not modify shared contract or implement queue until H00 ratifies semantics."
   }
 }
