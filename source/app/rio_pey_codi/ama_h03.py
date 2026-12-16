@@ -82,6 +82,23 @@ idem = Table("ama_h03_idempotency", metadata,
     Column("digest", String(64), nullable=False),
     Column("response", JSON, nullable=False))
 
+remediation = Table("ama_h03_remediation", metadata,
+    Column("id", String(64), primary_key=True),
+    Column("wish_id", String(80), nullable=False),
+    Column("publication_ref", String(64), nullable=False),
+    Column("reason", String(32), nullable=False),
+    Column("state", String(24), nullable=False),
+    Column("reviewed_revision", Integer),
+    Column("corrected_revision", Integer),
+    Column("resolved_revision", Integer))
+
+def publication_ref(w):
+    # A digest of the pointer (not of private content); no untrusted raw pointer in queue.
+    return digest(w["publication_id"])
+
+def remediation_open(s, wid):
+    return remediation.c.wish_id == wid, remediation.c.state != "RESOLVED"
+
 def fail(code, reason):
     raise HTTPException(code, reason)
 
@@ -357,6 +374,78 @@ def build_router(*, ports, principal_dependency):
         if any(ob[k] for k in ("pending_minor","confirmed_minor","unapplied_minor")):
             s.execute(insert(cases).values(id=uuid4().hex,wish_id=w["id"],kind="WITHDRAWAL",state="OPEN",detail=ob))
         return move(s,w,state="PRIVATE",publication_id=None)
+    @router.post("/ops/remediation/scan")
+    def remediation_scan(p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        operator(p)
+        def work(s,uid):
+            scanned=created=unrouteable=0
+            for w in s.execute(select(wishes).where(wishes.c.state=="PUBLISHED_TEST")).mappings().all():
+                scanned+=1
+                try:
+                    validated_publication(s,w)
+                except HTTPException as exc:
+                    if not skip_incompatible_publication(exc,w): raise
+                    if not isinstance(w["id"],str) or not re.fullmatch(r"[0-9a-f]{32}",w["id"]):
+                        unrouteable+=1
+                        continue
+                    ref=publication_ref(w)
+                    rid=digest([w["id"],ref,exc.detail])
+                    if not one(s,remediation,remediation.c.id==rid):
+                        s.execute(insert(remediation).values(id=rid,wish_id=w["id"],publication_ref=ref,
+                                  reason=exc.detail,state="OPEN"))
+                        created+=1
+            return {"scanned":scanned,"created":created,"unrouteable":unrouteable}
+        return mutate(p,"remediation-scan",key,{},work)
+
+    @router.get("/ops/remediation")
+    def remediation_queue(p=Depends(principal_dependency)):
+        operator(p)
+        return read(lambda s:{"items":[dict(x) for x in s.execute(select(remediation).order_by(remediation.c.id)).mappings()]})
+
+    @router.get("/{wid}/remediation")
+    def owner_remediation(wid:str,p=Depends(principal_dependency)):
+        def work(s):
+            w=get(s,wid);owner(w,actor(p))
+            return {"items":[dict(x) for x in s.execute(select(remediation).where(remediation.c.wish_id==wid).order_by(remediation.c.id)).mappings()]}
+        return read(work)
+
+    def get_remediation(s,w,rid):
+        row=one(s,remediation,(remediation.c.id==rid)&(remediation.c.wish_id==w["id"]))
+        if not row: fail(404,"remediation_unavailable")
+        # Explicit withdrawal may detach an invalid publication, but never substitutes a new one.
+        if publication_ref(w)!=row["publication_ref"] and not (w["state"]=="PRIVATE" and w["publication_id"] is None):
+            fail(409,"remediation_publication_changed")
+        return row
+
+    @router.post("/{wid}/remediation/{rid}/review")
+    def remediation_review(wid:str,rid:str,body:Revision,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        operator(p)
+        def work(s,uid):
+            w=get(s,wid);rev(w,body.expected_revision)
+            row=get_remediation(s,w,rid)
+            if row["state"]!="OPEN": fail(409,"remediation_not_open")
+            n=move(s,w)
+            s.execute(update(remediation).where(remediation.c.id==rid).values(state="REVIEWED",reviewed_revision=n))
+            return {"case_id":rid,"revision":n,"state":"REVIEWED"}
+        return mutate(p,"remediation-review:"+digest([wid,rid]),key,body.model_dump(),work)
+
+    @router.post("/{wid}/remediation/{rid}/revalidate")
+    def remediation_revalidate(wid:str,rid:str,body:Revision,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        def work(s,uid):
+            w=get(s,wid);owner(w,uid);rev(w,body.expected_revision)
+            row=get_remediation(s,w,rid)
+            if row["state"]!="CORRECTED" or row["corrected_revision"]!=w["revision"]:
+                fail(409,"remediation_correction_required")
+            ob=obligations(s,wid)
+            if ob["has_open_case"] or any(ob[k] for k in ("pending_minor","confirmed_minor","unapplied_minor")):
+                fail(409,"obligations_require_reconciliation")
+            require_fixture_public_snapshot(snapshot(s,p,w))
+            # Preserve the old publication and ledger. A separate normal preview/publish is required.
+            n=move(s,w,state="PRIVATE",publication_id=None)
+            s.execute(update(remediation).where(remediation.c.id==rid).values(state="RESOLVED",resolved_revision=n))
+            return {"case_id":rid,"revision":n,"state":"RESOLVED","wish_state":"PRIVATE"}
+        return mutate(p,"remediation-revalidate:"+digest([wid,rid]),key,body.model_dump(),work)
+
     @router.post("/draft")
     def draft(body:Draft,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
         data=body.model_dump()
@@ -370,6 +459,10 @@ def build_router(*, ports, principal_dependency):
                 if w["draft"]["beneficiary"] != d["beneficiary"] and d["consent"]:
                     fail(409,"change_beneficiary_then_reattest")
                 n=move(s,w,draft=d)
+                for row in s.execute(select(remediation).where(
+                        remediation.c.wish_id==w["id"],remediation.c.state.in_(("REVIEWED","CORRECTED")))).mappings().all():
+                    if row["publication_ref"]==publication_ref(w) or (w["state"]=="PRIVATE" and w["publication_id"] is None):
+                        s.execute(update(remediation).where(remediation.c.id==row["id"]).values(state="CORRECTED",corrected_revision=n))
                 return {"wish_id":w["id"],"revision":n,"state":w["state"]}
             if body.expected_revision != 0: fail(409,"stale_revision")
             wid=uuid4().hex
@@ -394,6 +487,10 @@ def build_router(*, ports, principal_dependency):
             if ob["has_open_case"] or any(ob[k] for k in ("pending_minor","confirmed_minor","unapplied_minor")):
                 fail(409,"obligations_require_reconciliation")
             snap=snapshot(s,p,w)
+            if s.execute(select(remediation.c.id).where(*remediation_open(s,wid))).first():
+                fail(409,"remediation_required")
+            if w["state"]=="PUBLISHED_TEST":
+                validated_publication(s,w)  # cannot replace an incompatible snapshot to evade review
             if body.preview_token!=digest([w["revision"],snap]): fail(409,"preview_changed")
             require_fixture_public_snapshot(snap)
             pid=uuid4().hex

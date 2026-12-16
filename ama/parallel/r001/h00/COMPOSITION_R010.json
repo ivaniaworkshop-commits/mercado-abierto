@@ -1,0 +1,556 @@
+{
+  "schema": "AMA_H00_COMPOSITION_R010/1",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "parent": "2ff72ec5d7028bdd3a08a4be857257d11cec8483",
+  "admissions": [
+    {
+      "worker": "h04",
+      "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+      "head_observed": "cca983ead3688601cb67ba0b71125c3411d388b3",
+      "run": 49701738782,
+      "worker_comment": 7757015618,
+      "ci_exact": true,
+      "base_ancestry": true,
+      "path_allowlist": true,
+      "document_only_after_ci": true,
+      "branch_lineage": true,
+      "files": 10,
+      "status": "ADMITTED_ISOLATED_FOR_CANDIDATE_COMPOSITION",
+      "independent_review": "PENDING_NEW_DELTA"
+    },
+    {
+      "worker": "h01",
+      "tested": "4383564790106a9189131cae0f521db8a994f751",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e",
+      "run": 49703396635,
+      "head_observed": "a146ddb1566707eb9722af7b14db1481f3505f1e",
+      "worker_comment": 7757247712,
+      "files": 8,
+      "status": "ADMITTED_ISOLATED_FOR_CANDIDATE_COMPOSITION",
+      "independent_review": "PENDING_NEW_DELTA"
+    },
+    {
+      "worker": "h02",
+      "tested": "195cec7bf358e3ace42d1dde0b6174a653565279",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5",
+      "run": 49702237815,
+      "head_observed": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5",
+      "worker_comment": 7757205620,
+      "files": 11,
+      "status": "ADMITTED_ISOLATED_FOR_CANDIDATE_COMPOSITION",
+      "independent_review": "PENDING_NEW_DELTA"
+    },
+    {
+      "worker": "h03",
+      "tested": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665",
+      "run": 49704182835,
+      "head_observed": "d9c2eaf614e089cb364998ba59b3393e95e66b2a",
+      "worker_comment": 7757356129,
+      "files": 12,
+      "status": "ADMITTED_FOR_SANDBOX_COMPOSITION_ONLY",
+      "migration": "DIRECT_002_HOLD"
+    },
+    {
+      "worker": "h05",
+      "tested": "b6cf913ed5d8d16d10668baa6c4d526b68da57f3",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523",
+      "run": 49703686962,
+      "head_observed": "010ab6fb15cf0c4e3f3c4373b96a0f337fd36499",
+      "worker_comment": 7757545129,
+      "files": 14,
+      "status": "ADMITTED_FOR_SANDBOX_COMPOSITION_ONLY",
+      "migration": "ISOLATED_MIGRATION_PASS_REPORTED"
+    }
+  ],
+  "selected_blobs": [
+    {
+      "path": "ama/parallel/r001/h04/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4db86b90a353688a4d64773ed2138198f7787bba",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "ama/parallel/r001/h04/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad3eba015966f9db29681c60b1e2453d5a44884a",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "ama/parallel/r001/h04/migrations/001.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33df501dc55ecb598aa2ee503ce5763170a2a8b1",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h04.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "feb8dbe96304b5a9f73fdba1c16e16cc9a136417",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h04/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db216beaa4ebfef7f73c7c75b76b7b631cddfc06",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "source/app/tests/ama_h04/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "source/app/tests/ama_h04/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dfd2fc04c5d448181a321f92841cb8181ce7475",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da8626f4b97da0f990d18045086364ee18b1b0fa",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_http.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "101910b8ff8e28ff60913203cbdb5041237171ac",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_pg.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dec559b901223a423d073123aed09269a6ec38a",
+      "worker": "h04",
+      "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3"
+    },
+    {
+      "path": "ama/parallel/r001/h01/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e44170a12283527509ea4712715cde1a9e8c4115",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "ama/parallel/r001/h01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aabe56b080fa5f9206ea291af998124c2418521",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "ama/parallel/r001/h01/migrations/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e8f643828104fab108c109086146d19740ffa8d",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h01.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48335638edbe73f9b290b61fcff85ad53ef40e08",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h01/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d59290fcb83ffe08d5865ae5a67d50b3641eaf8",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "source/app/tests/ama_h01/f2e.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6764bec9dbe962eb4e812c0803feb9fe80144ce",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "source/app/tests/ama_h01/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94a806845e81430e535f299e5f3fcebdefa20a9e",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "source/app/tests/ama_h01/test_h01.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ded37e2ae8b544795c3c72bebf8cb734c65a8806",
+      "worker": "h01",
+      "snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e"
+    },
+    {
+      "path": "ama/parallel/r001/h02/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "446c95e38b177ba592c9538df3d41b42ae14b0ca",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "ama/parallel/r001/h02/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb3d74af3b9078f3987d7ace5328928b2627c646",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "ama/parallel/r001/h02/migrations/001.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eba0c3319116e6814820a21b33388f7e0eedd320",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h02.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98956378204ff1d624935ac48d9cedf85990a149",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h02/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13db24ff1468553a785a62563e27043b2b47042d",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/tests/ama_h02/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13acdcb17d200ab614d698b2f441573a9756a0be",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348a49ee3f4b08687ad4a9815066e6eb78879003",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_buyer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3780b5f3c5a5023ee4dcd1ecd22d0a746e403186",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_contract_v2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab628e82da2800e17313936d1629fdd4439d8a9c",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_review_delta03.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ff2199d808fc3d644ba6184ee70770312af1e67",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_review_delta04.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b76084fa7c14889cab37e02aae36888f0c3e3bbc",
+      "worker": "h02",
+      "snapshot": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5"
+    },
+    {
+      "path": "ama/parallel/r001/h03/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b10a6a98ef551a4d97f589fe0741e2d6a9bc272",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "ama/parallel/r001/h03/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c2141e87bfa35048ffe6cb758847b829117338a",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "ama/parallel/r001/h03/migrations/001_postgres.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a07cbc04b38fe88cf588cbbb622fc8638abc4b0a",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "ama/parallel/r001/h03/migrations/002_remediation_postgres.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96442ca89d06ce5e31b9f5cfae651930dfa4a7e8",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h03.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a40d1f1d7c8d4836185cac6ca0dbf64e58bdfa1",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f27a3b639e24bb1410e078d8b5d8e0cd4e0abd55",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h03/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c5ceb97e313ab2c7f226a423b7f449d0c99d204",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/tests/ama_h03/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/tests/ama_h03/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a76db4224a3157b5863399c7fa17511a0833be29",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f1daaa91eef41e51617bb752e353d0ffd4b8c2f",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_h03.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ceab7847f1929fd8b1f505764bf26b326bc1963e",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cc9adb04a38dd06ce4c7e30633a1da64a14e9ec",
+      "worker": "h03",
+      "snapshot": "bd6cfba11356f4b588407dbabfa1d3b3b421c665"
+    },
+    {
+      "path": "ama/parallel/r001/h05/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74659d0e559e16221b175e0e4b00d7905e9f0488",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "ama/parallel/r001/h05/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67917893a5526aac5ead21ed64b339d9d2f8f9f4",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "ama/parallel/r001/h05/migrations/001_down.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c9002490b04fe58bac93699dbb778d2445bd9de",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "ama/parallel/r001/h05/migrations/001_up.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6da4f25c28502e0f15b3acd1ba9b009e42505e5",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h05.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b60b0c8c3a210321acd72d17fbc0fb6f0b7aa3a2",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/account.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fbe55ad4b3777cbf5d697c1f3f2c8a10ad66415",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0f949fa512060262512f74c8a69a88d671da58b",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1040dbf961b38059fa020ca0b1212c50b9a85a",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/tests/ama_h05/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2b388ab3aa3987fead4af2c5147880be1ffeca8",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_account.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e134fe214bd63c39b4d4d9238d31c25a2baabbd6",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "748902b26359944e895f6a7d037291731aac62b4",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_contract_v2.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2bccdca93e9572c133fd5a44df207227ea466c0b",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_pg_concurrency.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c81e2163283e93d36d85cf9b9203574d0a7e6c9",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_r007_security_migrations.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17fe45308e16000f572a496fe68472f9281ff400",
+      "worker": "h05",
+      "snapshot": "25693cab9f52aef277fdcd0af62476cbc361f523"
+    }
+  ],
+  "excluded_workflows": [
+    {
+      "worker": "h04",
+      "path": ".github/workflows/ama-parallel-h04.yml",
+      "sha": "5cd97c6aefa5fb21ce8b08737a091bbae7ccdb0c"
+    },
+    {
+      "worker": "h01",
+      "path": ".github/workflows/ama-parallel-h01.yml",
+      "sha": "0b260e3b0771eed794ee998fd3a068e3d215ea10"
+    },
+    {
+      "worker": "h02",
+      "path": ".github/workflows/ama-parallel-h02.yml",
+      "sha": "08f45558e081ac633a717fccea7b38a8f476885f"
+    },
+    {
+      "worker": "h03",
+      "path": ".github/workflows/ama-parallel-h03.yml",
+      "sha": "ed83bd3131048b4bb4d152a25dc18961d57e70cf"
+    },
+    {
+      "worker": "h05",
+      "path": ".github/workflows/ama-parallel-h05.yml",
+      "sha": "a5fa0e7b252cf6e7a8b54bc9ab8f757a766b10b9"
+    }
+  ],
+  "prior_green": {
+    "sha": "2ff72ec5d7028bdd3a08a4be857257d11cec8483",
+    "run": 49704584995,
+    "jobs": 3,
+    "pg_tests": 6,
+    "pg_artifact": {
+      "id": 16955918645,
+      "bytes": 483,
+      "digest": "sha256:5b3b2c29726b23ee23b5a2c0bd691e5e227f81ce94089af3297406a548a7ed64",
+      "worker_report": 7757380792
+    }
+  },
+  "scope": "H03 R007 and H05 R007 staged in sandbox only; H03 002 direct migration HOLD. Original worker suite matrix with separate disposable PG services and browser runners, no worker ownership-only checks because H00 tree intentionally contains all. Fresh app/engine reconnect to same generated PG schema; replay with new authenticated login. Not OS-process restart; not migration of legacy DB; not integrated browser. CI pending.",
+  "residues": [
+    "H03 direct SQL 002 test",
+    "H05 composition DDL chain",
+    "Global migration and browser",
+    "103-node acceptance",
+    "independent review new delta"
+  ]
+}

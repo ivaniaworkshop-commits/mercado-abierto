@@ -186,3 +186,31 @@ def test_reversal_rolls_back_when_order_write_fails():
             assert ok(a.post(path,json=payload,headers=key))==cancelled
     finally:
         close()
+
+
+def test_reversal_replay_after_application_and_engine_recreation():
+    app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True)
+    try:
+        schema=app.state.h00_test_schema
+        with TestClient(app,base_url="https://testserver") as a:
+            sa=sign(a,mail,"h00-restart-buyer")
+            order=confirmed_order(a,sa)
+            path=P+"/orders/"+order["order_id"]+"/transition"
+            body={"expected_revision":order["revision"],"group_id":order["groups"][0]["group_id"],"next_state":"CANCELLED"}
+            result=ok(a.post(path,json=body,headers=head(sa,"restart-reversal")))
+            assert stock(a)["stock_available"]==5
+    finally:
+        close()
+    # Fresh app, engine, mailer and session factory; no reseed, no cached receipt.
+    second,new_mail,stop=make_smoke_app(enable_checkout=True,pg_test=True,resume_schema=schema)
+    try:
+        with TestClient(second,base_url="https://testserver") as a:
+            ss=ok(a.post("/v1/auth/login",json={"email":"h00-restart-buyer@example.com","password":"fixture-only-passphrase"}))
+            assert ok(a.post(path,json=body,headers=head(ss,"restart-reversal")))==result
+            assert ok(a.get(A+"/orders/"+order["order_id"]))==result
+            assert stock(a)["stock_available"]==5
+            with second.state.h00_test_sessions() as db:
+                assert len(db.execute(select(h01.reversals)).all())==1
+                assert len(db.execute(select(h02.receipts).where(h02.receipts.c.key=="restart-reversal")).all())==1
+    finally:
+        stop()

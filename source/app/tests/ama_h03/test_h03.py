@@ -356,3 +356,227 @@ def test_catalog_change_between_preview_and_publish_denies_old_snapshot(env):
     assert fresh["snapshot"]["target_minor"]==p["snapshot"]["target_minor"]+2
     q=post(c,f"/{w}/publish",{"expected_revision":fresh["revision"],"preview_token":fresh["preview_token"],"confirm":True})
     assert q.status_code==200,q.text
+
+
+# R006: focused coverage for the four remaining partial nodes. No new app flow.
+def test_public_search_positive_selective_and_no_private_draft_match(env):
+    from sqlalchemy import insert
+    from rio_pey_codi.ama_h03 import wishes
+    app,c,_=env
+    w,rev=publish(c)
+    d=draft(c,expected_revision=rev,story="Borrador sintetico reservado")
+    assert d.status_code==200,d.text
+    with app.state.factory.begin() as s:
+        row=s.execute(select(wishes).where(wishes.c.id==w)).mappings().one()
+        pub=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
+        wid=uuid.uuid4().hex; pid=uuid.uuid4().hex
+        snap={**pub["snapshot"],"wish_id":wid,"story":"Proyecto de lectura de ejemplo"}
+        s.execute(insert(publications).values(id=pid,wish_id=wid,snapshot=snap))
+        s.execute(insert(wishes).values(id=wid,cart_id="synthetic-search-cart",owner_id=row["owner_id"],revision=1,
+            state="PUBLISHED_TEST",draft=row["draft"],publication_id=pid))
+    for q,expected in [("LECTURA%20FICTICIA",[w]),("proyecto%20de%20lectura",[wid]),("Borrador%20sintetico",[])]:
+        a=get(c,"/list?query="+q,B)
+        assert a.status_code==200,a.text
+        assert [x["wish_id"] for x in a.json()["items"]]==expected
+        assert "Borrador sintetico reservado" not in a.text
+
+def test_fixture_multi_line_exact_reservation_limit_and_replay(env):
+    from rio_pey_codi.ama_h03 import contributions
+    app,c,_=env
+    app.state.fixture["cart"]["lines"].append({"offer_id":"test-offer-b","qty":1,"expected_revision":1})
+    w,rev=publish(c)
+    assert get(c,f"/{w}",B).json()["target_minor"]==34100
+    # Only synthetic reservation; deliberately never invoke the payment endpoint.
+    for amount,offer in [(34101,None),(9001,"test-offer-b")]:
+        a=post(c,f"/{w}/review",{"expected_revision":rev,"amount_minor":amount,"offer_id":offer},B)
+        assert a.status_code==409 and a.json()["detail"]=="insufficient_available_balance"
+    with app.state.factory() as s:
+        assert s.execute(select(ledger)).all()==[]
+        assert s.execute(select(contributions)).all()==[]
+    body={"expected_revision":rev,"amount_minor":34100}
+    a=post(c,f"/{w}/review",body,B,"fixture-exact-limit")
+    assert a.status_code==200,a.text
+    x=a.json()
+    assert x["allocation"]=={"test-offer-a":25100,"test-offer-b":9000}
+    assert x["state"]=="PENDING" and x["mode"]=="SIMULATED_ONLY"
+    assert post(c,f"/{w}/review",body,B,"fixture-exact-limit").json()==x
+    assert post(c,f"/{w}/review",{"expected_revision":x["revision"],"amount_minor":1},B).status_code==409
+    with app.state.factory() as s:
+        rows=s.execute(select(ledger)).mappings().all()
+        assert len(rows)==2 and {z["kind"] for z in rows}=={"RESERVED"}
+        assert sum(z["amount_minor"] for z in rows)==34100
+    a=post(c,f"/{w}/withdraw",{"expected_revision":x["revision"]})
+    assert a.status_code==200,a.text
+    assert a.json()["funding"]=={"pending_minor":0,"confirmed_minor":0,"unapplied_minor":34100,"has_open_case":True}
+
+def test_operator_dismiss_cases_roles_and_replay(env):
+    from rio_pey_codi.ama_h03 import cases
+    app,c,_=env
+    w,rev=publish(c)
+    a=post(c,f"/{w}/report",{"expected_revision":rev,"reason":"OTHER"},B)
+    assert a.status_code==200,a.text
+    x=a.json()
+    assert get(c,"/ops/cases",B).status_code==403
+    q=get(c,"/ops/cases",O)
+    assert q.status_code==200 and q.json()["items"][0]["id"]==x["case_id"]
+    assert q.json()["items"][0]["state"]=="OPEN"
+    body={"expected_revision":x["revision"],"case_id":x["case_id"],"decision":"DISMISS"}
+    assert post(c,f"/{w}/moderate",body,A).status_code==403
+    q=post(c,f"/{w}/moderate",body,O,"dismiss-test")
+    assert q.status_code==200,q.text
+    assert post(c,f"/{w}/moderate",body,O,"dismiss-test").json()==q.json()
+    assert post(c,f"/{w}/moderate",{**body,"decision":"WITHDRAW"},O,"dismiss-test").status_code==409
+    assert post(c,f"/{w}/moderate",{**body,"expected_revision":q.json()["revision"]},O).status_code==409
+    detail=get(c,f"/{w}",B).json()
+    assert detail["state"]=="PUBLISHED_TEST" and detail["funding"]["has_open_case"] is False
+    with app.state.factory() as s:
+        rows=s.execute(select(cases)).mappings().all()
+        assert len(rows)==1 and rows[0]["state"]=="DISMISS"
+        assert s.execute(select(ledger)).all()==[]
+
+def test_reconcile_foreign_order_denied_and_return_stays_hold(env):
+    from sqlalchemy import insert
+    from rio_pey_codi.ama_h03 import contributions,cases,excess_movements
+    app,c,_=env
+    w,rev=publish(c)
+    # Seed a historical synthetic fixture; do not call a money or settlement route.
+    cid=uuid.uuid4().hex; case_id=uuid.uuid4().hex
+    with app.state.factory.begin() as s:
+        pub=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
+        s.execute(insert(contributions).values(id=cid,wish_id=w,actor_id=B,publication_id=pub["id"],
+            amount_minor=100,allocation={"test-offer-a":100},state="CONFIRMED",simulation_id="sim-fixture-only"))
+        s.execute(insert(excess_movements).values(movement_id="sim-return-fixture",wish_id=w,source_contribution_id=cid,
+            case_id=case_id,amount_minor=25))
+        s.execute(insert(cases).values(id=case_id,wish_id=w,kind="EXCESS",state="OPEN",
+            detail={"amount_minor":25,"decision":"HOLD","policy":"R005A.DELTA06"}))
+        for kind,amount in [("RESERVED",100),("CONFIRMED",100),("EXCESS_UNAPPLIED",25)]:
+            s.execute(insert(ledger).values(id=uuid.uuid4().hex,wish_id=w,contribution_id=cid,actor_id=B,
+                offer_id="test-offer-a",kind=kind,amount_minor=amount,created_at="2026-12-15T00:00:00+00:00"))
+        before=[dict(x) for x in s.execute(select(ledger).order_by(ledger.c.id)).mappings()]
+    assert get(c,f"/{w}/reconcile?order_id=test-order-a",B).status_code==403
+    q=get(c,f"/{w}/reconcile?order_id=test-order-a",A)
+    assert q.status_code==200 and q.json()["execution"]=="DENY_REAL"
+    assert q.json()["order"]=={"order_id":"test-order-a","state":"DRAFT","revision":1}
+    assert q.json()["funding"]=={"pending_minor":0,"confirmed_minor":100,"unapplied_minor":25,"has_open_case":True}
+    app.state.fixture["order"]["owner_id"]=B
+    assert get(c,f"/{w}/reconcile?order_id=test-order-a",A).status_code==404
+    body={"expected_revision":rev,"case_id":case_id,"decision":"RETURN_REQUESTED","amount_minor":25,"consent":True}
+    assert post(c,f"/{w}/excess-review",body,A).status_code==403
+    assert post(c,f"/{w}/excess-review",{**body,"consent":False},B).status_code==422
+    q=post(c,f"/{w}/excess-review",body,B,"return-hold")
+    assert q.status_code==200,q.text
+    assert q.json()["review"]["execution"]=="HOLD"
+    assert q.json()["review"]["bank_settlement"]=="NOT_VERIFIED"
+    assert post(c,f"/{w}/excess-review",body,B,"return-hold").json()==q.json()
+    with app.state.factory() as s:
+        assert [dict(x) for x in s.execute(select(ledger).order_by(ledger.c.id)).mappings()]==before
+        row=s.execute(select(cases).where(cases.c.id==case_id)).mappings().one()
+        assert row["state"]=="OPEN" and row["detail"]["execution"]=="HOLD"
+
+
+# R007: operator-owned discovery; no writes from public reads/export.
+def test_remediation_queue_review_correction_revalidate_restart(env):
+    from sqlalchemy import update
+    from rio_pey_codi.ama_h03 import remediation,wishes,build_read_ports
+    app,c,url=env
+    w,rev=publish(c)
+    secret="Texto sintetico no revisado para cola"
+    with app.state.factory.begin() as s:
+        old=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
+        s.execute(update(publications).where(publications.c.id==old["id"]).values(snapshot={**old["snapshot"],"story":secret}))
+    assert get(c,"/list",B).json()["items"]==[]
+    with app.state.factory() as s:
+        assert build_read_ports(session_factory=app.state.factory)["wishes.list"]({},{"scope":"public"},s)["items"]==[]
+        assert s.execute(select(remediation)).all()==[]
+    assert get(c,"/ops/remediation",B).status_code==403
+    assert post(c,"/ops/remediation/scan",{},B).status_code==403
+    assert post(c,"/ops/remediation/scan",{},O,"scan").json()["created"]==1
+    assert post(c,"/ops/remediation/scan",{},O,"scan").json()["created"]==1
+    assert post(c,"/ops/remediation/scan",{},O,"scan2").json()["created"]==0
+    q=get(c,"/ops/remediation",O)
+    assert q.status_code==200 and secret not in q.text
+    row=q.json()["items"][0]; rid=row["id"]
+    assert row["state"]=="OPEN" and row["reason"]=="privacy_review_required"
+    assert get(c,f"/{w}/remediation",B).status_code==403
+    assert get(c,f"/{w}/remediation",A).json()["items"]==[row]
+    review=f"/{w}/remediation/{rid}/review"; revalidate=f"/{w}/remediation/{rid}/revalidate"
+    assert post(c,review,{"expected_revision":rev},A).status_code==403
+    assert post(c,revalidate,{"expected_revision":rev},A).status_code==409
+    x=post(c,review,{"expected_revision":rev},O,"review")
+    assert x.status_code==200,x.text
+    assert post(c,review,{"expected_revision":rev},O,"review").json()==x.json()
+    assert post(c,f"/{'0'*32}/remediation/{rid}/review",{"expected_revision":rev},O,"review").status_code==404
+    n=x.json()["revision"]
+    assert post(c,revalidate,{"expected_revision":n},B).status_code==403
+    assert post(c,revalidate,{"expected_revision":n},A).status_code==409
+    d=draft(c,expected_revision=n,story="Proyecto de lectura de ejemplo").json()
+    n2=d["revision"]
+    p=get(c,f"/{w}/preview").json()
+    assert post(c,f"/{w}/publish",dict(expected_revision=n2,preview_token=p["preview_token"],confirm=True)).status_code==409
+    assert post(c,revalidate,{"expected_revision":n},A).status_code==409
+    restarted=make_app(url)
+    try:
+        with TestClient(restarted) as rc:
+            assert get(rc,f"/{w}/remediation",A).json()["items"][0]["state"]=="CORRECTED"
+            v=post(rc,revalidate,{"expected_revision":n2},A,"revalidate")
+            assert v.status_code==200,v.text
+            assert post(rc,revalidate,{"expected_revision":n2},A,"revalidate").json()==v.json()
+            assert get(rc,f"/{w}",B).status_code==404
+            assert get(rc,"/list",B).json()["items"]==[]
+            p=get(rc,f"/{w}/preview").json()
+            assert post(rc,f"/{w}/publish",dict(expected_revision=p["revision"],preview_token=p["preview_token"],confirm=True)).status_code==200
+            assert get(rc,f"/{w}",B).json()["story"]=="Proyecto de lectura de ejemplo"
+        with restarted.state.factory() as s:
+            assert len(s.execute(select(publications)).all())==2
+            assert s.execute(select(ledger)).all()==[]
+            assert s.execute(select(remediation.c.state)).scalar_one()=="RESOLVED"
+    finally:
+        restarted.state.engine.dispose()
+
+def test_remediation_funded_case_holds_without_ledger_change(env):
+    from sqlalchemy import update
+    from rio_pey_codi.ama_h03 import remediation
+    app,c,_=env
+    w,rev=publish(c)
+    reserved=post(c,f"/{w}/review",{"expected_revision":rev,"amount_minor":1},B).json()
+    with app.state.factory.begin() as s:
+        old=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
+        s.execute(update(publications).where(publications.c.id==old["id"]).values(snapshot={**old["snapshot"],"story":"Texto sintetico no aprobado"}))
+        before=[dict(x) for x in s.execute(select(ledger)).mappings()]
+    assert post(c,"/ops/remediation/scan",{},O).json()["created"]==1
+    rid=get(c,"/ops/remediation",O).json()["items"][0]["id"]
+    x=post(c,f"/{w}/remediation/{rid}/review",{"expected_revision":reserved["revision"]},O).json()
+    d=draft(c,expected_revision=x["revision"],story="Proyecto de lectura de ejemplo").json()
+    v=post(c,f"/{w}/remediation/{rid}/revalidate",{"expected_revision":d["revision"]},A)
+    assert v.status_code==409 and v.json()["detail"]=="obligations_require_reconciliation"
+    with app.state.factory() as s:
+        assert [dict(x) for x in s.execute(select(ledger)).mappings()]==before
+        assert s.execute(select(remediation.c.state)).scalar_one()=="CORRECTED"
+
+
+def test_remediation_missing_publication_scan_race_and_invalid_correction(env):
+    from sqlalchemy import update
+    from rio_pey_codi.ama_h03 import remediation,wishes
+    app,c,_=env
+    w,rev=publish(c)
+    with app.state.factory.begin() as s:
+        s.execute(update(wishes).where(wishes.c.id==w).values(publication_id=None))
+    assert get(c,f"/{w}",B).status_code==503
+    def scan(key):
+        with TestClient(app) as cc:
+            q=post(cc,"/ops/remediation/scan",{},O,key)
+            assert q.status_code==200,q.text
+            return q.json()["created"]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(scan,["scan-a","scan-b"]))==[0,1]
+    row=get(c,"/ops/remediation",O).json()["items"][0]
+    assert row["reason"]=="publication_missing"
+    rid=row["id"]
+    rv=post(c,f"/{w}/remediation/{rid}/review",{"expected_revision":rev},O).json()["revision"]
+    corrected=draft(c,expected_revision=rv,story="Texto sintetico no autorizado").json()["revision"]
+    q=post(c,f"/{w}/remediation/{rid}/revalidate",{"expected_revision":corrected},A)
+    assert q.status_code==409 and q.json()["detail"]=="privacy_review_required"
+    with app.state.factory() as s:
+        assert s.execute(select(remediation.c.state)).scalar_one()=="CORRECTED"
+        assert s.execute(select(wishes.c.state)).scalar_one()=="PUBLISHED_TEST"
+        assert s.execute(select(ledger)).all()==[]

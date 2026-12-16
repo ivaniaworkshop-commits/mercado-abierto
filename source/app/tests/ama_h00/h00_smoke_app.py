@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 import os
+import re
 from contextvars import ContextVar
 from copy import deepcopy
 from datetime import datetime, timezone, timedelta
@@ -20,7 +21,9 @@ from rio_pey_codi import ama_h01 as h01, ama_h02 as h02, ama_h03 as h03, ama_h04
 
 ROOT = Path(__file__).resolve().parents[4]
 STATIC = Path(h01.__file__).parent / "static" / "ama"
-def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None):
+def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None, resume_schema=None):
+    if resume_schema is not None and (pg_test is not True or not re.fullmatch(r'ama_h00_[0-9a-f]{32}',resume_schema)):
+        raise RuntimeError('invalid isolated resume schema')
     gate_label=ContextVar('ama_h00_pg_gate_label',default=None)
     # No caller DSN. PG is explicitly restricted to the disposable localhost CI service.
     tmp = TemporaryDirectory(prefix="ama-h00-test-")
@@ -32,16 +35,20 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None):
         if inspect(admin).get_table_names(schema="public"):
             admin.dispose()
             raise RuntimeError("PG fixture public schema must be empty")
-        schema="ama_h00_"+uuid4().hex
+        schema=resume_schema or "ama_h00_"+uuid4().hex
         with admin.begin() as conn:
             if conn.exec_driver_sql("SELECT current_database()").scalar_one()!="ama_h00_test":
                 raise RuntimeError("wrong fixture database")
-            conn.exec_driver_sql('CREATE SCHEMA "'+schema+'"')
+            if resume_schema is None:
+                conn.exec_driver_sql('CREATE SCHEMA "'+schema+'"')
+            elif schema not in inspect(conn).get_schema_names():
+                raise RuntimeError("resume schema absent")
         admin.dispose()
         # Each case has its own generated namespace; CI service disposal removes them.
         sessions=database(dsn+"?options="+quote("-csearch_path="+schema,safe=""),auto_create=False)
         engine=sessions.kw["bind"]
-        Base.metadata.create_all(engine)
+        if resume_schema is None:
+            Base.metadata.create_all(engine)
     else:
         sessions = database("sqlite:///" + str(Path(tmp.name) / "ama.sqlite"), auto_create=True)
         engine = sessions.kw["bind"]
@@ -64,19 +71,24 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None):
     fixture = json.loads((ROOT / "docs/ama/parallel/r001/FIXTURES.json").read_text())
     if fixture["mode"] != "TEST_ONLY":
         raise RuntimeError("fixture required")
-    h01.initialize(engine)
-    for metadata in (h02.metadata, h03.metadata, h04.metadata, h05.H05Base.metadata):
-        metadata.create_all(engine)
-    with sessions.begin() as db:
-        db.execute(insert(h03.lock).values(id=1))
-        for p in fixture["principals"]:
-            for merchant in p["merchant_ids"]:
-                db.execute(insert(h01.stores).values(merchant_id=merchant, owner_id=p["user_id"], name="Tienda ficticia", description="", revision=1))
-        for offer in fixture["offers"]:
-            values = dict(offer)
-            values["stock"] = values.pop("stock_available")
-            values.update(held=0, sku=offer["offer_id"])
-            db.execute(insert(h01.offers).values(**values))
+    if resume_schema is None:
+        h01.initialize(engine)
+        for metadata in (h02.metadata, h03.metadata, h04.metadata, h05.H05Base.metadata):
+            metadata.create_all(engine)
+        with sessions.begin() as db:
+            db.execute(insert(h03.lock).values(id=1))
+            for p in fixture["principals"]:
+                for merchant in p["merchant_ids"]:
+                    db.execute(insert(h01.stores).values(merchant_id=merchant, owner_id=p["user_id"], name="Tienda ficticia", description="", revision=1))
+            for offer in fixture["offers"]:
+                values = dict(offer)
+                values["stock"] = values.pop("stock_available")
+                values.update(held=0, sku=offer["offer_id"])
+                db.execute(insert(h01.offers).values(**values))
+    else:
+        expected=set().union(*(set(md.tables) for md in (Base.metadata,h01.metadata,h02.metadata,h03.metadata,h04.metadata,h05.H05Base.metadata)))
+        if not expected.issubset(set(inspect(engine).get_table_names(schema=schema))):
+            raise RuntimeError('resume schema incomplete; no automatic repair')
     mailer = Mailer(EmailConfig(mode="memory"))
     accounts = AccountService(sessions, mailer, cookie_secure=True, self_signup_no_email=False)
     grants = {}
@@ -194,6 +206,7 @@ def make_smoke_app(*, enable_checkout=False, pg_test=False, pg_gate_probe=None):
             gate_label.reset(gate_token)
             operation_clock.reset(token)
     app.state.h00_test_sessions = sessions
+    app.state.h00_test_schema = schema if pg_test is True else None
     app.state.h00_test_grants = grants
     app.include_router(router_for(accounts))
     for module in (h01,h02,h03,h04):
