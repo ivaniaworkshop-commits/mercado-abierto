@@ -93,17 +93,7 @@ def make_smoke_app(*, enable_checkout=False):
     # V1 H04 pricing cannot preserve accepted price; deny even if called by valid actor.
     ports["orders.create_draft"] = unavailable
     ports["h02.authorize_rfq"] = unavailable
-    # H05 v1 invokes read ports with None. Scope wrapper ONLY for H05's endpoint-owned read operation.
-    def account_read(fn):
-        def read(p,b,uow):
-            if uow is not None:
-                return fn(p,b,uow)
-            with sessions() as s:
-                return fn(p,b,s)
-        return read
-    account_ports = dict(ports)
-    for name in ("orders.get","orders.list","wishes.list","rfq.list"):
-        account_ports[name] = account_read(ports[name])
+    # H05 v2 owns its endpoint read session; no coordinator fallback wrapper.
     app = FastAPI(title="AMA H00 TEST ONLY", docs_url=None, redoc_url=None, openapi_url=None)
     @app.middleware("http")
     async def cache_control(request, call_next):
@@ -114,7 +104,7 @@ def make_smoke_app(*, enable_checkout=False):
     app.include_router(router_for(accounts))
     for module in (h01,h02,h03,h04):
         app.include_router(module.build_router(ports=ports,principal_dependency=public_principal))
-    app.include_router(h05.build_router(ports=account_ports,principal_dependency=principal))
+    app.include_router(h05.build_router(ports=ports,principal_dependency=principal))
     @app.get("/", response_class=HTMLResponse)
     def home():
         return "<h1>AMA · sandbox de composición</h1><p>V1, pruebas aisladas; no producción ni pagos.</p>" + "".join(f'<p><a href="/ama/{h}/">{h}</a></p>' for h in ("h01","h02","h03","h04","h05"))

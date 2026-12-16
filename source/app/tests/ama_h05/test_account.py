@@ -1,9 +1,8 @@
 import uuid
-from fastapi.testclient import TestClient
 from sqlalchemy import update, select
 from rio_pey_codi.models import SessionRow, User
 from rio_pey_codi.identity import now
-from harness import make_app
+from harness import make_app, TestClient
 
 P = "/api/ama/v1/account"
 PASSWORD = "fixture-only-passphrase"
@@ -241,7 +240,7 @@ def test_session_cookie_attributes_https_and_local_http(tmp_path):
     for secure in (True,False):
         app,sessions,mail,_,_=make_app(tmp_path/("cookie-https.sqlite" if secure else "cookie-http.sqlite"),cookie_secure=secure)
         try:
-            url="https://testserver" if secure else "http://testserver"
+            url="https://testserver" if secure else "http://127.0.0.1"
             with TestClient(app,base_url=url) as a:
                 def check(response, *, deleted=False):
                     jar=SimpleCookie()

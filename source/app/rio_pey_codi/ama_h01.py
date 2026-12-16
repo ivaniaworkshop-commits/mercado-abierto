@@ -15,6 +15,10 @@ stores = Table("ama_h01_store", metadata, Column("merchant_id", String(120), pri
 offers = Table("ama_h01_offer", metadata, Column("offer_id", String(120), primary_key=True), Column("merchant_id", String(120), ForeignKey(stores.c.merchant_id), nullable=False), Column("name", String(80), nullable=False), Column("description", Text, nullable=False), Column("category", String(30), nullable=False), Column("sku", String(80), nullable=False), Column("unit", String(20), nullable=False), Column("price_minor", Integer, nullable=False), Column("stock", Integer, nullable=False), Column("held", Integer, nullable=False), Column("revision", Integer, nullable=False), Column("published", Boolean, nullable=False), Column("image_ref", String(100)), CheckConstraint("stock >= held AND held >= 0 AND price_minor > 0"))
 reservations = Table("ama_h01_reservation", metadata, Column("reservation_id", String(120), primary_key=True), Column("actor", String(120), nullable=False), Column("state", String(20), nullable=False), Column("lines", Text, nullable=False), Column("expires_at", String(50), nullable=False))
 ops = Table("ama_h01_op", metadata, Column("key", String(64), primary_key=True), Column("digest", String(64), nullable=False), Column("response", Text, nullable=False))
+reversals = Table("ama_h01_reversal", metadata,
+    Column("order_id", String(120), primary_key=True), Column("group_id", String(120), primary_key=True),
+    Column("reservation_id", String(120), ForeignKey(reservations.c.reservation_id), nullable=False, index=True),
+    Column("actor", String(120), nullable=False), Column("lines", Text, nullable=False))
 history = Table("ama_h01_history", metadata, Column("id", String(120), primary_key=True), Column("offer_id", String(120), nullable=False), Column("event", Text, nullable=False))
 IMAGE = "/api/ama/v1/seller/fixture-image.png"
 PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAGAAAABICAIAAACGBWc0AAABeElEQVR42u3cPQ4BYRDGcSvuoHIFjXvotFoXELVaXECr1bmHxhVUerUoXtls7Nrsx3yR/1RbCJNf5nmzg2x2uz8G1PcaQgAQQAABBBBA/1qjUN1sF7P3xekCUIXLfrdKF+swUpnjnXTZpVzrzcGXyQco0SSX4XhS88rn/ZYzuUiZAlWOTBOgj4GylLIAqo9SKyB7KUWgJkdMZyAzKXmghi5SQNrHuSRQ8ehtcasqBKQ0UAJAbUdGFUhcqhdQt5GxAZKKnsCddOqgJ5NG5UPkvGos59NoTKmZ1NjxfA2xixWZvKTyT0/NRFxW886MB6o4Mr+xzZvlTo/G4usOvdxppMkBSCN32iPjACSVO2MaB6BuuTNLUxSg5rlzGZkoQPW5i0ATBagydxFo3qtiqO0pjktQoIAFEEAAAQQQQAABBBAFEEAAAQQQQAABRAEEEEAAAfQbJfDDYc//uJm9JxOkUhkPFmCCAAIIIIAAAgggCiCAAAIIIID+q160/MKJUAD/dQAAAABJRU5ErkJggg==")
@@ -71,7 +75,7 @@ def initialize(engine):
     metadata.create_all(engine)
     with engine.begin() as u:
         if not row(u,gate,id=1): u.execute(insert(gate).values(id=1,n=0))
-def catalog_ports(clock=now):
+def catalog_ports(clock=now, *, reverse_authorize=None):
     def get(p,x,u):
         r=row(u,offers,offer_id=x["offer_id"])
         if not r or not r["published"]: fail(404,"offer unavailable")
@@ -131,7 +135,55 @@ def catalog_ports(clock=now):
             if target=="RELEASED" and state not in ("RELEASED","EXPIRED"): fail(409,"reservation not releasable")
             return {"state":state}
         return replay(u,p,"catalog."+("commit" if target=="CONSUMED" else "release"),x.get("operation_id"),x,work)
-    return {"catalog.get_offer":get,"catalog.list_offers":listing,"catalog.reserve":reserve,"catalog.release":lambda p,x,u:transition(p,x,u,"RELEASED"),"catalog.commit":lambda p,x,u:transition(p,x,u,"CONSUMED")}
+    def reverse(p,x,u):
+        # V2 trusted internal port; no HTTP endpoint. The caller owns the transaction.
+        a=actor(p)
+        if u is None or reverse_authorize is None: fail(503,"reversal authorization unavailable")
+        if not isinstance(x,dict) or set(x)!={"order_id","group_id","reservation_id","lines","operation_id"}: fail(422,"invalid reversal")
+        for k in ("order_id","group_id","reservation_id","operation_id"):
+            if not isinstance(x[k],str) or not 1<=len(x[k])<=120 or not x[k].strip(): fail(422,"invalid reversal identifier")
+        if not isinstance(x["lines"],list) or not 1<=len(x["lines"])<=100: fail(422,"invalid reversal lines")
+        seen=set(); lines=[]
+        for l in x["lines"]:
+            if not isinstance(l,dict) or set(l)!={"offer_id","qty"}: fail(422,"invalid reversal line")
+            oid=l["offer_id"]
+            if not isinstance(oid,str) or not 1<=len(oid)<=120 or not oid.strip() or oid in seen: fail(422,"invalid reversal offer")
+            seen.add(oid); lines.append({"offer_id":oid,"qty":strict_qty(l["qty"])})
+        lines.sort(key=lambda l:l["offer_id"])
+        request={**x,"lines":lines}
+        # H00/H02 must authorize exact immutable group allocation, ownership and eligibility.
+        # Receipt-only historical replay is allowed by the trusted adapter, not by caller flags.
+        expected={"authorized":True,"actor":a,"order_id":x["order_id"],"group_id":x["group_id"],"reservation_id":x["reservation_id"],"lines":lines}
+        auth=reverse_authorize(p,request,u)
+        if not isinstance(auth,dict) or auth.get("authorized") is not True or auth!=expected: fail(403,"reversal not authorized")
+        def work():
+            r=row(u,reservations,reservation_id=x["reservation_id"])
+            if not r or r["actor"]!=a: fail(404,"reservation unavailable")
+            if r["state"]!="CONSUMED": fail(409,"reservation not consumed")
+            result={"state":"REVERSED","order_id":x["order_id"],"group_id":x["group_id"],"reservation_id":x["reservation_id"],"lines":lines}
+            prior=row(u,reversals,order_id=x["order_id"],group_id=x["group_id"])
+            if prior:
+                if prior["reservation_id"]!=r["reservation_id"] or prior["actor"]!=a or json.loads(prior["lines"])!=lines: fail(409,"reversal provenance conflict")
+                return result
+            consumed={l["offer_id"]:l["qty"] for l in json.loads(r["lines"])}
+            used={}
+            for prev in u.execute(select(reversals).where(reversals.c.reservation_id==r["reservation_id"])).mappings():
+                if prev["order_id"]!=x["order_id"] or prev["actor"]!=a: fail(409,"reservation provenance conflict")
+                for l in json.loads(prev["lines"]): used[l["offer_id"]]=used.get(l["offer_id"],0)+l["qty"]
+            validated=[]
+            for l in lines:
+                oid,qty=l["offer_id"],l["qty"]
+                o=row(u,offers,offer_id=oid)
+                if not o or qty+used.get(oid,0)>consumed.get(oid,0): fail(409,"reversal exceeds consumption")
+                if o["stock"]+qty>2147483647: fail(409,"stock overflow")
+                validated.append((oid,qty,o))
+            for oid,qty,o in validated:
+                u.execute(update(offers).where(offers.c.offer_id==oid).values(stock=o["stock"]+qty,revision=o["revision"]+1))
+                event(u,row(u,offers,offer_id=oid),"REVERSED")
+            u.execute(insert(reversals).values(order_id=x["order_id"],group_id=x["group_id"],reservation_id=r["reservation_id"],actor=a,lines=canon(lines)))
+            return result
+        return replay(u,p,"catalog.reverse_consumption",x["operation_id"],request,work)
+    return {"catalog.get_offer":get,"catalog.list_offers":listing,"catalog.reserve":reserve,"catalog.release":lambda p,x,u:transition(p,x,u,"RELEASED"),"catalog.commit":lambda p,x,u:transition(p,x,u,"CONSUMED"),"catalog.reverse_consumption":reverse}
 
 class Strict(BaseModel):
     model_config=ConfigDict(extra="forbid",strict=True)
