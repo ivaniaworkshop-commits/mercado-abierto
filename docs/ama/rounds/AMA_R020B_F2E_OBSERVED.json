@@ -1,0 +1,164 @@
+{
+  "schema": "AMA_F2E_OBSERVED/1",
+  "state": "PASS",
+  "executed_commit": "f333df1b60f39603c238f8eaf3e5ae60a4294cd5",
+  "run_id": 49690564597,
+  "job_id": 153062913863,
+  "artifact": {
+    "id": 16950970263,
+    "zip_sha256_reported": "8d5609b44a2e354b5f52bbdc4d411636e33c5e318693482b979571d8f424ddcb",
+    "download": "https://github.com/ivaniaworkshop-commits/mercado-abierto/actions/runs/49690564597/artifacts/16950970263"
+  },
+  "receipt": {
+    "schema": "AMA_F2E_SELLER_BUYER/1",
+    "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+    "runner_sha256": "e0723cfbd06c6d96034ec3da7a780a9d9746ca995e065519a46de02a1b12c9f6",
+    "mode": "native localStorage, real localhost HTTP, UI clicks only; same browser demo session, not independent accounts",
+    "passed": 26,
+    "executed": 26,
+    "expected": 26,
+    "rows": [
+      {
+        "name": "01 native HTTP origin and home",
+        "passed": true
+      },
+      {
+        "name": "02 guest cannot activate seller",
+        "passed": true
+      },
+      {
+        "name": "03 demo seller activated",
+        "passed": true
+      },
+      {
+        "name": "04 invalid fractional price denied",
+        "passed": true
+      },
+      {
+        "name": "05 create product once",
+        "passed": true
+      },
+      {
+        "name": "06 exact cents stock and published",
+        "passed": true
+      },
+      {
+        "name": "07 seller visible product",
+        "passed": true
+      },
+      {
+        "name": "08 native reload persists product",
+        "passed": true
+      },
+      {
+        "name": "09 guest public market finds new product",
+        "passed": true
+      },
+      {
+        "name": "10 public product detail",
+        "passed": true
+      },
+      {
+        "name": "11 new empty cart",
+        "passed": true
+      },
+      {
+        "name": "12 add quantity via public product",
+        "passed": true
+      },
+      {
+        "name": "13 adding does not reserve stock",
+        "passed": true
+      },
+      {
+        "name": "14 editor renders selected product",
+        "passed": true
+      },
+      {
+        "name": "15 no checkout without explicit logistics",
+        "passed": true
+      },
+      {
+        "name": "16 selected logistics and total",
+        "passed": true
+      },
+      {
+        "name": "17 one simulated order",
+        "passed": true
+      },
+      {
+        "name": "18 stock decremented and cart cleared",
+        "passed": true
+      },
+      {
+        "name": "19 order visible in buyer history",
+        "passed": true
+      },
+      {
+        "name": "20 order persists after real reload",
+        "passed": true
+      },
+      {
+        "name": "21 seller sees same remaining inventory",
+        "passed": true
+      },
+      {
+        "name": "22 seller stock edit persisted",
+        "passed": true
+      },
+      {
+        "name": "23 buyer sees updated stock",
+        "passed": true
+      },
+      {
+        "name": "24 mobile no horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "25 no payment or external request",
+        "passed": true
+      },
+      {
+        "name": "26 no browser JS errors",
+        "passed": true
+      }
+    ],
+    "error": null,
+    "runtime_errors": [],
+    "external_requests": []
+  },
+  "content_hashes": [
+    {
+      "sha256": "9ca6980905d14fb68dc7fee18f8e754ba2e1df6789422f7a8727879858e5dfdb",
+      "path": "./01-seller-form.png"
+    },
+    {
+      "sha256": "37ed80f2100147c6df3a77a797ef536f9fd1bfb6101f50f4be851fcba2a8ed00",
+      "path": "./02-created-product.png"
+    },
+    {
+      "sha256": "1bc697adf34a6e7815232014f7e43dedf2e30e0feccd8bb8861bb59d62d76103",
+      "path": "./03-public-market.png"
+    },
+    {
+      "sha256": "2f58c37cb8873cdbed2999da1f259edc4e1c6f25bc9e6c2861220491bd55b259",
+      "path": "./04-cart-logistics.png"
+    },
+    {
+      "sha256": "f96ac24983f1742632c037af41b92ebdcab18207e7b4b565784bc2eb73e2e696",
+      "path": "./05-order-history.png"
+    },
+    {
+      "sha256": "dbba916c15f0b169a81687ebac61270e37e3ee001582c13d29e9053d4d10fd46",
+      "path": "./06-mobile-product.png"
+    },
+    {
+      "sha256": "87df8d68e5fa146ecbc60083f1aa49b7776da0326f1235b717324933b69585e0",
+      "path": "./F2E_RECEIPT.json"
+    }
+  ],
+  "limits": [
+    "Native storage on same browser origin, no independent users, payments or production.",
+    "Screenshot and receipt hashes observed in CI; ZIP not independently downloaded."
+  ]
+}

@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/ama-f2e.yml'
       - 'ama/demo/r020/F2E_SELLER_BUYER.py'
+      - 'ama/demo/r020/index.html'
 permissions:
   contents: read
 jobs:
@@ -31,7 +32,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          echo 'a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd  ama/demo/r020/index.html' | sha256sum -c -
+          test "$(git hash-object ama/demo/r020/index.html)" = "7c460b2c07e0cc04564a861e75a3be808a9bef25"
+          sha256sum ama/demo/r020/index.html
           python ama/demo/r020/F2E_SELLER_BUYER.py ama/demo/r020/index.html f2e-evidence
       - if: always()
         name: Hash evidence
