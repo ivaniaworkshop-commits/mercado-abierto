@@ -1,0 +1,993 @@
+{
+  "schema": "AMA_R020_CI_ACCEPTANCE/1",
+  "state": "CI_GREEN_EVIDENCE_LOG_READBACK_PASS",
+  "scope": "Synthetic local browser demo; no production, real commerce, or comprehensive PII guarantee",
+  "repo": "ivaniaworkshop-commits/mercado-abierto",
+  "branch": "ama/r020-publication-privacy",
+  "run_id": 49680189103,
+  "run_attempt": 1,
+  "executed_commit": "79bbf472b30320cfc97f5376053b8db43c806536",
+  "source_path": "ama/demo/r020/index.html",
+  "source_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+  "source_git_blob": "27d2c7750b607a3e99bfee488e9d559b9ad66510",
+  "source_utf8_bytes": 108383,
+  "runner_sha256": "442a5cc4badbeeba84f18213e18b9b734a8336dffb39f35153ee141dfa8c205e",
+  "privacy_contract": "ama/demo/r020/AMA_PUBLISH_ACCEPTANCE_R020.json",
+  "privacy_runner": "ama/demo/r020/PUBLISH_PRIVACY_GATE.py",
+  "regression_launcher": "ama/demo/r020/run_regressions.py",
+  "workflow": ".github/workflows/ama-r020-acceptance.yml",
+  "unit": {
+    "passed": 58,
+    "total": 58
+  },
+  "counts": {
+    "privacy": 200,
+    "historical_checks": 447,
+    "total": 647,
+    "failed": 0,
+    "runner_anchored_regressions": 212,
+    "document_anchored_regressions": 206,
+    "replaced_assertion": 1,
+    "new_R019": 28
+  },
+  "delta": {
+    "baseline_pass": 46,
+    "baseline_fail": 98,
+    "recovered_original_failures": 98,
+    "retained_original_passes": 46,
+    "additional_pass": 56,
+    "original_candidate_pass": 144,
+    "all_candidate_pass": 200
+  },
+  "privacy_groups": {
+    "reject": 138,
+    "accept": 55,
+    "green": 4,
+    "confirm": 3
+  },
+  "baseline_artifact": {
+    "path": "ama/demo/r019/reproducibility_v4/PUBLISH_PRIVACY_RED.json",
+    "historical_ci_run": 49669443115
+  },
+  "jobs": [
+    {
+      "job_id": 153027096774,
+      "job_name": "R020 regression-b",
+      "conclusion": "success",
+      "receipt": {
+        "batch": "regression-b",
+        "passed": 109,
+        "total": 109,
+        "head": "79bbf472b30320cfc97f5376053b8db43c806536",
+        "run_id": "49680189103",
+        "attempt": "1",
+        "source_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+        "receipt_sha256": "936c13962ed7bc1d507717eefd4bae017979fb07f0f919ba35449b9e0a759238"
+      },
+      "artifact": {
+        "id": 16945337379,
+        "name": "ama-r020-regression-b-49680189103-1",
+        "size_bytes": 1084682,
+        "zip_digest_reported_by_github": "sha256:3393302ce38c11ef392afe3bb10acc912ea712f8166cc12f0ac96829eb2992c0",
+        "expires_at": "2027-03-16T00:06:15Z"
+      }
+    },
+    {
+      "job_id": 153027097034,
+      "job_name": "R020 regression-c",
+      "conclusion": "success",
+      "receipt": {
+        "batch": "regression-c",
+        "passed": 92,
+        "total": 92,
+        "head": "79bbf472b30320cfc97f5376053b8db43c806536",
+        "run_id": "49680189103",
+        "attempt": "1",
+        "source_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+        "receipt_sha256": "5fb95d6a58e91fcfbcbba871e28668eeb815cb103d417752b9df5f9b1b9d1dcc"
+      },
+      "artifact": {
+        "id": 16945693128,
+        "name": "ama-r020-regression-c-49680189103-1",
+        "size_bytes": 387758,
+        "zip_digest_reported_by_github": "sha256:e60a3f625f616e839a26267a67358287de16a35468307985eae5fc95fdb5b69a",
+        "expires_at": "2027-03-16T00:06:15Z"
+      }
+    },
+    {
+      "job_id": 153027097062,
+      "job_name": "R020 privacy",
+      "conclusion": "success",
+      "receipt": {
+        "batch": "privacy",
+        "passed": 200,
+        "total": 200,
+        "head": "79bbf472b30320cfc97f5376053b8db43c806536",
+        "run_id": "49680189103",
+        "attempt": "1",
+        "source_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+        "receipt_sha256": "aa034a7d97232a962690714f2b91736a40e01bd53ac2f7a8b508333bfa24adbc"
+      },
+      "artifact": {
+        "id": 16944784622,
+        "name": "ama-r020-privacy-49680189103-1",
+        "size_bytes": 2555,
+        "zip_digest_reported_by_github": "sha256:78d07da31c606bcd19e75e5a7f2b3c6dcd2ada5dd8c4388af39589625aeb631c",
+        "expires_at": "2027-03-16T00:06:15Z"
+      },
+      "rows": [
+        {
+          "name": "reject/title/email/plain",
+          "pass": true
+        },
+        {
+          "name": "reject/title/email/uppercase_plus",
+          "pass": true
+        },
+        {
+          "name": "reject/title/email/subdomain",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/compact",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/country_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/country_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/country_parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/three_digit_area",
+          "pass": true
+        },
+        {
+          "name": "reject/title/curp/uppercase",
+          "pass": true
+        },
+        {
+          "name": "reject/title/curp/lowercase",
+          "pass": true
+        },
+        {
+          "name": "accept/title/quantity",
+          "pass": true
+        },
+        {
+          "name": "accept/title/price",
+          "pass": true
+        },
+        {
+          "name": "accept/title/price_integer",
+          "pass": true
+        },
+        {
+          "name": "accept/title/date_iso",
+          "pass": true
+        },
+        {
+          "name": "accept/title/date_slashes",
+          "pass": true
+        },
+        {
+          "name": "accept/title/folio",
+          "pass": true
+        },
+        {
+          "name": "accept/title/folio_hyphen",
+          "pass": true
+        },
+        {
+          "name": "accept/title/isbn_hyphen",
+          "pass": true
+        },
+        {
+          "name": "accept/title/isbn_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/story/email/plain",
+          "pass": true
+        },
+        {
+          "name": "reject/story/email/uppercase_plus",
+          "pass": true
+        },
+        {
+          "name": "reject/story/email/subdomain",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/compact",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/country_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/country_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/country_parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/three_digit_area",
+          "pass": true
+        },
+        {
+          "name": "reject/story/curp/uppercase",
+          "pass": true
+        },
+        {
+          "name": "reject/story/curp/lowercase",
+          "pass": true
+        },
+        {
+          "name": "accept/story/quantity",
+          "pass": true
+        },
+        {
+          "name": "accept/story/price",
+          "pass": true
+        },
+        {
+          "name": "accept/story/price_integer",
+          "pass": true
+        },
+        {
+          "name": "accept/story/date_iso",
+          "pass": true
+        },
+        {
+          "name": "accept/story/date_slashes",
+          "pass": true
+        },
+        {
+          "name": "accept/story/folio",
+          "pass": true
+        },
+        {
+          "name": "accept/story/folio_hyphen",
+          "pass": true
+        },
+        {
+          "name": "accept/story/isbn_hyphen",
+          "pass": true
+        },
+        {
+          "name": "accept/story/isbn_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/email/plain",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/email/uppercase_plus",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/email/subdomain",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/country_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/country_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/country_parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/three_digit_area",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/curp/uppercase",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/curp/lowercase",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/quantity",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/price",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/price_integer",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/date_iso",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/date_slashes",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/folio",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/folio_hyphen",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/isbn_hyphen",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/isbn_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/email/plain",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/curp/uppercase",
+          "pass": true
+        },
+        {
+          "name": "reject/story/email/mixed_price",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/mixed_date",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/mixed_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/curp/mixed_isbn",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_pairs_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_pairs_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_pairs_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_country",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/varied_three_digit",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/explicit_phone_label",
+          "pass": true
+        },
+        {
+          "name": "accept/title/same_digits_labeled_folio",
+          "pass": true
+        },
+        {
+          "name": "accept/title/same_digits_labeled_folio_colon",
+          "pass": true
+        },
+        {
+          "name": "accept/title/isbn10_compact",
+          "pass": true
+        },
+        {
+          "name": "accept/title/isbn10_hyphen",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_pairs_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_pairs_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_pairs_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_country",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/varied_three_digit",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/explicit_phone_label",
+          "pass": true
+        },
+        {
+          "name": "accept/story/same_digits_labeled_folio",
+          "pass": true
+        },
+        {
+          "name": "accept/story/same_digits_labeled_folio_colon",
+          "pass": true
+        },
+        {
+          "name": "accept/story/isbn10_compact",
+          "pass": true
+        },
+        {
+          "name": "accept/story/isbn10_hyphen",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_pairs_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_pairs_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_pairs_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_country",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/varied_three_digit",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/explicit_phone_label",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/same_digits_labeled_folio",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/same_digits_labeled_folio_colon",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/isbn10_compact",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/isbn10_hyphen",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_parentheses",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_pairs_spaces",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_pairs_dots",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_pairs_hyphens",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_country",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/varied_three_digit",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/explicit_phone_label",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p2/same_digits_labeled_folio",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p2/same_digits_labeled_folio_colon",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p2/isbn10_compact",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p2/isbn10_hyphen",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/folio_then_unlabelled",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/isbn_then_pairs",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/folio_then_tel",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/price_then_pairs",
+          "pass": true
+        },
+        {
+          "name": "green/stale-preview-denied",
+          "pass": true
+        },
+        {
+          "name": "confirm/revalidate/title/email",
+          "pass": true
+        },
+        {
+          "name": "confirm/revalidate/story/telephone",
+          "pass": true
+        },
+        {
+          "name": "confirm/revalidate/note_p2/curp",
+          "pass": true
+        },
+        {
+          "name": "green/confirmed-snapshot-preserved",
+          "pass": true
+        },
+        {
+          "name": "green/private-notes-excluded",
+          "pass": true
+        },
+        {
+          "name": "green/all-benign-fields",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_contact_before_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_contact_after_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_folio_spaced_phone",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_country_without_plus",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_country_without_plus_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_slash",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_em_dash",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_fullwidth_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_arabic_indic_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_unlabelled_five_pairs",
+          "pass": true
+        },
+        {
+          "name": "accept/title/r020_labelled_five_quantities",
+          "pass": true
+        },
+        {
+          "name": "accept/title/r020_five_quantities_with_units",
+          "pass": true
+        },
+        {
+          "name": "accept/title/r020_ten_digit_price",
+          "pass": true
+        },
+        {
+          "name": "reject/title/telephone/r020_price_then_phone",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_contact_before_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_contact_after_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_folio_spaced_phone",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_country_without_plus",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_country_without_plus_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_slash",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_em_dash",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_fullwidth_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_arabic_indic_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_unlabelled_five_pairs",
+          "pass": true
+        },
+        {
+          "name": "accept/story/r020_labelled_five_quantities",
+          "pass": true
+        },
+        {
+          "name": "accept/story/r020_five_quantities_with_units",
+          "pass": true
+        },
+        {
+          "name": "accept/story/r020_ten_digit_price",
+          "pass": true
+        },
+        {
+          "name": "reject/story/telephone/r020_price_then_phone",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_contact_before_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_contact_after_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_folio_spaced_phone",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_country_without_plus",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_country_without_plus_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_slash",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_em_dash",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_fullwidth_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_arabic_indic_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_unlabelled_five_pairs",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/r020_labelled_five_quantities",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/r020_five_quantities_with_units",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p1/r020_ten_digit_price",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p1/telephone/r020_price_then_phone",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_contact_before_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_contact_after_folio",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_folio_spaced_phone",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_country_without_plus",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_country_without_plus_compact",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_slash",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_em_dash",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_fullwidth_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_arabic_indic_digits",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_unlabelled_five_pairs",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p2/r020_labelled_five_quantities",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p2/r020_five_quantities_with_units",
+          "pass": true
+        },
+        {
+          "name": "accept/note_p2/r020_ten_digit_price",
+          "pass": true
+        },
+        {
+          "name": "reject/note_p2/telephone/r020_price_then_phone",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "job_id": 153027097101,
+      "job_name": "R020 regression-e",
+      "conclusion": "success",
+      "receipt": {
+        "batch": "regression-e",
+        "passed": 28,
+        "total": 28,
+        "head": "79bbf472b30320cfc97f5376053b8db43c806536",
+        "run_id": "49680189103",
+        "attempt": "1",
+        "source_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+        "receipt_sha256": "a79916c705163f7fce193d150d0a9edef9096c60a657bfc4425dabebaf191a63"
+      },
+      "artifact": {
+        "id": 16945028913,
+        "name": "ama-r020-regression-e-49680189103-1",
+        "size_bytes": 8203,
+        "zip_digest_reported_by_github": "sha256:0c2b975d099ecec74981e759654530617d38d785334c3169e1ca2b73d378f489",
+        "expires_at": "2027-03-16T00:06:15Z"
+      }
+    },
+    {
+      "job_id": 153027097160,
+      "job_name": "R020 regression-a",
+      "conclusion": "success",
+      "receipt": {
+        "batch": "regression-a",
+        "passed": 122,
+        "total": 122,
+        "head": "79bbf472b30320cfc97f5376053b8db43c806536",
+        "run_id": "49680189103",
+        "attempt": "1",
+        "source_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+        "receipt_sha256": "52f89a7bc6b4b48a3e52f8ce6a2eedb6653f152ff958856baeb2169090ad9093"
+      },
+      "artifact": {
+        "id": 16946366548,
+        "name": "ama-r020-regression-a-49680189103-1",
+        "size_bytes": 150536,
+        "zip_digest_reported_by_github": "sha256:33c37e1d79145ad3a0c80dda7a15bc215f8a72c9400376d9c168b6614c4cc209",
+        "expires_at": "2027-03-16T00:06:15Z"
+      }
+    },
+    {
+      "job_id": 153027097335,
+      "job_name": "R020 regression-d",
+      "conclusion": "success",
+      "receipt": {
+        "batch": "regression-d",
+        "passed": 96,
+        "total": 96,
+        "head": "79bbf472b30320cfc97f5376053b8db43c806536",
+        "run_id": "49680189103",
+        "attempt": "1",
+        "source_sha256": "c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca",
+        "receipt_sha256": "7179407d63617dd7279f4996f2f447db3deea3200cf9ff187af55fe02b9b0f41"
+      },
+      "artifact": {
+        "id": 16945331819,
+        "name": "ama-r020-regression-d-49680189103-1",
+        "size_bytes": 50006,
+        "zip_digest_reported_by_github": "sha256:8c361599b8951c870911d4e3daae5ea1197da04a45b5316866f534275453b020",
+        "expires_at": "2027-03-16T00:06:15Z"
+      }
+    }
+  ],
+  "limitations": [
+    "CI receipt values and all 200 named privacy outcomes recovered from actual job logs; artifact IDs/digests verified via GitHub metadata, not ZIP byte-level readback.",
+    "Runner is remote execution evidence, not independent human review or production deployment.",
+    "Do not merge, deploy or promote main from this report."
+  ]
+}
