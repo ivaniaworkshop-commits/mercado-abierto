@@ -1,0 +1,222 @@
+{
+  "schema": "AMA_PARALLEL_HANDOFF/1",
+  "module": "H02",
+  "round": "C R001",
+  "branch": "ama/parallel-c-r001/h02",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
+  "head_semantics": "Immutable implementation HEAD tested by CI. The report-only child commit cannot embed its own hash; coordinator receives its exact SHA separately via readback/buzon.",
+  "functional_baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+  "source_anchors": {
+    "H02_PROMPT.md": "4b04241639c3469c5e6d58a9f38dfb8df94697af",
+    "CONTRACT.json": "5a86ce1649cad706ce9b08ed392be8aad5235f2c",
+    "FIXTURES.json": "c238c4a16da8c6465a7c76d347bddcdc5e99ae5e"
+  },
+  "status": "PASS_CI_ISOLATED_F2E_WITH_EXPLICIT_RESIDUES; READY_FOR_H00_INDEPENDENT_REVIEW; NOT_PRODUCTION_READY",
+  "scope": {
+    "assigned_nodes": 41,
+    "guards": 8,
+    "transitions": 17,
+    "individual_node_certification": false
+  },
+  "files": [
+    {
+      "path": "source/app/rio_pey_codi/ama_h02.py",
+      "git_blob": "26888357192f95b5817a4df3b1f885cbc65c033f",
+      "sha256": "482894cbdbe6d426e8a4a5f43ab854c57bf2bcd9f4bbe5686380b6aafda775b4",
+      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h02/index.html",
+      "git_blob": "cfdde4c585ecc3e6895133a0d9e5340e55643907",
+      "sha256": "a615bb05886bf11a1446b594d4b48536c2bbb2479c99d46a4a35ad1911debc7d",
+      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/tests/ama_h02/harness.py",
+      "git_blob": "8553ecc4c85f982768d92aa27fde09fcbf6d2103",
+      "sha256": "5e5eb2d4bd952181785633ac210ae3665c7152cad60e0ccf38bfb9d6cc93efa8",
+      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_browser.py",
+      "git_blob": "348a49ee3f4b08687ad4a9815066e6eb78879003",
+      "sha256": "801ff5038bff534e1b2d0ab0d6c425601e0d73b7bd6213a1f537a938de0ed8ec",
+      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_buyer.py",
+      "git_blob": "3780b5f3c5a5023ee4dcd1ecd22d0a746e403186",
+      "sha256": "b467d5230838b4e800a38bd377f760472b7fdc7fb44efc6e5371973e453d15c6",
+      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    },
+    {
+      "path": "ama/parallel/r001/h02/migrations/001.sql",
+      "git_blob": "eba0c3319116e6814820a21b33388f7e0eedd320",
+      "sha256": "c37338789f2597f8f6120acf1bdcb725ddb0b397385247b8fcd92843cc532c2d",
+      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    },
+    {
+      "path": ".github/workflows/ama-parallel-h02.yml",
+      "git_blob": "08f45558e081ac633a717fccea7b38a8f476885f",
+      "sha256": "0efe0503593531c62e47c2b70709ebc59eb76f6d0ad2d3ac44747c3185d9c56c",
+      "sha256_source": "CI job 153075305520 stdout; checkout exact tested head"
+    }
+  ],
+  "report_files": [
+    "ama/parallel/r001/h02/HANDOFF.json",
+    "ama/parallel/r001/h02/README.md"
+  ],
+  "api": {
+    "prefix": "/api/ama/v1/buyer",
+    "entrypoint": "rio_pey_codi.ama_h02.build_router(*, ports, principal_dependency)",
+    "routes": [
+      "GET /session",
+      "GET /catalog",
+      "GET /catalog/{ident}",
+      "GET /carts",
+      "GET /carts/{ident}",
+      "POST /carts",
+      "POST /carts/{ident}/edit",
+      "POST /checkout/quote",
+      "POST /checkout/confirm",
+      "POST /checkout/pay",
+      "GET /orders",
+      "GET /orders/{ident}",
+      "POST /orders/{ident}/transition"
+    ],
+    "cart_ops": [
+      "info",
+      "add",
+      "qty",
+      "remove",
+      "replace",
+      "line_note",
+      "save",
+      "sort",
+      "reprice",
+      "clear",
+      "restore",
+      "archive",
+      "delete",
+      "reopen",
+      "duplicate",
+      "move",
+      "copy",
+      "merge"
+    ]
+  },
+  "ports": {
+    "exports": "Buyer(ports).order_ports() -> orders.create_draft/get/list/transition; caller owns uow and commit",
+    "imports": [
+      "catalog.list_offers",
+      "catalog.get_offer",
+      "catalog.reserve",
+      "catalog.commit",
+      "wishes.obligations",
+      "logistics.quote",
+      "payment.simulate"
+    ],
+    "fixture_only_release": "catalog.release tested for expiry, H02 confirm holds and consumes within same transaction; no persistent pending hold created by H02",
+    "coordinator_extensions": {
+      "h02.uow": "callable returns SQLAlchemy Session transaction context manager; required",
+      "h02.clock": "optional callable UTC now",
+      "h02.sandbox_enabled": "explicit boolean true only in isolated sandbox; default deny confirmation",
+      "h02.simulation_enabled": "explicit boolean true only for synthetic simulation; default deny payment",
+      "h02.authorize_rfq": "explicit authorized origin-and-lines adapter; fail closed if absent; H00/H04 integration not observed"
+    },
+    "identity": "principal_dependency must derive dict from server session, enforce CSRF on mutations, allow anonymous catalog, never trust identity from request body"
+  },
+  "schema_db": {
+    "tables": [
+      "ama_h02_resource",
+      "ama_h02_idempotency",
+      "ama_h02_order_origin"
+    ],
+    "migration": "ama/parallel/r001/h02/migrations/001.sql",
+    "fixture_tables": [
+      "ama_h02_fixture_offer",
+      "ama_h02_fixture_hold"
+    ],
+    "notes": "H00 owns migration order and package data; no legacy migration or shared files changed."
+  },
+  "ui": {
+    "location": "source/app/rio_pey_codi/static/ama/h02/index.html",
+    "run": "cd source/app && python -m pip install -e '.[test]' && AMA_H02_FIXTURE=1 AMA_H02_DB=sqlite:///./h02-isolated-demo.db PYTHONPATH=tests/ama_h02 python -m uvicorn harness:standalone --factory --host 127.0.0.1 --port 8762",
+    "url": "http://127.0.0.1:8762/",
+    "path": "guest search -> Add fictitious offer -> choose fixture buyer A -> login -> choose pickup -> quote -> explicit acceptance -> confirm -> optional simulated payment -> reload -> orders; second separate browser context buyer B cannot see order"
+  },
+  "test_command": "cd source/app && python -m pytest -q -ra tests/ama_h02 --junitxml=h02-junit.xml",
+  "ci": {
+    "event": "push",
+    "workflow": ".github/workflows/ama-parallel-h02.yml",
+    "head": "3020d362043773d3fec94bd9257e1036decfc3e8",
+    "run_id": 49694224603,
+    "job_id": 153075305520,
+    "status": "completed",
+    "conclusion": "success",
+    "tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "duration_seconds": 3.41,
+    "runner": "GitHub Actions with Chromium + isolated PostgreSQL 16 service + SQLite file DB",
+    "artifact": {
+      "id": 16952567416,
+      "name": "h02-isolated-test-receipts",
+      "bytes": 1937,
+      "sha256": "212e0563d52fa45c10758aaae1a7dc1367c523c2ec3a11d6f1b4eacc75deac13"
+    },
+    "receipts": {
+      "h02-junit.xml": "5770f19c1e7fe1d71053a1d3698c04e73f4187ef0de162bb0f3fd90068dc1620",
+      "h02-tests.txt": "ea54265daaa83656dcbfbcbe1ad63b903facb51f9d95f623bcb8c935e8dc3f74"
+    },
+    "history": [
+      {
+        "head": "81a752eaebbe8bdd728488a1c3787d899f3675ad",
+        "run_id": 49693897547,
+        "job_id": 153074208495,
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "head": "b25e300aa6d6c0f43aa89a906feed50a35b790f1",
+        "run_id": 49694020744,
+        "job_id": 153074623199,
+        "passed": 6,
+        "failed": 1,
+        "defect": "SQLite legacy savepoint prematurely committed idempotency claim; rollback replay returned empty receipt"
+      },
+      {
+        "head": "aa1cff4cd6392a20c9c6025f65dc00dd0e3f661c",
+        "run_id": 49694102133,
+        "job_id": 153074893775,
+        "passed": 9,
+        "failed": 0,
+        "correction": "SQLite direct outer-transaction DML, PostgreSQL nested savepoint retained"
+      }
+    ]
+  },
+  "coverage_observed": [
+    "Real HTTP Chromium guest selection/login/checkout/receipt/reload and two separate browser contexts",
+    "File DB restart preserves order and decremented stock",
+    "PostgreSQL concurrent stock conflict: 200/409; same-key concurrent exact replay: 200/200 identical receipt",
+    "Stale price/quantity/stock/revisions, rollback after injected port failure, expiry and release fixture",
+    "Cart copy/merge/history/restore/archive/reopen/delete; strict positive integers",
+    "Two merchant groups; seller projection and cross-group denial",
+    "Direct order ports caller-owned transaction, draft cancellation without stock decrement",
+    "Unknown obligations/port deny; explicit sandbox/simulation gate; CSRF negative"
+  ],
+  "residues": [
+    "No actual H01/H03/H04/H05 adapter integration; H00 must bind shared uow, principal/CSRF, ports and real sandbox gates; LIVE_NOT_OBSERVED.",
+    "Public cart publication and public projections are not implemented in H02; private-by-default only, public filter can be empty. H03 owns wish-publication behavior.",
+    "Active-cart selection is browser sessionStorage per user, not server-synchronized across devices; guest pre-auth selection is in-memory only.",
+    "Catalog sort is client-side per page, not global server-side sorting. History bounded to 30 snapshots; restore restores lines only. Not all 41 nodes or 17 transitions individually tested.",
+    "No post-consumption cancellation/restock: missing frozen restock port; only unconsumed draft cancellation. No permanent H02 hold before confirmation, expiry/release is fixture evidence; no external fulfillment.",
+    "Existing CART draft blocks duplicate origin; no separate existing-draft-to-confirm path. RFQ authorization adapter and actual RFQ integration unobserved.",
+    "UI integration session/CSRF contract must be wired by H00; test fixture sessions are not production auth. No standalone visual/mobile accessibility audit beyond tested browser path.",
+    "SQLite concurrency parity not asserted; PostgreSQL race test applies only isolated fixture adapter. All production, data, providers and payments excluded."
+  ],
+  "review_required": "H00 verify allowlist and immutable tested head, integrate additive module and independently run actual isolated adapters. Claude review transaction/privacy/coverage and residues. No main, production, real data, real payments or deployments."
+}
