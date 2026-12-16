@@ -1380,5 +1380,35 @@
         "test_pg_concurrent_address_revision_and_idempotency"
       ]
     ]
+  },
+  "r007_candidate": {
+    "state": "CI_IN_PROGRESS_NOT_ADMITTED",
+    "head": "b6cf913ed5d8d16d10668baa6c4d526b68da57f3",
+    "previous_green_snapshot": "8c8bbdfc4ba4d24f82e24f31023b26bd00020d88",
+    "run": 49703686962,
+    "source_comments": [
+      7757125232,
+      7757131010
+    ],
+    "delta": [
+      {
+        "path": "ama/parallel/r001/h05/migrations/001_up.sql",
+        "blob": "d6da4f25c28502e0f15b3acd1ba9b009e42505e5"
+      },
+      {
+        "path": "source/app/tests/ama_h05/test_r007_security_migrations.py",
+        "blob": "17fe45308e16000f572a496fe68472f9281ff400"
+      }
+    ],
+    "observed_local": "SQLite in-memory minimal reproduction: VARCHAR PRIMARY KEY without explicit NOT NULL accepted NULL; with NOT NULL rejected it. Not full migration test.",
+    "planned_assertions": [
+      "Direct security endpoint incl anonymous denial, secure-cookie behavior, operator separation, logout and expired session",
+      "Chromium security view and logout",
+      "SQLite and PostgreSQL isolated up/down/reapply, ORM schema and synthetic rows; PG transaction-scoped dedicated schema"
+    ],
+    "expected_total_cases": 20,
+    "observed_passed": null,
+    "return_limit": "First 50 own carts only; eligible cart beyond first page returns 404 fail-closed, no automatic action; pagination expansion requires future scoped contract decision.",
+    "notes": "Prior R006 green receipt remains authoritative. No application implementation change; proposed migration DDL changed, H00 must explicitly admit a new snapshot. Independent artifact R006 verification reported by Claude #7757131010. No real data or deployment."
   }
 }
