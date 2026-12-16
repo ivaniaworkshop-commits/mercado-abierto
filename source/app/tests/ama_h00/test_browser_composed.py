@@ -1,6 +1,7 @@
 """Actual Chromium DOM actions across H05/H02/H04; localhost only, no request substitution."""
 from contextlib import contextmanager
 import json
+from uuid import uuid4
 import socket
 import threading
 import time
@@ -237,15 +238,15 @@ def test_browser_seller_catalog_to_authenticated_buyer():
             # Browser-supplied actor header is not authorization, even with a real buyer cookie.
             buyer.goto(base+"/ama/h01/")
             browser_guard(buyer,base)
-            spoof=buyer.evaluate("""async (merchant) => {
-                const r=await fetch('/api/ama/v1/seller/store',{
-                    method:'PUT',headers:{'Content-Type':'application/json',
-                    'X-CSRF-Token':document.querySelector('meta[name="csrf-token"]').content,
-                    'Idempotency-Key':crypto.randomUUID(),'X-H03-Test-Actor':'test-operator'},
-                    body:JSON.stringify({merchant_id:merchant,name:'Alteración ficticia',description:'Prueba',expected_revision:2})});
-                return r.status;
-            }""",merchant)
-            assert spoof==403
+            print("seller spoof negative: start",flush=True)
+            spoof=buyer.request.put(base+"/api/ama/v1/seller/store",
+                headers={"X-CSRF-Token":buyer.locator('meta[name="csrf-token"]').get_attribute("content"),
+                         "Idempotency-Key":uuid4().hex,"X-H03-Test-Actor":"test-operator"},
+                data={"merchant_id":merchant,"name":"Alteración ficticia","description":"Prueba","expected_revision":2},
+                timeout=10000)
+            print(f"seller spoof negative: HTTP {spoof.status}",flush=True)
+            assert spoof.status==403
+            print("seller reload and readback",flush=True)
             seller.reload()
             seller.locator("#store [name=merchant_id]").fill(merchant)
             click_wait(seller,"#mine","/seller/mine/"+merchant,method="GET")
@@ -262,7 +263,7 @@ def test_browser_wish_obligation_blocks_checkout_real_session():
             browser=pw.chromium.launch(headless=True)
             ca,cb,cg=browser.new_context(),browser.new_context(),browser.new_context()
             a,b,g=ca.new_page(),cb.new_page(),cg.new_page()
-            onboard(a,base,mail,"wish-ui-owner@example.com")
+            owner_profile=onboard(a,base,mail,"wish-ui-owner@example.com")
             onboard(b,base,mail,"wish-ui-contributor@example.com")
             a.goto(base+"/ama/h02/")
             expect(a.get_by_test_id("add-test-offer-a")).to_be_visible()
@@ -279,6 +280,20 @@ def test_browser_wish_obligation_blocks_checkout_real_session():
             a.locator("#cart").fill(cart["id"])
             a.locator("#story").fill("Lectura ficticia")
             a.locator("#consent").check()
+            # Deliberately forge a fixture header on the actual session-backed API.
+            # It must not grant operator authority or replace the account owner.
+            g.goto(base+"/ama/h03/")
+            spoof_body={"expected_revision":0,"cart_id":cart["id"],"title":"Deseo de ejemplo",
+                        "story":"Lectura ficticia","beneficiary":"self","consent":True,"notes":{"test-offer-a":""}}
+            forged_guest=g.request.post(base+"/api/ama/v1/wish/draft",
+                headers={"Idempotency-Key":uuid4().hex,"X-H03-Test-Actor":"test-operator"},
+                data=spoof_body,timeout=10000)
+            assert forged_guest.status==401
+            csrf=a.locator('meta[name="csrf-token"]').get_attribute("content")
+            denied=a.request.post(base+"/api/ama/v1/wish/ops/remediation/scan",
+                headers={"Idempotency-Key":uuid4().hex,"X-H03-Test-Actor":"test-operator","X-CSRF-Token":csrf},
+                data={},timeout=10000)
+            assert denied.status==403
             wish=click_wait(a,"#draft","/wish/draft")
             wid=wish["wish_id"]
             expect(a.locator("#wish")).to_have_value(wid)
@@ -316,6 +331,7 @@ def test_browser_wish_obligation_blocks_checkout_real_session():
             expect(a.locator("#result")).to_contain_text(wid)
             from rio_pey_codi import ama_h03 as h03
             with app.state.h00_test_sessions() as db:
+                assert db.execute(select(h03.wishes.c.owner_id).where(h03.wishes.c.id==wid)).scalar_one()==owner_profile["user_id"]
                 assert len(db.execute(select(h03.contributions)).all())==1
                 assert len(db.execute(select(h03.ledger)).all())==1
                 assert db.execute(select(h01.offers.c.stock).where(h01.offers.c.offer_id=="test-offer-a")).scalar_one()==5

@@ -5,7 +5,7 @@ const repo='ivaniaworkshop-commits/mercado-abierto';
 const base='https://api.github.com/repos/'+repo;
 const token=process.env.GITHUB_TOKEN;
 if(!token || process.env.GITHUB_REPOSITORY!==repo)throw Error('trusted repo/token required');
-const manifest=JSON.parse(readFileSync('ama/parallel/r001/h00/COMPOSITION_R019.json','utf8'));
+const manifest=JSON.parse(readFileSync('ama/parallel/r001/h00/COMPOSITION_R020.json','utf8'));
 const pins=manifest.admissions.map(x=>[x.worker.toUpperCase(),x.tested,x.snapshot,x.run]);
 if(pins.length!==5||new Set(pins.map(x=>x[0])).size!==5)throw Error('pin count');
 async function get(path){

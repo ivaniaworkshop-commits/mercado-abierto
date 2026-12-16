@@ -79,7 +79,7 @@ def test_existing_cart_filters_owner_only_and_restart(app):
         assert "nota sintética ajena" not in r.text if c is a else True
         return {x["id"] for x in r.json()}
     for state,expected in {"ALL":{open_cart["id"],archived["id"]},
-                           "PRIVATE":{open_cart["id"],archived["id"]},
+                           "PRIVATE":{open_cart["id"]},
                            "PUBLIC":set(),"ARCHIVED":{archived["id"]}}.items():
         assert ids(a,state)==expected
     assert ids(b,"ALL")=={foreign["id"]}
@@ -142,7 +142,7 @@ def test_bulk_two_and_existing_filters_real_http(app):
             expect(page.locator("#cart input[data-offer]")).to_have_count(1)
             expect(page.locator(f'#cart input[data-offer="{IDS[2]}"]')).to_be_visible()
             for state,expected in [("ARCHIVED",{z["id"]}),("PUBLIC",set()),
-                                   ("PRIVATE",{x["id"],y["id"],z["id"]}),("ALL",{x["id"],y["id"],z["id"]})]:
+                                   ("PRIVATE",{x["id"],y["id"]}),("ALL",{x["id"],y["id"],z["id"]})]:
                 page.locator("#cartFilter").select_option(state)
                 expect(picker.locator("option")).to_have_count(len(expected))
                 assert set(picker.locator("option").evaluate_all("(xs)=>xs.map(x=>x.value)"))==expected

@@ -202,6 +202,10 @@ class Buyer:
             offer_id=string(b.get("offer_id"),128)
             existing=next((l for l in lines if l["offer_id"]==offer_id),None)
             if op=="add":
+                if "explicit_destination" in b:
+                    if b["explicit_destination"] is not True or b.get("confirm") is not True:
+                        fail(422,"explicit destination confirmation required")
+                    if d["visibility"]!="PRIVATE": fail(409,"private destination required")
                 qty=strict_int(b.get("qty"))
                 if existing:
                     if existing["expected_revision"]!=b.get("offer_revision"):
@@ -571,10 +575,16 @@ def build_router(*,ports,principal_dependency):
     def session(p=Depends(principal_dependency)):
         return {"user_id":p.get("user_id") if p.get("is_authenticated") else None}
     @router.get("/carts")
-    def carts(state:str="ALL",p=Depends(principal_dependency)):
+    def carts(state:str="ALL",q:str="",p=Depends(principal_dependency)):
         who=actor(p)
         if state not in ("ALL","OPEN","ARCHIVED","ORDERED","PRIVATE","PUBLIC"): fail(422,"invalid filter")
-        return run(p,lambda s:[dto(dict(r)) for r in s.execute(select(resources).where(resources.c.owner==who,resources.c.kind=="cart")).mappings() if r["data"]["state"]!="DELETED" and (state=="ALL" or state==r["data"]["state"] or state==r["data"]["visibility"])])
+        term=string(q,120,True).strip().casefold()
+        def matches(d):
+            if d["state"]=="DELETED" or term not in d["name"].casefold(): return False
+            if state in ("PRIVATE","PUBLIC"):
+                return d["state"]!="ARCHIVED" and d["visibility"]==state
+            return state=="ALL" or d["state"]==state
+        return run(p,lambda s:[dto(dict(r)) for r in s.execute(select(resources).where(resources.c.owner==who,resources.c.kind=="cart")).mappings() if matches(r["data"])])
     @router.get("/carts/{ident}")
     def cart(ident:str,p=Depends(principal_dependency)):
         def visible(s):
