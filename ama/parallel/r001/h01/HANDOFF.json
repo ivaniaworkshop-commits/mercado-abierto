@@ -2,8 +2,8 @@
   "schema": "AMA_H01_HANDOFF/1",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
-  "head": "05117266e9ea2ffaa79a3380a94a957364de10c3",
-  "state": "TEST_DELTA_PERSISTED_CI_PENDING_PREVIOUS_GREEN_PRESERVED",
+  "head": "f257808545588dec20609a17e03612dcfbc41be4",
+  "state": "ISOLATED_EXPANDED_CI_PASS_READY_FOR_H00_REVIEW_NOT_PROMOTED",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -95,6 +95,58 @@
         "f2e_log_readback": "PASS",
         "manifest_readback": "9 paths"
       }
+    },
+    "expanded_run": {
+      "commit": "f257808545588dec20609a17e03612dcfbc41be4",
+      "run_id": 49700279425,
+      "job_id": 153095631988,
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "test_store_info_revision_and_restart",
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection"
+        ]
+      },
+      "postgres": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "test_store_info_revision_and_restart",
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection"
+        ]
+      },
+      "chromium": {
+        "script": "f2e.py",
+        "result": "PASS",
+        "scope": "create/edit/public guest+buyer/cross-owner/restart/withdrawal/store-info/orders/cash-denials; browser denial on orders-first combined report, cash denial direct API"
+      },
+      "source_manifest": {
+        "result": "PASS",
+        "files": 9,
+        "verification": "CI sha256sum -c; ZIP manifest readback; source blobs not independently rehashed in this round"
+      },
+      "artifact": {
+        "id": 16953804260,
+        "bytes": 2506,
+        "sha256": "667beda05c1e6dab21e99b2149441bce0b4c896a309cdc6416f0a0693e739b5b",
+        "local_zip_sha256": "MATCH",
+        "zip_integrity": "PASS",
+        "head_readback": "f257808545588dec20609a17e03612dcfbc41be4",
+        "junit_readback": "PASS 5+5; same five cases on distinct DB engines",
+        "f2e_log_readback": "PASS",
+        "manifest_readback": "9 paths"
+      }
     }
   },
   "risks": [
@@ -124,7 +176,7 @@
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
     "local_png_decoder": "Pillow verify PASS; HTTP and Chromium image naturalWidth assertion PASS in functional_run"
   },
-  "head_semantics": "head and tested_sha identify last verified green CI, not current test candidate; test_delta.candidate_sha identifies pending expanded suite. Do not admit current branch as receipt-only delta from tested_sha.",
+  "head_semantics": "head/tested_sha = exact expanded CI tested commit; subsequent HANDOFF-only commits are documentation. Functional backend and UI unchanged from original 101ecb3. H00 independently verifies API conclusion, ancestry, allowed post-test delta.",
   "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "sha256_at_candidate": {
     ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
@@ -138,9 +190,9 @@
     "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
   },
   "residues": [
-    "Expanded store/orders/cash suite pending terminal CI; historical node_test_trace still refers to previous green run.",
+    "No exhaustive node coverage; fixture order/cash, no live cross-module adapter or bank settlement; browser unauthorized reports denied at orders-first step, direct cash negatives covered by API.",
+    "Expanded suite Claude independent review and H00 admission pending.",
     "H00 admission and integrated F2E pending; independent review of this reconciliation delta pending",
-    "No exhaustive node coverage; gaps per node_test_trace (especially store info and orders/cash UI)",
     "H00 authenticated session/CSRF and shared router/migration integration",
     "R020 classifier parity not implemented; conservative subset",
     "Fixture photo only, no arbitrary uploads",
@@ -149,17 +201,17 @@
     "Migration is metadata-based proposal, not integrated Alembic"
   ],
   "functional_code_commit": "101ecb3f7c79c358f29f638d83b1fb9bc3512ac3",
-  "tested_sha": "05117266e9ea2ffaa79a3380a94a957364de10c3",
+  "tested_sha": "f257808545588dec20609a17e03612dcfbc41be4",
   "sha256_at_tested": {
     ".github/workflows/ama-parallel-h01.yml": "95ed24e49b825779839f3d8c7a4a9d80e3ae5ca9cc6f1a38e759e814fca14bd1",
-    "ama/parallel/r001/h01/HANDOFF.json": "665ad18f1d18dccfe0344387ef89ddb955b391da67c55998e3a443e97b2c27e1",
+    "ama/parallel/r001/h01/HANDOFF.json": "e355fc4e1dcb0da8b4aeaa6ff79a9ad755a936e176b43b0af3ab7beb348db509",
     "ama/parallel/r001/h01/README.md": "152201df4adbf9bb29ed96904071211d0b3b7777ab19ec2e55ac76d4c554dd86",
     "ama/parallel/r001/h01/migrations/README.md": "2271110e9268faa721d44409859af216f4ffacf8480a1dbf947cc0d0e234d508",
     "source/app/rio_pey_codi/ama_h01.py": "9d5b5531a1eaad71d38c2d73d18ccbca96949f418e3edd6cf085496e3a16aa2f",
     "source/app/rio_pey_codi/static/ama/h01/index.html": "1b4d109a75e4863b59fe1c7282d6f5e99a131e2d35906463119eebff2b660e91",
-    "source/app/tests/ama_h01/f2e.py": "2d5ea9a519b1affc04d7b11cb268af0789503cccdcbd68409d9366fe651832d0",
+    "source/app/tests/ama_h01/f2e.py": "ff5d896487d118d0165b99a840b75785302fa8064ea5b8a2292ddef80e0dd5b7",
     "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
-    "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
+    "source/app/tests/ama_h01/test_h01.py": "0379e7d2f84b3276bbd2b9333551dd31fc1956025668d55f12ae49e7d047afb5"
   },
   "hash_semantics": "sha256_at_tested records historical CI manifest, including historical HANDOFF bytes, not this self-referential document",
   "review": {
@@ -172,6 +224,133 @@
     "status": "RECONCILED_BY_H01_PENDING_REVIEW_OF_DELTA"
   },
   "node_test_trace": {
+    "scope": "Assertions actually executed in expanded CI. Same five API/port cases repeated across SQLite and PostgreSQL; Chromium with SQLite fixture identities. No exhaustive node certification.",
+    "nodes": [
+      {
+        "node": "SELL",
+        "tests": [
+          "f2e.py",
+          "test_orders_positive_cash_negative_and_read_only"
+        ],
+        "asserted_and_limits": "seller flow, guest/buyer/cross-merchant report denied; auth integration not tested"
+      },
+      {
+        "node": "SELL.ACTIVATE",
+        "tests": [
+          "f2e.py"
+        ],
+        "asserted_and_limits": "initial store activation; standalone activation negatives not exhaustive"
+      },
+      {
+        "node": "SELL.STORE",
+        "tests": [
+          "f2e.py",
+          "test_store_info_revision_and_restart"
+        ],
+        "asserted_and_limits": "save/own read, versioned edit, guest/cross deny, replay/stale/restart"
+      },
+      {
+        "node": "SELL.STORE.INFO",
+        "tests": [
+          "test_store_info_revision_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "exact name/description/revision public and own roundtrip; restart, 404, stale 409, replay; UI name edit/reload"
+      },
+      {
+        "node": "SELL.CATALOG",
+        "tests": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "inventory, stock, history, concurrency, restart"
+      },
+      {
+        "node": "SELL.CATALOG.NEW",
+        "tests": [
+          "test_api_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "201, guest 401, foreign 403, fractional price 422, replay/conflict, raster hash/render"
+      },
+      {
+        "node": "SELL.CATALOG.EDIT",
+        "tests": [
+          "test_api_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "owner edit, stale revision, cross-owner 403, history, withdrawal"
+      },
+      {
+        "node": "SELL.ORDERS",
+        "tests": [
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "exact A DRAFT fixture, B empty, guest/cross/buyer/operator deny, missing adapter 503, mixed merchant/private-field projection, UI report"
+      },
+      {
+        "node": "SELL.CASH",
+        "tests": [
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "A 25100 minor draft, B zero, confirmed excluded, guest/cross/buyer/operator denied, 405 mutation, 503 missing adapter, stock unchanged, combined UI report; not bank settlement"
+      },
+      {
+        "node": "SELL.MARKET",
+        "tests": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "public projection, image, guest/buyer, stock, withdraw 404/list exclusion; R020 classifier parity not proven"
+      }
+    ]
+  },
+  "review_followup": {
+    "comment_id": 7756715683,
+    "scope": "Claude independently verified previous delivery; requested positive orders and negative cash tests first",
+    "status": "EXECUTED_PASS_PENDING_CLAUDE_DELTA_REVIEW"
+  },
+  "test_delta": {
+    "candidate_sha": "f257808545588dec20609a17e03612dcfbc41be4",
+    "base_delivery": "91339433a1d6be1a2571f70b69354aa3088ab5d0",
+    "prior_green_sha": "05117266e9ea2ffaa79a3380a94a957364de10c3",
+    "run_id": 49700279425,
+    "job_id": 153095631988,
+    "status": "completed",
+    "conclusion": "success",
+    "changed_paths": [
+      "source/app/tests/ama_h01/test_h01.py",
+      "source/app/tests/ama_h01/f2e.py"
+    ],
+    "new_cases": [
+      "test_store_info_revision_and_restart",
+      "test_orders_positive_cash_negative_and_read_only",
+      "test_reports_dependency_and_projection"
+    ],
+    "expected_pytest_cases_per_db": 5,
+    "expected_not_observed": false,
+    "chromium_extension": "seller orders/cash, guest/buyer/cross-seller deny, store edit/reload",
+    "artifact": 16953804260,
+    "admission": "READY_FOR_H00_REVIEW_NOT_PROMOTED"
+  },
+  "sha256_at_prior_tested": {
+    ".github/workflows/ama-parallel-h01.yml": "95ed24e49b825779839f3d8c7a4a9d80e3ae5ca9cc6f1a38e759e814fca14bd1",
+    "ama/parallel/r001/h01/HANDOFF.json": "665ad18f1d18dccfe0344387ef89ddb955b391da67c55998e3a443e97b2c27e1",
+    "ama/parallel/r001/h01/README.md": "152201df4adbf9bb29ed96904071211d0b3b7777ab19ec2e55ac76d4c554dd86",
+    "ama/parallel/r001/h01/migrations/README.md": "2271110e9268faa721d44409859af216f4ffacf8480a1dbf947cc0d0e234d508",
+    "source/app/rio_pey_codi/ama_h01.py": "9d5b5531a1eaad71d38c2d73d18ccbca96949f418e3edd6cf085496e3a16aa2f",
+    "source/app/rio_pey_codi/static/ama/h01/index.html": "1b4d109a75e4863b59fe1c7282d6f5e99a131e2d35906463119eebff2b660e91",
+    "source/app/tests/ama_h01/f2e.py": "2d5ea9a519b1affc04d7b11cb268af0789503cccdcbd68409d9366fe651832d0",
+    "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
+    "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
+  },
+  "node_test_trace_prior": {
     "scope": "Assertions actually executed; touched does not imply full node coverage; pytest cases repeated on SQLite and PostgreSQL, F2E Chromium SQLite only",
     "nodes": [
       {
@@ -251,33 +430,5 @@
         "asserted_and_limits": "public projection, image, guest/buyer, stock, withdraw 404 and list exclusion; privacy classifier parity not proven"
       }
     ]
-  },
-  "review_followup": {
-    "comment_id": 7756715683,
-    "scope": "Claude independently verified previous delivery; requested positive orders and negative cash tests first",
-    "status": "IMPLEMENTED_PENDING_EXECUTION"
-  },
-  "test_delta": {
-    "candidate_sha": "f257808545588dec20609a17e03612dcfbc41be4",
-    "base_delivery": "91339433a1d6be1a2571f70b69354aa3088ab5d0",
-    "prior_green_sha": "05117266e9ea2ffaa79a3380a94a957364de10c3",
-    "run_id": 49700279425,
-    "job_id": 153095631988,
-    "status": "in_progress",
-    "conclusion": null,
-    "changed_paths": [
-      "source/app/tests/ama_h01/test_h01.py",
-      "source/app/tests/ama_h01/f2e.py"
-    ],
-    "new_cases": [
-      "test_store_info_revision_and_restart",
-      "test_orders_positive_cash_negative_and_read_only",
-      "test_reports_dependency_and_projection"
-    ],
-    "expected_pytest_cases_per_db": 5,
-    "expected_not_observed": true,
-    "chromium_extension": "seller orders/cash, guest/buyer/cross-seller deny, store edit/reload",
-    "artifact": "NOT_OBSERVED",
-    "admission": "HOLD candidate until terminal CI verified; prior green snapshot immutable; no code/contract changes"
   }
 }
