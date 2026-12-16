@@ -211,12 +211,523 @@
   "residues": [
     "No actual H01/H03/H04/H05 adapter integration; H00 must bind shared uow, principal/CSRF, ports and real sandbox gates; LIVE_NOT_OBSERVED.",
     "Public cart publication and public projections are not implemented in H02; private-by-default only, public filter can be empty. H03 owns wish-publication behavior.",
-    "Active-cart selection is browser sessionStorage per user, not server-synchronized across devices; guest pre-auth selection is in-memory only.",
+    "Active-cart selection is browser sessionStorage per user, not server-synchronized across devices. Guest pre-auth selection is only an in-memory JavaScript array; reload/navigation/reopening or browser restart before login discards it; no anonymous persistence or recovery promised. Browser test covers add then login without reload, not persistence before login.",
     "Catalog sort is client-side per page, not global server-side sorting. History bounded to 30 snapshots; restore restores lines only. Not all 41 nodes or 17 transitions individually tested.",
     "No post-consumption cancellation/restock: missing frozen restock port; only unconsumed draft cancellation. No permanent H02 hold before confirmation, expiry/release is fixture evidence; no external fulfillment.",
     "Existing CART draft blocks duplicate origin; no separate existing-draft-to-confirm path. RFQ authorization adapter and actual RFQ integration unobserved.",
     "UI integration session/CSRF contract must be wired by H00; test fixture sessions are not production auth. No standalone visual/mobile accessibility audit beyond tested browser path.",
     "SQLite concurrency parity not asserted; PostgreSQL race test applies only isolated fixture adapter. All production, data, providers and payments excluded."
   ],
-  "review_required": "H00 verify allowlist and immutable tested head, integrate additive module and independently run actual isolated adapters. Claude review transaction/privacy/coverage and residues. No main, production, real data, real payments or deployments."
+  "review_required": "H00 verify allowlist and immutable tested head, integrate additive module and independently run actual isolated adapters. Claude review transaction/privacy/coverage and residues. No main, production, real data, real payments or deployments.",
+  "coverage_review": {
+    "schema": "AMA_H02_NODE_TEST_TRACE/1",
+    "round": "C R001 review delta 02",
+    "source_comment_id": 7756249036,
+    "inventory_ref": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+    "tested_head": "3020d362043773d3fec94bd9257e1036decfc3e8",
+    "run_id": 49694224603,
+    "test_source_path_prefix": "source/app/tests/ama_h02/",
+    "test_aliases": {
+      "B": "test_browser.py::test_browser_real_http",
+      "V": "test_buyer.py::test_vertical_and_replay",
+      "G": "test_buyer.py::test_cart_ops_guards",
+      "Q": "test_buyer.py::test_quote_stock_expiry_and_rollback",
+      "E": "test_buyer.py::test_expiration",
+      "S": "test_buyer.py::test_no_csrf_and_gate",
+      "P": "test_buyer.py::test_postgres_concurrent_stock",
+      "M": "test_buyer.py::test_multimerchant_projection_and_missing_gate",
+      "U": "test_buyer.py::test_unknown_obligations_and_catalog_projection",
+      "L": "test_buyer.py::test_cart_history_and_lifecycle",
+      "O": "test_buyer.py::test_order_ports_caller_owned_transaction"
+    },
+    "classification": {
+      "DIRECT": "Specific observable assertion or exercised vertical path for a scoped node behavior, not full node certification.",
+      "PARTIAL": "Indirect exercise or limited assertion; remaining behavior not evidenced.",
+      "NONE": "No targeted assertion found in the 11 previously executed tests; not a claim code is absent."
+    },
+    "counts": {
+      "DIRECT": 20,
+      "PARTIAL": 18,
+      "NONE": 3
+    },
+    "node_count": 41,
+    "unique_tests": 11,
+    "new_tests_executed": 0,
+    "method": "Reviewed exact frozen inventory and test source at tested head; classified manually by assertion/path, verified set equality deterministically. Existing CI success anchors tests; no new execution, no production or integrated certification.",
+    "nodes": [
+      {
+        "id": "BUY",
+        "label": "Deseo comprar",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Browser guest-to-order; API guest catalog/auth denial.",
+        "residue": "Shared shell entry and actual H05 identity unobserved."
+      },
+      {
+        "id": "BUY.CATALOG",
+        "label": "Catálogo de productos",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "U"
+        ],
+        "evidence": "Guest catalog query and displayed add action; private_note stripped from injected port.",
+        "residue": "Real H01 adapter unobserved."
+      },
+      {
+        "id": "BUY.CATALOG.SEARCH",
+        "label": "Buscar, filtrar, ordenar y paginar",
+        "status": "PARTIAL",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Search text Producto yields offer-a and browser Add.",
+        "residue": "Combined filters, sort order and cursor pagination not asserted; client sort per page."
+      },
+      {
+        "id": "BUY.CATALOG.PRODUCT",
+        "label": "Ficha de producto y vendedor",
+        "status": "PARTIAL",
+        "tests": [
+          "V",
+          "Q",
+          "P"
+        ],
+        "evidence": "GET offer detail asserts stock count.",
+        "residue": "Full public product/seller detail and UI navigation not asserted."
+      },
+      {
+        "id": "BUY.CATALOG.ADD",
+        "label": "Agregar a carrito activo o elegir otro",
+        "status": "PARTIAL",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Guest add recovered on fixture login; API add consumed in order.",
+        "residue": "Explicit alternative destination/quantity selector and pre-login reload not asserted."
+      },
+      {
+        "id": "CART",
+        "label": "Mis carritos",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Authenticated cart content rendered; different buyer list empty.",
+        "residue": "Shared shell unobserved."
+      },
+      {
+        "id": "CART.LIST",
+        "label": "Todos / privados / públicos / archivados",
+        "status": "PARTIAL",
+        "tests": [
+          "V",
+          "L"
+        ],
+        "evidence": "Different buyer empty; archived filter returns expected cart.",
+        "residue": "All/private/public filters and UI search not individually asserted; public cart absent."
+      },
+      {
+        "id": "CART.NEW",
+        "label": "Crear carrito privado con nombre",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "G"
+        ],
+        "evidence": "Fixture login creates cart; POST /carts 200 and ID used; guest create 401.",
+        "residue": "Named empty cart UI action not independently tested."
+      },
+      {
+        "id": "CART.SELECT",
+        "label": "Seleccionar carrito activo",
+        "status": "NONE",
+        "tests": [],
+        "evidence": "No targeted test switching active carts.",
+        "residue": "Browser sessionStorage by user; server sync absent."
+      },
+      {
+        "id": "CART.OPEN",
+        "label": "Abrir carrito y resumen independiente",
+        "status": "PARTIAL",
+        "tests": [
+          "V",
+          "U",
+          "B"
+        ],
+        "evidence": "Cross-owner GET 404; GET cart equality after denied clear; browser shows line.",
+        "residue": "Opening alternate cart and independent summary not asserted."
+      },
+      {
+        "id": "CART.EDIT",
+        "label": "Editor de carrito",
+        "status": "PARTIAL",
+        "tests": [
+          "G",
+          "L"
+        ],
+        "evidence": "API edit operations succeed or deny.",
+        "residue": "Full editor interaction not exercised in Chromium."
+      },
+      {
+        "id": "CART.EDIT.INFO",
+        "label": "Datos generales",
+        "status": "PARTIAL",
+        "tests": [
+          "L",
+          "G"
+        ],
+        "evidence": "info mutation 200; stale info 409.",
+        "residue": "Exact name/notes/budget readback and UI not individually asserted."
+      },
+      {
+        "id": "CART.EDIT.NAME",
+        "label": "Renombrar",
+        "status": "PARTIAL",
+        "tests": [
+          "L",
+          "G"
+        ],
+        "evidence": "info with name Proyecto succeeds; stale info rejected.",
+        "residue": "Assert persisted renamed value and reload."
+      },
+      {
+        "id": "CART.EDIT.NOTES",
+        "label": "Notas privadas y objetivo de compra",
+        "status": "PARTIAL",
+        "tests": [
+          "L",
+          "V"
+        ],
+        "evidence": "info accepts notes; seller projection excludes quote and line note.",
+        "residue": "Private cart notes/goal persistence and leakage checks not explicit."
+      },
+      {
+        "id": "CART.EDIT.BUDGET",
+        "label": "Presupuesto orientativo",
+        "status": "PARTIAL",
+        "tests": [
+          "L"
+        ],
+        "evidence": "info accepts 50000.",
+        "residue": "Exact round-trip and invalid/fractional boundary tests absent."
+      },
+      {
+        "id": "CART.EDIT.LINES",
+        "label": "Productos y cantidades",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "L",
+          "G"
+        ],
+        "evidence": "Browser line shown; replacement/restore and merged quantity 4 asserted.",
+        "residue": "Full list editing UI unobserved."
+      },
+      {
+        "id": "CART.EDIT.ADD",
+        "label": "Agregar más productos desde catálogo",
+        "status": "DIRECT",
+        "tests": [
+          "V",
+          "M",
+          "B"
+        ],
+        "evidence": "Fixture add used for checkout; second offer yields two groups and expected total.",
+        "residue": "Multiple UI add paths unobserved."
+      },
+      {
+        "id": "CART.EDIT.QTY",
+        "label": "Aumentar, disminuir o escribir cantidad",
+        "status": "PARTIAL",
+        "tests": [
+          "G"
+        ],
+        "evidence": "Zero, boolean and overstock quantity rejected.",
+        "residue": "Positive change and UI increment/decrement not asserted."
+      },
+      {
+        "id": "CART.EDIT.REMOVE",
+        "label": "Quitar artículo seleccionado",
+        "status": "NONE",
+        "tests": [],
+        "evidence": "No explicit remove operation test.",
+        "residue": "UI/API branch present; positive, negative and persistence unobserved."
+      },
+      {
+        "id": "CART.EDIT.REPLACE",
+        "label": "Sustituir producto por alternativa confirmada",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "Confirmed replacement changes offer to b; restore reverts to a.",
+        "residue": "Invalid replacement and UI not asserted."
+      },
+      {
+        "id": "CART.EDIT.LINE_NOTE",
+        "label": "Nota privada por artículo",
+        "status": "PARTIAL",
+        "tests": [
+          "L",
+          "V"
+        ],
+        "evidence": "line_note mutation succeeds; seller line note excluded.",
+        "residue": "Exact buyer note persistence and other identity denial not asserted."
+      },
+      {
+        "id": "CART.EDIT.SORT",
+        "label": "Ordenar por prioridad, vendedor o categoría",
+        "status": "PARTIAL",
+        "tests": [
+          "L"
+        ],
+        "evidence": "sort field name returns success.",
+        "residue": "Ordering of multiple distinct lines and seller/category/priority not asserted."
+      },
+      {
+        "id": "CART.EDIT.REPRICE",
+        "label": "Actualizar precios y existencias; revisar cambios",
+        "status": "DIRECT",
+        "tests": [
+          "Q"
+        ],
+        "evidence": "Price revision changes; stale confirm rejected; reprice produces total 26000.",
+        "residue": "Full per-line diff/stock review UI unobserved."
+      },
+      {
+        "id": "CART.EDIT.BULK",
+        "label": "Selección múltiple y organización",
+        "status": "PARTIAL",
+        "tests": [
+          "G"
+        ],
+        "evidence": "Copy/merge API exercised.",
+        "residue": "Explicit multi-selection and partial subset UI not asserted."
+      },
+      {
+        "id": "CART.EDIT.MOVE",
+        "label": "Mover artículos a otro carrito",
+        "status": "NONE",
+        "tests": [],
+        "evidence": "No move operation assertion.",
+        "residue": "API/UI code present; transactional source/target move unobserved."
+      },
+      {
+        "id": "CART.EDIT.COPY",
+        "label": "Copiar artículos a otro carrito",
+        "status": "DIRECT",
+        "tests": [
+          "G"
+        ],
+        "evidence": "Target lines equal source lines after confirmed copy.",
+        "residue": "Source unchanged and partial selection UI not separately asserted."
+      },
+      {
+        "id": "CART.EDIT.DUPLICATE",
+        "label": "Duplicar carrito como privado",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "New ID differs; duplicate visibility PRIVATE.",
+        "residue": "Full copy fidelity and reload not separately asserted."
+      },
+      {
+        "id": "CART.EDIT.MERGE",
+        "label": "Combinar carritos compatibles",
+        "status": "DIRECT",
+        "tests": [
+          "G"
+        ],
+        "evidence": "Missing confirm 422; stale target 409; source archived and qty 4.",
+        "residue": "Race and UI not asserted."
+      },
+      {
+        "id": "CART.EDIT.CLEAR",
+        "label": "Vaciar selección con confirmación",
+        "status": "PARTIAL",
+        "tests": [
+          "L",
+          "U",
+          "G"
+        ],
+        "evidence": "Whole clear leaves no lines; missing obligations 503 and unchanged cart; other buyer 404.",
+        "residue": "Partial selected clear not asserted."
+      },
+      {
+        "id": "CART.EDIT.HISTORY",
+        "label": "Historial y versiones",
+        "status": "PARTIAL",
+        "tests": [
+          "L"
+        ],
+        "evidence": "Last history index restores earlier offer.",
+        "residue": "Ordering, bounds, metadata, persistence and 30-entry truncation not asserted."
+      },
+      {
+        "id": "CART.EDIT.SAVE",
+        "label": "Guardar cambios con control de revisión",
+        "status": "PARTIAL",
+        "tests": [
+          "G",
+          "L"
+        ],
+        "evidence": "Stale info 409; edit actions use expected_revision.",
+        "residue": "Explicit op=save and independent revision/readback not tested."
+      },
+      {
+        "id": "CART.EDIT.RESTORE",
+        "label": "Restaurar selección anterior compatible",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "Restore confirmed to prior offer.",
+        "residue": "Lines only; metadata restoration not implemented; negative compatibility unobserved."
+      },
+      {
+        "id": "CART.ARCHIVE",
+        "label": "Archivar / reabrir carrito",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "Archive filtered list contains cart; reopen and subsequent clear succeed.",
+        "residue": "Explicit post-reopen state and reload not separately asserted."
+      },
+      {
+        "id": "CART.DELETE",
+        "label": "Eliminar carrito sin obligaciones",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "G"
+        ],
+        "evidence": "Confirmed delete makes GET 404; open obligation blocks delete.",
+        "residue": "Integrated H03 obligations unobserved."
+      },
+      {
+        "id": "CART.CHECKOUT",
+        "label": "Finalizar compra",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Pickup quote and explicit confirmation through cart; reject accept=false.",
+        "residue": "Missing delivery choice UI/API not separately asserted."
+      },
+      {
+        "id": "CHECKOUT",
+        "label": "Compra autenticada",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "S"
+        ],
+        "evidence": "Fixture authenticated checkout and CSRF denial on cart mutation; guest create denied.",
+        "residue": "Guest direct checkout denial and actual H05 auth not individually tested."
+      },
+      {
+        "id": "CHECKOUT.DELIVERY",
+        "label": "Datos de entrega y cotización logística",
+        "status": "PARTIAL",
+        "tests": [
+          "B",
+          "Q",
+          "E"
+        ],
+        "evidence": "Synthetic PICKUP quote and expiry rejected.",
+        "residue": "DELIVERY alternatives and destination validation not individually asserted; real logistics excluded."
+      },
+      {
+        "id": "CHECKOUT.REVIEW",
+        "label": "Revisar productos, precios, envío y total",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "Q",
+          "E"
+        ],
+        "evidence": "Rendered 12550; changed price rejects old quote; recomputed 26000; expiry 409.",
+        "residue": "Full breakdown and every delivery mode not asserted."
+      },
+      {
+        "id": "CHECKOUT.CONFIRM",
+        "label": "Confirmación de pedido",
+        "status": "DIRECT",
+        "tests": [
+          "V",
+          "Q",
+          "E",
+          "P",
+          "M",
+          "B"
+        ],
+        "evidence": "Explicit acceptance, exact replay, rollback, expiry, PG stock race, two groups, browser receipt.",
+        "residue": "No post-consumption cancellation/restock; integrated ports unobserved."
+      },
+      {
+        "id": "CHECKOUT.PAY",
+        "label": "Pago autorizado",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "S"
+        ],
+        "evidence": "Synthetic payment result NOT_VERIFIED; disabled gate 503; browser shows SIMULATED_ONLY.",
+        "residue": "Real payment deliberately denied; no real settlement."
+      },
+      {
+        "id": "CHECKOUT.RECEIPT",
+        "label": "Confirmación con evidencia / seguimiento",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "M",
+          "O"
+        ],
+        "evidence": "Receipt state, reload/order list, buyer isolation, seller projection, draft cancellation and restart.",
+        "residue": "External fulfillment, cancellation after consumption and provider tracking absent."
+      }
+    ]
+  },
+  "review_followup": {
+    "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249036",
+    "disposition": {
+      "guest_selection": "DOCUMENTED_LIMIT",
+      "node_mapping": "PERSISTED_TRACE_NOT_FULL_CERTIFICATION",
+      "stock_after_consumption": "HOLD_CONTRACT_V2_H00"
+    },
+    "stock_risk": "Current confirmation atomically consumes reservation and creates CONFIRMED_SIMULATED order with payment NOT_ATTEMPTED. Abandonment may retain stock. catalog.release v1 is only HELD/EXPIRED; cannot assume restock for CONSUMED. H02 permits cancellation only of DRAFT, before consumption.",
+    "contract_request": {
+      "owner": "H00",
+      "status": "PROPOSED_NOT_AUTHORIZED_NOT_IMPLEMENTED",
+      "options": [
+        "A: explicit catalog.restock/reverse_consumption port owned by H01, atomic with H02 cancellation in caller-owned uow; immutable order/group/reservation/line provenance and exactly-once operation id; only eligible unfulfilled sandbox groups, no real payment/fulfillment.",
+        "B: delayed consume with persisted HELD reservation and explicit expiry/release rules; define confirmation/payment and order states, race semantics and compatibility with existing contract."
+      ],
+      "recommendation": "A minimizes delta to existing confirmation; H00 must decide and publish versioned contract. No H02 unilateral contract change.",
+      "acceptance": [
+        "abandoned eligible order cancellation restores exact quantity once",
+        "concurrent cancel/replay does not double restore",
+        "unauthorized/stale/fulfilled/paid-ineligible requests deny without stock change",
+        "port failure rolls back order and stock; isolated PG race and restart",
+        "multi-merchant partial-group cancellation and original reservation provenance defined",
+        "fail closed if restock dependency absent; no real settlement or shipment"
+      ]
+    }
+  }
 }
