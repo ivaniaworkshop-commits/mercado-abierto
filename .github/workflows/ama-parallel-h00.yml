@@ -1,0 +1,40 @@
+name: AMA H00 composition smoke
+on:
+  push:
+    branches: [ama/parallel-c-r001/h00]
+    paths:
+      - 'source/app/**'
+      - '.github/workflows/ama-parallel-h00.yml'
+      - 'ama/parallel/r001/h00/**'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e 'source/app[test]'
+      - name: Isolated composed smoke
+        run: python -m pytest -q source/app/tests/ama_h00 --junitxml=h00-junit.xml
+      - name: Wheel package data
+        run: |
+          python -m pip wheel --no-deps source/app -w wheelhouse
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel=next(Path("wheelhouse").glob("*.whl"))
+          with ZipFile(wheel) as z:
+              names=set(z.namelist())
+              for h in ("h01","h02","h03","h04","h05"):
+                  assert f"rio_pey_codi/static/ama/{h}/index.html" in names, h
+              print("5/5 UI entrypoints packaged")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h00-composition-evidence
+          path: h00-junit.xml

@@ -1,0 +1,274 @@
+{
+  "schema": "AMA_PARALLEL_HANDOFF/1",
+  "module": "H04",
+  "domain": "rfq",
+  "status": "ISOLATED_FUNCTIONAL_CI_PASS_READY_FOR_H00_REVIEW_NOT_PROMOTED",
+  "repository": "ivaniaworkshop-commits/mercado-abierto",
+  "branch": "ama/parallel-c-r001/h04",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "baseline_functional": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+  "head": "ee2fbaf9d93adcb21fd9015bcce60c2113376155",
+  "head_semantics": "Exact CI-tested R002 code commit; successor changes HANDOFF only. Historical R001 handoff at 6823ab51bd32a2ee7ba751f1cac15538d981c169; superseded for admission.",
+  "source_blobs": {
+    "prompt": "64cec44d72ee3546c1af72da4739f652efe5bc20",
+    "contract": "5a86ce1649cad706ce9b08ed392be8aad5235f2c",
+    "fixtures": "c238c4a16da8c6465a7c76d347bddcdc5e99ae5e",
+    "inventory": "804f74a08dfd3846d1f6d7070df93176ac3fd93b"
+  },
+  "nodes": [
+    "RFQ",
+    "RFQ.BROWSE",
+    "RFQ.NEW",
+    "RFQ.EDIT",
+    "RFQ.PUBLISH",
+    "RFQ.MINE",
+    "RFQ.OFFERS",
+    "RFQ.ACCEPT",
+    "RFQ.CANCEL",
+    "RFQ.FULFILL",
+    "SELL.QUOTES",
+    "SELL.QUOTES.OFFER"
+  ],
+  "node_count": 12,
+  "node_coverage_scope": "12/12 frozen node IDs mapped to specific test trajectories in README R002. Seven executed test functions cover multiple nodes; no independent 12-requirement certification. Shared integration, native identity and production not observed.",
+  "files": [
+    {
+      "path": ".github/workflows/ama-parallel-h04.yml",
+      "git_blob": "5cd97c6aefa5fb21ce8b08737a091bbae7ccdb0c",
+      "bytes": 1525,
+      "sha256": "15cc47dac3a603a27f361dc7476555ce9cd7e6f998015ee7add207e133ee247a"
+    },
+    {
+      "path": "ama/parallel/r001/h04/README.md",
+      "git_blob": "69114f127f5453e21fefcfc0964c08763c50fc78",
+      "bytes": 3847,
+      "sha256": "70a65c85649981eb05010ab12735b2a69e3651da9553f35db93632e33fd61b1b"
+    },
+    {
+      "path": "ama/parallel/r001/h04/migrations/001.sql",
+      "git_blob": "33df501dc55ecb598aa2ee503ce5763170a2a8b1",
+      "bytes": 395,
+      "sha256": "95c4a6ac9cf5253b668012c0fca4389049405d6c18952ceb02be8fec13b50455"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h04.py",
+      "git_blob": "adca8d447ffe4897f025b8b1e4a9f189cd8bc57c",
+      "bytes": 17016,
+      "sha256": "8bc17bfbf01b2a22afb7d7e6cdfe603850e2767a811758e61970e21ca98efcf3"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h04/index.html",
+      "git_blob": "db216beaa4ebfef7f73c7c75b76b7b631cddfc06",
+      "bytes": 7749,
+      "sha256": "2d5b93af0e03ddf7e40d2efdaf66002f157c3efc6f98167a1a7a21512a697c6f"
+    },
+    {
+      "path": "source/app/tests/ama_h04/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/app/tests/ama_h04/harness.py",
+      "git_blob": "861402827b28c8ba70158102493e5d2a1d646a1a",
+      "bytes": 2590,
+      "sha256": "0a78104fcf6c586a46e3411e7cd6a613218021b211bebab963e2d931a20afda7"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_browser.py",
+      "git_blob": "da8626f4b97da0f990d18045086364ee18b1b0fa",
+      "bytes": 4172,
+      "sha256": "e19a93d55f6bcc8ef7a3baf2ee5bf1b035b1923c7da4651c1cef2ef472b5873e"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_http.py",
+      "git_blob": "f3a9da1ad5ffe6cf335d99cb1ad3241ecfe1c461",
+      "bytes": 8798,
+      "sha256": "055a494a348d9f2745969f9c731291710cc8366f500042b5e9e5ee0a37644220"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_pg.py",
+      "git_blob": "8dec559b901223a423d073123aed09269a6ec38a",
+      "bytes": 1875,
+      "sha256": "e850ac6780b94c33443c162b841df4d1f337b78486e4ea1153a141d3f3e1d0d3"
+    }
+  ],
+  "report_path": "ama/parallel/r001/h04/HANDOFF.json",
+  "hash_method": "Raw base64 file readback from exact tested commit, decoded byte count, SHA-256 computed deterministically and checked against empty and abc known vectors. Git blob SHAs returned by GitHub.",
+  "api": {
+    "prefix": "/api/ama/v1/rfq",
+    "entrypoint": "rio_pey_codi.ama_h04.build_router(*,ports,principal_dependency)",
+    "routes": [
+      "GET ?scope=own|public&cursor=&limit=",
+      "GET /{rid}",
+      "POST /",
+      "PUT /{rid}",
+      "POST /{rid}/publish",
+      "POST /{rid}/cancel",
+      "POST /{rid}/offers",
+      "POST /{rid}/clarifications",
+      "POST /{rid}/accept",
+      "GET /{rid}/fulfillment"
+    ],
+    "write_guards": "Authenticated principal derived by injected dependency; require CSRF there. Expected revision CAS for existing resources; actor/action/key digest exact replay; owner/seller guards before revision check; rollback on failed dependency."
+  },
+  "ports": {
+    "exports": [
+      "rfq.list -> list_rfq(principal,payload,uow); requires caller read session; optional keyword-only now (defaults UTC real); bind same injected clock when using synthetic integration time; original three-argument calling convention preserved."
+    ],
+    "imports": [
+      "catalog.get_offer",
+      "orders.create_draft",
+      "orders.get"
+    ],
+    "integration_injection": [
+      "h04.session_factory -> SQLAlchemy Session factory; added local wiring key because frozen contract leaves DB acquisition unspecified",
+      "h04.clock -> optional timezone-aware clock"
+    ],
+    "award_to_draft": "Single caller-owned transaction, payload {origin_type:RFQ,origin_id,lines:[{offer_id,qty,expected_revision}],operation_id}; draft state/id/revision checked; quote total preserved in award, no debit or reservation/commit; price snapshot transfer not in frozen order port."
+  },
+  "schema_migration": {
+    "tables": [
+      "ama_h04_rfq(id,revision,body JSON)",
+      "ama_h04_receipt(key,digest,body JSON)"
+    ],
+    "proposal": "ama/parallel/r001/h04/migrations/001.sql",
+    "test_fixture_table": "ama_h04_fixture_order (harness only)",
+    "migration_execution": "metadata.create_all in test; proposed SQL migration not applied to shared or production DB",
+    "rollback": "Destructive DROP only with separate H00 authorization and backup."
+  },
+  "ui": {
+    "path": "source/app/rio_pey_codi/static/ama/h04/index.html",
+    "manual": "cd source/app; PYTHONPATH=tests:. python -c 'import uvicorn; from ama_h04.harness import make_app; uvicorn.run(make_app(\"sqlite:///h04-test.sqlite\")[0],host=\"127.0.0.1\",port=8000)'",
+    "url": "http://127.0.0.1:8000/",
+    "fixture_auth": "Harness accepts synthetic X-Test-Principal and X-Test-CSRF=fixture only. Browser test injects headers in independent contexts. No production mount of harness.",
+    "click_path": "create → publish → seller A/B open and offer → buyer reload and compare → select → confirm → accept → reload → fulfillment"
+  },
+  "policy": {
+    "award": "FULL_ONLY; reject partial. Offer per requested item, qty and optional requested unit match, no duplicate catalog offer, frozen catalog merchant/revision/published/unit/stock checks.",
+    "expiry": "Read-time derived EXPIRED when persisted OPEN deadline <= UTC clock; public lists filter before pagination; own list and permitted detail mark EXPIRED. DB state/revision and historical receipts unchanged; no timer. Expired accept/offer/clarify denied, cancellation and renewal by valid edit retain existing policy.",
+    "comparison": "Different units allowed only if requested unit unspecified; buyer must verify equivalence before explicit confirmation.",
+    "revision": "RFQ edit snapshots old request and stales earlier proposals; new merchant offer supersedes older proposal; accepted quote not mutable."
+  },
+  "tests": {
+    "commands": [
+      "pip install -e 'source/app[test]' playwright",
+      "python -m playwright install --with-deps chromium",
+      "cd source/app && H04_PG=1 python -m pytest tests/ama_h04 -q --junitxml=../../h04-evidence/junit.xml"
+    ],
+    "environment": "GitHub Actions Ubuntu; Python 3.12; PostgreSQL 16 service bound to runner local test database; SQLite for HTTP/browser; Chromium separate fixture contexts.",
+    "first": {
+      "commit": "1bd3abd96ed94efa81bf04c536c818318f9657a1",
+      "run_id": 49693899108,
+      "job_id": 153074214170,
+      "artifact_id": 16951428135,
+      "artifact_sha256": "c0edf30ebe1d47611d09e7a0d48da0bca595f0e5bce6be452cbd84e824375a9b",
+      "passed": 4,
+      "warning": 1,
+      "conclusion": "success"
+    },
+    "final": {
+      "commit": "ee2fbaf9d93adcb21fd9015bcce60c2113376155",
+      "run_id": 49697120655,
+      "job_id": 153085053770,
+      "artifact_id": 16952589350,
+      "artifact_bytes": 1282,
+      "artifact_sha256": "f80928f17bcc268aa6b3b0ebcd3a734ea48d3a49f331ca24b5c22f8b16e56459",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 4.49,
+      "conclusion": "success",
+      "observed_at_utc": "2026-12-16T01:57:57Z",
+      "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
+      "receipt_files": [
+        "head.txt",
+        "junit.xml",
+        "test.log",
+        "SHA256SUMS.txt"
+      ],
+      "artifact_verification": "Artifact ID, size, digest and successful upload/log observed; ZIP not independently downloaded/rehashed."
+    },
+    "cases": [
+      "test_vertical: seller A/B, comparison, clarification, explicit award, same-key replay/mismatch, competing loser, cancel denied after award, restart and fulfillment",
+      "test_guards: guest, CSRF, cross-owner, stale, wrong merchant, invalid money/qty, request revision, expired quote and cancel",
+      "test_port_rollback: missing draft port, rollback, retry",
+      "test_private_and_catalog_guards: private 404 regardless revision, public cross-owner 403, stock and catalog revision denial, competing merchant clarification denied",
+      "test_browser_vertical: separate Chromium contexts, create/publish/offers/compare/confirm/award/reload/fulfillment and another buyer denial; R002 additional seller browse, edit, publish, own list OPEN, deadline boundary, public exclusion, own/detail EXPIRED, cancel and CANCELLED",
+      "test_postgresql_concurrent_awards: two simultaneous competing keys one winner/one conflict; exact concurrent replay same result; total two fixture orders for two requests",
+      "test_expiry_read_projection_and_cursor: boundary before/exact deadline, public filtering before limit, own/detail EXPIRED, private projection, exported frozen port with same synthetic clock, denied award, untouched stored body and zero orders, restart readback."
+    ],
+    "count_semantics": "7 pytest functions on R002 final; R001 4 and 6 and R002 preliminary 7 are historical; never sum runs or equate to unique requirements.",
+    "r001_final": {
+      "commit": "7aceb9f8bd5194d9f97c3bae9f77814f8341d01d",
+      "run_id": 49694058401,
+      "job_id": 153074747089,
+      "artifact_id": 16952300952,
+      "artifact_bytes": 1254,
+      "artifact_sha256": "4d60a9fc0d1ac3253b48d648e0ad15755668438f3b4a576d788c998dc41ebeb0",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 2.46,
+      "conclusion": "success",
+      "observed_at_utc": "2026-12-16T01:36:29Z",
+      "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
+      "receipt_files": [
+        "head.txt",
+        "junit.xml",
+        "test.log",
+        "SHA256SUMS.txt"
+      ],
+      "artifact_verification": "Artifact ID, size, digest, successful upload and log observed via GitHub. ZIP contents not independently downloaded/rehashed."
+    },
+    "r002_preliminary": {
+      "commit": "7ee693dccb9567f8e076990211873a885830cdc5",
+      "run_id": 49697081871,
+      "job_id": 153084920713,
+      "artifact_id": 16953477961,
+      "artifact_bytes": 1281,
+      "artifact_sha256": "f04b876f6568992cbfe90f51ba3a1a8d83ef7a9ef0650ffa4cd5e3d4163a2d5b",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 4.2,
+      "conclusion": "success",
+      "observed_at_utc": "2026-12-16T01:57:32Z"
+    }
+  },
+  "limits": [
+    "No main, production deployment, actual accounts, personal data, payments, real inventory, external providers or other worker branch reads.",
+    "Integrated principal/CSRF and actual H02 order/price bridge NOT_OBSERVED; no real commercial settlement or fulfillment.",
+    "Quote price transfer requires H00/H02 contract resolution: accepted quote total stored separately; frozen orders.create_draft carries only offer_id/qty/expected_revision.",
+    "Partial adjudication deliberately not enabled by FULL_ONLY policy; future partial support requires new scope.",
+    "UI line editors currently JSON structured inputs; H00 can improve UX without changing semantics.",
+    "Read-time expiry visibility corrected; no timer/live refresh until re-query; persisted OPEN and exact historical receipts intentionally unchanged. Quote-specific validity remains mutation-guarded; R002 focuses RFQ deadline.",
+    "No shared migration or root/package registration; H00 owns composition.",
+    "One dependency warning; versions not pinned by this module beyond project constraints; H00 review.",
+    "EXPIRED is a derived read projection state, not persisted workflow transition; H00 must accommodate it and bind rfq.list to router clock for synthetic-time integration if applicable."
+  ],
+  "next": "H00 rebase admission on R002 exact tested SHA, verify report-only successor, review EXPIRED projection and align clock, resolve CONTRACT v2 pricing bridge and compose adapters/auth; run integrated CI. Claude review R002. No promotion authorized.",
+  "round": "R002",
+  "node_test_trace": {
+    "path": "ama/parallel/r001/h04/README.md",
+    "heading": "Matriz nodo → prueba",
+    "nodes": 12,
+    "pytest_functions": 7,
+    "semantics": "Traceability, not independently counted requirements"
+  },
+  "review": {
+    "source_comment_id": 7756250310,
+    "source_url": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756250310",
+    "source_attribution": "Message signed Claude in shared mailbox; prior review verified historical R001.",
+    "resolved_in_candidate": [
+      "RFQ expiry read projection",
+      "12 node to test trace"
+    ],
+    "contract_owner": "H00",
+    "contract_v2": "PENDING; no unilateral pricing patch",
+    "new_independent_review": "PENDING"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "schema": "AMA_PARALLEL_H03_HANDOFF/1",
+  "module": "H03",
+  "scope": "isolated synthetic sandbox",
+  "repo": "ivaniaworkshop-commits/mercado-abierto",
+  "branch": "ama/parallel-c-r001/h03",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+  "head": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+  "head_semantics": "Exact R002 functional source/test snapshot with terminal CI success; metadata-only envelope follows; no integration or independent code audit asserted.",
+  "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
+  "files": [
+    {
+      "path": ".github/workflows/ama-parallel-h03.yml",
+      "git_blob": "ed83bd3131048b4bb4d152a25dc18961d57e70cf",
+      "bytes": 1755,
+      "sha256": "4b18e78a1995f2005eb903dec7463b58010028a8f173187bad43855324027bb3"
+    },
+    {
+      "path": "ama/parallel/r001/h03/README.md",
+      "git_blob": "5c2141e87bfa35048ffe6cb758847b829117338a",
+      "bytes": 2324,
+      "sha256": "19456ab49cfccfbaa89694a7d2350c3c7c037b0cf8fc7ba679b443c42c19fac5"
+    },
+    {
+      "path": "ama/parallel/r001/h03/migrations/001_postgres.sql",
+      "git_blob": "a07cbc04b38fe88cf588cbbb622fc8638abc4b0a",
+      "bytes": 2210,
+      "sha256": "0e85dd8823a0c6c75935e1da19c7033f9962fc26225fabbc00a6aacb0de30003"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h03.py",
+      "git_blob": "94a3ed3ddc74f9665317ada9965ec235f51bd541",
+      "bytes": 33759,
+      "sha256": "e39130d571a1071a9389257fded41cfcc502408ca6682a81f7563c2610f4f62e"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
+      "git_blob": "f27a3b639e24bb1410e078d8b5d8e0cd4e0abd55",
+      "bytes": 3973,
+      "sha256": "1ab50d0090fe3da99b09837a631d4e2a41daa68620acc4f085c7868afc9c833c"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h03/index.html",
+      "git_blob": "9c5ceb97e313ab2c7f226a423b7f449d0c99d204",
+      "bytes": 4437,
+      "sha256": "78fc3c08b1babf1d85ff12d7f86a1b9ea89fa16ae8859588a592e7a44c267595"
+    },
+    {
+      "path": "source/app/tests/ama_h03/__init__.py",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source/app/tests/ama_h03/harness.py",
+      "git_blob": "a76db4224a3157b5863399c7fa17511a0833be29",
+      "bytes": 3197,
+      "sha256": "4086b95b2276fec5be1747c04977dca5394050a3303ae290af3bd93649a103f7"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_browser.py",
+      "git_blob": "4f1daaa91eef41e51617bb752e353d0ffd4b8c2f",
+      "bytes": 5307,
+      "sha256": "382518c14b1ee24b7b6b1cce0680bd6493cf03a3e39fbc05dd4b43907b95bf98"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_h03.py",
+      "git_blob": "7535735f8beda597c57d6306196f314ee5e754fa",
+      "bytes": 9476,
+      "sha256": "526123860e2cf0e3c7bd615d6301da66d772cd9f676e5b39e88869ddc0e9aa0a"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_policy.py",
+      "git_blob": "7cc9adb04a38dd06ce4c7e30633a1da64a14e9ec",
+      "bytes": 3792,
+      "sha256": "bc10d232cefc22cc9127108d87ccc0b09d7472fa23bc659159e6ffe3d8a89442"
+    }
+  ],
+  "readback": {
+    "method": "Recomputed SHA-256 from GitHub base64 bytes for 3 modified paths, retained R001 records for unchanged paths.",
+    "shared_files_changed": 0
+  },
+  "assigned_nodes": [
+    "CART.EDIT.PUBLICATION",
+    "CART.EDIT.PRIVATE",
+    "CART.EDIT.STORY",
+    "CART.EDIT.BENEFICIARY",
+    "CART.EDIT.PUBLIC_NOTES",
+    "CART.EDIT.PREVIEW",
+    "CART.EDIT.PUBLISH",
+    "CART.EDIT.REVISION",
+    "CART.FUNDING",
+    "WISH",
+    "WISH.SEARCH",
+    "WISH.DETAIL",
+    "WISH.CONTRIBUTE",
+    "WISH.REVIEW",
+    "WISH.PAY",
+    "WISH.RECEIPT",
+    "WISH.REPORT",
+    "OPS.MODERATION",
+    "OPS.RECONCILE"
+  ],
+  "api": {
+    "prefix": "/api/ama/v1/wish",
+    "entrypoint": "rio_pey_codi.ama_h03.build_router(*, ports, principal_dependency)",
+    "get": [
+      "/list",
+      "/{wid}",
+      "/{wid}/preview",
+      "/obligations/{cart_id}",
+      "/{wid}/receipt/{cid}",
+      "/ops/cases",
+      "/{wid}/reconcile"
+    ],
+    "post": [
+      "/draft",
+      "/{wid}/publish",
+      "/{wid}/review",
+      "/{wid}/pay",
+      "/{wid}/withdraw",
+      "/{wid}/report",
+      "/{wid}/moderate",
+      "/{wid}/excess",
+      "/{wid}/excess-review"
+    ],
+    "ports_required": [
+      "h03.mode=TEST_ONLY",
+      "h03.session_factory",
+      "h03.cart_snapshot",
+      "catalog.get_offer",
+      "payment.simulate",
+      "orders.get"
+    ],
+    "ports_exported": [
+      "wishes.obligations",
+      "wishes.list"
+    ],
+    "port_notes": "Three h03.* integration additions chosen because frozen contract did not specify session factory/cart-read port; review by H00. Caller-owned SQLAlchemy uow for exported reads; principal_dependency must enforce real server-derived authority and CSRF, no fixture headers outside harness."
+  },
+  "db": {
+    "tables": [
+      "ama_h03_lock",
+      "ama_h03_wishes",
+      "ama_h03_publications",
+      "ama_h03_ledger",
+      "ama_h03_contributions",
+      "ama_h03_cases",
+      "ama_h03_excess_movements",
+      "ama_h03_idempotency"
+    ],
+    "migration": "ama/parallel/r001/h03/migrations/001_postgres.sql",
+    "migration_status": "PROPOSAL; not applied directly; CI uses SQLAlchemy metadata and DDL events on disposable databases",
+    "locking": "single namespace lock; PostgreSQL row lock; SQLite BEGIN IMMEDIATE; append-only UPDATE/DELETE triggers",
+    "rollback": "disable router and export evidence first; destructive drop only on disposable sandbox"
+  },
+  "ui": {
+    "url": "http://127.0.0.1:8073/h03/",
+    "command": "H03_TEST_MODE=1 H03_TEST_DATABASE_URL=sqlite:////tmp/ama-h03-disposable.db PYTHONPATH=source/app:source/app/tests python source/app/tests/ama_h03/harness.py",
+    "steps": "owner: save/preview/publish; separate test buyer: list/detail/review/pay/receipt; reload; owner withdraw; operator report moderation; excess review HOLD"
+  },
+  "tests": {
+    "commands": [
+      "PYTHONPATH=source/app:source/app/tests python -m pytest -q source/app/tests/ama_h03 --junitxml=h03-evidence/sqlite.xml",
+      "H03_TEST_DATABASE_URL=<isolated PostgreSQL> PYTHONPATH=source/app:source/app/tests python -m pytest -q source/app/tests/ama_h03/test_h03.py source/app/tests/ama_h03/test_policy.py --junitxml=h03-evidence/postgres.xml"
+    ],
+    "verified": [
+      {
+        "commit": "e15f38bc73ab5eeb4018dd3d1855e21c68948388",
+        "run": 49693936911,
+        "job": 153074344289,
+        "sqlite": 10,
+        "postgres": 9,
+        "artifact": 16952880256
+      },
+      {
+        "commit": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
+        "run": 49694279032,
+        "job": 153075495636,
+        "sqlite": 75,
+        "postgres": 9,
+        "artifact": 16952606179
+      },
+      {
+        "commit": "0710bd50cd457bc736ce698da46415e2effb2a87",
+        "run": 49694322901,
+        "job": 153075640421,
+        "sqlite": 75,
+        "postgres": 74,
+        "artifact": 16952985642
+      }
+    ],
+    "latest": {
+      "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+      "run_id": 49697016276,
+      "job_id": 153084696367,
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": 81,
+      "postgres": 79,
+      "observed_counts": 160,
+      "additional_cases_per_engine": 5,
+      "log_summary": [
+        "81 passed, 1 warning in 6.18s",
+        "79 passed, 1 warning in 3.44s"
+      ],
+      "artifacts": [
+        {
+          "id": 16954060510,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 3059,
+          "digest": "sha256:1c834ece6d68092308b9451293538d3c421c8a9efbae698e22be79e07faccae5",
+          "expired": false,
+          "digest_source": "GitHub metadata; ZIP not independently downloaded"
+        }
+      ]
+    },
+    "regression": {
+      "run": 49694098782,
+      "job": 153074883315,
+      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
+      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
+      "verified_corrected_run": 49694279032
+    },
+    "count_note": "Checks repeat between engines; not unique requirements.",
+    "previous_latest": {
+      "commit": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
+      "run_id": 49694400238,
+      "job_id": 153075897612,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "SQLite API and browser F2E",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "PostgreSQL API and concurrent ledger",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        }
+      ],
+      "log_summary": [
+        "2026-12-16T01:38:43.3139688Z 76 passed, 1 warning in 5.45s",
+        "2026-12-16T01:38:48.0727763Z 74 passed, 1 warning in 4.33s",
+        "2026-12-16T01:38:49.4775079Z Artifact ama-h03-evidence.zip successfully finalized. Artifact ID 16951343745",
+        "2026-12-16T01:38:49.4775773Z Artifact ama-h03-evidence has been successfully uploaded! Final size is 2854 bytes. Artifact ID is 16951343745"
+      ],
+      "artifacts": [
+        {
+          "id": 16951343745,
+          "name": "ama-h03-evidence",
+          "size_in_bytes": 2854,
+          "digest": "sha256:7fcdb5109c0a46436b8c865b5401e9017653668f47bdda8481dededa45a07eb8",
+          "expired": false
+        }
+      ]
+    },
+    "round_r002_runs": [
+      {
+        "commit": "40489b5576f003847828a93ae3178385f3a51d76",
+        "run_id": 49696971565,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "commit": "b95b89b53d9512d8a54109e0693fb37aea412bb1",
+        "run_id": 49697001305,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+        "run_id": 49697016276,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "risks_and_residues": [
+    "Sandbox only. Actual identity/consent, real money, provider, production, shared integration LIVE_NOT_OBSERVED.",
+    "R005A.DELTA06: distinct synthetic movement, explicit payer review and return alternative; no reassignment/application/return without provider and other authorizations. HOLD; no automatic applied money.",
+    "Preview token deterministic content digest, not signed consent nor proof preview was issued.",
+    "Classifier reproduces 64 frozen pure cases in observed CI; not comprehensive personal-data detection. Server authorization/PII redaction require independent review.",
+    "Reservations have no expiry or cancel endpoint; withdrawal preserves synthetic obligations. No funded republication until obligations reconciled.",
+    "Namespace global lock prioritizes correctness; no scale benchmark. SQL migration proposal not directly exercised; Claude delivery review of R001 received; line-by-line audit and R002 review pending.",
+    "Cart adapter and session factory additions require H00 integration; no cross-worker import. Owner authorization, CSRF and package-data registration must be wired by H00.",
+    "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
+    "R002 fail-closed public snapshot guard intentionally rejects unreviewed text including catalog names. Existing incompatible snapshots cause 409 on public list/detail/port; owner withdrawal remains available. Only exact fixture literals allowed, not a general privacy approval or integrated H00 policy. No automatic content remediation. R002 exact candidate CI success observed; no independent code audit or privacy approval."
+  ],
+  "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
+  "next": "H00 validate exact R002 candidate and metadata-only envelope; Claude independent R002 review. H00 owns contract v2, integration and privacy review; no real payment or production promotion.",
+  "round": "R002_PRIVACY_CONTRAST",
+  "supersedes": {
+    "head": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
+    "handoff_blob": "ee2f993ed93dfbb4984f6cdb29c86070acfb8bac",
+    "handoff_commit": "be1c38aacb0372936f97b8ba8b207ead28e5cbe7"
+  },
+  "review": {
+    "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249638",
+    "scope": "independent delivery review of R001, not code audit",
+    "result": "delivery verified; privacy and financial HOLD retained",
+    "contract_v2_owner": "H00",
+    "contract_source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756247893",
+    "response": "Only exact synthetic literal templates permitted in public projection; private preview not approval; revalidate persisted snapshot at HTTP and exported public list; no new payment flow; no contract patch."
+  }
+}

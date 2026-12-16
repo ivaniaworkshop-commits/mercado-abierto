@@ -1,0 +1,52 @@
+{
+  "schema": "AMA_PARALLEL_CONTRACT/2-WIRE/1",
+  "base_contract": "d7494df971da9eb5e26632020b34d9dc8785531f",
+  "scope": "additive clarification, sandbox only; implementation pending",
+  "price_snapshot": {
+    "producer": "H04",
+    "consumer": "H02",
+    "shape": {
+      "award_id": "string",
+      "award_revision": "int>=1",
+      "quote_id": "string",
+      "quote_revision": "int>=1",
+      "currency": "MXN",
+      "quote_total_minor": "strict int; exact sum of line_total_minor; merchandise only",
+      "lines": [
+        {
+          "offer_id": "string",
+          "qty": "strict positive int",
+          "expected_revision": "int>=1",
+          "unit_price_minor": "strict positive int",
+          "line_total_minor": "qty*unit_price_minor"
+        }
+      ]
+    },
+    "ordering": "canonical unique offer_id order; normalized immutable snapshot; logistics separately identified and total separately validated",
+    "validation": "trusted H00 server-to-server adapter in same uow; validate authoritative H04 award and quote lineage, actor, revision, expiration, quantity and price; no HTTP override or catalog-price fallback",
+    "negative": [
+      "unknown award",
+      "wrong actor",
+      "tampered sum/line",
+      "stale award or quote",
+      "no adapter",
+      "rollback"
+    ]
+  },
+  "carts_list": {
+    "updated_at": "RFC3339 UTC or null for pre-v2 records lacking timestamp; new writes always set UTC. No invented historical timestamps or migration-time masquerading as historical.",
+    "scope": "own only; no private notes or addresses"
+  },
+  "cart_snapshot": {
+    "input": "{cart_id}",
+    "output": "{cart_id,owner_id,revision,lines:[{offer_id,qty,expected_revision}]} from actual H02 row",
+    "rules": "caller-owned uow; validate authenticated owner and state; 404 foreign/deleted, no fixture fallback"
+  },
+  "obligations": {
+    "absent": "Return zero amounts and has_open_case:false only after owned cart is verified and authoritative H03 lookup proves no associated wish or orphan obligation. Distinguish ABSENT_VERIFIED from UNKNOWN. Do not catch arbitrary 404 or DB exceptions.",
+    "present": "H03 owns ledger and case aggregation; unknown/error DENY 503; nonzero or open case DENY 409; preserve withdrawals and historical linkage.",
+    "concurrency": "H00 must establish one common lock order before cart/wish writes or shared transaction serialization; test cart edit versus wish creation/publication and checkout versus contribution; no claim of race safety until PG tests pass."
+  },
+  "account_reads": "H05 opens caller-owned read uow at endpoint boundary, passes same session to orders.list/get,wishes.list,rfq.list,carts.list. No None in composed path; H00 wrapper for v1 smoke only, v2 worker implementation required.",
+  "state": "WIRE_RATIFIED_BY_H00_FOR_SANDBOX; implementation/test NOT_OBSERVED"
+}

@@ -1,0 +1,442 @@
+{
+  "schema": "AMA_H00_COMPOSITION_V1/1",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "parent": "6fced6ddb4b8ef45d4096ce659cbec30b837ac75",
+  "snapshots": [
+    {
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    }
+  ],
+  "files": [
+    {
+      "path": "ama/parallel/r001/h01/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e0efb615226c0cd4e2be2c681ce89de98e47f0b",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "ama/parallel/r001/h01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f7215abb256de76bac1a2bae63db1d183263843",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "ama/parallel/r001/h01/migrations/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f30685cbf0037e9cafea7616d882fb9ea92dc2db",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h01.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5c2caa7b6b252dbd7116ebaf1e3d7ac4cff0589",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h01/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d59290fcb83ffe08d5865ae5a67d50b3641eaf8",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "source/app/tests/ama_h01/f2e.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f89c4ee66071c4ae8efc504fc5cedbbadc2e0b4c",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "source/app/tests/ama_h01/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94a806845e81430e535f299e5f3fcebdefa20a9e",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "source/app/tests/ama_h01/test_h01.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a1bc93de7fd4b6d48cdd8b84aac21861862a8b85",
+      "worker": "h01",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0"
+    },
+    {
+      "path": "ama/parallel/r001/h02/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b065395bf2e5f554d4a6d92895a72222ef0284c9",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "ama/parallel/r001/h02/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb3d74af3b9078f3987d7ace5328928b2627c646",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "ama/parallel/r001/h02/migrations/001.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eba0c3319116e6814820a21b33388f7e0eedd320",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h02.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26888357192f95b5817a4df3b1f885cbc65c033f",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h02/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfdde4c585ecc3e6895133a0d9e5340e55643907",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "source/app/tests/ama_h02/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8553ecc4c85f982768d92aa27fde09fcbf6d2103",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "348a49ee3f4b08687ad4a9815066e6eb78879003",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_buyer.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3780b5f3c5a5023ee4dcd1ecd22d0a746e403186",
+      "worker": "h02",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0"
+    },
+    {
+      "path": "ama/parallel/r001/h03/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "175488fbc3dd6ac4ec48f5fb5ebedcdefb801b67",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "ama/parallel/r001/h03/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c2141e87bfa35048ffe6cb758847b829117338a",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "ama/parallel/r001/h03/migrations/001_postgres.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a07cbc04b38fe88cf588cbbb622fc8638abc4b0a",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h03.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94a3ed3ddc74f9665317ada9965ec235f51bd541",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f27a3b639e24bb1410e078d8b5d8e0cd4e0abd55",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h03/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c5ceb97e313ab2c7f226a423b7f449d0c99d204",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/tests/ama_h03/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/tests/ama_h03/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a76db4224a3157b5863399c7fa17511a0833be29",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f1daaa91eef41e51617bb752e353d0ffd4b8c2f",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_h03.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7535735f8beda597c57d6306196f314ee5e754fa",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "source/app/tests/ama_h03/test_policy.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cc9adb04a38dd06ce4c7e30633a1da64a14e9ec",
+      "worker": "h03",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    },
+    {
+      "path": "ama/parallel/r001/h04/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7176aee1a8e09102ad70d879bed29488861146c8",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "ama/parallel/r001/h04/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69114f127f5453e21fefcfc0964c08763c50fc78",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "ama/parallel/r001/h04/migrations/001.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33df501dc55ecb598aa2ee503ce5763170a2a8b1",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h04.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adca8d447ffe4897f025b8b1e4a9f189cd8bc57c",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h04/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db216beaa4ebfef7f73c7c75b76b7b631cddfc06",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "source/app/tests/ama_h04/__init__.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "source/app/tests/ama_h04/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "861402827b28c8ba70158102493e5d2a1d646a1a",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da8626f4b97da0f990d18045086364ee18b1b0fa",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_http.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3a9da1ad5ffe6cf335d99cb1ad3241ecfe1c461",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "source/app/tests/ama_h04/test_pg.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8dec559b901223a423d073123aed09269a6ec38a",
+      "worker": "h04",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1"
+    },
+    {
+      "path": "ama/parallel/r001/h05/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11ca3d452e67fd2b5064e0cefa39b398ddcbe12d",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "ama/parallel/r001/h05/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d12bdb01ff1f18c9078e15dc75a6feddb0ba1b3",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "ama/parallel/r001/h05/migrations/001_down.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c9002490b04fe58bac93699dbb778d2445bd9de",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "ama/parallel/r001/h05/migrations/001_up.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1feeeef67bf82c858edd4b3d0fab17d63fd6f3e7",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h05.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e253546d55db3999fdf8cee5e891540d69db015",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/account.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fbe55ad4b3777cbf5d697c1f3f2c8a10ad66415",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0f949fa512060262512f74c8a69a88d671da58b",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/style.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1040dbf961b38059fa020ca0b1212c50b9a85a",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "source/app/tests/ama_h05/harness.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9adac3cc922fce798ac23950af9e05ceab142775",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_account.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4074607f90d8bec7d31b471c3eb81c34101900e9",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_browser.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "748902b26359944e895f6a7d037291731aac62b4",
+      "worker": "h05",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529"
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".github/workflows/ama-parallel-h01.yml",
+      "sha": "0b260e3b0771eed794ee998fd3a068e3d215ea10",
+      "reason": "worker workflow excluded; H00 owns integrated CI"
+    },
+    {
+      "path": ".github/workflows/ama-parallel-h02.yml",
+      "sha": "08f45558e081ac633a717fccea7b38a8f476885f",
+      "reason": "worker workflow excluded; H00 owns integrated CI"
+    },
+    {
+      "path": ".github/workflows/ama-parallel-h03.yml",
+      "sha": "ed83bd3131048b4bb4d152a25dc18961d57e70cf",
+      "reason": "worker workflow excluded; H00 owns integrated CI"
+    },
+    {
+      "path": ".github/workflows/ama-parallel-h04.yml",
+      "sha": "5cd97c6aefa5fb21ce8b08737a091bbae7ccdb0c",
+      "reason": "worker workflow excluded; H00 owns integrated CI"
+    },
+    {
+      "path": ".github/workflows/ama-parallel-h05.yml",
+      "sha": "ae00338d8071d91ddbe59734dda866363d5e3511",
+      "reason": "worker workflow excluded; H00 owns integrated CI"
+    }
+  ],
+  "scope": "Exact admitted V1 blobs staged together in H00, not worker HEAD; independent worker workflows omitted. No PR merge. Smoke app test-only, ephemeral SQLite, memory email, no production mount, no payment/provider, RFQ award and cart snapshot fail closed; actual v2 wiring and migration pending.",
+  "status": "CANDIDATE_CI_PENDING"
+}
