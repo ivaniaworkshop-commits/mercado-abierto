@@ -56,7 +56,7 @@ def onboard(page,base,mail,email):
     print("browser synthetic onboarding complete",flush=True)
     return json.loads(page.locator("#result").inner_text())
 
-def click_wait(page,selector,path,status=200,method="POST"):
+def click_wait(page,selector,path,status=200,method="POST",read_json=True):
     # No response body, token or cookie emitted to diagnostics.
     print(f"browser action {method} {selector}",flush=True)
     with page.expect_response(lambda r:r.url.split("?")[0].endswith(path) and r.request.method==method,timeout=10000) as resp:
@@ -64,6 +64,8 @@ def click_wait(page,selector,path,status=200,method="POST"):
     result=resp.value
     print(f"browser response {method} {selector}: {result.status}",flush=True)
     assert result.status==status,(path,result.status,result.text())
+    if not read_json:
+        return result.status
     return result.json()
 
 def browser_guard(page,base):
@@ -210,6 +212,8 @@ def test_browser_seller_catalog_to_authenticated_buyer():
             browser=pw.chromium.launch(headless=True)
             seller_ctx,buyer_ctx,guest_ctx=browser.new_context(),browser.new_context(),browser.new_context()
             seller,buyer,guest=seller_ctx.new_page(),buyer_ctx.new_page(),guest_ctx.new_page()
+            guest.set_default_timeout(8000)
+            guest.set_default_navigation_timeout(10000)
             profile=onboard(seller,base,mail,"seller-ui@example.com")
             merchant=grant_seller(app,profile)
             onboard(buyer,base,mail,"seller-ui-buyer@example.com")
@@ -233,10 +237,16 @@ def test_browser_seller_catalog_to_authenticated_buyer():
             expect(guest.locator('meta[name="csrf-token"]')).to_have_count(0)
             expect(guest.locator("#public")).to_contain_text("Oferta navegador")
             guest.locator("#store [name=merchant_id]").fill(merchant)
-            click_wait(guest,"#mine","/seller/mine/"+merchant,401,method="GET")
+            # Negative control requires status + user-visible error, not a JSON
+            # payload from an unauthorized request. Do not wait on unused body.
+            assert click_wait(guest,"#mine","/seller/mine/"+merchant,401,method="GET",read_json=False)==401
+            print("seller guest denial status observed; checking DOM",flush=True)
             expect(guest.locator("#notice")).to_have_text("HTTP 401")
+            print("seller guest denial DOM observed",flush=True)
             # Browser-supplied actor header is not authorization, even with a real buyer cookie.
+            print("seller buyer navigation start",flush=True)
             buyer.goto(base+"/ama/h01/")
+            print("seller buyer navigation complete",flush=True)
             browser_guard(buyer,base)
             print("seller spoof negative: start",flush=True)
             spoof=buyer.request.put(base+"/api/ama/v1/seller/store",
