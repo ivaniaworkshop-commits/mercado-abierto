@@ -427,7 +427,7 @@ def build_router(*, ports, principal_dependency):
             n=move(s,w)
             s.execute(update(remediation).where(remediation.c.id==rid).values(state="REVIEWED",reviewed_revision=n))
             return {"case_id":rid,"revision":n,"state":"REVIEWED"}
-        return mutate(p,"remediation-review:"+rid,key,body.model_dump(),work)
+        return mutate(p,"remediation-review:"+digest([wid,rid]),key,body.model_dump(),work)
 
     @router.post("/{wid}/remediation/{rid}/revalidate")
     def remediation_revalidate(wid:str,rid:str,body:Revision,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
@@ -444,7 +444,7 @@ def build_router(*, ports, principal_dependency):
             n=move(s,w,state="PRIVATE",publication_id=None)
             s.execute(update(remediation).where(remediation.c.id==rid).values(state="RESOLVED",resolved_revision=n))
             return {"case_id":rid,"revision":n,"state":"RESOLVED","wish_state":"PRIVATE"}
-        return mutate(p,"remediation-revalidate:"+rid,key,body.model_dump(),work)
+        return mutate(p,"remediation-revalidate:"+digest([wid,rid]),key,body.model_dump(),work)
 
     @router.post("/draft")
     def draft(body:Draft,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):

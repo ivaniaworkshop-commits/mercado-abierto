@@ -505,6 +505,7 @@ def test_remediation_queue_review_correction_revalidate_restart(env):
     x=post(c,review,{"expected_revision":rev},O,"review")
     assert x.status_code==200,x.text
     assert post(c,review,{"expected_revision":rev},O,"review").json()==x.json()
+    assert post(c,f"/{'0'*32}/remediation/{rid}/review",{"expected_revision":rev},O,"review").status_code==404
     n=x.json()["revision"]
     assert post(c,revalidate,{"expected_revision":n},B).status_code==403
     assert post(c,revalidate,{"expected_revision":n},A).status_code==409
@@ -551,3 +552,31 @@ def test_remediation_funded_case_holds_without_ledger_change(env):
     with app.state.factory() as s:
         assert [dict(x) for x in s.execute(select(ledger)).mappings()]==before
         assert s.execute(select(remediation.c.state)).scalar_one()=="CORRECTED"
+
+
+def test_remediation_missing_publication_scan_race_and_invalid_correction(env):
+    from sqlalchemy import update
+    from rio_pey_codi.ama_h03 import remediation,wishes
+    app,c,_=env
+    w,rev=publish(c)
+    with app.state.factory.begin() as s:
+        s.execute(update(wishes).where(wishes.c.id==w).values(publication_id=None))
+    assert get(c,f"/{w}",B).status_code==503
+    def scan(key):
+        with TestClient(app) as cc:
+            q=post(cc,"/ops/remediation/scan",{},O,key)
+            assert q.status_code==200,q.text
+            return q.json()["created"]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(scan,["scan-a","scan-b"]))==[0,1]
+    row=get(c,"/ops/remediation",O).json()["items"][0]
+    assert row["reason"]=="publication_missing"
+    rid=row["id"]
+    rv=post(c,f"/{w}/remediation/{rid}/review",{"expected_revision":rev},O).json()["revision"]
+    corrected=draft(c,expected_revision=rv,story="Texto sintetico no autorizado").json()["revision"]
+    q=post(c,f"/{w}/remediation/{rid}/revalidate",{"expected_revision":corrected},A)
+    assert q.status_code==409 and q.json()["detail"]=="privacy_review_required"
+    with app.state.factory() as s:
+        assert s.execute(select(remediation.c.state)).scalar_one()=="CORRECTED"
+        assert s.execute(select(wishes.c.state)).scalar_one()=="PUBLISHED_TEST"
+        assert s.execute(select(ledger)).all()==[]
