@@ -1,0 +1,49 @@
+name: AMA R020B downloadable demo delivery
+on:
+  push:
+    branches: [ama/r020-publication-privacy]
+    paths:
+      - '.github/workflows/ama-r020b-delivery.yml'
+      - 'docs/ama/rounds/AMA_R020B_DELIVERY_README.md'
+      - 'ama/audit/AMA_R020B_DELIVERY_SCOPE.json'
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Package exact CI-tested demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          echo 'a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd  ama/demo/r020/index.html' | sha256sum -c -
+          mkdir -p delivery
+          cp ama/demo/r020/index.html delivery/index.html
+          cp docs/ama/rounds/AMA_R020B_DELIVERY_README.md delivery/README.md
+          cp docs/ama/rounds/AMA_DEMO_R020B_CI_EVIDENCE.json delivery/EVIDENCE.json
+          cp docs/ama/rounds/AMA_DEMO_R020B_PROVENANCE_CORRECTION.json delivery/PROVENANCE.json
+          cp ama/audit/AMA_R020B_DELIVERY_SCOPE.json delivery/SCOPE_AND_PENDING.json
+          python - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path('delivery');e=json.loads((p/'EVIDENCE.json').read_text());s=json.loads((p/'SCOPE_AND_PENDING.json').read_text())
+          assert e['state']=='CI_GREEN' and e['run_id']==49685708724 and e['counts']['combined_executed_checks']==742
+          assert e['counts']['failed']==0 and hashlib.sha256((p/'index.html').read_bytes()).hexdigest()==e['source_sha256']==s['source_sha256']
+          assert s['pending_count']==len(s['pending'])==46
+          PY
+          cd delivery
+          sha256sum index.html README.md EVIDENCE.json PROVENANCE.json SCOPE_AND_PENDING.json > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          sha256sum SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AMA-R020B-DEMO-DELIVERY
+          path: delivery/
+          if-no-files-found: error
+          retention-days: 30

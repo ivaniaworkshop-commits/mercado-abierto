@@ -1,0 +1,305 @@
+{
+  "schema": "AMA_R020B_DELIVERY_SCOPE/1",
+  "tested_commit": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+  "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+  "counts_inherited_not_reclassified": {
+    "DEMO_BASIC_PRESENT": 57,
+    "PARTIAL": 25,
+    "ABSENT": 21
+  },
+  "nodes": 103,
+  "scope_delta": "CART.EDIT.PUBLISH strengthened, remains PARTIAL under full-node criteria",
+  "pending_count": 46,
+  "pending": [
+    {
+      "id": "CART.EDIT.PUBLISH",
+      "classification": "PARTIAL",
+      "previous_evidence": "R006 confirmación expresa y token local; falta propietario efectivo, moderación y control servidor.",
+      "delta": "R020B local privacy screen verified; server ownership/moderation remains open."
+    },
+    {
+      "id": "CART.EDIT.REVISION",
+      "classification": "PARTIAL",
+      "previous_evidence": "R006 cambios materiales pausan y revisión local; falta conciliación de cambios financiados y proyección independiente.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CART.EDIT.SAVE",
+      "classification": "PARTIAL",
+      "previous_evidence": "B01 per-line note and priority draft isolated and explicit save verified; remaining forms and concurrency pending.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CART.FUNDING",
+      "classification": "PARTIAL",
+      "previous_evidence": "Progreso de aportes por deseo; no libro de movimientos del titular.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CART.CHECKOUT",
+      "classification": "PARTIAL",
+      "previous_evidence": "Explicit current synthetic logistics selection required; stale quote rejected; auth real and backend pending.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "AUTH",
+      "classification": "PARTIAL",
+      "previous_evidence": "Interruptor de sesión; no servicio de identidad.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "AUTH.SIGNUP",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "AUTH.LOGIN",
+      "classification": "PARTIAL",
+      "previous_evidence": "Sesión local simulada, no autenticación.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "AUTH.VERIFY",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "AUTH.RESET",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "AUTH.RETURN",
+      "classification": "PARTIAL",
+      "previous_evidence": "Carrito local se conserva; sin reautenticación real y retorno seguro.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CHECKOUT",
+      "classification": "PARTIAL",
+      "previous_evidence": "Synthetic order includes selected logistics alternative and total; no real order or payment.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CHECKOUT.DELIVERY",
+      "classification": "PARTIAL",
+      "previous_evidence": "R008 enumerates synthetic independent, pickup, hybrid and single consolidated subset options; user chooses current quote; delivery address, actual provider eligibility, constraints, multiple consolidation groups and tariffs not implemented.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CHECKOUT.REVIEW",
+      "classification": "PARTIAL",
+      "previous_evidence": "Synthetic product/stock/price/revision token and total; stale choice blocked; quote expiry and actual provider not implemented.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CHECKOUT.CONFIRM",
+      "classification": "PARTIAL",
+      "previous_evidence": "Explicit confirmation stores synthetic parent order and selected delivery; transactional backend and idempotency pending.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CHECKOUT.PAY",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "CHECKOUT.RECEIPT",
+      "classification": "PARTIAL",
+      "previous_evidence": "Listado de pedidos sintéticos; sin recibo verificable ni seguimiento completo.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "WISH.DETAIL",
+      "classification": "PARTIAL",
+      "previous_evidence": "Contenido de tarjeta, sin vista de detalle ni proyección versionada.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "WISH.CONTRIBUTE",
+      "classification": "PARTIAL",
+      "previous_evidence": "A03 stock/eligibility validated at action; whole-wish funding, concurrent reservation and independent identity pending.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "WISH.REVIEW",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "WISH.PAY",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "WISH.RECEIPT",
+      "classification": "PARTIAL",
+      "previous_evidence": "Registro local; sin evidencia bancaria, ni aislamiento de pagador.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "WISH.REPORT",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "RFQ.OFFERS",
+      "classification": "PARTIAL",
+      "previous_evidence": "Lista y selección simple; faltan comparación estructurada y aclaraciones.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "RFQ.CANCEL",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "RFQ.FULFILL",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "SELL.ACTIVATE",
+      "classification": "PARTIAL",
+      "previous_evidence": "Interruptor de perfil vendedor; no alta acreditada.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "SELL.STORE.INFO",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "SELL.CATALOG",
+      "classification": "PARTIAL",
+      "previous_evidence": "Alta y consulta de productos; no edición de inventario completa.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "SELL.CATALOG.NEW",
+      "classification": "PARTIAL",
+      "previous_evidence": "Nombre, precio y stock; faltan imágenes, descripción y unidad.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "SELL.QUOTES.OFFER",
+      "classification": "PARTIAL",
+      "previous_evidence": "Precio global; faltan líneas, cantidades, plazo y envío.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "SELL.ORDERS",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "SELL.CASH",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT.PROFILE",
+      "classification": "PARTIAL",
+      "previous_evidence": "Indicador de sesión y alta simulada; sin panel de identidad real.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT.ORDERS",
+      "classification": "PARTIAL",
+      "previous_evidence": "Lista de pedidos sintéticos; sin historial transaccional ni autorización efectiva.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT.ORDER",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT.ADDRESS",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT.WISHES",
+      "classification": "PARTIAL",
+      "previous_evidence": "Deseos propios visibles al administrar carritos; no panel completo de aportaciones.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT.SECURITY",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "ACCOUNT.LOGOUT",
+      "classification": "PARTIAL",
+      "previous_evidence": "Cierra sesión de prueba; no revocación de sesión real.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "HELP",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "HELP.SUPPORT",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "OPS",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "OPS.MODERATION",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    },
+    {
+      "id": "OPS.RECONCILE",
+      "classification": "ABSENT",
+      "previous_evidence": "No se encontró implementación específica en R004.",
+      "delta": "NOT_REASSESSED_R020B"
+    }
+  ],
+  "priority_inherited": [
+    "P0: reservations across carts, exact obligations and synthetic excess reconciliation",
+    "P1: remaining drafts, merge/version guards, publication moderation",
+    "P2: logistics constraints and structured multiprovider quotes, synthetic QR/reconciliation",
+    "P3: markets, seller, account, support, mascot",
+    "P4: isolated identity/backend, concurrency, CI and staging"
+  ],
+  "proof": {
+    "ci": 49685708724,
+    "browser": 671,
+    "unit": 71,
+    "failed": 0
+  },
+  "limitations": "Inherited R019 matrix with targeted R020B delta; not a fresh audit of every node. No real payments, accounts, identity, production or automatic promotion."
+}
