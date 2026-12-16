@@ -376,3 +376,110 @@ def test_reverse_durable_group_fixture_atomic_replay_and_fulfillment(db):
                 assert len(u.execute(select(reversals)).all())==1
         finally:e2.dispose()
     finally:md.drop_all(e)
+
+
+@pytest.mark.parametrize("winner",["cancel","fulfill"])
+def test_pg_reverse_vs_fulfillment_observed_lock(db,winner):
+    """Two PostgreSQL transactions; synthetic group authority only, not H02 composition."""
+    from sqlalchemy import MetaData,Table,Column,String,Integer,insert,update,text
+    from threading import Event
+    from queue import Queue
+    from time import monotonic,sleep
+    from rio_pey_codi.ama_h01 import reversals
+    _,e,url=db
+    if e.dialect.name!="postgresql":pytest.skip("requires real PostgreSQL row locks and pg_blocking_pids")
+    p=PRINCIPALS["test-buyer-a"]
+    base=_consumed_pair(e,catalog_ports(),p)
+    x=dict(base,group_id="group-race",lines=[{"offer_id":"test-offer-a","qty":2}],operation_id="race-cancel")
+    md=MetaData()
+    group=Table("ama_h01_test_race_authority",md,Column("group_id",String(120),primary_key=True),
+                Column("order_id",String(120),nullable=False),Column("reservation_id",String(120),nullable=False),
+                Column("owner",String(120),nullable=False),Column("offer_id",String(120),nullable=False),
+                Column("qty",Integer,nullable=False),Column("state",String(20),nullable=False),Column("revision",Integer,nullable=False))
+    md.create_all(e)
+    def locked(u):
+        return u.execute(select(group).where(group.c.group_id=="group-race").with_for_update()).mappings().one()
+    def authority(principal,request,u):
+        g=locked(u)
+        fixed={"order_id":g["order_id"],"group_id":g["group_id"],"reservation_id":g["reservation_id"],
+               "lines":[{"offer_id":g["offer_id"],"qty":g["qty"]}]}
+        if principal["user_id"]!=g["owner"] or any(request[k]!=v for k,v in fixed.items()):
+            return {"authorized":False}
+        if g["state"]=="CANCELLED":
+            import json
+            prior=row(u,reversals,order_id=g["order_id"],group_id=g["group_id"])
+            if not prior or prior["reservation_id"]!=g["reservation_id"] or prior["actor"]!=g["owner"] or json.loads(prior["lines"])!=fixed["lines"]:
+                return {"authorized":False}
+        elif g["state"]!="UNFULFILLED" or g["revision"]!=1:return {"authorized":False}
+        return {"authorized":True,"actor":g["owner"],**fixed}
+    cp=catalog_ports(reverse_authorize=authority)
+    def action(u,kind):
+        g=locked(u)
+        if g["state"]!="UNFULFILLED" or g["revision"]!=1:return 409
+        if kind=="cancel":
+            assert cp["catalog.reverse_consumption"](p,x,u)["state"]=="REVERSED"
+        state="CANCELLED" if kind=="cancel" else "FULFILLED"
+        assert u.execute(update(group).where(group.c.group_id==g["group_id"],group.c.revision==1).values(state=state,revision=2)).rowcount==1
+        return 200
+    release=Event();first_ready=Queue();second_pid=Queue()
+    loser="fulfill" if winner=="cancel" else "cancel"
+    def first():
+        with e.begin() as u:
+            u.execute(text("SET LOCAL lock_timeout = '10s'"))
+            pid=u.execute(text("SELECT pg_backend_pid()")).scalar_one()
+            status=action(u,winner)
+            first_ready.put((pid,status))
+            if not release.wait(15):raise RuntimeError("monitor did not release first transaction")
+            return status
+    def second():
+        with e.begin() as u:
+            u.execute(text("SET LOCAL lock_timeout = '10s'"))
+            second_pid.put(u.execute(text("SELECT pg_backend_pid()")).scalar_one())
+            return action(u,loser)
+    try:
+        with e.begin() as u:
+            u.execute(insert(group).values(group_id=x["group_id"],order_id=x["order_id"],reservation_id=x["reservation_id"],
+                     owner=p["user_id"],offer_id="test-offer-a",qty=2,state="UNFULFILLED",revision=1))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f=pool.submit(first)
+            try:
+                pid1,status=first_ready.get(timeout=8)
+                assert status==200
+                s=pool.submit(second)
+                pid2=second_pid.get(timeout=8)
+                assert pid1!=pid2
+                deadline=monotonic()+5
+                blocked=False
+                while monotonic()<deadline:
+                    with e.connect() as observer:
+                        blockers=observer.execute(text("SELECT pg_blocking_pids(:pid)"),{"pid":pid2}).scalar_one()
+                    if pid1 in blockers:
+                        blocked=True
+                        break
+                    sleep(.02)
+                assert blocked,"no PostgreSQL lock wait observed"
+            finally:release.set()
+            assert f.result(timeout=12)==200
+            assert s.result(timeout=12)==409
+        # Fresh connection after both commits: one terminal group and one or zero stock credits.
+        with e.begin() as u:
+            g=locked(u)
+            assert g["state"]==("CANCELLED" if winner=="cancel" else "FULFILLED")
+            assert g["revision"]==2
+            assert row(u,offers,offer_id="test-offer-a")["stock"]==(5 if winner=="cancel" else 3)
+            assert row(u,offers,offer_id="test-offer-b")["stock"]==2
+            assert len(u.execute(select(reversals)).all())==(1 if winner=="cancel" else 0)
+        app2,e2=make_app(url)
+        try:
+            if winner=="cancel":
+                with e2.begin() as u:
+                    assert cp["catalog.reverse_consumption"](p,dict(x,operation_id="race-historical-replay"),u)["state"]=="REVERSED"
+                    assert row(u,offers,offer_id="test-offer-a")["stock"]==5
+                    assert len(u.execute(select(reversals)).all())==1
+            else:
+                with pytest.raises(HTTPException) as ex:
+                    with e2.begin() as u:cp["catalog.reverse_consumption"](p,x,u)
+                assert ex.value.status_code==403
+                with e2.begin() as u:assert row(u,offers,offer_id="test-offer-a")["stock"]==3
+        finally:e2.dispose()
+    finally:md.drop_all(e)
