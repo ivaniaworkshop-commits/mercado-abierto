@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMA H03 · Laboratorio ficticio</title>
+<style>body{font:16px system-ui;margin:auto;max-width:64rem;padding:1rem;color:#173333;background:#f8faf9}section{border:1px solid #bccbc5;border-radius:.6rem;padding:1rem;margin:1rem 0}label{display:block;margin:.5rem 0}input,select,textarea,button{font:inherit;max-width:100%;padding:.45rem}button{margin:.25rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{color:#43574f}</style>
+</head><body>
+<h1>Deseos y aportaciones · prueba H03</h1>
+<p><strong>SIMULACIÓN. Sin dinero, datos ni cuentas reales.</strong> Introduce únicamente datos ficticios.</p>
+<label>Identidad de prueba <select id="actor" data-testid="actor"><option>test-buyer-a</option><option>test-buyer-b</option><option>test-operator</option><option value="">Invitado</option></select></label>
+<section><h2>1 · Titular</h2>
+<label>Carrito fixture <input id="cart" value="test-cart-a"></label>
+<label>Título ficticio <input id="title" value="Deseo de ejemplo"></label>
+<label>Historia ficticia <textarea id="story">Proyecto de lectura de ejemplo</textarea></label>
+<label>Beneficiario <select id="beneficiary"><option value="self">Para mí</option><option value="other">Otra persona (genérico)</option></select></label>
+<label>Nota pública (artículo A) <input id="note"></label>
+<label><input id="consent" type="checkbox"> Declaro consentimiento genérico de prueba</label>
+<button id="draft" data-testid="draft">Guardar borrador</button><button id="preview" data-testid="preview">Vista previa</button>
+<button id="publish" data-testid="publish" disabled>Confirmar publicación de prueba</button>
+<button id="withdraw" data-testid="withdraw">Retirar publicación</button>
+<button id="own" data-testid="own">Mis deseos</button>
+</section>
+<section><h2>2 · Mercado de deseos</h2><label>Buscar <input id="search"></label><button id="list" data-testid="list">Buscar deseos públicos</button>
+<div id="results"></div><label>ID del deseo <input id="wish" data-testid="wish"></label><button id="detail" data-testid="detail">Ver detalle</button>
+<pre id="detail-view" data-testid="detail-view"></pre>
+<label>Importe ficticio en centavos <input id="amount" data-testid="amount" type="number" min="1" step="1" value="1000"></label>
+<label>Destino <select id="offer"><option value="">Carrito</option><option value="test-offer-a">Artículo A</option></select></label>
+<button id="review" data-testid="review">Revisar y reservar aporte</button>
+<button id="pay" data-testid="pay" disabled>Confirmar aporte simulado</button>
+<button id="receipt" data-testid="receipt">Consultar recibo simulado</button>
+<button id="report" data-testid="report">Reportar publicación</button>
+</section>
+<section><h2>3 · Operador de prueba</h2><button id="cases">Casos</button>
+<label>ID de caso <input id="case"></label><button id="dismiss">Desestimar reporte</button><button id="moderate">Retirar por reporte</button></section>
+<section aria-live="polite"><h2>Respuesta de prueba</h2><pre id="output" data-testid="output"></pre></section>
+<script src="app.js"></script></body></html>
