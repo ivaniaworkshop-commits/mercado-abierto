@@ -1,0 +1,4391 @@
+{
+  "schema": "AMA_H00_ACCEPTANCE_RECONCILIATION_R023/1",
+  "source_sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+  "previous": "docs/ama/parallel/r001/ACCEPTANCE_RECONCILIATION_R015.json",
+  "frozen_inventory": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "composition_run": 49716278070,
+  "composition_result": "8/9 jobs; Chromium four cases pass, H02 worker job 31 pass 1 fail",
+  "browser_artifact": {
+    "id": 16962680044,
+    "bytes": 4679,
+    "digest": "sha256:5ad0008d07599be73cb30041dd6e0a796c624b1d5963a81ecfae275b77fcb734",
+    "review_comment": 7759013497,
+    "rehash": "CLAUDE_REPORTED_MATCH"
+  },
+  "counts": {
+    "nodes": 103,
+    "byOwner": {
+      "H00": 2,
+      "H02": 41,
+      "H03": 19,
+      "H05": 19,
+      "H04": 12,
+      "H01": 10
+    },
+    "worker_h02_direct_reported": 36,
+    "worker_h02_partial": 5,
+    "worker_h02_regression_open": 1,
+    "current_composed_focal": 52,
+    "current_chromium_focal": 46,
+    "fully_accepted": 0
+  },
+  "semantics": "Focal associations by exact source assertion line ranges, not full certification. Multiple nodes share one case: correlated evidence, not independent tests. Prior mappings preserved separately; new counts not directly equivalent to R015. H02 worker-reported 36 DIRECT includes bulk with observed composed regression; 5 PARTIAL. No success inferred from negative guards. H05 R012 admitted and composed 24 PASS in R020; report history retained.",
+  "rows": [
+    {
+      "id": "SITE",
+      "owner": "H00",
+      "label": "AMA",
+      "action": "HOME",
+      "acceptance": "Composición de módulos, navegación y pruebas globales sobre base exacta; gates de operación real separados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": null,
+      "worker_evidence_kind": "H00_OWN_SCOPE",
+      "worker_report": {
+        "test": "test_composition.py",
+        "limit": "root and five static pages; not full navigation shell"
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_composition.py",
+        "scope": "H00 smoke root and five static entrypoints",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_composition.py",
+        "scope": "H00 smoke root and five static entrypoints",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666686,
+          "path": "source/app/tests/ama_h00/test_composition.py",
+          "test": "test_composed_read_boundary",
+          "lines": [
+            8,
+            10
+          ],
+          "scope": "root and all five module pages HTTP200",
+          "limit": "No complete shared navigation acceptance",
+          "mode": "ASGI"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SITE.HOME",
+      "owner": "H00",
+      "label": "Inicio · tres módulos comerciales",
+      "action": "HOME",
+      "acceptance": "Composición de módulos, navegación y pruebas globales sobre base exacta; gates de operación real separados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": null,
+      "worker_evidence_kind": "H00_OWN_SCOPE",
+      "worker_report": {
+        "test": "test_composition.py",
+        "limit": "root and five static pages; not full navigation shell"
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_composition.py",
+        "scope": "H00 smoke root and five static entrypoints",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_composition.py",
+        "scope": "H00 smoke root and five static entrypoints",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666686,
+          "path": "source/app/tests/ama_h00/test_composition.py",
+          "test": "test_composed_read_boundary",
+          "lines": [
+            8,
+            10
+          ],
+          "scope": "root and all five module pages HTTP200",
+          "limit": "No complete shared navigation acceptance",
+          "mode": "ASGI"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "BUY",
+      "owner": "H02",
+      "label": "Deseo comprar",
+      "action": "BUY",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "BUY",
+        "label": "Deseo comprar",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Browser guest-to-order; API guest catalog/auth denial.",
+        "residue": "Shared shell entry and actual H05 identity unobserved."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "authenticated buyer page and cart",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "authenticated buyer page and cart",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            94,
+            96
+          ],
+          "scope": "buyer module and catalog item visible",
+          "limit": "No full search/detail feature",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "BUY.CATALOG",
+      "owner": "H02",
+      "label": "Catálogo de productos",
+      "action": "CATALOG",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "BUY.CATALOG",
+        "label": "Catálogo de productos",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "U"
+        ],
+        "evidence": "Guest catalog query and displayed add action; private_note stripped from injected port.",
+        "residue": "Real H01 adapter unobserved."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "catalog displayed and stock-backed add",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "catalog displayed and stock-backed add",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            94,
+            96
+          ],
+          "scope": "buyer module and catalog item visible",
+          "limit": "No full search/detail feature",
+          "mode": "CHROMIUM"
+        },
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            233,
+            245
+          ],
+          "scope": "buyer and guest see new offer, guest mine denied 401 and DOM exact",
+          "limit": "No public product detail or seller page navigation",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "BUY.CATALOG.SEARCH",
+      "owner": "H02",
+      "label": "Buscar, filtrar, ordenar y paginar",
+      "action": "CATALOG_SEARCH",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_PARTIAL",
+      "worker_report": {
+        "id": "BUY.CATALOG.SEARCH",
+        "label": "Buscar, filtrar, ordenar y paginar",
+        "status": "PARTIAL",
+        "tests": [
+          "B",
+          "V",
+          "D4C"
+        ],
+        "evidence": "Combined query/category, exact two-item cursor pagination and bounds 422; earlier browser search.",
+        "residue": "Global ordering and larger fixture pagination unobserved; client sort per page."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "BUY.CATALOG.PRODUCT",
+      "owner": "H02",
+      "label": "Ficha de producto y vendedor",
+      "action": "PRODUCT_VIEW",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_PARTIAL",
+      "worker_report": {
+        "id": "BUY.CATALOG.PRODUCT",
+        "label": "Ficha de producto y vendedor",
+        "status": "PARTIAL",
+        "tests": [
+          "V",
+          "Q",
+          "P",
+          "D4C"
+        ],
+        "evidence": "Full exact frozen public DTO returned for both offers; missing offer 404; prior stock readback.",
+        "residue": "Dedicated detail UI navigation and seller catalog link not independently tested.",
+        "reaudit": "Product DTO assertion exists; seller detail/navigation as named compound behavior untested."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "BUY.CATALOG.ADD",
+      "owner": "H02",
+      "label": "Agregar a carrito activo o elegir otro",
+      "action": "CART_ADD",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "BUY.CATALOG.ADD",
+        "label": "Agregar a carrito activo o elegir otro",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "D19B",
+          "D19C"
+        ],
+        "evidence": "Guest add recovered on fixture login; API add consumed in order. Explicit own OPEN alternate cart and quantity, confirmation/cancel, invalid/foreign/stale/archived denial, obligations, replay/recreated SQLite app, stock unchanged; Chromium preserves active cart.",
+        "residue": "Pre-login reload persistence explicitly HOLD #7758511119; integrated H01/H05 and PG-specific cart add race not proven.",
+        "reaudit": "D19B/C principal authenticated add behavior directly tested; no promotion of guest persistence."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART",
+      "owner": "H02",
+      "label": "Mis carritos",
+      "action": "CART_LIST",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART",
+        "label": "Mis carritos",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Authenticated cart content rendered; different buyer list empty.",
+        "residue": "Shared shell unobserved."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "own cart browser",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "own cart browser",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            97,
+            103
+          ],
+          "scope": "named cart, one item and reload",
+          "limit": "No all cart operations or exact subtotal assertion here",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.LIST",
+      "owner": "H02",
+      "label": "Todos / privados / públicos / archivados",
+      "action": "CART_LIST",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_PARTIAL",
+      "worker_report": {
+        "id": "CART.LIST",
+        "label": "Todos / privados / públicos / archivados",
+        "status": "PARTIAL",
+        "tests": [
+          "V",
+          "L",
+          "D16B",
+          "D16C",
+          "D19A",
+          "D19C"
+        ],
+        "evidence": "Ratified current semantics: ALL includes archived; PRIVATE/PUBLIC exclude archived; ARCHIVED independent, DELETED excluded (D16 regression). Name search owner-only, casefold/trim, notes excluded, combined filters, guest denial, browser search and foreign no-result.",
+        "residue": "Public projection/publication unimplemented; PUBLIC empty does not evidence nonempty public cart behavior.",
+        "reaudit": "D16B/C expectations updated per #7758511119; D19A/C extend scope."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.NEW",
+      "owner": "H02",
+      "label": "Crear carrito privado con nombre",
+      "action": "CART_CREATE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.NEW",
+        "label": "Crear carrito privado con nombre",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "G"
+        ],
+        "evidence": "Fixture login creates cart; POST /carts 200 and ID used; guest create 401.",
+        "residue": "Named empty cart UI action not independently tested."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "named cart creation",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "named cart creation",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            97,
+            103
+          ],
+          "scope": "named cart, one item and reload",
+          "limit": "No all cart operations or exact subtotal assertion here",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.SELECT",
+      "owner": "H02",
+      "label": "Seleccionar carrito activo",
+      "action": "CART_SELECT",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.SELECT",
+        "label": "Seleccionar carrito activo",
+        "status": "DIRECT",
+        "tests": [
+          "X"
+        ],
+        "evidence": "Chromium HTTP switches between two carts, selected cart persists after reload in same browser context; second buyer sees no carts.",
+        "residue": "Cross-device active selection is not server synchronized; guest pre-login selection volatile."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.OPEN",
+      "owner": "H02",
+      "label": "Abrir carrito y resumen independiente",
+      "action": "CART_VIEW",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.OPEN",
+        "label": "Abrir carrito y resumen independiente",
+        "status": "DIRECT",
+        "tests": [
+          "V",
+          "U",
+          "B",
+          "X",
+          "D4A",
+          "D4F",
+          "D19C"
+        ],
+        "evidence": "Two cart selection and separate data readbacks; owner-only, after restart and browser reload. Chromium independently asserts cart summaries 12550 and 37650 minor units, zero empty, reload, and active cart unchanged on alternative destination add.",
+        "residue": "No composed adapter or full accessibility/cross-device audit.",
+        "reaudit": "D19C exact DOM assertions and API readback."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "line readback after reload; aggregate summary still missing",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "line readback after reload; aggregate summary still missing",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            97,
+            103
+          ],
+          "scope": "named cart, one item and reload",
+          "limit": "No all cart operations or exact subtotal assertion here",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.EDIT",
+      "owner": "H02",
+      "label": "Editor de carrito",
+      "action": "CART_EDIT",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT",
+        "label": "Editor de carrito",
+        "status": "DIRECT",
+        "tests": [
+          "G",
+          "L",
+          "D4F"
+        ],
+        "evidence": "Chromium updates general data, +/minus/direct qty, line note, selected clear, reload; API readback.",
+        "residue": "Not every editor action tested in browser.",
+        "reaudit": "test_review_delta04.py:215-245 (browser mutation + reload and persisted outcome)"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.INFO",
+      "owner": "H02",
+      "label": "Datos generales",
+      "action": "CART_METADATA",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.INFO",
+        "label": "Datos generales",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "G",
+          "D4A",
+          "D4F"
+        ],
+        "evidence": "Exact name, notes, budget updates; stale/foreign/invalid denial, replay and restart; UI reload.",
+        "residue": "Separate goal field absent; notes hold synthetic objective.",
+        "reaudit": "test_review_delta04.py:33-42,234-236"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.NAME",
+      "owner": "H02",
+      "label": "Renombrar",
+      "action": "CART_RENAME",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.NAME",
+        "label": "Renombrar",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "G",
+          "D4A",
+          "D4F"
+        ],
+        "evidence": "Renamed name readback, blank rejected, stale denied, persists across reload/restart.",
+        "residue": "No full cross-device UI audit.",
+        "reaudit": "test_review_delta04.py:33,49,215,234"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.NOTES",
+      "owner": "H02",
+      "label": "Notas privadas y objetivo de compra",
+      "action": "CART_PRIVATE_NOTES",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_PARTIAL",
+      "worker_report": {
+        "id": "CART.EDIT.NOTES",
+        "label": "Notas privadas y objetivo de compra",
+        "status": "PARTIAL",
+        "tests": [
+          "L",
+          "V",
+          "D4A",
+          "D4F"
+        ],
+        "evidence": "Exact private note, overlength/foreign/seller access denied; reload/restart persistence.",
+        "residue": "No dedicated goal field and no public cart projection; H03 composition unobserved.",
+        "reaudit": "Private note directly asserted; distinct purchase objective field absent, compound node incomplete."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.BUDGET",
+      "owner": "H02",
+      "label": "Presupuesto orientativo",
+      "action": "CART_BUDGET",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.BUDGET",
+        "label": "Presupuesto orientativo",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "D4A",
+          "D4F"
+        ],
+        "evidence": "Exact integer 12551, 0 and 1e9 accepted; negative, overflow, fractional, boolean, string and null rejected; UI reload.",
+        "residue": "Ceiling is implementation bound; no public or integrated behavior.",
+        "reaudit": "test_review_delta04.py:33,40-42,49,236"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.LINES",
+      "owner": "H02",
+      "label": "Productos y cantidades",
+      "action": "CART_LINES",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.LINES",
+        "label": "Productos y cantidades",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "L",
+          "G"
+        ],
+        "evidence": "Browser line shown; replacement/restore and merged quantity 4 asserted.",
+        "residue": "Full list editing UI unobserved."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            97,
+            103
+          ],
+          "scope": "named cart, one item and reload",
+          "limit": "No all cart operations or exact subtotal assertion here",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.EDIT.ADD",
+      "owner": "H02",
+      "label": "Agregar más productos desde catálogo",
+      "action": "CART_ADD",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.ADD",
+        "label": "Agregar más productos desde catálogo",
+        "status": "DIRECT",
+        "tests": [
+          "V",
+          "M",
+          "B"
+        ],
+        "evidence": "Fixture add used for checkout; second offer yields two groups and expected total.",
+        "residue": "Multiple UI add paths unobserved."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "one line added and reloaded",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "one line added and reloaded",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            97,
+            103
+          ],
+          "scope": "named cart, one item and reload",
+          "limit": "No all cart operations or exact subtotal assertion here",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.EDIT.QTY",
+      "owner": "H02",
+      "label": "Aumentar, disminuir o escribir cantidad",
+      "action": "CART_QUANTITY",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.QTY",
+        "label": "Aumentar, disminuir o escribir cantidad",
+        "status": "DIRECT",
+        "tests": [
+          "G",
+          "D4B",
+          "D4F"
+        ],
+        "evidence": "Positive changes to 5 then 2; 6 exceeds stock, invalid numeric values rejected; UI +/- and direct input.",
+        "residue": "Actual H01 adapter and concurrent cart qty edits unobserved.",
+        "reaudit": "test_review_delta04.py:58,63,218-223"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.REMOVE",
+      "owner": "H02",
+      "label": "Quitar artículo seleccionado",
+      "action": "CART_REMOVE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.REMOVE",
+        "label": "Quitar artículo seleccionado",
+        "status": "DIRECT",
+        "tests": [
+          "R",
+          "X"
+        ],
+        "evidence": "Single-line removal leaves other line/cart intact; foreign, stale and missing denied; exact replay, history, DB restart and unchanged stock; Chromium Quitar.",
+        "residue": "Integrated adapters and real identities not observed."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.REPLACE",
+      "owner": "H02",
+      "label": "Sustituir producto por alternativa confirmada",
+      "action": "CART_REPLACE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.REPLACE",
+        "label": "Sustituir producto por alternativa confirmada",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "Confirmed replacement changes offer to b; restore reverts to a.",
+        "residue": "Invalid replacement and UI not asserted."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.LINE_NOTE",
+      "owner": "H02",
+      "label": "Nota privada por artículo",
+      "action": "CART_LINE_NOTE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.LINE_NOTE",
+        "label": "Nota privada por artículo",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "V",
+          "D4B",
+          "D4F"
+        ],
+        "evidence": "Exact note survives restart and checkout; foreign/overlength denied, seller detail and list omit note; UI reload.",
+        "residue": "Integrated privacy audit pending.",
+        "reaudit": "test_review_delta04.py:68,87,92-99,232-237"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.SORT",
+      "owner": "H02",
+      "label": "Ordenar por prioridad, vendedor o categoría",
+      "action": "CART_SORT",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_PARTIAL",
+      "worker_report": {
+        "id": "CART.EDIT.SORT",
+        "label": "Ordenar por prioridad, vendedor o categoría",
+        "status": "PARTIAL",
+        "tests": [
+          "L",
+          "D4H"
+        ],
+        "evidence": "Two distinct lines deterministically sorted by name, merchant, category; invalid field denied.",
+        "residue": "Priority sorting not implemented; browser ordering not asserted."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.REPRICE",
+      "owner": "H02",
+      "label": "Actualizar precios y existencias; revisar cambios",
+      "action": "CART_REVALIDATE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.REPRICE",
+        "label": "Actualizar precios y existencias; revisar cambios",
+        "status": "DIRECT",
+        "tests": [
+          "Q"
+        ],
+        "evidence": "Price revision changes; stale confirm rejected; reprice produces total 26000.",
+        "residue": "Full per-line diff/stock review UI unobserved."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.BULK",
+      "owner": "H02",
+      "label": "Selección múltiple y organización",
+      "action": "CART_BULK",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_REGRESSION_OPEN",
+      "worker_report": {
+        "id": "CART.EDIT.BULK",
+        "label": "Selección múltiple y organización",
+        "status": "DIRECT",
+        "tests": [
+          "G",
+          "X",
+          "D4F",
+          "D16A",
+          "D16C"
+        ],
+        "evidence": "Copy/merge, subset move and selected clear exercised via API/UI. Two distinct simultaneously selected lines among three moved in Chromium and API, third retained; invalid selection/foreign/stale/confirmation rejected, rollback after target write, replay, source/target revision/history, stock invariance and recreated SQLite app readback.",
+        "residue": "PostgreSQL bulk race not specifically tested; no complete node certification."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "REGRESSION_OPEN"
+    },
+    {
+      "id": "CART.EDIT.MOVE",
+      "owner": "H02",
+      "label": "Mover artículos a otro carrito",
+      "action": "CART_MOVE_LINES",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.MOVE",
+        "label": "Mover artículos a otro carrito",
+        "status": "DIRECT",
+        "tests": [
+          "T",
+          "X"
+        ],
+        "evidence": "Subset move conserves quantity, increments both revisions and histories; stale/foreign/invalid selection denied; injected stale remaining source rolls back both writes; exact replay/restart and stock unchanged; Chromium move.",
+        "residue": "Concurrent move under PostgreSQL not targeted; fixture SQLite path only; integrated adapters not observed."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.COPY",
+      "owner": "H02",
+      "label": "Copiar artículos a otro carrito",
+      "action": "CART_COPY_LINES",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.COPY",
+        "label": "Copiar artículos a otro carrito",
+        "status": "DIRECT",
+        "tests": [
+          "G"
+        ],
+        "evidence": "Target lines equal source lines after confirmed copy.",
+        "residue": "Source unchanged and partial selection UI not separately asserted."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.DUPLICATE",
+      "owner": "H02",
+      "label": "Duplicar carrito como privado",
+      "action": "CART_DUPLICATE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.DUPLICATE",
+        "label": "Duplicar carrito como privado",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "New ID differs; duplicate visibility PRIVATE.",
+        "residue": "Full copy fidelity and reload not separately asserted."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.MERGE",
+      "owner": "H02",
+      "label": "Combinar carritos compatibles",
+      "action": "CART_MERGE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.MERGE",
+        "label": "Combinar carritos compatibles",
+        "status": "DIRECT",
+        "tests": [
+          "G"
+        ],
+        "evidence": "Missing confirm 422; stale target 409; source archived and qty 4.",
+        "residue": "Race and UI not asserted."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.CLEAR",
+      "owner": "H02",
+      "label": "Vaciar selección con confirmación",
+      "action": "CART_CLEAR",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.CLEAR",
+        "label": "Vaciar selección con confirmación",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "U",
+          "G",
+          "D4H",
+          "D4F"
+        ],
+        "evidence": "Selected clear preserves other line, confirm=false denied, history and restart, UI action and stock invariant.",
+        "residue": "Multiple simultaneous selected lines not independently asserted.",
+        "reaudit": "test_review_delta04.py:122-124,241-246"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.PUBLICATION",
+      "owner": "H03",
+      "label": "Visibilidad y publicación",
+      "action": "WISH_SETTINGS",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI draft and publish",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI draft and publish",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            307,
+            314
+          ],
+          "scope": "draft, preview enables confirmation, PUBLISHED_TEST",
+          "limit": "No exhaustive story/beneficiary/notes edits or privacy classifier",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.EDIT.PRIVATE",
+      "owner": "H03",
+      "label": "Mantener privado / retirar del mercado",
+      "action": "WISH_UNPUBLISH",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.STORY",
+      "owner": "H03",
+      "label": "Título e historia breve obligatoria",
+      "action": "WISH_STORY_EDIT",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "CART.EDIT.STORY",
+          "evidence": "test_invalid_publication_fields_remain_private"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.BENEFICIARY",
+      "owner": "H03",
+      "label": "Beneficiario y autorización",
+      "action": "WISH_BENEFICIARY",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "CART.EDIT.BENEFICIARY",
+          "evidence": "test_beneficiary_change_requires_reattestation_and_preview_revision"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.PUBLIC_NOTES",
+      "owner": "H03",
+      "label": "Notas públicas opcionales por artículo",
+      "action": "WISH_LINE_NOTE",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "CART.EDIT.PUBLIC_NOTES",
+          "evidence": "test_invalid_publication_fields_remain_private; test_beneficiary_change_requires_reattestation_and_preview_revision"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.PREVIEW",
+      "owner": "H03",
+      "label": "Vista previa de datos públicos y objetivo",
+      "action": "WISH_PREVIEW",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "CART.EDIT.PREVIEW",
+          "evidence": "test_beneficiary_change_requires_reattestation_and_preview_revision; test_catalog_change_between_preview_and_publish_denies_old_snapshot"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            307,
+            314
+          ],
+          "scope": "draft, preview enables confirmation, PUBLISHED_TEST",
+          "limit": "No exhaustive story/beneficiary/notes edits or privacy classifier",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.EDIT.PUBLISH",
+      "owner": "H03",
+      "label": "Confirmar publicación en Mercado de Deseos",
+      "action": "WISH_PUBLISH",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI published wish",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI published wish",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            307,
+            314
+          ],
+          "scope": "draft, preview enables confirmation, PUBLISHED_TEST",
+          "limit": "No exhaustive story/beneficiary/notes edits or privacy classifier",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CART.EDIT.REVISION",
+      "owner": "H03",
+      "label": "Revisar cambios de publicación / obligaciones",
+      "action": "WISH_REVISION",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.HISTORY",
+      "owner": "H02",
+      "label": "Historial y versiones",
+      "action": "CART_HISTORY",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.HISTORY",
+        "label": "Historial y versiones",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "D4H"
+        ],
+        "evidence": "33 metadata edits yield exact last 30 snapshots in order; out-of-range restore denied; selected clear snapshot and restart.",
+        "residue": "Restore only lines, not metadata; no full browser history audit.",
+        "reaudit": "test_review_delta04.py:115-127,131"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.SAVE",
+      "owner": "H02",
+      "label": "Guardar cambios con control de revisión",
+      "action": "CART_SAVE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.SAVE",
+        "label": "Guardar cambios con control de revisión",
+        "status": "DIRECT",
+        "tests": [
+          "G",
+          "L",
+          "D4B"
+        ],
+        "evidence": "Explicit save increments rev; server overrides forged client price/name/merchant; duplicate/stale/foreign denied, replay and restart.",
+        "residue": "No dedicated full-list save UI; concurrent save not targeted.",
+        "reaudit": "test_review_delta04.py:77-87,91"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.EDIT.RESTORE",
+      "owner": "H02",
+      "label": "Restaurar selección anterior compatible",
+      "action": "CART_RESTORE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.EDIT.RESTORE",
+        "label": "Restaurar selección anterior compatible",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "Restore confirmed to prior offer.",
+        "residue": "Lines only; metadata restoration not implemented; negative compatibility unobserved."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.ARCHIVE",
+      "owner": "H02",
+      "label": "Archivar / reabrir carrito",
+      "action": "CART_ARCHIVE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.ARCHIVE",
+        "label": "Archivar / reabrir carrito",
+        "status": "DIRECT",
+        "tests": [
+          "L"
+        ],
+        "evidence": "Archive filtered list contains cart; reopen and subsequent clear succeed.",
+        "residue": "Explicit post-reopen state and reload not separately asserted."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.DELETE",
+      "owner": "H02",
+      "label": "Eliminar carrito sin obligaciones",
+      "action": "CART_DELETE",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.DELETE",
+        "label": "Eliminar carrito sin obligaciones",
+        "status": "DIRECT",
+        "tests": [
+          "L",
+          "G"
+        ],
+        "evidence": "Confirmed delete makes GET 404; open obligation blocks delete.",
+        "residue": "Integrated H03 obligations unobserved."
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.FUNDING",
+      "owner": "H03",
+      "label": "Consultar aportaciones y saldo del carrito",
+      "action": "WISH_OWNER_LEDGER",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "CART.CHECKOUT",
+      "owner": "H02",
+      "label": "Finalizar compra",
+      "action": "CHECKOUT_ENTRY",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CART.CHECKOUT",
+        "label": "Finalizar compra",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V"
+        ],
+        "evidence": "Pickup quote and explicit confirmation through cart; reject accept=false.",
+        "residue": "Missing delivery choice UI/API not separately asserted."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "pickup quote and confirmation",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "pickup quote and confirmation",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            104,
+            110
+          ],
+          "scope": "pickup, total 12550, explicit confirmation",
+          "limit": "Synthetic single pickup, no live settlement",
+          "mode": "CHROMIUM"
+        },
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            333,
+            337
+          ],
+          "scope": "pending obligation blocks checkout 409",
+          "limit": "One synthetic scenario",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "AUTH",
+      "owner": "H05",
+      "label": "Cuenta y autenticación",
+      "action": "AUTH",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "AUTH",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": [
+          [
+            "AUTH",
+            "API",
+            "test_v2_secure_configuration_and_local_exception"
+          ]
+        ]
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "AccountService session",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "AccountService session",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "onboard called by test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            45,
+            57
+          ],
+          "scope": "signup, verification and session/profile display",
+          "limit": "Synthetic mail; no complete profile edit or account recovery",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "AUTH.SIGNUP",
+      "owner": "H05",
+      "label": "Crear cuenta como comprador base",
+      "action": "BUYER_SIGNUP",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "AUTH.SIGNUP",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": []
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "synthetic signup",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "synthetic signup",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "onboard called by test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            45,
+            57
+          ],
+          "scope": "signup, verification and session/profile display",
+          "limit": "Synthetic mail; no complete profile edit or account recovery",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "AUTH.LOGIN",
+      "owner": "H05",
+      "label": "Iniciar sesión",
+      "action": "LOGIN",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "AUTH.LOGIN",
+          "API",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_expired_reset_token_rejected_repeatedly_without_password_change"
+        ],
+        "additions": []
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "AUTH.VERIFY",
+      "owner": "H05",
+      "label": "Verificar cuenta según política vigente",
+      "action": "VERIFY",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "AUTH.VERIFY",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": []
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "synthetic email token and authenticated session",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "synthetic email token and authenticated session",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "onboard called by test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            45,
+            57
+          ],
+          "scope": "signup, verification and session/profile display",
+          "limit": "Synthetic mail; no complete profile edit or account recovery",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "AUTH.RESET",
+      "owner": "H05",
+      "label": "Recuperar acceso",
+      "action": "RECOVER",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "AUTH.RESET",
+          "API",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_expired_reset_token_rejected_repeatedly_without_password_change"
+        ],
+        "additions": []
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "AUTH.RETURN",
+      "owner": "H05",
+      "label": "Volver al flujo y recuperar carrito",
+      "action": "RESUME",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "AUTH.RETURN",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": []
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666686,
+          "path": "source/app/tests/ama_h00/test_v2_paths.py",
+          "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+          "lines": [
+            63,
+            67
+          ],
+          "scope": "own projection exact keys, other buyer empty, return no auto_execute, foreign 404",
+          "limit": "No end-to-end actual resume navigation",
+          "mode": "ASGI"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CHECKOUT",
+      "owner": "H02",
+      "label": "Compra autenticada",
+      "action": "CHECKOUT",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CHECKOUT",
+        "label": "Compra autenticada",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "S"
+        ],
+        "evidence": "Fixture authenticated checkout and CSRF denial on cart mutation; guest create denied.",
+        "residue": "Guest direct checkout denial and actual H05 auth not individually tested."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "real session and CSRF",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "real session and CSRF",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            104,
+            110
+          ],
+          "scope": "pickup, total 12550, explicit confirmation",
+          "limit": "Synthetic single pickup, no live settlement",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CHECKOUT.DELIVERY",
+      "owner": "H02",
+      "label": "Datos de entrega y cotización logística",
+      "action": "DELIVERY",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CHECKOUT.DELIVERY",
+        "label": "Datos de entrega y cotización logística",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "Q",
+          "E",
+          "D4D"
+        ],
+        "evidence": "Pickup 0 and delivery 5000 across two merchants; exact totals, destination allowlist, guest/foreign denial, changed quote 409 with rollback and retry.",
+        "residue": "Only two frozen synthetic modes; no actual provider, address, or alternative combinations.",
+        "reaudit": "test_review_delta04.py:165-181"
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "pickup fixture only",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "pickup fixture only",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            104,
+            110
+          ],
+          "scope": "pickup, total 12550, explicit confirmation",
+          "limit": "Synthetic single pickup, no live settlement",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CHECKOUT.REVIEW",
+      "owner": "H02",
+      "label": "Revisar productos, precios, envío y total",
+      "action": "CHECKOUT_REVIEW",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CHECKOUT.REVIEW",
+        "label": "Revisar productos, precios, envío y total",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "Q",
+          "E"
+        ],
+        "evidence": "Rendered 12550; changed price rejects old quote; recomputed 26000; expiry 409.",
+        "residue": "Full breakdown and every delivery mode not asserted."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "12550 amount accepted",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "12550 amount accepted",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            104,
+            110
+          ],
+          "scope": "pickup, total 12550, explicit confirmation",
+          "limit": "Synthetic single pickup, no live settlement",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CHECKOUT.CONFIRM",
+      "owner": "H02",
+      "label": "Confirmación de pedido",
+      "action": "ORDER_CONFIRM",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CHECKOUT.CONFIRM",
+        "label": "Confirmación de pedido",
+        "status": "DIRECT",
+        "tests": [
+          "V",
+          "Q",
+          "E",
+          "P",
+          "M",
+          "B"
+        ],
+        "evidence": "Explicit acceptance, exact replay, rollback, expiry, PG stock race, two groups, browser receipt.",
+        "residue": "No post-consumption cancellation/restock; integrated ports unobserved."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "confirmed simulated order",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "confirmed simulated order",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            104,
+            110
+          ],
+          "scope": "pickup, total 12550, explicit confirmation",
+          "limit": "Synthetic single pickup, no live settlement",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CHECKOUT.PAY",
+      "owner": "H02",
+      "label": "Pago autorizado",
+      "action": "PAYMENT",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CHECKOUT.PAY",
+        "label": "Pago autorizado",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "S"
+        ],
+        "evidence": "Synthetic payment result NOT_VERIFIED; disabled gate 503; browser shows SIMULATED_ONLY.",
+        "residue": "Real payment deliberately denied; no real settlement."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "403 missing CSRF, 503 closed gate; not payment success",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "403 missing CSRF, 503 closed gate; not payment success",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            129,
+            140
+          ],
+          "scope": "missing CSRF 403; closed simulation gate 503; receipt unchanged",
+          "limit": "DENY only, no successful payment",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "CHECKOUT.RECEIPT",
+      "owner": "H02",
+      "label": "Confirmación con evidencia / seguimiento",
+      "action": "ORDER_RECEIPT",
+      "acceptance": "Recorrido comprador con API, persistencia, revalidación/confirmación explícita, idempotencia y stock sin sobreventa; estados simulados claramente rotulados.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "4b10ecbdc1a45816e97d76d4e29761e9c1839147",
+        "snapshot": "3347480e38c7433af3e66c6a303135268e5043cb",
+        "run": 49713396272
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED",
+      "worker_report": {
+        "id": "CHECKOUT.RECEIPT",
+        "label": "Confirmación con evidencia / seguimiento",
+        "status": "DIRECT",
+        "tests": [
+          "B",
+          "V",
+          "M",
+          "O"
+        ],
+        "evidence": "Receipt state, reload/order list, buyer isolation, seller projection, draft cancellation and restart.",
+        "residue": "External fulfillment, cancellation after consumption and provider tracking absent."
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "order readback, cancellation",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "order readback, cancellation",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            121,
+            152
+          ],
+          "scope": "exact detail DTO/DOM, cancellation, stock 5, one reversal, account readback",
+          "limit": "No external delivery/tracking",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "WISH",
+      "owner": "H03",
+      "label": "Mercado independiente · Deseo comprar",
+      "action": "WISH_MARKET",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            315,
+            319
+          ],
+          "scope": "guest public market renders synthetic title",
+          "limit": "No search term filtering",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "WISH.SEARCH",
+      "owner": "H03",
+      "label": "Explorar y filtrar deseos públicos",
+      "action": "WISH_SEARCH",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "WISH.SEARCH",
+          "test": "test_public_search_positive_selective_and_no_private_draft_match"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "WISH.DETAIL",
+      "owner": "H03",
+      "label": "Historia, artículos, objetivos y progreso",
+      "action": "WISH_VIEW",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            320,
+            326
+          ],
+          "scope": "second buyer opens exact wish ID",
+          "limit": "No full DTO",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "WISH.CONTRIBUTE",
+      "owner": "H03",
+      "label": "Elegir artículo o carrito; aporte parcial o total",
+      "action": "WISH_CONTRIBUTE",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "WISH.CONTRIBUTE",
+          "test": "test_fixture_multi_line_exact_reservation_limit_and_replay"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            327,
+            330
+          ],
+          "scope": "amount 100 review yields PENDING",
+          "limit": "No settled contribution or allocation success",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "WISH.REVIEW",
+      "owner": "H03",
+      "label": "Revisar destino, saldo y condiciones",
+      "action": "CONTRIBUTION_REVIEW",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI pending contribution",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI pending contribution",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            327,
+            330
+          ],
+          "scope": "amount 100 review yields PENDING",
+          "limit": "No settled contribution or allocation success",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "WISH.PAY",
+      "owner": "H03",
+      "label": "Autorizar aporte y comprobar resultado",
+      "action": "CONTRIBUTION_PAY",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI payment denied",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI payment denied",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            331,
+            332
+          ],
+          "scope": "payment 503 and DOM error",
+          "limit": "DENY only",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "WISH.RECEIPT",
+      "owner": "H03",
+      "label": "Recibo y estado de aportación propia",
+      "action": "CONTRIBUTION_RECEIPT",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "WISH.REPORT",
+      "owner": "H03",
+      "label": "Reportar publicación",
+      "action": "WISH_REPORT",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": null
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "RFQ",
+      "owner": "H04",
+      "label": "Deseo cotizar",
+      "action": "RFQ_HOME",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ",
+        "test_vertical",
+        "test_browser_vertical: abrir pantalla, flujo"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "RFQ page and award flow",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "RFQ page and award flow",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            170,
+            179
+          ],
+          "scope": "RFQ creation and OPEN publication",
+          "limit": "No all browse/edit/cancel paths",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "RFQ.BROWSE",
+      "owner": "H04",
+      "label": "Mercado independiente · Deseo cotizar",
+      "action": "RFQ_BROWSE",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.BROWSE",
+        "test_vertical; test_expiry_read_projection_and_cursor",
+        "browse, exclusión al vencer"
+      ],
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "RFQ.NEW",
+      "owner": "H04",
+      "label": "Crear solicitud de cotización",
+      "action": "RFQ_CREATE",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.NEW",
+        "test_vertical; test_guards",
+        "create, borrador"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "create request",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "create request",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            170,
+            179
+          ],
+          "scope": "RFQ creation and OPEN publication",
+          "limit": "No all browse/edit/cancel paths",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "RFQ.EDIT",
+      "owner": "H04",
+      "label": "Productos, cantidades, especificaciones, plazo y entrega",
+      "action": "RFQ_EDIT",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.EDIT",
+        "test_guards",
+        "edit, cantidad y revisión"
+      ],
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "RFQ.PUBLISH",
+      "owner": "H04",
+      "label": "Publicar necesidad y recibir propuestas",
+      "action": "RFQ_PUBLISH",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.PUBLISH",
+        "test_vertical; test_private_and_catalog_guards",
+        "publish, visible en mercado"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "published OPEN",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "published OPEN",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            170,
+            179
+          ],
+          "scope": "RFQ creation and OPEN publication",
+          "limit": "No all browse/edit/cancel paths",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "RFQ.MINE",
+      "owner": "H04",
+      "label": "Mis solicitudes",
+      "action": "RFQ_LIST",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.MINE",
+        "test_private_and_catalog_guards; test_expiry_read_projection_and_cursor",
+        "mine, OPEN/EXPIRED/CANCELLED"
+      ],
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "RFQ.OFFERS",
+      "owner": "H04",
+      "label": "Recibir y comparar ofertas / aclaraciones",
+      "action": "QUOTE_COMPARE",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.OFFERS",
+        "test_vertical",
+        "comparación de dos importes; aclaración HTTP"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "comparison 16500",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "comparison 16500",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            180,
+            192
+          ],
+          "scope": "seller loads RFQ and submits quote; buyer comparison 16500",
+          "limit": "One quote, fixture seller grant",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "RFQ.ACCEPT",
+      "owner": "H04",
+      "label": "Seleccionar y aceptar oferta",
+      "action": "QUOTE_ACCEPT",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.ACCEPT",
+        "test_vertical; test_port_rollback; test_postgresql_concurrent_awards",
+        "elegir/confirmar/aceptar y recargar"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "award merchandise 16000, price 8000",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "award merchandise 16000, price 8000",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            193,
+            202
+          ],
+          "scope": "acceptance and account DRAFT price 8000, merchandise 16000",
+          "limit": "No external fulfillment",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "RFQ.CANCEL",
+      "owner": "H04",
+      "label": "Cerrar o cancelar solicitud",
+      "action": "RFQ_CANCEL",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.CANCEL",
+        "test_guards; test_vertical",
+        "cancelar vencida; rechazo a tercero"
+      ],
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "RFQ.FULFILL",
+      "owner": "H04",
+      "label": "Pedido, provisión y entrega",
+      "action": "RFQ_FULFILLMENT",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "RFQ.FULFILL",
+        "test_vertical",
+        "seguimiento DRAFT y recarga"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_rfq_award_price_and_account_readback",
+        "scope": "ASGI DRAFT linkage",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_rfq_award_price_and_account_readback",
+        "scope": "ASGI DRAFT linkage",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            193,
+            202
+          ],
+          "scope": "acceptance and account DRAFT price 8000, merchandise 16000",
+          "limit": "No external fulfillment",
+          "mode": "CHROMIUM"
+        },
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666686,
+          "path": "source/app/tests/ama_h00/test_v2_paths.py",
+          "test": "test_rfq_award_price_and_account_readback",
+          "lines": [
+            50,
+            52
+          ],
+          "scope": "fulfillment order linkage and own RFQ list, other buyer empty",
+          "limit": "No external fulfillment",
+          "mode": "ASGI"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL",
+      "owner": "H01",
+      "label": "Deseo vender",
+      "action": "SELL_HOME",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL",
+        "tests": [
+          "f2e.py",
+          "test_orders_positive_cash_negative_and_read_only"
+        ],
+        "asserted_and_limits": "seller flow, guest/buyer/cross-merchant report denied; auth integration not tested"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            220,
+            232
+          ],
+          "scope": "store saved, inventory shown, listing HTTP201",
+          "limit": "Seller role granted by fixture; not onboarding or listing edit",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL.ACTIVATE",
+      "owner": "H01",
+      "label": "Solicitar activación de vendedor",
+      "action": "SELLER_ONBOARD",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.ACTIVATE",
+        "tests": [
+          "f2e.py"
+        ],
+        "asserted_and_limits": "initial store activation; standalone activation negatives not exhaustive"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "SELL.STORE",
+      "owner": "H01",
+      "label": "Mi tienda",
+      "action": "STORE_DASHBOARD",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.STORE",
+        "tests": [
+          "f2e.py",
+          "test_store_info_revision_and_restart"
+        ],
+        "asserted_and_limits": "save/own read, versioned edit, guest/cross deny, replay/stale/restart"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            220,
+            232
+          ],
+          "scope": "store saved, inventory shown, listing HTTP201",
+          "limit": "Seller role granted by fixture; not onboarding or listing edit",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL.STORE.INFO",
+      "owner": "H01",
+      "label": "Identidad de negocio y configuración de tienda",
+      "action": "STORE_SETTINGS",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.STORE.INFO",
+        "tests": [
+          "test_store_info_revision_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "exact name/description/revision public and own roundtrip; restart, 404, stale 409, replay; UI name edit/reload"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            220,
+            232
+          ],
+          "scope": "store saved, inventory shown, listing HTTP201",
+          "limit": "Seller role granted by fixture; not onboarding or listing edit",
+          "mode": "CHROMIUM"
+        },
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            247,
+            264
+          ],
+          "scope": "spoof 403, reload store and offer retained",
+          "limit": "No production roles or exhaustive store settings",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL.CATALOG",
+      "owner": "H01",
+      "label": "Catálogo e inventario",
+      "action": "SELLER_CATALOG",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.CATALOG",
+        "tests": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "f2e.py",
+          "test_expiry_boundary_and_historical_replay",
+          "test_reverse_group_isolation_and_exact_once",
+          "test_reverse_denials_rollback_restart_and_race",
+          "test_reverse_trusted_allocation_and_no_partial_credit",
+          "test_reverse_adapter_alias_and_strict_receipt",
+          "test_reverse_durable_group_fixture_atomic_replay_and_fulfillment",
+          "test_pg_reverse_vs_fulfillment_observed_lock[cancel]",
+          "test_pg_reverse_vs_fulfillment_observed_lock[fulfill]"
+        ],
+        "asserted_and_limits": "inventory, stock, history, concurrency, restart; v2 expiry boundary, exact-once group reversal, same-UOW rollback, race, restart, authorization fixture and no partial credit; actual H02/H00 composition not observed; adapter alias/type denial, durable synthetic cancellation rollback/replay/fulfilled denial; concurrent fulfillment not yet proven; local PG concurrent reversal versus fulfillment, both forced winner scenarios, observed blocking, exact credit and restart; actual H02 remains pending"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            220,
+            232
+          ],
+          "scope": "store saved, inventory shown, listing HTTP201",
+          "limit": "Seller role granted by fixture; not onboarding or listing edit",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL.CATALOG.NEW",
+      "owner": "H01",
+      "label": "Crear producto / imágenes / descripción",
+      "action": "LISTING_CREATE",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.CATALOG.NEW",
+        "tests": [
+          "test_api_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "201, guest 401, foreign 403, fractional price 422, replay/conflict, raster hash/render"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            220,
+            232
+          ],
+          "scope": "store saved, inventory shown, listing HTTP201",
+          "limit": "Seller role granted by fixture; not onboarding or listing edit",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL.CATALOG.EDIT",
+      "owner": "H01",
+      "label": "Editar precio, stock, unidad y publicación",
+      "action": "LISTING_EDIT",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.CATALOG.EDIT",
+        "tests": [
+          "test_api_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "owner edit, stale revision, cross-owner 403, history, withdrawal"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "SELL.QUOTES",
+      "owner": "H04",
+      "label": "Necesidades y cotizaciones de terceros",
+      "action": "SUPPLIER_RFQ",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "SELL.QUOTES",
+        "test_expiry_read_projection_and_cursor; test_private_and_catalog_guards",
+        "browse como vendedor y seleccionar solicitud"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "seller loads request",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "seller loads request",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            180,
+            192
+          ],
+          "scope": "seller loads RFQ and submits quote; buyer comparison 16500",
+          "limit": "One quote, fixture seller grant",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL.QUOTES.OFFER",
+      "owner": "H04",
+      "label": "Ofrecer productos, precio, plazo y envío",
+      "action": "QUOTE_OFFER",
+      "acceptance": "Solicitud y oferta estructuradas, revisión, comparación, adjudicación/cancelación y vínculo a pedido candidato; no modificar catálogo ni cobrar.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "1d52e966e708f0f5e918f03b102f23313f32692f",
+        "snapshot": "cca983ead3688601cb67ba0b71125c3411d388b3",
+        "run": 49701738782
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": [
+        "SELL.QUOTES.OFFER",
+        "test_vertical; test_guards; test_private_and_catalog_guards",
+        "dos propuestas, contextos separados"
+      ],
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "seller submits quote under explicit fixture grant",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_rfq_to_account_awarded_price",
+        "scope": "seller submits quote under explicit fixture grant",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_rfq_to_account_awarded_price",
+          "lines": [
+            180,
+            192
+          ],
+          "scope": "seller loads RFQ and submits quote; buyer comparison 16500",
+          "limit": "One quote, fixture seller grant",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "SELL.ORDERS",
+      "owner": "H01",
+      "label": "Pedidos, preparación y entrega",
+      "action": "SELLER_ORDERS",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.ORDERS",
+        "tests": [
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "exact A DRAFT fixture, B empty, guest/cross/buyer/operator deny, missing adapter 503, mixed merchant/private-field projection, UI report"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "SELL.CASH",
+      "owner": "H01",
+      "label": "Caja, cobros y reportes",
+      "action": "SELLER_CASH",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.CASH",
+        "tests": [
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "A 25100 minor draft, B zero, confirmed excluded, guest/cross/buyer/operator denied, 405 mutation, 503 missing adapter, stock unchanged, combined UI report; not bank settlement"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "ACCOUNT",
+      "owner": "H05",
+      "label": "Mi cuenta",
+      "action": "ACCOUNT_HOME",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": []
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "account navigation",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "account navigation",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "onboard called by test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            45,
+            57
+          ],
+          "scope": "signup, verification and session/profile display",
+          "limit": "Synthetic mail; no complete profile edit or account recovery",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "ACCOUNT.PROFILE",
+      "owner": "H05",
+      "label": "Mi identidad y capacidades comerciales",
+      "action": "PROFILE",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.PROFILE",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": []
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "profile refresh on authentication",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "profile refresh on authentication",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "onboard called by test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            45,
+            57
+          ],
+          "scope": "signup, verification and session/profile display",
+          "limit": "Synthetic mail; no complete profile edit or account recovery",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "ACCOUNT.CARTS",
+      "owner": "H05",
+      "label": "Mis carritos · acceso directo",
+      "action": "CART_LIST",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.CARTS",
+          "API",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_missing_frozen_cart_list_port_fails_closed"
+        ],
+        "additions": [
+          [
+            "ACCOUNT.CARTS",
+            "API + PG",
+            "test_v2_cart_projection_pagination_and_read_uow",
+            "test_v2_postgresql_persistence_and_owner_isolation"
+          ],
+          [
+            "ACCOUNT.CARTS",
+            "API",
+            "test_wire_cart_timestamp_preserves_unknown_and_rejects_invalid"
+          ]
+        ]
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI own-only cart projection",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI own-only cart projection",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666686,
+          "path": "source/app/tests/ama_h00/test_v2_paths.py",
+          "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+          "lines": [
+            63,
+            67
+          ],
+          "scope": "own projection exact keys, other buyer empty, return no auto_execute, foreign 404",
+          "limit": "No end-to-end actual resume navigation",
+          "mode": "ASGI"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "ACCOUNT.ORDERS",
+      "owner": "H05",
+      "label": "Mis pedidos e historial",
+      "action": "MY_ORDERS",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.ORDERS",
+          "API",
+          "test_identity_privacy_csrf_replay_restart"
+        ],
+        "additions": [
+          [
+            "ACCOUNT.ORDERS",
+            "API",
+            "test_wire_account_read_ports_receive_endpoint_uow"
+          ]
+        ]
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "owner list and other buyer empty",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "owner list and other buyer empty",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            112,
+            119
+          ],
+          "scope": "own order, other buyer empty and foreign detail 404",
+          "limit": "No exhaustive order filters",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "ACCOUNT.ORDER",
+      "owner": "H05",
+      "label": "Detalle y seguimiento de pedido propio",
+      "action": "ORDER_TRACK",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.ORDER",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": [
+          [
+            "ACCOUNT.ORDER",
+            "API",
+            "test_wire_account_read_ports_receive_endpoint_uow"
+          ]
+        ]
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "owner order, foreign 404, cancelled readback",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "owner order, foreign 404, cancelled readback",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            121,
+            152
+          ],
+          "scope": "exact detail DTO/DOM, cancellation, stock 5, one reversal, account readback",
+          "limit": "No external delivery/tracking",
+          "mode": "CHROMIUM"
+        },
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            112,
+            119
+          ],
+          "scope": "own order, other buyer empty and foreign detail 404",
+          "limit": "No exhaustive order filters",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "ACCOUNT.ADDRESS",
+      "owner": "H05",
+      "label": "Mis direcciones privadas",
+      "action": "ADDRESS_BOOK",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.ADDRESS",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart",
+          "test_csrf_bound_to_session_even_for_same_account"
+        ],
+        "additions": [
+          [
+            "ACCOUNT.ADDRESS",
+            "API + PG",
+            "test_v2_postgresql_persistence_and_owner_isolation"
+          ],
+          [
+            "ACCOUNT.ADDRESS",
+            "API + PG concurrent",
+            "test_pg_concurrent_address_revision_and_idempotency"
+          ]
+        ]
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "ACCOUNT.WISHES",
+      "owner": "H05",
+      "label": "Mis Deseos y aportaciones",
+      "action": "MY_WISHES",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.WISHES",
+          "API",
+          "test_identity_privacy_csrf_replay_restart"
+        ],
+        "additions": [
+          [
+            "ACCOUNT.WISHES",
+            "API",
+            "test_wire_account_read_ports_receive_endpoint_uow"
+          ]
+        ]
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI own wish",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_cart_account_wish_pending_obligation_blocks_checkout",
+        "scope": "ASGI own wish",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            338,
+            347
+          ],
+          "scope": "own wish shown, owner DB exact, one contribution and ledger, stock unchanged",
+          "limit": "No owner balance/receipt assertion",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "ACCOUNT.RFQS",
+      "owner": "H05",
+      "label": "Mis cotizaciones · acceso directo",
+      "action": "RFQ_LIST",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.RFQS",
+          "API",
+          "test_identity_privacy_csrf_replay_restart"
+        ],
+        "additions": [
+          [
+            "ACCOUNT.RFQS",
+            "API",
+            "test_wire_account_read_ports_receive_endpoint_uow"
+          ]
+        ]
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_rfq_award_price_and_account_readback",
+        "scope": "ASGI own RFQ",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_rfq_award_price_and_account_readback",
+        "scope": "ASGI own RFQ",
+        "mode": "ASGI_SMOKE_SCOPED"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666686,
+          "path": "source/app/tests/ama_h00/test_v2_paths.py",
+          "test": "test_rfq_award_price_and_account_readback",
+          "lines": [
+            50,
+            52
+          ],
+          "scope": "fulfillment order linkage and own RFQ list, other buyer empty",
+          "limit": "No external fulfillment",
+          "mode": "ASGI"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "ACCOUNT.SECURITY",
+      "owner": "H05",
+      "label": "Seguridad, sesiones y privacidad",
+      "action": "ACCOUNT_SECURITY",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.SECURITY",
+          "NONE_DIRECT_ENDPOINT_ASSERTION",
+          "Underlying session/CSRF/cookie behavior tested; /security UI/endpoint direct test remains open."
+        ],
+        "additions": [
+          [
+            "ACCOUNT.SECURITY",
+            "API+BROWSER",
+            "test_account_security_direct",
+            "test_account_security_browser"
+          ]
+        ]
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "ACCOUNT.LOGOUT",
+      "owner": "H05",
+      "label": "Cerrar sesión",
+      "action": "LOGOUT",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "PARTIAL",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "ACCOUNT.LOGOUT",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart",
+          "test_session_cookie_attributes_https_and_local_http"
+        ],
+        "additions": []
+      },
+      "composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "logout, no CSRF meta on next document",
+        "mode": "CHROMIUM"
+      },
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": {
+        "run": 49710221651,
+        "sha": "87902e9cf377ece8b9cbe5f248466ea90f70cacc",
+        "test": "test_browser_account_cart_checkout_and_cancel",
+        "scope": "logout, no CSRF meta on next document",
+        "mode": "CHROMIUM"
+      },
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_account_cart_checkout_and_cancel",
+          "lines": [
+            153,
+            156
+          ],
+          "scope": "logout and CSRF absent on next module page",
+          "limit": "No all session revocation cases",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "HELP",
+      "owner": "H05",
+      "label": "Ayuda, privacidad y soporte",
+      "action": "HELP",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "HELP",
+          "API",
+          "test_identity_privacy_csrf_replay_restart"
+        ],
+        "additions": []
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "HELP.SUPPORT",
+      "owner": "H05",
+      "label": "Contactar soporte / reportar problema",
+      "action": "SUPPORT",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "HELP.SUPPORT",
+          "API+BROWSER",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_two_browser_contexts_ui_api_db_restart"
+        ],
+        "additions": []
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "OPS",
+      "owner": "H05",
+      "label": "Operación interna · no es perfil comercial",
+      "action": "OPS_HOME",
+      "acceptance": "Cuenta/sesión/propiedad y roles verificados en backend de prueba; datos privados aislados, soporte y UI con accesos explícitos.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "b864992b0c1199f68e9195697772e993823d1a46",
+        "snapshot": "b6f683611252b6da45ed385794ec7ee761addf04",
+        "run": 49707948216
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "base": [
+          "OPS",
+          "API",
+          "test_identity_privacy_csrf_replay_restart",
+          "test_operator_truthy_string_does_not_grant_authority"
+        ],
+        "additions": []
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666686,
+          "path": "source/app/tests/ama_h00/test_composition.py",
+          "test": "test_real_account_to_module_read_ports_and_deny_unwired",
+          "lines": [
+            38,
+            44
+          ],
+          "scope": "buyer denied ops; real separate identities",
+          "limit": "Negative access only",
+          "mode": "ASGI"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "OPS.MODERATION",
+      "owner": "H03",
+      "label": "Moderación de publicaciones y reportes",
+      "action": "MODERATION",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "OPS.MODERATION",
+          "test": "test_operator_dismiss_cases_roles_and_replay"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_wish_obligation_blocks_checkout_real_session",
+          "lines": [
+            298,
+            306
+          ],
+          "scope": "guest forged actor 401, buyer forged operator remediation scan 403",
+          "limit": "Negative authority only; no moderation decision",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    },
+    {
+      "id": "OPS.RECONCILE",
+      "owner": "H03",
+      "label": "Conciliación de aportaciones, pedidos e incidencias",
+      "action": "RECONCILE",
+      "acceptance": "Proyección pública allowlist, privacidad, consentimiento de demo, obligación y ledger sintético inmutable; idempotencia, no exceso aplicado sin autorización.",
+      "baseline": "ABSENT",
+      "pin": {
+        "tested": "26968d9d96cb45a1a1dca3514cd1fa22a4f03aeb",
+        "snapshot": "a2919c9f4dd427400e277e3ea090f321c871b4d4",
+        "run": 49710593305
+      },
+      "worker_evidence_kind": "WORKER_DIRECT_SCOPED_AGGREGATE",
+      "worker_report": {
+        "worker_claim": "19/19 DIRECT focal isolated, aggregate report",
+        "specific": {
+          "id": "OPS.RECONCILE",
+          "test": "test_reconcile_foreign_order_denied_and_return_stays_hold"
+        }
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [],
+      "current_composed_state": "NO_CURRENT_FOCAL_MAPPING"
+    },
+    {
+      "id": "SELL.MARKET",
+      "owner": "H01",
+      "label": "Mercado independiente · Deseo vender",
+      "action": "SELL_MARKET",
+      "acceptance": "CRUD/visibilidad de oferta con titular autorizado, revision y stock; UI visible, persistencia, aislamiento, pruebas negativas y contrato de inventario.",
+      "baseline": "DEMO_BASIC_PRESENT",
+      "pin": {
+        "tested": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+        "snapshot": "54c23bf194898b31d52583ce6079ebdae5938992",
+        "run": 49710226743
+      },
+      "worker_evidence_kind": "WORKER_TRACE_SCOPED",
+      "worker_report": {
+        "node": "SELL.MARKET",
+        "tests": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "public projection, image, guest/buyer, stock, withdraw 404/list exclusion; R020 classifier parity not proven"
+      },
+      "composed_evidence": null,
+      "full_node_acceptance": "NOT_ADJUDICATED",
+      "production": "DENY",
+      "prior_composed_evidence": null,
+      "composed_assertions": [
+        {
+          "run": 49716278070,
+          "sha": "89e94045ae6f10948500ab493a456f5af6ca5a41",
+          "job": 153148666540,
+          "path": "source/app/tests/ama_h00/test_browser_composed.py",
+          "test": "test_browser_seller_catalog_to_authenticated_buyer",
+          "lines": [
+            233,
+            245
+          ],
+          "scope": "buyer and guest see new offer, guest mine denied 401 and DOM exact",
+          "limit": "No public product detail or seller page navigation",
+          "mode": "CHROMIUM"
+        }
+      ],
+      "current_composed_state": "FOCAL_PASS"
+    }
+  ],
+  "residues": [
+    "H02 CART.EDIT.BULK race open at R021, worker owns correction; generation invalidation and forced reordered real responses required per Claude #7759013497/#7759013935. No retries as substitute.",
+    "Full node acceptance and 46 transitions remain not adjudicated.",
+    "H05 newer test evidence is retained by pin and worker report, not promoted to full acceptance.",
+    "No live production/payments"
+  ]
+}
