@@ -1,5 +1,5 @@
 {
-  "schema": "AMA_VISUAL_H00_R004/1",
+  "schema": "AMA_VISUAL_H00_R005/1",
   "base": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
   "mode": "DEMO_LOCAL_ONLY",
   "modules": [
@@ -41,29 +41,45 @@
     }
   ],
   "limitations": [
-    "Independent module state; no shared cart/identity",
-    "No backend/production/payment",
-    "R004 browser smoke pending",
-    "No video produced; guide only; screenshots not manually inspected"
+    "Independent module states; no shared cart, catalog or identity",
+    "H03 adapter is illustrative local memory only, not the real H03 sandbox or ledger; no publication, QR, transfer, or payment",
+    "R005 browser CI pending",
+    "No recorded video; 85-second guide only",
+    "No backend/production changes"
   ],
-  "parent": "bd1c0d9003da1568d8d411d7b08c505162c0c1ba",
-  "delta": "Shared theme injected in H00 at srcdoc render time, original embedded engines preserved byte-for-byte as JSON source. Manual presentation guide with five module scenes; timing is suggested, not recorded.",
-  "composition_commit": "ee73512749c9a4c8db28345c5a6206289e8700bd",
-  "test_commit": "a04b58a5d7009cf639de0eac80990452210bbfb2",
+  "parent": "076722eb5c42ce94dc8b4da8887df3dc548b0022",
+  "delta": "Add H00-local H03 presentation adapter for bounded fictional reservation, cancellation, confirmation, and receipt; original embedded sources unchanged. Exercise buyer checkout, seller product creation, wish contribution, RFQ comparison, and account navigation in both viewports.",
+  "composition_commit": "224d2e7cfb6274058a0bd249919ddd2e6a97bad8",
+  "test_commit": "c79356800dcc16b6af8127ed49ef78d4e40adb4a",
   "prior_visual_evidence": {
-    "round": "R003",
-    "run_id": 49722656640,
-    "job_id": 153169700678,
+    "round": "R004",
+    "run_id": 49723134165,
+    "job_id": 153171227616,
     "conclusion": "success",
     "viewports": [
       1440,
       390
     ],
-    "screenshots": 12,
-    "artifact_id": 16963714796,
-    "bytes": 2245746,
-    "sha256_reported": "0a3f562804ee09503ca0744067f8b807991d018223e5e5554f45487f7253b99d",
-    "independent_rehash": "NOT_PERFORMED"
+    "screenshots": 14,
+    "artifact_id": 16965385218,
+    "bytes": 2740462,
+    "sha256_reported": "cd86c590fedfb49c75be5e96edd72417f36bb72f336e86d8aaf7112b036e0eec",
+    "independent_rehash": "NOT_PERFORMED",
+    "previous": {
+      "round": "R003",
+      "run_id": 49722656640,
+      "job_id": 153169700678,
+      "conclusion": "success",
+      "viewports": [
+        1440,
+        390
+      ],
+      "screenshots": 12,
+      "artifact_id": 16963714796,
+      "bytes": 2245746,
+      "sha256_reported": "0a3f562804ee09503ca0744067f8b807991d018223e5e5554f45487f7253b99d",
+      "independent_rehash": "NOT_PERFORMED"
+    }
   },
   "presentation": {
     "duration_seconds": 85,
