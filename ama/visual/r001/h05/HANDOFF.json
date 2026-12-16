@@ -1,0 +1,65 @@
+{
+  "schema": "AMA_VISUAL_R001_H05_HANDOFF/1",
+  "base": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
+  "base_ci": {
+    "run": 49718531420,
+    "jobs": "11/11 PASS"
+  },
+  "sources": {
+    "demo_r020": {
+      "path": "ama/demo/r020/index.html",
+      "blob": "9bcbe97206b0da3b55c43af07a32ec69e201aadd"
+    },
+    "h05_html": {
+      "path": "source/app/rio_pey_codi/static/ama/h05/index.html",
+      "blob": "b0f949fa512060262512f74c8a69a88d671da58b"
+    },
+    "h05_transport": {
+      "path": "source/app/rio_pey_codi/static/ama/h05/account.js",
+      "blob": "3fbe55ad4b3777cbf5d697c1f3f2c8a10ad66415"
+    }
+  },
+  "deliverables": {
+    "html": {
+      "path": "ama/visual/r001/h05/index.html",
+      "blob": "62d18bae6d29789c942ef2866c44d70683a23fcd",
+      "mode": "offline synthetic, no network"
+    },
+    "read_port": {
+      "path": "ama/visual/r001/h05/account-read-port.js",
+      "blob": "be098ee3d09eb62f206fa0bee546db775ca14389",
+      "mode": "optional existing authenticated transport injected by H00, not called by demo"
+    }
+  },
+  "navigation": {
+    "event": "ama:visual:navigate",
+    "detail": {
+      "source": "h05",
+      "target": [
+        "buy",
+        "sell",
+        "wish",
+        "rfq"
+      ],
+      "mode": "DEMO"
+    },
+    "logout": "ama:visual:logout",
+    "authority": "NONE; never consume demo selection as identity"
+  },
+  "checks": {
+    "javascript_parse": "PASS",
+    "mock_dom_logic": "22/22 PASS",
+    "adapter_mock": "PASS; me/principal, carts, escaped order ID, unrecognized view rejected",
+    "browser": "NOT_OBSERVED",
+    "live_backend": "NOT_CALLED",
+    "cross_module_navigation": "event only; destination pages reserved for H00",
+    "mobile": "CSS responsive, browser viewport NOT_OBSERVED"
+  },
+  "limits": [
+    "Synthetic profile selection is not registration or authentication.",
+    "No credentials collected; verification/recovery/support are local simulations.",
+    "Integration uses original account authentication unchanged; optional port has no transport until H00 injects existing one.",
+    "No full contract certification, real personal data, deployment, main or real payment."
+  ],
+  "state": "READY_FOR_H00_REVIEW"
+}
