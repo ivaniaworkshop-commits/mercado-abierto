@@ -6,8 +6,8 @@
   "branch": "ama/parallel-c-r001/h03",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
-  "head_semantics": "Exact R005 source/test candidate with terminal CI success; test-only delta; metadata envelope follows.",
+  "head": "8f5d03187ea917a51563a025f949fd7f15ef3168",
+  "head_semantics": "R006 test-only candidate; application identical to R003/R005; CI terminal required before admission.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -66,9 +66,9 @@
     },
     {
       "path": "source/app/tests/ama_h03/test_h03.py",
-      "git_blob": "ec267712e1567a3bcce1948d6f4f8e495e41e9b7",
-      "bytes": 18160,
-      "sha256": "1308abd32a61fd7fa8239bf8ce74369fa16f97d289b2a965b43fef6171ca9548"
+      "git_blob": "0280f3c90b082dcf76aef693936429c680269ef6",
+      "bytes": 25326,
+      "sha256": "b8a34ab652f7819485f50ffd4378678907d39b3b15031dc5290a72a3c8cbb71f"
     },
     {
       "path": "source/app/tests/ama_h03/test_policy.py",
@@ -78,7 +78,7 @@
     }
   ],
   "readback": {
-    "method": "SHA256 recomputed from GitHub base64 bytes for changed test file, retained R003 records for unchanged paths.",
+    "method": "SHA256 recomputed from GitHub base64 bytes for changed test file; retained R005 records for unchanged files.",
     "shared_files_changed": 0
   },
   "assigned_nodes": [
@@ -192,6 +192,22 @@
       }
     ],
     "latest": {
+      "commit": "8f5d03187ea917a51563a025f949fd7f15ef3168",
+      "run_id": 49702263692,
+      "status": "in_progress",
+      "conclusion": null,
+      "expected_additional_cases_per_engine": 4,
+      "observed_counts": null
+    },
+    "regression": {
+      "run": 49694098782,
+      "job": 153074883315,
+      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
+      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
+      "verified_corrected_run": 49694279032
+    },
+    "count_note": "Checks repeat between engines; not unique requirements.",
+    "previous_latest": {
       "commit": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
       "run_id": 49701377242,
       "job_id": 153099292383,
@@ -211,38 +227,6 @@
           "name": "ama-h03-evidence",
           "size_in_bytes": 3451,
           "digest": "sha256:f5e42466a49306295b1479043567ae5d93a0dc6081d6d85496db8494bd12dc90",
-          "expired": false,
-          "digest_source": "GitHub metadata; independent download pending"
-        }
-      ]
-    },
-    "regression": {
-      "run": 49694098782,
-      "job": 153074883315,
-      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
-      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
-      "verified_corrected_run": 49694279032
-    },
-    "count_note": "Checks repeat between engines; not unique requirements.",
-    "previous_latest": {
-      "commit": "54a330107cc01f0a8512af1397270ef271e0d6cf",
-      "run_id": 49700297089,
-      "job_id": 153095691354,
-      "status": "completed",
-      "conclusion": "success",
-      "sqlite": 82,
-      "postgres": 80,
-      "observed_counts": 162,
-      "log_summary": [
-        "82 passed, 1 warning in 5.33s",
-        "80 passed, 1 warning in 3.16s"
-      ],
-      "artifacts": [
-        {
-          "id": 16955426007,
-          "name": "ama-h03-evidence",
-          "size_in_bytes": 3094,
-          "digest": "sha256:14576bd14ea615576dfff0ddb4218978dbfb3331a716363e9bb1885147f35e55",
           "expired": false,
           "digest_source": "GitHub metadata; independent download pending"
         }
@@ -289,6 +273,19 @@
         "status": "completed",
         "conclusion": "success"
       }
+    ],
+    "round_r006_runs": [
+      {
+        "commit": "cd1a8645ea01d4c441e5ebd36142f9464f090a00",
+        "run_id": 49702191134,
+        "status": "in_progress",
+        "note": "superseded by consistent synthetic historical ledger fixture"
+      },
+      {
+        "commit": "8f5d03187ea917a51563a025f949fd7f15ef3168",
+        "run_id": 49702263692,
+        "status": "in_progress"
+      }
     ]
   },
   "risks_and_residues": [
@@ -301,15 +298,16 @@
     "Cart adapter and session factory additions require H00 integration; no cross-worker import. Owner authorization, CSRF and package-data registration must be wired by H00.",
     "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
     "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 exact candidate CI success; independent delta review pending.",
-    "R005 tests only; preview digest remains unsigned and not proof of human issuance, beneficiary consent is fixture attestation only; UOW proof is isolated local caller transaction, not proof of cross-module composition. CI exact R005 success observed; independent review pending."
+    "R005 tests only; preview digest remains unsigned and not proof of human issuance, beneficiary consent is fixture attestation only; UOW proof is isolated local caller transaction, not proof of cross-module composition. CI exact R005 success observed; independent review pending.",
+    "R006 only synthetic test delta, no new payment endpoint execution in the four new tests. Historical confirmed/excess fixture seeded consistently and checked unchanged on return HOLD. Reconciliation missing-order negative uses fixture adapter, not integrated H02. CI pending."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "H00 review exact R005 candidate for v2 composition; Claude review and independent artifact verification; remaining partial local nodes can be tested separately without expanding real-money paths.",
-  "round": "R005_CONTRACT_V2_UOW_AND_CONSENT",
+  "next": "Observe exact R006 terminal CI; H00 may retain already selected R005 snapshot until explicit admission of R006; no app change or production promotion.",
+  "round": "R006_FOCUSED_REMAINING_NODES",
   "supersedes": {
-    "head": "54a330107cc01f0a8512af1397270ef271e0d6cf",
-    "handoff_blob": "1c27d214758ae4c6f9453c43f7194650b55810fe",
-    "handoff_commit": "7794ce27b0df69ae2831a9a6bbf0a5cae8e9403f"
+    "head": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
+    "handoff_blob": "d7d32af2a1fba7d853e56dcfb9a803e3f70344f4",
+    "handoff_commit": "24db287a76d50faf1babba90d2ab619ede7f1638"
   },
   "review": {
     "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249638",
@@ -375,5 +373,33 @@
       "OPS.MODERATION",
       "OPS.RECONCILE"
     ]
+  },
+  "coverage_r006": {
+    "prior": {
+      "direct": 15,
+      "partial": 4,
+      "none": 0,
+      "total": 19
+    },
+    "candidate_tests": [
+      {
+        "id": "WISH.SEARCH",
+        "test": "test_public_search_positive_selective_and_no_private_draft_match"
+      },
+      {
+        "id": "WISH.CONTRIBUTE",
+        "test": "test_fixture_multi_line_exact_reservation_limit_and_replay"
+      },
+      {
+        "id": "OPS.MODERATION",
+        "test": "test_operator_dismiss_cases_roles_and_replay"
+      },
+      {
+        "id": "OPS.RECONCILE",
+        "test": "test_reconcile_foreign_order_denied_and_return_stays_hold"
+      }
+    ],
+    "current": "PENDING_CI",
+    "classification": "DIRECT = isolated focal assertion, not complete certification"
   }
 }
