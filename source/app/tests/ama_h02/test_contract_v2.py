@@ -47,6 +47,13 @@ def test_rfq_v2_accepted_price_authority_and_rollback(app):
     ports["h02.authorize_rfq_award"]=expired
     denied(app,"orders.create_draft",A,AWARD,409)
     ports["h02.authorize_rfq_award"]=auth
+    def mutate_nested(p,b,s):
+        trusted=auth(p,b,s)
+        b["price_snapshot"]["lines"][0]["unit_price_minor"]=1
+        return {**trusted,"price_snapshot":b["price_snapshot"]}
+    ports["h02.authorize_rfq_award"]=mutate_nested
+    denied(app,"orders.create_draft",A,AWARD,409)
+    ports["h02.authorize_rfq_award"]=auth
     with pytest.raises(RuntimeError):
         with ports["h02.uow"]() as s:
             app.state.service.order_ports()["orders.create_draft"](A,AWARD,s)
@@ -146,6 +153,13 @@ def test_group_reverse_exact_and_rollback(app):
     assert stocks(a)==[initial[0],initial[1]-1]
     assert first["reversals"][body["group_id"]]["lines"]==[{"offer_id":"test-offer-a","qty":1}]
     assert post(a,path,body,"reverse-retry")==first
+    allocation=first["reversals"][body["group_id"]]
+    historical={k:allocation[k] for k in ("order_id","group_id","reservation_id","lines")}
+    assert invoke(app,"h02.reverse_authorization",A,historical)=={"authorized":True,"actor":A["user_id"],**historical}
+    with app.state.ports["h02.uow"]() as s:
+        assert reverse(A,{**historical,"operation_id":"historical-replay"},s)==allocation
+    denied(app,"h02.reverse_authorization",A,{**historical,"lines":[{"offer_id":"test-offer-a","qty":2}]},403)
+    assert stocks(a)==[initial[0],initial[1]-1]
     post(a,path,{**body,"expected_revision":first["revision"]},status=409)
     second=post(a,path,cancel_body(first,"test-merchant-b"))
     assert second["state"]=="CANCELLED" and len(second["reversals"])==2
@@ -182,6 +196,15 @@ def test_pg_group_reverse_race_and_restart(monkeypatch):
     a,a2=login(app),login(app)
     initial=stocks(a);order=create_order(app,a);path=order_path(order)
     body=cancel_body(order,"test-merchant-a")
+    original=app.state.ports["catalog.reverse_consumption"]
+    def fail_after_credit(p,b,s):
+        result=original(p,b,s)
+        return {**result,"lines":[]}
+    app.state.ports["catalog.reverse_consumption"]=fail_after_credit
+    post(a,path,body,"pg-failed-"+order["order_id"],503)
+    assert stocks(a)==[n-1 for n in initial]
+    assert a.get(PREFIX+"/orders/"+order["order_id"]).json()==order
+    app.state.ports["catalog.reverse_consumption"]=original
     def submit(c):
         return c.post(PREFIX+path,json=body,headers={**H,"Idempotency-Key":"pg-reverse-"+order["order_id"]})
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -191,7 +214,14 @@ def test_pg_group_reverse_race_and_restart(monkeypatch):
     first=responses[0].json()
     assert stocks(a)==[initial[0],initial[1]-1]
     post(a,path,{**body,"expected_revision":first["revision"]},status=409)
-    last=post(a,path,cancel_body(first,"test-merchant-b"))
+    body_b=cancel_body(first,"test-merchant-b")
+    def submit_distinct(pair):
+        i,c=pair
+        return c.post(PREFIX+path,json=body_b,headers={**H,"Idempotency-Key":"pg-distinct-"+order["order_id"]+"-"+str(i)})
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        responses=list(pool.map(submit_distinct,enumerate([a,a2])))
+    assert sorted(r.status_code for r in responses)==[200,409]
+    last=next(r.json() for r in responses if r.status_code==200)
     assert last["state"]=="CANCELLED" and stocks(a)==initial
     url=str(app.state.engine.url);app.state.engine.dispose()
     restarted=login(make_app(url))

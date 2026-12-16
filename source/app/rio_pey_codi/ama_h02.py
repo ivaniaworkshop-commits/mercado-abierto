@@ -1,6 +1,7 @@
 """AMA H02 isolated buyer module. No production or payment adapter is installed here."""
 import hashlib
 import json
+from copy import deepcopy
 from datetime import datetime, timezone, timedelta
 from uuid import uuid4
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -328,10 +329,11 @@ class Buyer:
         snap={"award_id":string(b.get("award_id"),128),"award_revision":strict_int(b.get("award_revision"),1,2147483647),
               "quote_id":string(b.get("quote_id"),128),"quote_revision":strict_int(b.get("quote_revision"),1,2147483647),
               "currency":"MXN","quote_total_minor":total,"lines":normal}
-        auth=self.call("h02.authorize_rfq_award",p,{"origin_id":ident,"price_snapshot":snap},s)
+        expected_digest=digest(snap)
+        auth=self.call("h02.authorize_rfq_award",p,deepcopy({"origin_id":ident,"price_snapshot":snap}),s)
         if auth.get("authorized") is not True or auth.get("owner_id")!=who or auth.get("origin_id")!=ident:
             fail(403,"RFQ award not authorized")
-        if not isinstance(auth.get("price_snapshot"),dict) or digest(auth["price_snapshot"])!=digest(snap):
+        if not isinstance(auth.get("price_snapshot"),dict) or digest(auth["price_snapshot"])!=expected_digest:
             fail(409,"RFQ award snapshot mismatch")
         try:
             expiry=datetime.fromisoformat(auth["expires_at"].replace("Z","+00:00"))
@@ -470,12 +472,19 @@ class Buyer:
         r=read(s,string(b.get("order_id"),64),"order",who,True)
         d=r["data"]
         g=next((g for g in d["groups"] if g["group_id"]==b.get("group_id")),None)
-        if not g or g["state"]!="CONFIRMED_SIMULATED" or d.get("payment")!="NOT_ATTEMPTED":
+        if not g or d.get("payment")!="NOT_ATTEMPTED":
             fail(403,"reversal not eligible")
         if self.ports.get("h02.sandbox_enabled") is not True: fail(503,"sandbox gate closed")
+        if g["state"] not in ("CONFIRMED_SIMULATED","CANCELLED"):
+            fail(403,"reversal not eligible")
         allocation=self.reversal_allocation(r,g)
         if not allocation["lines"] or digest({k:b.get(k) for k in allocation})!=digest(allocation):
             fail(403,"reversal allocation mismatch")
+        if g["state"]=="CANCELLED":
+            # Historical replay authorization only if committed cancellation and exact receipt agree.
+            prior=d.get("reversals",{}).get(g["group_id"])
+            if not isinstance(prior,dict) or digest(prior)!=digest({"state":"REVERSED",**allocation}):
+                fail(403,"no historical reversal evidence")
         return {"authorized":True,"actor":who,**allocation}
 
     def transition(self,p,b,s):
@@ -495,9 +504,9 @@ class Buyer:
                 allocation=self.reversal_allocation(r,g)
                 if not allocation["lines"]: fail(409,"empty group allocation")
                 req={**allocation,"operation_id":r["id"]+":"+g["group_id"]+":reverse"}
-                response=self.call("catalog.reverse_consumption",p,req,s)
-                expected={"state":"REVERSED",**allocation}
-                if digest(response)!=digest(expected): fail(503,"reversal receipt mismatch")
+                expected_digest=digest({"state":"REVERSED",**allocation})
+                response=self.call("catalog.reverse_consumption",p,deepcopy(req),s)
+                if digest(response)!=expected_digest: fail(503,"reversal receipt mismatch")
                 d["reversals"]={**d.get("reversals",{}),g["group_id"]:response}
         elif "SELLER" not in p.get("roles",[]) or g["merchant_id"] not in p.get("merchant_ids",[]):
             fail(404,"group unavailable")
