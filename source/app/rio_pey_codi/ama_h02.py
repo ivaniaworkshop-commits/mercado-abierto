@@ -92,7 +92,16 @@ def once(s, p, action, key, body, fn):
             fail(409, "idempotency mismatch")
         return previous["response"]
     # Insert before side effects; unique constraint serializes conflicting keys.
-    s.execute(insert(receipts).values(actor=who, action=action, key=key, digest=h, response={}))
+    try:
+        with s.begin_nested():
+            s.execute(insert(receipts).values(actor=who, action=action, key=key, digest=h, response={}))
+    except IntegrityError:
+        # A concurrent exact replay waits on the unique key. PostgreSQL READ COMMITTED
+        # can now read the winner's committed receipt without repeating side effects.
+        previous = s.execute(q).mappings().first()
+        if previous and previous["digest"] == h:
+            return previous["response"]
+        fail(409, "idempotency conflict")
     result = fn()
     s.execute(update(receipts).where(receipts.c.actor == who, receipts.c.action == action,
                                     receipts.c.key == key).values(response=result))
@@ -293,6 +302,8 @@ class Buyer:
 
     def confirm(self,p,b,s):
         who=actor(p)
+        if self.ports.get("h02.sandbox_enabled") is not True:
+            fail(503,"sandbox gate closed")
         q=read(s,string(b.get("quote_id"),64),"quote",who,True); expect(q,b)
         d=q["data"]
         if d["state"]!="REVIEW" or b.get("accept") is not True:
@@ -407,17 +418,29 @@ def build_router(*,ports,principal_dependency):
         return run(p,lambda s:once(s,p,action,request.headers.get("Idempotency-Key"),body,lambda:fn(s)))
     @router.get("/catalog")
     def catalog(q:str="",category:str="",cursor:str|None=None,limit:int=20,p=Depends(principal_dependency)):
-        return run(p,lambda s:service.call("catalog.list_offers",p,{"query":q,"category":category,"cursor":cursor,"limit":strict_int(limit,1,100)},s))
+        def project_catalog(s):
+            response=service.call("catalog.list_offers",p,{"query":string(q,200,True),"category":string(category,120,True),"cursor":cursor,"limit":strict_int(limit,1,100)},s)
+            fields=("offer_id","merchant_id","name","description","category","unit","price_minor","stock_available","revision","published","image_ref")
+            return {"items":[{k:x[k] for k in fields} for x in response["items"] if x.get("published") is True],"next_cursor":response.get("next_cursor")}
+        return run(p,project_catalog)
     @router.get("/catalog/{ident}")
     def product(ident:str,p=Depends(principal_dependency)):
         return run(p,lambda s:service.offer(p,ident,s))
+    @router.get("/session")
+    def session(p=Depends(principal_dependency)):
+        return {"user_id":p.get("user_id") if p.get("is_authenticated") else None}
     @router.get("/carts")
-    def carts(p=Depends(principal_dependency)):
+    def carts(state:str="ALL",p=Depends(principal_dependency)):
         who=actor(p)
-        return run(p,lambda s:[dto(dict(r)) for r in s.execute(select(resources).where(resources.c.owner==who,resources.c.kind=="cart")).mappings() if r["data"]["state"]!="DELETED"])
+        if state not in ("ALL","OPEN","ARCHIVED","ORDERED","PRIVATE","PUBLIC"): fail(422,"invalid filter")
+        return run(p,lambda s:[dto(dict(r)) for r in s.execute(select(resources).where(resources.c.owner==who,resources.c.kind=="cart")).mappings() if r["data"]["state"]!="DELETED" and (state=="ALL" or state==r["data"]["state"] or state==r["data"]["visibility"])])
     @router.get("/carts/{ident}")
     def cart(ident:str,p=Depends(principal_dependency)):
-        return run(p,lambda s:dto(read(s,ident,"cart",actor(p))))
+        def visible(s):
+            r=read(s,ident,"cart",actor(p))
+            if r["data"]["state"]=="DELETED": fail(404,"cart unavailable")
+            return dto(r)
+        return run(p,visible)
     @router.post("/carts")
     def new(request:Request,b:dict,p=Depends(principal_dependency)):
         return mutate(request,p,"cart.new",b,lambda s:service.new_cart(p,b,s))

@@ -94,7 +94,7 @@ def make_app(db_url, *, clock=now, simulation=True, overrides=None):
                 "expires_at":(clock()+timedelta(minutes=5)).isoformat(),"revision":1,"mode":"SIMULATED"}
     def pay(p,b,s):
         return {"simulation_id":b["operation_id"],"state":"SIMULATED_ONLY","bank_settlement":"NOT_VERIFIED"}
-    ports={"h02.uow":factory.begin,"h02.clock":clock,"catalog.get_offer":get,"catalog.list_offers":listing,
+    ports={"h02.uow":factory.begin,"h02.clock":clock,"h02.sandbox_enabled":True,"catalog.get_offer":get,"catalog.list_offers":listing,
            "catalog.reserve":reserve,"catalog.release":release,"catalog.commit":commit,
            "logistics.quote":quote,"payment.simulate":pay,"h02.simulation_enabled":simulation,
            "wishes.obligations":lambda p,b,s:{"pending_minor":0,"confirmed_minor":0,"unapplied_minor":0,"has_open_case":False},
