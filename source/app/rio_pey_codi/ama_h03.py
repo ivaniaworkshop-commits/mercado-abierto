@@ -85,18 +85,38 @@ def operator(p):
         fail(403, "operator_required")
     return uid
 
-def safe_text(value):
-    # Conservative sandbox filter; not a claim of exhaustive PII detection.
+def privacy_category(value):
+    """Port of R020B's context-specific classifier; not exhaustive PII detection."""
     s = unicodedata.normalize("NFKC", value)
     s = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in s)
-    if any(unicodedata.category(c) in {"Cf", "Cc"} for c in s):
-        fail(422, "unsafe_public_text")
-    if re.search(r"@|https?://|(?i:\b(?:tel[eé]fono|tel|celular|whatsapp|contacto|domicilio|direcci[oó]n|curp|rfc)\b)", s):
-        fail(422, "possible_pii")
-    if re.search(r"(?i:\b[A-Z]{4}\d{6}[A-Z]{6}[A-Z0-9]\d\b)", s):
-        fail(422, "possible_pii")
-    if any(sum(c.isdigit() for c in m.group()) >= 10 for m in re.finditer(r"\d+(?:[\s./()\-–—]+\d+)*", s)):
-        fail(422, "possible_pii")
+    s = re.sub(r"[\u2010-\u2015\u2212]", "-", s)
+    s = re.sub(r"[\u2044\u2215\uFF0F]", "/", s)
+    s = re.sub(r"\s", " ", s)
+    if re.search(r"[^\s@]+@[^\s@]+\.[^\s@]+",s): return "email"
+    if re.search(r"(?<![A-Z0-9])[A-Z]{4}\d{6}[A-Z]{6}[A-Z0-9]\d(?![A-Z0-9])",s,re.I): return "curp"
+    if re.search(r"(?:^|[^a-záéíóúñ])(?:tel(?:[ée]fono)?|contacto|cel(?:ular)?|whatsapp)[.: \-]*(?:folio\s*:?\s*)?\+?\(?\d",s,re.I): return "telephone"
+    if re.search(r"\bfolio\s*:?\s*[A-Z0-9-]+[ ,;:()\-]*(?:tel(?:[ée]fono)?|contacto|cel(?:ular)?|whatsapp)\b",s,re.I): return "telephone"
+    def mask(m): return "#"*len(m.group())
+    def folio(m):
+        t=m.group(1)
+        if (t.isdecimal() and not re.match(r"\s+\d",s[m.end():])) or (re.search(r"[A-Z]",t,re.I) and "-" in t): return mask(m)
+        return m.group()
+    s=re.sub(r"\bfolio\s*:?\s*([A-Z0-9]+(?:-[A-Z0-9]+)*)(?![\w-])",folio,s,flags=re.I)
+    s=re.sub(r"\bisbn\s*:?\s*([0-9][0-9-]*[0-9X])(?![\w-])",
+             lambda m:mask(m) if re.fullmatch(r"(?:\d{9}[\dX]|\d{13})",m.group(1).replace("-",""),re.I) else m.group(),s,flags=re.I)
+    s=re.sub(r"\b(?:\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4})\b",mask,s)
+    s=re.sub(r"[$€£]\s*\d(?:[\d,.]*\d)?(?:\s*(?:MXN|pesos)\b)?|\b\d+(?:[,.]\d+)*\s*(?:MXN|pesos)\b",mask,s,flags=re.I)
+    s=re.sub(r"\bcantidades\s*:\s*\d{2}(?: +\d{2}){4}(?!\d| +\d)",mask,s,flags=re.I)
+    for m in re.finditer(r"\+?\(?\d+(?:[ ./()\-]+\d+)*",s):
+        if sum(c.isdigit() for c in m.group())>=10: return "telephone"
+    return None
+
+def safe_text(value):
+    category=privacy_category(value)
+    if category: fail(422,"possible_pii:"+category)
+    # Additional fail-closed protections for H03 server (not R020B parity claims).
+    if any(unicodedata.category(c) == "Cf" for c in value):
+        fail(422,"unsafe_public_text")
     return value.strip()
 
 class Body(BaseModel):
@@ -397,4 +417,52 @@ def build_router(*, ports, principal_dependency):
             n=withdraw(s,w) if body.decision=="WITHDRAW" and w["state"]=="PUBLISHED_TEST" else move(s,w)
             return {"case_id":c["id"],"revision":n,"state":body.decision}
         return mutate(p,"moderate:"+wid,key,body.model_dump(),work)
+    @router.get("/{wid}/reconcile")
+    def reconcile_view(wid:str,order_id:str|None=None,p=Depends(principal_dependency)):
+        def work(s):
+            w=get(s,wid);uid=actor(p)
+            if w["owner_id"]!=uid and "OPERATOR" not in principal_value(p,"roles",[]): fail(403,"owner_or_operator_required")
+            out={"wish_id":wid,"revision":w["revision"],"funding":obligations(s,wid),
+                 "cases":[dict(x) for x in s.execute(select(cases).where(cases.c.wish_id==wid)).mappings()],
+                 "excess_policy":"R005A.DELTA06","execution":"DENY_REAL"}
+            if order_id:
+                order=call("orders.get",p,{"order_id":order_id},s)
+                if order.get("owner_id")!=w["owner_id"]: fail(403,"order_owner_mismatch")
+                out["order"]={k:order[k] for k in ("order_id","state","revision") if k in order}
+            return out
+        return read(work)
     return router
+
+def build_read_ports(*, session_factory):
+    """Read adapters for H00; caller supplies uow and authenticated principal."""
+    def obligations_port(principal,payload,uow):
+        if uow is None:
+            fail(503,"caller_transaction_required")
+        w=one(uow,wishes,wishes.c.cart_id==payload["cart_id"])
+        if not w or w["owner_id"]!=actor(principal): fail(404,"unknown_obligations")
+        amounts={"pending_minor":0,"confirmed_minor":0,"unapplied_minor":0}
+        for e in uow.execute(select(ledger).where(ledger.c.wish_id==w["id"])).mappings():
+            n=e["amount_minor"]
+            if e["kind"]=="RESERVED": amounts["pending_minor"]+=n
+            elif e["kind"]=="CONFIRMED": amounts["pending_minor"]-=n;amounts["confirmed_minor"]+=n
+            elif e["kind"]=="UNAPPLIED": amounts["pending_minor"]-=n;amounts["unapplied_minor"]+=n
+        amounts["has_open_case"]=uow.execute(select(cases.c.id).where((cases.c.wish_id==w["id"]) & (cases.c.state=="OPEN"))).first() is not None
+        return amounts
+    def list_port(principal,payload,uow):
+        if uow is None: fail(503,"caller_transaction_required")
+        scope=payload.get("scope","public");limit=payload.get("limit",20)
+        if scope not in {"own","public"} or type(limit) is not int or not 1<=limit<=100: fail(422,"invalid_scope_or_limit")
+        stmt=select(wishes).order_by(wishes.c.id)
+        stmt=stmt.where(wishes.c.owner_id==actor(principal)) if scope=="own" else stmt.where(wishes.c.state=="PUBLISHED_TEST")
+        if payload.get("cursor"):stmt=stmt.where(wishes.c.id>payload["cursor"])
+        items=[]
+        for w in uow.execute(stmt.limit(limit+1)).mappings():
+            if scope=="own":
+                items.append({"wish_id":w["id"],"state":w["state"],"revision":w["revision"],"title":w["draft"]["title"]})
+            else:
+                pub=one(uow,publications,publications.c.id==w["publication_id"])
+                if not pub:fail(503,"publication_missing")
+                snap={k:v for k,v in pub["snapshot"].items() if k!="cart_revision"}
+                items.append(snap | {"publication_id":pub["id"],"revision":w["revision"],"state":w["state"]})
+        return {"items":items[:limit],"next_cursor":items[limit-1]["wish_id"] if len(items)>limit else None}
+    return {"wishes.obligations":obligations_port,"wishes.list":list_port}
