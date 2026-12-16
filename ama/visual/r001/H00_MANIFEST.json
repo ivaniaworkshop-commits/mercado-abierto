@@ -1,5 +1,5 @@
 {
-  "schema": "AMA_VISUAL_H00_R002/1",
+  "schema": "AMA_VISUAL_H00_R003/1",
   "base": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
   "mode": "DEMO_LOCAL_ONLY",
   "modules": [
@@ -12,10 +12,11 @@
     },
     {
       "id": "buyer",
-      "ref": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
-      "path": "ama/demo/r020/index.html",
-      "mode": "LEGACY_R020_PROVISIONAL",
-      "adaptation": "none"
+      "ref": "d21479c50a92c650f8c9be8f98d81d31e48f60c4",
+      "path": "ama/visual/r001/h02/index.html",
+      "blob": "ea51ac85803a505ea9456354b02acdf15d0e6472",
+      "mode": "DEMO_PREVIEW",
+      "adaptation": "exact source embedded as srcdoc"
     },
     {
       "id": "wish",
@@ -41,10 +42,10 @@
   ],
   "limitations": [
     "Independent module state; no shared cart/identity",
-    "H02 new UI still depends on API; explicit offline preview requested #7759721852",
     "No backend/production/payment",
-    "Static visual Chromium smoke pending"
+    "R003 static browser smoke not yet observed"
   ],
-  "parent": "31959b874476672cff6075efa307d117719b108b",
-  "delta": "Presentation tour controls and mode, refreshed H03 and H04, corrected account navigation on selected DEMO profile; buyer still R020 until worker offline variant"
+  "parent": "c39ecba1dcf74cf2d8e6e19d6b1dc96f4a3142a5",
+  "delta": "Replace provisional R020 with dedicated H02 offline preview; all five new visual engines integrated. R002 failed CI 49722167843 due to legacy History.replaceState on about:srcdoc; interim patch ac9c73567eee60966354aa50abacedba617a3e77 superseded by new buyer.",
+  "composition_commit": "6a0b86a29532e219022a6b8c40bf2ba4aeb5c8dd"
 }
