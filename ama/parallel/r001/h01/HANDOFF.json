@@ -3,7 +3,7 @@
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
   "head": "4383564790106a9189131cae0f521db8a994f751",
-  "state": "V2_1_PG_RACE_ISOLATED_PASS_READY_FOR_H00_SNAPSHOT_REVIEW",
+  "state": "R013_CSRF_UI_CANDIDATE_PERSISTED_CI_PENDING",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -177,7 +177,7 @@
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
     "local_png_decoder": "Pillow verify PASS; HTTP and Chromium image naturalWidth assertion PASS in functional_run"
   },
-  "head_semantics": "Exact green v2.1 with PG race tests; later HANDOFF only. H00 must select snapshot explicitly; no implicit replacement of admitted 0fc85aa. Local synthetic authority is not actual H02 composition.",
+  "head_semantics": "head/tested_sha remain last green 4383564; H00 admitted a146ddb snapshot. R013 functional UI delta is not implicitly admissible; CI terminal and explicit H00 gate required.",
   "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "sha256_at_candidate": {
     ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
@@ -191,6 +191,7 @@
     "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
   },
   "residues": [
+    "R013 delegated UI CSRF bridge new candidate awaiting CI, H00 actual session composition and independent review.",
     "PG race local evidence now PASS; actual H02 authority and cross-module cancellation/fulfillment race with H00 advisory lock pending; Claude review of new race receipt and H00 admission pending.",
     "Wire ratified H00 #7756996365; authoritative H02 adapter, shared lock ordering, real composed rollback/replay/races, migration, independent Claude review still pending.",
     "No exhaustive node coverage; fixture order/cash, no live cross-module adapter or bank settlement; browser unauthorized reports denied at orders-first step, direct cash negatives covered by API.",
@@ -915,5 +916,30 @@
     "source/app/tests/ama_h01/f2e.py": "ff5d896487d118d0165b99a840b75785302fa8064ea5b8a2292ddef80e0dd5b7",
     "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
     "source/app/tests/ama_h01/test_h01.py": "b0521f20a2e667aa9658bcce0e7cfea4890500a63d93b42db6afd4d37b415a3a"
+  },
+  "r013_csrf_ui": {
+    "authorization_comment": 7758020935,
+    "prior_green_sha": "4383564790106a9189131cae0f521db8a994f751",
+    "prior_green_snapshot": "a146ddb1566707eb9722af7b14db1481f3505f1e",
+    "candidate_sha": "7805ca113d7a6cf3be1464e282fdf2e31dd0bf5d",
+    "run_id": 49710226743,
+    "job_id": 153128705726,
+    "ci_status": "in_progress",
+    "ci_conclusion": null,
+    "scope": "Seller UI sends document meta[name=csrf-token] as X-CSRF-Token on unsafe methods only; same-origin credentials; no storage/header/identity fallback. H00 owns document token and real session dependency. Explicit test-only cookie fixture ignores forged principal headers, tests missing/wrong/cross-session token and real browser form mutations, GET no token, persistent inventory and store; no actual AccountService test in worker harness.",
+    "changed_paths": [
+      "source/app/rio_pey_codi/static/ama/h01/index.html",
+      "source/app/tests/ama_h01/harness.py",
+      "source/app/tests/ama_h01/f2e.py",
+      "ama/parallel/r001/h01/README.md"
+    ],
+    "expected": {
+      "sqlite_pass": 11,
+      "sqlite_skip": 2,
+      "postgres_pass": 13,
+      "browser": "previous regression + new CSRF fixture"
+    },
+    "artifact": "NOT_OBSERVED",
+    "admission": "PENDING"
   }
 }
