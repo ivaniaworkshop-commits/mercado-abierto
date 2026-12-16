@@ -1,0 +1,27 @@
+{
+  "schema": "AMA_H00_COMPOSITION_R014/1",
+  "prior": {
+    "sha": "9cdf9614808ad8fc4e2e0324ef598af3ef798609",
+    "run": 49709570416,
+    "jobs_pass": 8,
+    "jobs_fail": 1,
+    "browser": {
+      "job": 153126513779,
+      "passed": 1,
+      "failed": 1,
+      "artifact": {
+        "id": 16958458035,
+        "bytes": 2172,
+        "digest": "sha256:7c5bce47cc2f7d31bda9b435bb6fa6ab1c089247c7f4b170e973d733127fdbb2"
+      },
+      "failed_test": "test_browser_account_cart_checkout_and_cancel",
+      "observed": "Timeout waiting for POST /checkout/pay after clicking #orderDetail; preceding list DOM assertion already satisfied by order list",
+      "hypothesis": "detail async action not complete; UI order variable may still be null"
+    }
+  },
+  "delta": "Wait actual GET orders list and exact GET detail; validate detail DTO and DOM as parsed JSON, eligible group rendered; missing CSRF browser POST denied 403, real UI POST payment gate 503, receipt unchanged; original cancel/readback checks preserved. No worker file changes.",
+  "pins": "R011 unchanged",
+  "h01_h03": "No new delivery observed at rebase; pending delegated delta 7758020935.",
+  "status": "CI_PENDING",
+  "limits": "Do not declare cause proven before corrected CI. No main, production, real data/payments; no full-browser certification."
+}

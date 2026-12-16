@@ -49,8 +49,8 @@ def onboard(page,base,mail,email):
     expect(page.locator("#status")).to_have_text("Cuenta autenticada")
     return json.loads(page.locator("#result").inner_text())
 
-def click_wait(page,selector,path,status=200):
-    with page.expect_response(lambda r:r.url.split("?")[0].endswith(path) and r.request.method=="POST") as resp:
+def click_wait(page,selector,path,status=200,method="POST"):
+    with page.expect_response(lambda r:r.url.split("?")[0].endswith(path) and r.request.method==method) as resp:
         page.locator(selector).click()
     result=resp.value
     assert result.status==status,(path,result.status,result.text())
@@ -106,13 +106,26 @@ def test_browser_account_cart_checkout_and_cancel():
             form(b,"order",{"identifier":oid})
             expect(b.locator("#status")).to_have_text("HTTP 404")
             a.goto(base+"/ama/h02/")
-            a.locator("#orders").click()
+            listed=click_wait(a,"#orders","/buyer/orders",method="GET")
+            assert [x["order_id"] for x in listed["items"]]==[oid]
             expect(a.locator("#orderSelect option")).to_have_count(1)
             a.locator("#orderSelect").select_option(oid)
-            a.locator("#orderDetail").click()
-            expect(a.locator("#receipt")).to_contain_text("CONFIRMED_SIMULATED")
+            detail=click_wait(a,"#orderDetail","/buyer/orders/"+oid,method="GET")
+            assert detail["order_id"]==oid and detail["state"]=="CONFIRMED_SIMULATED"
+            expect(a.locator("#cancelGroup option")).to_have_count(2)
+            assert json.loads(a.locator("#receipt").inner_text())==detail
+            # Same authenticated browser, but deliberately invalid/missing CSRF.
+            # No interception, no substituted responses, no payment authorization.
+            denied=a.evaluate("""async () => {
+                const r=await fetch('/api/ama/v1/buyer/checkout/pay',{
+                    method:'POST',headers:{'Content-Type':'application/json',
+                    'Idempotency-Key':crypto.randomUUID()},body:'{}'});
+                return r.status;
+            }""")
+            assert denied==403
             click_wait(a,"#pay","/checkout/pay",503)
-            expect(a.locator("#status")).to_contain_text("gate")
+            expect(a.locator("#status")).to_have_text("simulation gate closed")
+            assert json.loads(a.locator("#receipt").inner_text())==detail
             a.locator("#cancelGroup").select_option(o["groups"][0]["group_id"])
             a.once("dialog",lambda d:d.accept())
             cancel=click_wait(a,"#cancelDraft","/orders/"+oid+"/transition")
