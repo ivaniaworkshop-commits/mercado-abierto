@@ -1,5 +1,5 @@
 {
-  "schema": "AMA_VISUAL_H00_R005/1",
+  "schema": "AMA_VISUAL_H00_R006/1",
   "base": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
   "mode": "DEMO_LOCAL_ONLY",
   "modules": [
@@ -43,14 +43,14 @@
   "limitations": [
     "Independent module states; no shared cart, catalog or identity",
     "H03 adapter is illustrative local memory only, not the real H03 sandbox or ledger; no publication, QR, transfer, or payment",
-    "R005 browser CI pending",
-    "No recorded video; 85-second guide only",
+    "R006 CI and recording pending",
+    "Video has no narration; visual quality requires manual review",
     "No backend/production changes"
   ],
-  "parent": "076722eb5c42ce94dc8b4da8887df3dc548b0022",
-  "delta": "Add H00-local H03 presentation adapter for bounded fictional reservation, cancellation, confirmation, and receipt; original embedded sources unchanged. Exercise buyer checkout, seller product creation, wish contribution, RFQ comparison, and account navigation in both viewports.",
+  "parent": "daba48da35924b774d05a749181cfb8021d857d9",
+  "delta": "Disambiguate H05 login selector. Record five commercial scenes in Chromium at 1440×900 after successful two-viewport smoke, convert to MP4, check duration 80–89 seconds and SHA-256. No source engine changes.",
   "composition_commit": "224d2e7cfb6274058a0bd249919ddd2e6a97bad8",
-  "test_commit": "c79356800dcc16b6af8127ed49ef78d4e40adb4a",
+  "test_commit": "e14ed0aa5c400f37728adf8e646a459165bf9327",
   "prior_visual_evidence": {
     "round": "R004",
     "run_id": 49723134165,
@@ -115,6 +115,25 @@
         73,
         85
       ]
+    ],
+    "recording": "PROGRAMMED_NOT_OBSERVED",
+    "audio": "NONE",
+    "duration_gate_seconds": [
+      80,
+      89
     ]
+  },
+  "recording_commit": "36846188bfad0944309341d836213d12e0ead73c",
+  "workflow_commit": "bcfd8deaa3150c499be9a27a6fbf21b01eb37c7b",
+  "partial_r005_evidence": {
+    "run_id": 49723749148,
+    "job_id": 153173255329,
+    "conclusion": "failure",
+    "failure": "H05 login selector matched two elements; first four desktop scenes reached screenshot; mobile not reached",
+    "artifact_id": 16964888792,
+    "screenshots": 11,
+    "bytes": 2381878,
+    "sha256_reported": "74eeeb1fdbb1f1bab81642c3b81ee2cdb0d7384a58bd835d9e643c12306546f6",
+    "independent_rehash": "NOT_PERFORMED"
   }
 }
