@@ -113,6 +113,14 @@ jobs:
             command: |
               cd source/app
               AMA_H02_FIXTURE=1 AMA_H02_BROWSER=1 AMA_H02_PG=postgresql+psycopg://ama:ama@localhost:5432/ama_h02_test python -m pytest -q -ra tests/ama_h02 --junitxml=../../worker-evidence/junit.xml
+          - worker: h02-repeat
+            python: '3.12'
+            db_user: ama
+            db_password: ama
+            db_name: ama_h02_test
+            command: |
+              cd source/app
+              AMA_H02_FIXTURE=1 AMA_H02_BROWSER=1 AMA_H02_PG=postgresql+psycopg://ama:ama@localhost:5432/ama_h02_test python -m pytest -q -ra tests/ama_h02 --junitxml=../../worker-evidence/junit.xml
           - worker: h03
             python: '3.11'
             db_user: h03
@@ -173,6 +181,11 @@ jobs:
           name: h00-worker-${{ matrix.worker }}
           path: worker-evidence/
   browser-composition:
+    name: browser-composition (${{ matrix.repeat }})
+    strategy:
+      fail-fast: false
+      matrix:
+        repeat: [1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -206,5 +219,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: h00-browser-evidence
+          name: h00-browser-evidence-${{ matrix.repeat }}
           path: h00-browser-evidence/
