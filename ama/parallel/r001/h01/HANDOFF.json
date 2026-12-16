@@ -2,8 +2,8 @@
   "schema": "AMA_H01_HANDOFF/1",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
-  "head": "101ecb3f7c79c358f29f638d83b1fb9bc3512ac3",
-  "state": "CANDIDATE_PERSISTED_READBACK_CI_PENDING",
+  "head": "05117266e9ea2ffaa79a3380a94a957364de10c3",
+  "state": "FUNCTIONAL_PASS_OBSERVED_EVIDENCE_CI_REVALIDATION_PENDING",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -20,13 +20,44 @@
     "python source/app/tests/ama_h01/f2e.py"
   ],
   "results": {
-    "state": "CI_IN_PROGRESS_AT_HANDOFF",
-    "local": "PNG decoder verified 96x72; application tests not executed locally",
-    "run_id": 49693863189,
-    "job_id": 153074089512,
-    "prior_superseded_run": 49693751976,
-    "artifact": "AMA-H01-evidence (not observed yet)",
-    "checks": "SQLite, PostgreSQL and browser F2E pending; no PASS claimed"
+    "functional_run": {
+      "commit": "101ecb3f7c79c358f29f638d83b1fb9bc3512ac3",
+      "run_id": 49693863189,
+      "job_id": 153074089512,
+      "overall": "failure",
+      "sqlite": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "postgres": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "chromium": "PASS",
+      "evidence_manifest": "FAIL_EXIT_128_SHALLOW_CHECKOUT",
+      "artifact": {
+        "id": 16950774943,
+        "bytes": 1469,
+        "sha256": "f2636bb487dd7d687bd82da76c139659ce156c557d587784f16ecb47b7be33e3",
+        "zip_readback": "PASS_LOCAL_SHA256_MATCH_AND_JUNIT_XML_HEAD_VERIFIED"
+      }
+    },
+    "failed_infra_retry": {
+      "commit": "0aa7aedc7458300a637d21eb44ad44ef7a063fcb",
+      "run_id": 49695352307,
+      "job_id": 153079106401,
+      "reason": "Docker health command quoting exit 125 before tests; restored known-good pg_isready"
+    },
+    "revalidation": {
+      "commit": "05117266e9ea2ffaa79a3380a94a957364de10c3",
+      "run_id": 49695427840,
+      "job_id": 153079363314,
+      "status": "in_progress",
+      "conclusion": null,
+      "artifact": "not yet observed"
+    }
   },
   "risks": [
     "serial write gate throughput",
@@ -53,9 +84,9 @@
     "height": 72,
     "bytes": 433,
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
-    "local_png_decoder": "Pillow verify PASS; HTTP/browser pending"
+    "local_png_decoder": "Pillow verify PASS; HTTP and Chromium image naturalWidth assertion PASS in functional_run"
   },
-  "head_semantics": "Executable candidate head; subsequent handoff-only commit is not the tested code head.",
+  "head_semantics": "CI configuration candidate; functional source unchanged from 101ecb3f7c79c358f29f638d83b1fb9bc3512ac3. Subsequent handoff-only commit not executable code change.",
   "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "sha256_at_candidate": {
     ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
@@ -69,7 +100,7 @@
     "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
   },
   "residues": [
-    "CI terminal result and artifact not observed",
+    "Corrected CI full terminal result and source manifest artifact not yet verified; functional evidence already observed",
     "Independent Claude review pending",
     "H00 authenticated session/CSRF and shared router/migration integration",
     "R020 classifier parity not implemented; conservative subset",
