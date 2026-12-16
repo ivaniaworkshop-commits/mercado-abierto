@@ -23,10 +23,14 @@ bind("publish",async()=>{let x=await api(path("/publish"),{expected_revision:rev
 bind("own",async()=>{let x=await api("/list?scope=own");if(x.items.length===1){let a=x.items[0];$("wish").value=a.wish_id;revision=a.revision;}return x;});
 bind("list",async()=>{let x=await api("/list?query="+encodeURIComponent($("search").value));$("results").replaceChildren();for(const item of x.items){let b=document.createElement("button");b.textContent=item.title;b.onclick=()=>{invalidate();$("wish").value=item.wish_id;revision=item.revision;$("detail").click();};$("results").append(b);}return x;});
 bind("detail",async()=>{let x=await api(path(""));$("detail-view").textContent=JSON.stringify(x,null,2);return x;});
-bind("review",async()=>{let x=await api(path("/review"),{expected_revision:revision,amount_minor:Number($("amount").value),offer_id:$("offer").value||null});cid=x.contribution_id;$("pay").disabled=false;return x;});
+bind("review",async()=>{let x=await api(path("/review"),{expected_revision:revision,amount_minor:Number($("amount").value),offer_id:$("offer").value||null});cid=x.contribution_id;$("origin").value=cid;$("pay").disabled=false;return x;});
 bind("pay",async()=>{let x=await api(path("/pay"),{expected_revision:revision,contribution_id:cid,confirm:true});$("pay").disabled=true;return x;});
 bind("receipt",()=>api(path("/receipt/"+encodeURIComponent(cid||""))));
 bind("withdraw",async()=>{let x=await api(path("/withdraw"),{expected_revision:revision});invalidate();$("detail-view").textContent="";return x;});
 bind("report",async()=>{let x=await api(path("/report"),{expected_revision:revision,reason:"OTHER"});$("case").value=x.case_id;return x;});
 bind("cases",()=>api("/ops/cases"));
 for(const [id,decision] of [["dismiss","DISMISS"],["moderate","WITHDRAW"]])bind(id,()=>api(path("/moderate"),{expected_revision:revision,case_id:$("case").value,decision}));
+
+bind("reconcile",()=>api(path("/reconcile")));
+bind("observe-excess",async()=>{let x=await api(path("/excess"),{expected_revision:revision,contribution_id:$("origin").value,movement_id:$("movement").value,amount_minor:Number($("excess").value)});$("case").value=x.case_id;return x;});
+for(const [id,decision] of [["review-excess","REVIEW_REASSIGNMENT"],["return-excess","RETURN_REQUESTED"]])bind(id,()=>api(path("/excess-review"),{expected_revision:revision,case_id:$("case").value,decision,amount_minor:Number($("excess").value),target_offer_id:$("target").value,consent:$("excess-consent").checked}));
