@@ -6,8 +6,8 @@
   "branch": "ama/parallel-c-r001/h03",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
-  "head_semantics": "Exact R002 functional source/test snapshot with terminal CI success; metadata-only envelope follows; no integration or independent code audit asserted.",
+  "head": "54a330107cc01f0a8512af1397270ef271e0d6cf",
+  "head_semantics": "R003 candidate; terminal CI required before admission; metadata-only envelope follows.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -30,9 +30,9 @@
     },
     {
       "path": "source/app/rio_pey_codi/ama_h03.py",
-      "git_blob": "94a3ed3ddc74f9665317ada9965ec235f51bd541",
-      "bytes": 33759,
-      "sha256": "e39130d571a1071a9389257fded41cfcc502408ca6682a81f7563c2610f4f62e"
+      "git_blob": "e91ab7a88d6e53bb5443d1beb6db7034452dc417",
+      "bytes": 34956,
+      "sha256": "3a742ebc5fc27bbde3d641bfbacd6254c750df6cb26df29d20dd2cac638b69b4"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
@@ -66,9 +66,9 @@
     },
     {
       "path": "source/app/tests/ama_h03/test_h03.py",
-      "git_blob": "7535735f8beda597c57d6306196f314ee5e754fa",
-      "bytes": 9476,
-      "sha256": "526123860e2cf0e3c7bd615d6301da66d772cd9f676e5b39e88869ddc0e9aa0a"
+      "git_blob": "ca6b612d8bb10d5ea2d7be65283e1bed80bbe002",
+      "bytes": 12084,
+      "sha256": "7685327a8d608f59879e959207e77d90932427356d6e20e3b291bac51c5ae0b7"
     },
     {
       "path": "source/app/tests/ama_h03/test_policy.py",
@@ -78,7 +78,7 @@
     }
   ],
   "readback": {
-    "method": "Recomputed SHA-256 from GitHub base64 bytes for 3 modified paths, retained R001 records for unchanged paths.",
+    "method": "Recomputed SHA-256 from GitHub base64 bytes for 2 modified paths, retained R002 records for unchanged paths.",
     "shared_files_changed": 0
   },
   "assigned_nodes": [
@@ -192,6 +192,22 @@
       }
     ],
     "latest": {
+      "commit": "54a330107cc01f0a8512af1397270ef271e0d6cf",
+      "run_id": 49700297089,
+      "job_id": 153095691354,
+      "status": "in_progress",
+      "conclusion": null,
+      "observed_counts": null
+    },
+    "regression": {
+      "run": 49694098782,
+      "job": 153074883315,
+      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
+      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
+      "verified_corrected_run": 49694279032
+    },
+    "count_note": "Checks repeat between engines; not unique requirements.",
+    "previous_latest": {
       "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
       "run_id": 49697016276,
       "job_id": 153084696367,
@@ -214,57 +230,15 @@
           "expired": false,
           "digest_source": "GitHub metadata; ZIP not independently downloaded"
         }
-      ]
-    },
-    "regression": {
-      "run": 49694098782,
-      "job": 153074883315,
-      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
-      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
-      "verified_corrected_run": 49694279032
-    },
-    "count_note": "Checks repeat between engines; not unique requirements.",
-    "previous_latest": {
-      "commit": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
-      "run_id": 49694400238,
-      "job_id": 153075897612,
-      "status": "completed",
-      "conclusion": "success",
-      "steps": [
-        {
-          "name": "SQLite API and browser F2E",
-          "status": "completed",
-          "conclusion": "success",
-          "number": 7
-        },
-        {
-          "name": "PostgreSQL API and concurrent ledger",
-          "status": "completed",
-          "conclusion": "success",
-          "number": 8
-        },
-        {
-          "name": "Run actions/upload-artifact@v4",
-          "status": "completed",
-          "conclusion": "success",
-          "number": 10
-        }
       ],
-      "log_summary": [
-        "2026-12-16T01:38:43.3139688Z 76 passed, 1 warning in 5.45s",
-        "2026-12-16T01:38:48.0727763Z 74 passed, 1 warning in 4.33s",
-        "2026-12-16T01:38:49.4775079Z Artifact ama-h03-evidence.zip successfully finalized. Artifact ID 16951343745",
-        "2026-12-16T01:38:49.4775773Z Artifact ama-h03-evidence has been successfully uploaded! Final size is 2854 bytes. Artifact ID is 16951343745"
-      ],
-      "artifacts": [
-        {
-          "id": 16951343745,
-          "name": "ama-h03-evidence",
-          "size_in_bytes": 2854,
-          "digest": "sha256:7fcdb5109c0a46436b8c865b5401e9017653668f47bdda8481dededa45a07eb8",
-          "expired": false
-        }
-      ]
+      "independent_artifact_verification": {
+        "reported_by": "Claude",
+        "comment_id": 7756716800,
+        "artifact_id": 16954060510,
+        "bytes": 3059,
+        "sha256": "1c834ece6d68092308b9451293538d3c421c8a9efbae698e22be79e07faccae5",
+        "scope": "download and digest reported by reviewer, not independently repeated by H03"
+      }
     },
     "round_r002_runs": [
       {
@@ -285,6 +259,23 @@
         "status": "completed",
         "conclusion": "success"
       }
+    ],
+    "round_r003_runs": [
+      {
+        "commit": "0ceb38f4ed9adaf3397101bb2ddcc9513ae1efee",
+        "run_id": 49700261447,
+        "job_id": 153095572726,
+        "status": "in_progress",
+        "observed_sqlite_step": "failure",
+        "postgres_step": "skipped",
+        "suspected_cause": "previous test expected whole-list 409; terminal log not yet accessible"
+      },
+      {
+        "commit": "54a330107cc01f0a8512af1397270ef271e0d6cf",
+        "run_id": 49700297089,
+        "job_id": 153095691354,
+        "status": "in_progress"
+      }
     ]
   },
   "risks_and_residues": [
@@ -296,15 +287,15 @@
     "Namespace global lock prioritizes correctness; no scale benchmark. SQL migration proposal not directly exercised; Claude delivery review of R001 received; line-by-line audit and R002 review pending.",
     "Cart adapter and session factory additions require H00 integration; no cross-worker import. Owner authorization, CSRF and package-data registration must be wired by H00.",
     "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
-    "R002 fail-closed public snapshot guard intentionally rejects unreviewed text including catalog names. Existing incompatible snapshots cause 409 on public list/detail/port; owner withdrawal remains available. Only exact fixture literals allowed, not a general privacy approval or integrated H00 policy. No automatic content remediation. R002 exact candidate CI success observed; no independent code audit or privacy approval."
+    "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 CI pending."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "H00 validate exact R002 candidate and metadata-only envelope; Claude independent R002 review. H00 owns contract v2, integration and privacy review; no real payment or production promotion.",
-  "round": "R002_PRIVACY_CONTRAST",
+  "next": "Observe exact R003 candidate CI terminal, reconcile first run and artifact, review independently. H00 owns contract v2, integration and privacy approval; no promotion.",
+  "round": "R003_PUBLIC_LIST_ISOLATION",
   "supersedes": {
-    "head": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
-    "handoff_blob": "ee2f993ed93dfbb4984f6cdb29c86070acfb8bac",
-    "handoff_commit": "be1c38aacb0372936f97b8ba8b207ead28e5cbe7"
+    "head": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+    "handoff_blob": "175488fbc3dd6ac4ec48f5fb5ebedcdefb801b67",
+    "handoff_commit": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
   },
   "review": {
     "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249638",
@@ -313,5 +304,10 @@
     "contract_v2_owner": "H00",
     "contract_source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756247893",
     "response": "Only exact synthetic literal templates permitted in public projection; private preview not approval; revalidate persisted snapshot at HTTP and exported public list; no new payment flow; no contract patch."
+  },
+  "review_r003": {
+    "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756716800",
+    "scope": "Claude delivery review R002 and artifact digest, not code audit",
+    "delta": "Record-local exclusions logged by technical id and fixed reason only. HTTP and wishes.list filter before cursor/page count; direct reads remain denied; wrong wish linkage or malformed snapshot excluded; no financial change."
   }
 }
