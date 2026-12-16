@@ -131,3 +131,34 @@ def test_postgres_concurrent_stock(monkeypatch):
         results=list(pool.map(submit,[(a,qa),(b,qb)]))
     assert sorted(results)==[200,409]
     assert a.get(PREFIX+"/catalog/test-offer-a").json()["stock_available"]==1
+
+
+def test_multimerchant_projection_and_missing_gate(app):
+    a=login(app); x=cart(a,1)
+    x=post(a,"/carts/"+x["id"]+"/edit",{"op":"add","offer_id":"test-offer-b","qty":1,"offer_revision":1,"expected_revision":x["revision"]})
+    q=quote(a,x)
+    app.state.ports["h02.sandbox_enabled"]=False
+    post(a,"/checkout/confirm",confirm_body(q),status=503)
+    app.state.ports["h02.sandbox_enabled"]=True
+    o=post(a,"/checkout/confirm",confirm_body(q))
+    assert len(o["groups"])==2 and o["total_minor"]==21550
+    sa=login(app,"test-seller-a"); sb=login(app,"test-seller-b")
+    oa=sa.get(PREFIX+"/orders/"+o["order_id"]).json()
+    ob=sb.get(PREFIX+"/orders/"+o["order_id"]).json()
+    assert [l["offer_id"] for l in oa["lines"]]==["test-offer-a"]
+    assert [l["offer_id"] for l in ob["lines"]]==["test-offer-b"]
+    post(sa,"/orders/"+o["order_id"]+"/transition",{"group_id":ob["groups"][0]["group_id"],"expected_revision":o["revision"],"next_state":"PROCESSING_SIMULATED"},status=404)
+    assert "quote" not in sa.get(PREFIX+"/orders?scope=seller").json()["items"][0]
+
+def test_unknown_obligations_and_catalog_projection(app):
+    a=login(app)
+    original=app.state.ports["catalog.list_offers"]
+    def contaminated(p,b,s):
+        r=original(p,b,s)
+        return {**r,"items":[{**o,"private_note":"must not leak"} for o in r["items"]]}
+    app.state.ports["catalog.list_offers"]=contaminated
+    assert "private_note" not in a.get(PREFIX+"/catalog").json()["items"][0]
+    x=cart(a)
+    del app.state.ports["wishes.obligations"]
+    post(a,"/carts/"+x["id"]+"/edit",{"op":"clear","confirm":True,"expected_revision":x["revision"]},status=503)
+    assert a.get(PREFIX+"/carts/"+x["id"]).json()==x

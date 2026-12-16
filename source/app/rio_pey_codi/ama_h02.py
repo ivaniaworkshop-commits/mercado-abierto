@@ -92,16 +92,21 @@ def once(s, p, action, key, body, fn):
             fail(409, "idempotency mismatch")
         return previous["response"]
     # Insert before side effects; unique constraint serializes conflicting keys.
-    try:
-        with s.begin_nested():
-            s.execute(insert(receipts).values(actor=who, action=action, key=key, digest=h, response={}))
-    except IntegrityError:
-        # A concurrent exact replay waits on the unique key. PostgreSQL READ COMMITTED
-        # can now read the winner's committed receipt without repeating side effects.
-        previous = s.execute(q).mappings().first()
-        if previous and previous["digest"] == h:
-            return previous["response"]
-        fail(409, "idempotency conflict")
+    claim = insert(receipts).values(actor=who, action=action, key=key, digest=h, response={})
+    if s.get_bind().dialect.name == "postgresql":
+        try:
+            with s.begin_nested():
+                s.execute(claim)
+        except IntegrityError:
+            # READ COMMITTED sees the winner after its unique-key lock is released.
+            previous = s.execute(q).mappings().first()
+            if previous and previous["digest"] == h:
+                return previous["response"]
+            fail(409, "idempotency conflict")
+    else:
+        # SQLite legacy transaction mode can commit a first SAVEPOINT on release.
+        # Start with outer-transaction DML; do not claim concurrent replay parity.
+        s.execute(claim)
     result = fn()
     s.execute(update(receipts).where(receipts.c.actor == who, receipts.c.action == action,
                                     receipts.c.key == key).values(response=result))

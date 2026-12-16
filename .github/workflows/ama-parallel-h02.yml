@@ -2,6 +2,12 @@ name: AMA H02 isolated functional
 on:
   push:
     branches: [ama/parallel-c-r001/h02]
+    paths:
+      - 'source/app/rio_pey_codi/ama_h02*.py'
+      - 'source/app/rio_pey_codi/static/ama/h02/**'
+      - 'source/app/tests/ama_h02/**'
+      - 'ama/parallel/r001/h02/migrations/**'
+      - '.github/workflows/ama-parallel-h02.yml'
 permissions:
   contents: read
 jobs:
@@ -37,10 +43,19 @@ jobs:
           set -o pipefail
           python -m pytest -q -ra tests/ama_h02 --junitxml=h02-junit.xml | tee h02-tests.txt
       - if: always()
+        run: |
+          git rev-parse HEAD | tee h02-head.txt
+          git ls-files 'rio_pey_codi/ama_h02*.py' 'rio_pey_codi/static/ama/h02/*' 'tests/ama_h02/*' | sort | xargs sha256sum | tee h02-source-sha256.txt
+          sha256sum ../../ama/parallel/r001/h02/migrations/001.sql ../../.github/workflows/ama-parallel-h02.yml | tee -a h02-source-sha256.txt
+          if [ -f h02-junit.xml ]; then sha256sum h02-junit.xml h02-tests.txt | tee h02-receipt-sha256.txt; fi
+      - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: h02-isolated-test-receipts
           path: |
             source/app/h02-junit.xml
             source/app/h02-tests.txt
+            source/app/h02-head.txt
+            source/app/h02-source-sha256.txt
+            source/app/h02-receipt-sha256.txt
           if-no-files-found: warn
