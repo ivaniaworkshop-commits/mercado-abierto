@@ -137,3 +137,60 @@ def test_catalog_revision_and_unfunded_republish(env):
     p=get(c,f"/{w}/preview").json()
     assert p["revision"]==a["revision"]
     assert post(c,f"/{w}/publish",dict(expected_revision=p["revision"],preview_token=p["preview_token"],confirm=True)).status_code==200
+
+
+@pytest.mark.parametrize("changes", [
+    {"title": "Nombre Sintetico Ejemplo"},
+    {"story": "Vivo junto a la plaza ficticia"},
+    {"notes": {"test-offer-a": "Persona de ejemplo"}},
+])
+def test_unreviewed_free_text_remains_private(env,changes):
+    app,c,_=env
+    d=draft(c,**changes)
+    assert d.status_code==200,d.text
+    w=d.json()["wish_id"]
+    p=get(c,f"/{w}/preview")
+    assert p.status_code==200,p.text  # Owner-only, not public approval.
+    q=post(c,f"/{w}/publish",dict(expected_revision=p.json()["revision"],
+        preview_token=p.json()["preview_token"],confirm=True))
+    assert q.status_code==409 and q.json()["detail"]=="privacy_review_required"
+    assert get(c,f"/{w}",B).status_code==404
+    assert get(c,"/list",B).json()["items"]==[]
+    assert get(c,"/list?scope=own",A).json()["items"][0]["draft"] is not None
+    with app.state.factory() as s:
+        assert s.execute(select(publications)).all()==[]
+        assert s.execute(select(ledger)).all()==[]
+
+def test_unreviewed_catalog_name_blocks_publication(env):
+    app,c,_=env
+    app.state.fixture["offers"][0]["name"]="Nombre de ejemplo no revisado"
+    w=draft(c).json()["wish_id"]
+    p=get(c,f"/{w}/preview").json()
+    q=post(c,f"/{w}/publish",dict(expected_revision=p["revision"],preview_token=p["preview_token"],confirm=True))
+    assert q.status_code==409 and q.json()["detail"]=="privacy_review_required"
+    assert get(c,f"/{w}",B).status_code==404
+
+def test_legacy_unreviewed_snapshot_denied_on_http_and_export(env):
+    from sqlalchemy import update
+    from rio_pey_codi.ama_h03 import build_read_ports
+    from fastapi import HTTPException
+    app,c,_=env
+    w,rev=publish(c)
+    # Simulate pre-guard stored data on the disposable DB only.
+    secret="Texto sintetico anterior no revisado"
+    with app.state.factory.begin() as s:
+        old=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
+        s.execute(update(publications).where(publications.c.id==old["id"]).values(snapshot={**old["snapshot"],"story":secret}))
+    for path in [f"/{w}","/list"]:
+        q=get(c,path,B)
+        assert q.status_code==409 and secret not in q.text
+    q=post(c,f"/{w}/review",dict(expected_revision=rev,amount_minor=100),B)
+    assert q.status_code==409 and secret not in q.text
+    with app.state.factory() as s:
+        ports=build_read_ports(session_factory=app.state.factory)
+        with pytest.raises(HTTPException) as ex:
+            ports["wishes.list"]({"user_id":B,"is_authenticated":True},{"scope":"public"},s)
+        assert ex.value.status_code==409 and ex.value.detail=="privacy_review_required"
+        assert s.execute(select(ledger)).all()==[]
+    # Owner can still withdraw the blocked snapshot without exposing it.
+    assert post(c,f"/{w}/withdraw",dict(expected_revision=rev)).status_code==200
