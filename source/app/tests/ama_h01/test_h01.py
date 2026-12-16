@@ -80,3 +80,79 @@ def test_ports_atomic_concurrent_and_replay(db):
         assert ports["catalog.release"](p,y,u)=={"state":"RELEASED"}
         assert ports["catalog.release"](p,y,u)=={"state":"RELEASED"}
         assert row(u,offers,offer_id="test-offer-b")["held"]==0
+
+
+def test_store_info_revision_and_restart(db):
+    app,e,url=db
+    target=P+"/stores/test-merchant-a"
+    d={"merchant_id":"test-merchant-a","name":"Ficha ficticia A","description":"Descripción actualizada","expected_revision":1}
+    with TestClient(app) as c:
+        assert c.get(target).json()=={"merchant_id":"test-merchant-a","name":"Tienda ficticia","description":"","revision":1}
+        assert c.get(P+"/stores/unknown-fixture").status_code==404
+        assert c.put(P+"/store",json=d,headers=h({},"store-guest")).status_code==401
+        assert c.put(P+"/store",json=d,headers=h(B,"store-cross")).status_code==403
+        r=c.put(P+"/store",json=d,headers=h(A,"store-update")); assert r.status_code==200,r.text
+        expected={"merchant_id":"test-merchant-a","name":d["name"],"description":d["description"],"revision":2}
+        assert r.json()==expected
+        assert c.put(P+"/store",json=d,headers=h(A,"store-update")).json()==expected
+        assert c.put(P+"/store",json=dict(d,name="Otra ficha"),headers=h(A,"store-update")).status_code==409
+        assert c.put(P+"/store",json=d,headers=h(A,"store-stale")).status_code==409
+        assert c.get(target).json()==expected
+        assert c.get(P+"/mine/test-merchant-a",headers=A).json()["store"]==expected
+        assert c.get(P+"/mine/test-merchant-a",headers=B).status_code==403
+    app2,e2=make_app(url)
+    try:
+        with TestClient(app2) as c:
+            assert c.get(target).json()==expected
+            assert c.get(P+"/mine/test-merchant-a",headers=A).json()["store"]==expected
+    finally:e2.dispose()
+
+def test_orders_positive_cash_negative_and_read_only(db):
+    app,e,url=db
+    order_path=P+"/orders/test-merchant-a"
+    cash_path=P+"/cash/test-merchant-a"
+    order={"order_id":"test-order-a","state":"DRAFT","lines":[{"offer_id":"test-offer-a","merchant_id":"test-merchant-a","qty":2,"price_minor":12550}]}
+    report={"mode":"SIMULATED_ONLY","bank_settlement":"NOT_VERIFIED","orders":1,"draft_value_minor":25100}
+    with TestClient(app) as c:
+        assert c.get(order_path,headers=A).json()=={"items":[order],"mode":"SIMULATED_ONLY"}
+        assert c.get(cash_path,headers=A).json()==report
+        assert c.get(P+"/orders/test-merchant-b",headers=B).json()=={"items":[],"mode":"SIMULATED_ONLY"}
+        assert c.get(P+"/cash/test-merchant-b",headers=B).json()==dict(report,orders=0,draft_value_minor=0)
+        for path in (order_path,cash_path):
+            assert c.get(path).status_code==401
+            for headers in (B,{"X-AMA-Test-Principal":"test-buyer-a"},{"X-AMA-Test-Principal":"test-operator"}):
+                assert c.get(path,headers=headers).status_code==403
+            assert c.post(path,headers=A,json={}).status_code==405
+            assert c.put(path,headers=A,json={}).status_code==405
+        assert c.get(P+"/cash/test-merchant-b",headers=A).status_code==403
+        assert c.get(cash_path,headers=A).json()==report
+        assert c.get(P+"/catalog/test-offer-a").json()["stock_available"]==5
+
+def test_reports_dependency_and_projection(db):
+    from fastapi import FastAPI
+    from rio_pey_codi.ama_h01 import build_router
+    from harness import FIX
+    _,e,_=db
+    def principal():return PRINCIPALS["test-seller-a"]
+    def app_for(adapter=None):
+        ports={"h01.uow":e.begin}
+        if adapter is not None:ports["orders.list"]=adapter
+        app=FastAPI();app.include_router(build_router(ports=ports,principal_dependency=principal));return app
+    with TestClient(app_for()) as c:
+        for path in ("/orders/test-merchant-a","/cash/test-merchant-a"):
+            assert c.get(P+path).status_code==503
+    def synthetic_adapter(p,x,u):
+        assert p==PRINCIPALS["test-seller-a"] and x=={"scope":"seller","cursor":None,"limit":100}
+        # Derived test-only adversarial response; frozen fixture itself remains unchanged.
+        a=dict(FIX["order"]["lines"][0],private_note="synthetic-private")
+        b={"offer_id":"test-offer-b","merchant_id":"test-merchant-b","qty":3,"price_minor":9000}
+        return {"items":[dict(FIX["order"],lines=[a,b],private_note="synthetic-private"),
+                         dict(FIX["order"],order_id="test-order-confirmed",state="CONFIRMED",lines=[a]),
+                         dict(FIX["order"],order_id="test-order-foreign",lines=[b])]}
+    with TestClient(app_for(synthetic_adapter)) as c:
+        response=c.get(P+"/orders/test-merchant-a").json()
+        assert [o["order_id"] for o in response["items"]]==["test-order-a","test-order-confirmed"]
+        for o in response["items"]:
+            assert set(o)=={"order_id","state","lines"}
+            assert o["lines"]==[FIX["order"]["lines"][0]]
+        assert c.get(P+"/cash/test-merchant-a").json()=={"mode":"SIMULATED_ONLY","bank_settlement":"NOT_VERIFIED","orders":2,"draft_value_minor":25100}
