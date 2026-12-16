@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import uuid
+from datetime import datetime
 from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
@@ -151,17 +153,29 @@ def build_router(*, ports, principal_dependency):
         return {"address_id": row.id, "label": row.label, "destination": row.destination,
                 "revision": row.revision}
 
-    def call_port(name, p, payload):
+    def call_port(name, p, payload, db):
         actor(p)
         adapter = ports.get(name)
         if adapter is None:
             raise HTTPException(503, "Dependency unavailable")
-        # CONTRACT v2: H05 owns the read unit of work; adapters must not commit.
-        with sessions() as db:
-            return adapter(p, payload, db)
+        # CONTRACT v2 WIRE: endpoint owns this session; adapters must not commit.
+        return adapter(p, payload, db)
 
-    def cart_page(p, cursor=None, limit=50):
-        data = call_port("carts.list", p, {"scope": "own", "cursor": cursor, "limit": limit})
+    def valid_cart_timestamp(value):
+        if value is None:
+            return True  # historical timestamp unknown, not a synthetic date
+        if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?(?:Z|\+00:00)", value
+        ):
+            return False
+        try:
+            datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return False
+        return True
+
+    def cart_page(p, db, cursor=None, limit=50):
+        data = call_port("carts.list", p, {"scope": "own", "cursor": cursor, "limit": limit}, db)
         fields = ("cart_id", "name", "state", "revision", "line_count", "updated_at")
         if (not isinstance(data, dict) or not isinstance(data.get("items"), list)
                 or "next_cursor" not in data or (data["next_cursor"] is not None and not isinstance(data["next_cursor"], str))
@@ -173,7 +187,7 @@ def build_router(*, ports, principal_dependency):
                     or not all(isinstance(row[k], str) for k in ("cart_id", "name", "state"))
                     or type(row["revision"]) is not int or row["revision"] < 1
                     or type(row["line_count"]) is not int or row["line_count"] < 0
-                    or type(row["updated_at"]) not in (str, int)):
+                    or not valid_cart_timestamp(row["updated_at"])):
                 raise HTTPException(503, "Cart projection unavailable")
             items.append({k: row[k] for k in fields})
         return {"items": items, "next_cursor": data["next_cursor"]}
@@ -238,23 +252,28 @@ def build_router(*, ports, principal_dependency):
 
     @router.get("/orders")
     def orders(p=Depends(principal_dependency)):
-        return call_port("orders.list", p, {"scope": "buyer", "cursor": None, "limit": 50})
+        with sessions() as db:
+            return call_port("orders.list", p, {"scope": "buyer", "cursor": None, "limit": 50}, db)
 
     @router.get("/orders/{identifier}")
     def order(identifier: str, p=Depends(principal_dependency)):
-        return call_port("orders.get", p, {"order_id": identifier})
+        with sessions() as db:
+            return call_port("orders.get", p, {"order_id": identifier}, db)
 
     @router.get("/wishes")
     def wishes(p=Depends(principal_dependency)):
-        return call_port("wishes.list", p, {"scope": "own", "cursor": None, "limit": 50})
+        with sessions() as db:
+            return call_port("wishes.list", p, {"scope": "own", "cursor": None, "limit": 50}, db)
 
     @router.get("/rfqs")
     def rfqs(p=Depends(principal_dependency)):
-        return call_port("rfq.list", p, {"scope": "own", "cursor": None, "limit": 50})
+        with sessions() as db:
+            return call_port("rfq.list", p, {"scope": "own", "cursor": None, "limit": 50}, db)
 
     @router.get("/carts")
     def carts(p=Depends(principal_dependency), cursor: str | None = Query(default=None, min_length=1, max_length=256), limit: int = Query(default=50, ge=1, le=100)):
-        return cart_page(p, cursor, limit)
+        with sessions() as db:
+            return cart_page(p, db, cursor, limit)
 
     @router.post("/return")
     def safe_return(body: ReturnInput, p=Depends(principal_dependency)):
@@ -262,7 +281,8 @@ def build_router(*, ports, principal_dependency):
         if body.target != "ACCOUNT":
             if not body.cart_id:
                 raise HTTPException(422, "Cart required")
-            data = cart_page(p)
+            with sessions() as db:
+                data = cart_page(p, db)
             if not any(r.get("cart_id") == body.cart_id for r in data.get("items", [])):
                 raise HTTPException(404, "Cart not found")
         elif body.cart_id is not None:
