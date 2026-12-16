@@ -6,8 +6,8 @@
   "branch": "ama/parallel-c-r001/h03",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "54a330107cc01f0a8512af1397270ef271e0d6cf",
-  "head_semantics": "Exact R003 source/test candidate with terminal CI success; metadata-only envelope follows; independent review not implied.",
+  "head": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
+  "head_semantics": "R005 candidate: test-only delta, application identical to R003; terminal CI required; metadata envelope follows.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -66,9 +66,9 @@
     },
     {
       "path": "source/app/tests/ama_h03/test_h03.py",
-      "git_blob": "ca6b612d8bb10d5ea2d7be65283e1bed80bbe002",
-      "bytes": 12084,
-      "sha256": "7685327a8d608f59879e959207e77d90932427356d6e20e3b291bac51c5ae0b7"
+      "git_blob": "ec267712e1567a3bcce1948d6f4f8e495e41e9b7",
+      "bytes": 18160,
+      "sha256": "1308abd32a61fd7fa8239bf8ce74369fa16f97d289b2a965b43fef6171ca9548"
     },
     {
       "path": "source/app/tests/ama_h03/test_policy.py",
@@ -78,7 +78,7 @@
     }
   ],
   "readback": {
-    "method": "Recomputed SHA-256 from GitHub base64 bytes for 2 modified paths, retained R002 records for unchanged paths.",
+    "method": "SHA256 recomputed from GitHub base64 bytes for changed test file, retained R003 records for unchanged paths.",
     "shared_files_changed": 0
   },
   "assigned_nodes": [
@@ -192,6 +192,23 @@
       }
     ],
     "latest": {
+      "commit": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
+      "run_id": 49701377242,
+      "job_id": 153099292383,
+      "status": "in_progress",
+      "conclusion": null,
+      "expected_additional_cases_per_engine": 7,
+      "observed_counts": null
+    },
+    "regression": {
+      "run": 49694098782,
+      "job": 153074883315,
+      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
+      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
+      "verified_corrected_run": 49694279032
+    },
+    "count_note": "Checks repeat between engines; not unique requirements.",
+    "previous_latest": {
       "commit": "54a330107cc01f0a8512af1397270ef271e0d6cf",
       "run_id": 49700297089,
       "job_id": 153095691354,
@@ -214,47 +231,6 @@
           "digest_source": "GitHub metadata; independent download pending"
         }
       ]
-    },
-    "regression": {
-      "run": 49694098782,
-      "job": 153074883315,
-      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
-      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
-      "verified_corrected_run": 49694279032
-    },
-    "count_note": "Checks repeat between engines; not unique requirements.",
-    "previous_latest": {
-      "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
-      "run_id": 49697016276,
-      "job_id": 153084696367,
-      "status": "completed",
-      "conclusion": "success",
-      "sqlite": 81,
-      "postgres": 79,
-      "observed_counts": 160,
-      "additional_cases_per_engine": 5,
-      "log_summary": [
-        "81 passed, 1 warning in 6.18s",
-        "79 passed, 1 warning in 3.44s"
-      ],
-      "artifacts": [
-        {
-          "id": 16954060510,
-          "name": "ama-h03-evidence",
-          "size_in_bytes": 3059,
-          "digest": "sha256:1c834ece6d68092308b9451293538d3c421c8a9efbae698e22be79e07faccae5",
-          "expired": false,
-          "digest_source": "GitHub metadata; ZIP not independently downloaded"
-        }
-      ],
-      "independent_artifact_verification": {
-        "reported_by": "Claude",
-        "comment_id": 7756716800,
-        "artifact_id": 16954060510,
-        "bytes": 3059,
-        "sha256": "1c834ece6d68092308b9451293538d3c421c8a9efbae698e22be79e07faccae5",
-        "scope": "download and digest reported by reviewer, not independently repeated by H03"
-      }
     },
     "round_r002_runs": [
       {
@@ -308,15 +284,16 @@
     "Namespace global lock prioritizes correctness; no scale benchmark. SQL migration proposal not directly exercised; Claude delivery review of R001 received; line-by-line audit and R002 review pending.",
     "Cart adapter and session factory additions require H00 integration; no cross-worker import. Owner authorization, CSRF and package-data registration must be wired by H00.",
     "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
-    "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 exact candidate CI success; independent delta review pending."
+    "R003 preserves exact fixture-only public text guard. Invalid/missing/mismatched records are excluded before public pagination; direct reads denied; owner withdrawal available. Diagnostic warning logs only (not durable moderation queue); no automatic repair; scan cost not benchmarked; possible repeated warnings. R003 exact candidate CI success; independent delta review pending.",
+    "R005 tests only; preview digest remains unsigned and not proof of human issuance, beneficiary consent is fixture attestation only; UOW proof is isolated local caller transaction, not proof of cross-module composition. CI pending at this cut."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "H00 admission for exact R003 tested candidate; Claude independent review and artifact verification. Contract v2 and integration owned by H00; no real payment or production promotion.",
-  "round": "R003_PUBLIC_LIST_ISOLATION",
+  "next": "Observe terminal CI exact SHA and reconcile H03 local v2 evidence; H00 integration and Claude review separate; no promotion.",
+  "round": "R005_CONTRACT_V2_UOW_AND_CONSENT",
   "supersedes": {
-    "head": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
-    "handoff_blob": "175488fbc3dd6ac4ec48f5fb5ebedcdefb801b67",
-    "handoff_commit": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c"
+    "head": "54a330107cc01f0a8512af1397270ef271e0d6cf",
+    "handoff_blob": "1c27d214758ae4c6f9453c43f7194650b55810fe",
+    "handoff_commit": "7794ce27b0df69ae2831a9a6bbf0a5cae8e9403f"
   },
   "review": {
     "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249638",
@@ -330,5 +307,27 @@
     "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756716800",
     "scope": "Claude delivery review R002 and artifact digest, not code audit",
     "delta": "Record-local exclusions logged by technical id and fixed reason only. HTTP and wishes.list filter before cursor/page count; direct reads remain denied; wrong wish linkage or malformed snapshot excluded; no financial change."
+  },
+  "contract_v2": {
+    "schema": "AMA_PARALLEL_CONTRACT/2",
+    "commit": "d7494df971da9eb5e26632020b34d9dc8785531f",
+    "blob": "b5dc79be7621193186e38afabb96e64c2eaccb96",
+    "path": "docs/ama/parallel/r001/CONTRACT.v2.json",
+    "coordination_comment": 7756846423,
+    "scope": "H03 read UOW and public invalid snapshot filter; v1 unchanged",
+    "implementation": "Existing R003 exported ports use caller SQLAlchemy UOW and reject None; test-only R005 delta asserts same transaction, rollback, no session fallback, role separation. R003 filtering tests rerun. No network or external adapter added.",
+    "integration": "NOT_OBSERVED; H00 owns composition",
+    "local_evidence": "CI_PENDING"
+  },
+  "coverage_review": {
+    "source_comment": 7756860081,
+    "previous": {
+      "direct": 11,
+      "partial": 8,
+      "none": 0,
+      "total": 19
+    },
+    "candidate_delta": "four partial nodes story, beneficiary, public notes, preview targeted by R005; revised counts require terminal CI",
+    "classification": "DIRECT = focal isolated behavior assertion, not full certification"
   }
 }
