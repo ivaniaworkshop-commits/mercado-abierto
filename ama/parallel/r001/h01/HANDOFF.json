@@ -2,8 +2,8 @@
   "schema": "AMA_H01_HANDOFF/1",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
-  "head": "37e04d310e1d2b90d0bbeef294c8772827b20f20",
-  "state": "V2_1_GREEN_PG_RACE_TEST_CANDIDATE_PENDING",
+  "head": "4383564790106a9189131cae0f521db8a994f751",
+  "state": "V2_1_PG_RACE_ISOLATED_PASS_READY_FOR_H00_SNAPSHOT_REVIEW",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -177,7 +177,7 @@
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
     "local_png_decoder": "Pillow verify PASS; HTTP and Chromium image naturalWidth assertion PASS in functional_run"
   },
-  "head_semantics": "head/tested_sha identify last green v2.1; pending PG test candidate changes test source, not backend. H00 may explicitly select immutable abed1e4 handoff / 37e04d3 tested SHA, not implicitly current HEAD.",
+  "head_semantics": "Exact green v2.1 with PG race tests; later HANDOFF only. H00 must select snapshot explicitly; no implicit replacement of admitted 0fc85aa. Local synthetic authority is not actual H02 composition.",
   "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "sha256_at_candidate": {
     ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
@@ -191,8 +191,7 @@
     "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
   },
   "residues": [
-    "PG concurrent reversal/fulfillment test-only candidate pending CI; SQLite explicitly skips PG-only scenarios.",
-    "Claude #7757122607 requests concurrent reverse/fulfillment real PG transactions; H00 owns shared lock ordering and real H02 composition.",
+    "PG race local evidence now PASS; actual H02 authority and cross-module cancellation/fulfillment race with H00 advisory lock pending; Claude review of new race receipt and H00 admission pending.",
     "Wire ratified H00 #7756996365; authoritative H02 adapter, shared lock ordering, real composed rollback/replay/races, migration, independent Claude review still pending.",
     "No exhaustive node coverage; fixture order/cash, no live cross-module adapter or bank settlement; browser unauthorized reports denied at orders-first step, direct cash negatives covered by API.",
     "Expanded suite Claude independent review and H00 admission pending.",
@@ -205,17 +204,17 @@
     "Migration is metadata-based proposal, not integrated Alembic"
   ],
   "functional_code_commit": "101ecb3f7c79c358f29f638d83b1fb9bc3512ac3",
-  "tested_sha": "37e04d310e1d2b90d0bbeef294c8772827b20f20",
+  "tested_sha": "4383564790106a9189131cae0f521db8a994f751",
   "sha256_at_tested": {
     ".github/workflows/ama-parallel-h01.yml": "95ed24e49b825779839f3d8c7a4a9d80e3ae5ca9cc6f1a38e759e814fca14bd1",
-    "ama/parallel/r001/h01/HANDOFF.json": "f92b9fc72ac6ba81a15919d216a901466ea884e4035a736ac3a2bc93f72df5c9",
+    "ama/parallel/r001/h01/HANDOFF.json": "abf083fa235082875aa3cf97a6696b5f929e5d90f2a6f1399af4b091f63a80a8",
     "ama/parallel/r001/h01/README.md": "f4e0d6f11c5151d523f21141b2a1837f0221aca27fa3c73e45b2bc0647fabace",
     "ama/parallel/r001/h01/migrations/README.md": "459d7e6328ff0658d86417a85b671afa88d7fec7237580e688cae865d4041e8f",
     "source/app/rio_pey_codi/ama_h01.py": "ca23db7ee9662bca69d96d6f49f16093742e5b1c3b2caff5903cd243f2277daf",
     "source/app/rio_pey_codi/static/ama/h01/index.html": "1b4d109a75e4863b59fe1c7282d6f5e99a131e2d35906463119eebff2b660e91",
     "source/app/tests/ama_h01/f2e.py": "ff5d896487d118d0165b99a840b75785302fa8064ea5b8a2292ddef80e0dd5b7",
     "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
-    "source/app/tests/ama_h01/test_h01.py": "b0521f20a2e667aa9658bcce0e7cfea4890500a63d93b42db6afd4d37b415a3a"
+    "source/app/tests/ama_h01/test_h01.py": "2fa2b43b4e39081d93414d2d41758c66002d0347f2d90b8629872e25fa70085c"
   },
   "hash_semantics": "sha256_at_tested records historical CI manifest, including historical HANDOFF bytes, not this self-referential document",
   "review": {
@@ -228,7 +227,7 @@
     "status": "RECONCILED_BY_H01_PENDING_REVIEW_OF_DELTA"
   },
   "node_test_trace": {
-    "scope": "v2.1 green; 11 pytest per engine; browser v1 regression; no full certification",
+    "scope": "PG race green; 13 PG cases, 11 SQLite plus 2 intentional PG-only skips; browser v1 regression; no full certification",
     "nodes": [
       {
         "node": "SELL",
@@ -272,9 +271,11 @@
           "test_reverse_denials_rollback_restart_and_race",
           "test_reverse_trusted_allocation_and_no_partial_credit",
           "test_reverse_adapter_alias_and_strict_receipt",
-          "test_reverse_durable_group_fixture_atomic_replay_and_fulfillment"
+          "test_reverse_durable_group_fixture_atomic_replay_and_fulfillment",
+          "test_pg_reverse_vs_fulfillment_observed_lock[cancel]",
+          "test_pg_reverse_vs_fulfillment_observed_lock[fulfill]"
         ],
-        "asserted_and_limits": "inventory, stock, history, concurrency, restart; v2 expiry boundary, exact-once group reversal, same-UOW rollback, race, restart, authorization fixture and no partial credit; actual H02/H00 composition not observed; adapter alias/type denial, durable synthetic cancellation rollback/replay/fulfilled denial; concurrent fulfillment not yet proven"
+        "asserted_and_limits": "inventory, stock, history, concurrency, restart; v2 expiry boundary, exact-once group reversal, same-UOW rollback, race, restart, authorization fixture and no partial credit; actual H02/H00 composition not observed; adapter alias/type denial, durable synthetic cancellation rollback/replay/fulfilled denial; concurrent fulfillment not yet proven; local PG concurrent reversal versus fulfillment, both forced winner scenarios, observed blocking, exact credit and restart; actual H02 remains pending"
       },
       {
         "node": "SELL.CATALOG.NEW",
@@ -586,7 +587,7 @@
         "f2e_log": "PASS"
       }
     },
-    "admission": "V2_1_GREEN_READY_FOR_H00_DECISION",
+    "admission": "PG_RACE_GREEN_READY_FOR_H00_DECISION",
     "wire_hardening": {
       "candidate_sha": "37e04d310e1d2b90d0bbeef294c8772827b20f20",
       "prior_green_sha": "0fc85aa99395a88a000d09a6fb31a147fb1d67b4",
@@ -684,8 +685,8 @@
       "prior_green_handoff": "abed1e45468979e6268c63447afd1b1a22979cd7",
       "run_id": 49703396635,
       "job_id": 153105997325,
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "case": "test_pg_reverse_vs_fulfillment_observed_lock",
       "parameters": [
         "cancel",
@@ -698,8 +699,99 @@
         "chromium": "V1 regression"
       },
       "scope": "Two real PostgreSQL transactions using independent backend PIDs, observed wait via pg_blocking_pids, forced winner each direction, 200 vs 409 and durable stock/reversal ledger, restart replay. Synthetic group authority only; no H02 real adapter, no global cross-module lock ordering claimed.",
-      "artifact": "NOT_OBSERVED",
+      "artifact": 16957140644,
       "claude_request": 7757122607
+    },
+    "pg_race_receipt": {
+      "commit": "4383564790106a9189131cae0f521db8a994f751",
+      "run_id": 49703396635,
+      "job_id": 153105997325,
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 2,
+        "cases": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "test_store_info_revision_and_restart",
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection",
+          "test_expiry_boundary_and_historical_replay",
+          "test_reverse_group_isolation_and_exact_once",
+          "test_reverse_denials_rollback_restart_and_race",
+          "test_reverse_trusted_allocation_and_no_partial_credit",
+          "test_reverse_adapter_alias_and_strict_receipt",
+          "test_reverse_durable_group_fixture_atomic_replay_and_fulfillment"
+        ],
+        "skip_cases": [
+          "test_pg_reverse_vs_fulfillment_observed_lock[cancel]",
+          "test_pg_reverse_vs_fulfillment_observed_lock[fulfill]"
+        ]
+      },
+      "postgres": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "test_store_info_revision_and_restart",
+          "test_orders_positive_cash_negative_and_read_only",
+          "test_reports_dependency_and_projection",
+          "test_expiry_boundary_and_historical_replay",
+          "test_reverse_group_isolation_and_exact_once",
+          "test_reverse_denials_rollback_restart_and_race",
+          "test_reverse_trusted_allocation_and_no_partial_credit",
+          "test_reverse_adapter_alias_and_strict_receipt",
+          "test_reverse_durable_group_fixture_atomic_replay_and_fulfillment",
+          "test_pg_reverse_vs_fulfillment_observed_lock[cancel]",
+          "test_pg_reverse_vs_fulfillment_observed_lock[fulfill]"
+        ]
+      },
+      "race": {
+        "method": "forced each arrival order; separate PG backend PIDs, observed pg_blocking_pids assertion, synthetic group row authority; actual H02 composition not tested",
+        "cancel_wins": {
+          "cancel": 200,
+          "fulfill": 409,
+          "stock_a": 5,
+          "stock_b": 2,
+          "reversals": 1,
+          "replay": "PASS"
+        },
+        "fulfill_wins": {
+          "cancel": 409,
+          "fulfill": 200,
+          "stock_a": 3,
+          "stock_b": 2,
+          "reversals": 0,
+          "post_restart_denial": 403
+        }
+      },
+      "chromium": "PASS v1 regression",
+      "source_manifest": "CI sha256sum -c 9/9; manifest read locally, individual source bytes not independently rehashed",
+      "artifact": {
+        "id": 16957140644,
+        "bytes": 3013,
+        "sha256": "1d2a7edfbbe275666b13d5ac48d684cca9fd7105f7b45c845f94befa33c440de",
+        "local_zip_sha256": "MATCH",
+        "zip_crc": "PASS",
+        "head_readback": "4383564790106a9189131cae0f521db8a994f751",
+        "junit": "SQLite 11 PASS + 2 SKIP; PG 13 PASS",
+        "f2e": "PASS"
+      }
+    },
+    "lock_wire": {
+      "commit": "c8ec696414df8d2ac5a1fc5aac82e7b7dae175e6",
+      "blob": "b7e83c8a7cf3b5316dca3bc0425b172b57198301",
+      "path": "docs/ama/parallel/r001/CONTRACT.v2.LOCK_WIRE.json",
+      "comment": 7757215530,
+      "terminal_comment": 7757221657,
+      "policy": "H00 composed PG domain UOW acquires transaction-scoped advisory lock (65100,7001) before local row locks; no worker changes or claim of fine-grained order",
+      "h00_checkout_race_run": 49703399241,
+      "h00_checkout_race_status": "success reported by H00; not independently replayed by H01",
+      "local_scope": "H01 race tests do not take the composed advisory lock; prove local group serialization only"
     }
   },
   "v1_tested_sha": "f257808545588dec20609a17e03612dcfbc41be4",
@@ -812,5 +904,16 @@
     "source/app/tests/ama_h01/f2e.py": "ff5d896487d118d0165b99a840b75785302fa8064ea5b8a2292ddef80e0dd5b7",
     "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
     "source/app/tests/ama_h01/test_h01.py": "85e06dce14d28d461a826cac799bd28fa1c2719fdeb987ae6fdc8ac4e87982d8"
+  },
+  "sha256_at_v2_1_prior_tested": {
+    ".github/workflows/ama-parallel-h01.yml": "95ed24e49b825779839f3d8c7a4a9d80e3ae5ca9cc6f1a38e759e814fca14bd1",
+    "ama/parallel/r001/h01/HANDOFF.json": "f92b9fc72ac6ba81a15919d216a901466ea884e4035a736ac3a2bc93f72df5c9",
+    "ama/parallel/r001/h01/README.md": "f4e0d6f11c5151d523f21141b2a1837f0221aca27fa3c73e45b2bc0647fabace",
+    "ama/parallel/r001/h01/migrations/README.md": "459d7e6328ff0658d86417a85b671afa88d7fec7237580e688cae865d4041e8f",
+    "source/app/rio_pey_codi/ama_h01.py": "ca23db7ee9662bca69d96d6f49f16093742e5b1c3b2caff5903cd243f2277daf",
+    "source/app/rio_pey_codi/static/ama/h01/index.html": "1b4d109a75e4863b59fe1c7282d6f5e99a131e2d35906463119eebff2b660e91",
+    "source/app/tests/ama_h01/f2e.py": "ff5d896487d118d0165b99a840b75785302fa8064ea5b8a2292ddef80e0dd5b7",
+    "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
+    "source/app/tests/ama_h01/test_h01.py": "b0521f20a2e667aa9658bcce0e7cfea4890500a63d93b42db6afd4d37b415a3a"
   }
 }
