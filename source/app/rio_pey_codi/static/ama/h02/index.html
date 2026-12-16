@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMA · Comprador · H02</title>
+<style>body{font:16px system-ui;max-width:900px;margin:auto;padding:20px;background:#f5f7fa;color:#172235}section{background:white;margin:14px 0;padding:18px;border:1px solid #dbe2ea;border-radius:12px}button,input,select{font:inherit;padding:9px;margin:4px;max-width:95%}button{cursor:pointer}button:disabled{cursor:not-allowed}label{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}#status{color:#8c3700}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}</style>
+<h1>Mercado Abierto · Comprador</h1><p>Entorno aislado. Solo productos, identidades, entrega y cobros simulados.</p>
+<section id="fixture" hidden><h2>Sesión de prueba</h2><select id="who"><option>test-buyer-a</option><option>test-buyer-b</option></select><button data-testid="login" id="login">Entrar en fixture</button><span id="identity"></span></section>
+<section><h2>Catálogo</h2><input id="search" placeholder="Buscar producto" data-testid="search"><select id="category"><option value="">Todas</option><option>Juguetes</option><option>Papelería</option></select><button id="find" data-testid="find">Buscar</button><div id="products"></div></section>
+<section><h2>Mis carritos</h2><label>Nombre <input id="cartName" value="Mi compra"></label><button id="new" data-testid="new-cart">Crear carrito</button><select id="cartSelect" data-testid="cart-select"></select><button id="reload">Abrir</button><div id="cart"></div><label>Notas <input id="notes"></label><label>Presupuesto en centavos <input id="budget" type="number" min="0" value="0"></label><button id="saveInfo">Guardar datos</button><button id="reprice">Actualizar precios</button><button id="clear">Vaciar con confirmación</button></section>
+<section><h2>Revisión y pedido</h2><label>Entrega <select id="mode"><option value="">Elegir</option><option>PICKUP</option><option>DELIVERY</option></select></label><button id="quote" data-testid="quote">Cotizar</button><pre id="review"></pre><label><input id="accept" type="checkbox">Acepto el total y entrega simulada</label><button id="confirm" data-testid="confirm">Confirmar pedido simulado</button><button id="pay" data-testid="pay">Simular pago (no bancario)</button><button id="orders">Mis pedidos</button><pre id="receipt" data-testid="receipt"></pre></section>
+<p id="status" role="status" data-testid="status"></p>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), prefix="/api/ama/v1/buyer";
+let active=null, reviewed=null, order=null, identity=null, fixture=false, guestSelection=[];
+function status(msg){$("status").textContent=msg}
+async function request(path,body,fixturePath=false){
+ const headers={};if(body!==undefined){headers["Content-Type"]="application/json";headers["Idempotency-Key"]=crypto.randomUUID();if(fixture)headers["X-Fixture-CSRF"]="h02-test-only"}
+ const r=await fetch((fixturePath?"":prefix)+path,{method:body===undefined?"GET":"POST",headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"same-origin"});
+ const data=await r.json();if(!r.ok)throw Error(typeof data.detail==="string"?data.detail:r.status);return data;
+}
+const guard=fn=>async()=>{try{await fn();status("OK")}catch(e){status(e.message)}};
+function button(label,fn,test){let b=document.createElement("button");b.textContent=label;if(test)b.dataset.testid=test;b.onclick=guard(fn);return b}
+function node(parent,tag,txt){const el=document.createElement(tag);el.textContent=txt;parent.append(el);return el}
+async function catalog(){
+ const data=await request("/catalog?"+new URLSearchParams({q:$("search").value,category:$("category").value}));
+ $("products").replaceChildren();
+ for(const p of data.items){let d=node($("products"),"div","");node(d,"strong",p.name+" · $"+(p.price_minor/100).toFixed(2));node(d,"p",p.description+" · "+p.stock_available+" disponibles · "+p.merchant_id);
+ d.append(button("Ficha",async()=>{const x=await request("/catalog/"+encodeURIComponent(p.offer_id));status(x.name+" · "+x.unit+" · "+x.description)}));
+ d.append(button("Añadir",async()=>{if(!identity){guestSelection.push(p);status("Selección local pendiente de sesión");return}if(!active)await newCart();await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision})},"add-"+p.offer_id))}
+}
+async function carts(){
+ const xs=await request("/carts");$("cartSelect").replaceChildren();
+ for(const c of xs){const opt=node($("cartSelect"),"option",c.name+" · "+c.state);opt.value=c.id}
+ if(active&&xs.some(x=>x.id===active.id))$("cartSelect").value=active.id;
+ if(xs.length){active=await request("/carts/"+$("cartSelect").value);renderCart()}else{active=null;$("cart").replaceChildren()}
+}
+async function newCart(){active=await request("/carts",{name:$("cartName").value});await carts()}
+async function edit(b){if(!active)throw Error("Elige carrito");active=await request("/carts/"+active.id+"/edit",{expected_revision:active.revision,...b});reviewed=null;$("review").textContent="";renderCart()}
+function renderCart(){
+ $("cart").replaceChildren();node($("cart"),"h3",active.name+" · "+active.state);
+ $("notes").value=active.notes;$("budget").value=active.budget_minor;
+ for(const l of active.lines){let d=node($("cart"),"div",l.name+" × "+l.qty+" · "+l.price_minor+" centavos ");d.append(button("+",()=>edit({op:"qty",offer_id:l.offer_id,qty:l.qty+1})));d.append(button("−",()=>edit(l.qty===1?{op:"remove",offer_id:l.offer_id}:{op:"qty",offer_id:l.offer_id,qty:l.qty-1})));d.append(button("Quitar",()=>edit({op:"remove",offer_id:l.offer_id})))}
+}
+$("find").onclick=guard(catalog);$("new").onclick=guard(newCart);$("reload").onclick=guard(async()=>{active=await request("/carts/"+$("cartSelect").value);renderCart()});
+$("cartSelect").onchange=$("reload").onclick;
+$("saveInfo").onclick=guard(()=>edit({op:"info",notes:$("notes").value,budget_minor:Number($("budget").value)}));
+$("reprice").onclick=guard(()=>edit({op:"reprice"}));
+$("clear").onclick=guard(async()=>{if(window.confirm("¿Vaciar carrito?"))await edit({op:"clear",confirm:true})});
+$("quote").onclick=guard(async()=>{if(!active)throw Error("Elige carrito");reviewed=await request("/checkout/quote",{cart_id:active.id,expected_revision:active.revision,delivery_mode:$("mode").value,synthetic_destination_id:"test-destination-a"});$("review").textContent=JSON.stringify(reviewed,null,2);$("accept").checked=false});
+$("confirm").onclick=guard(async()=>{if(!reviewed||!$("accept").checked)throw Error("Acepta la revisión");order=await request("/checkout/confirm",{quote_id:reviewed.id,expected_revision:reviewed.revision,total_minor:reviewed.total_minor,accept:true});$("receipt").textContent=JSON.stringify(order,null,2);await carts();await catalog()});
+$("pay").onclick=guard(async()=>{if(!order)throw Error("Elige pedido");order=await request("/checkout/pay",{order_id:order.order_id,expected_revision:order.revision,accept_simulation:true});$("receipt").textContent=JSON.stringify(order,null,2)});
+$("orders").onclick=guard(async()=>{$("receipt").textContent=JSON.stringify(await request("/orders"),null,2)});
+$("login").onclick=guard(async()=>{let previous=identity;identity=(await request("/fixture/session/"+$("who").value,{},true)).user_id;$("identity").textContent=identity;if(previous&&previous!==identity){active=null;order=null;reviewed=null;guestSelection=[];$("receipt").textContent="";$("review").textContent=""}await carts();if(guestSelection.length){if(!active)await newCart();for(const p of guestSelection)await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision});guestSelection=[]}});
+(async()=>{try{const r=await fetch("/fixture/session");if(r.ok){fixture=true;$("fixture").hidden=false;identity=(await r.json()).user_id;$("identity").textContent=identity||"Visitante";if(identity)await carts()}}catch(e){}try{await catalog()}catch(e){status(e.message)}})();
+</script></html>
