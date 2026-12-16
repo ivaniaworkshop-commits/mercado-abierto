@@ -3,7 +3,7 @@
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
   "head": "37e04d310e1d2b90d0bbeef294c8772827b20f20",
-  "state": "V2_1_ISOLATED_CI_PASS_READY_FOR_H00_SNAPSHOT_REVIEW",
+  "state": "V2_1_GREEN_PG_RACE_TEST_CANDIDATE_PENDING",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -177,7 +177,7 @@
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
     "local_png_decoder": "Pillow verify PASS; HTTP and Chromium image naturalWidth assertion PASS in functional_run"
   },
-  "head_semantics": "Exact green v2.1 tested SHA; subsequent HANDOFF-only delta. H00 selected previous 0fc85aa; v2.1 not implicitly admitted. Integrated authority and concurrency pending.",
+  "head_semantics": "head/tested_sha identify last green v2.1; pending PG test candidate changes test source, not backend. H00 may explicitly select immutable abed1e4 handoff / 37e04d3 tested SHA, not implicitly current HEAD.",
   "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "sha256_at_candidate": {
     ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
@@ -191,6 +191,7 @@
     "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
   },
   "residues": [
+    "PG concurrent reversal/fulfillment test-only candidate pending CI; SQLite explicitly skips PG-only scenarios.",
     "Claude #7757122607 requests concurrent reverse/fulfillment real PG transactions; H00 owns shared lock ordering and real H02 composition.",
     "Wire ratified H00 #7756996365; authoritative H02 adapter, shared lock ordering, real composed rollback/replay/races, migration, independent Claude review still pending.",
     "No exhaustive node coverage; fixture order/cash, no live cross-module adapter or bank settlement; browser unauthorized reports denied at orders-first step, direct cash negatives covered by API.",
@@ -676,6 +677,29 @@
       "manifest_commit": "e2ec5f22f9ce9f051f8dbbb6525e3099a23a598e",
       "selected_sha": "0fc85aa99395a88a000d09a6fb31a147fb1d67b4",
       "claude_confirmation": 7757121968
+    },
+    "pg_race_candidate": {
+      "sha": "4383564790106a9189131cae0f521db8a994f751",
+      "prior_green_sha": "37e04d310e1d2b90d0bbeef294c8772827b20f20",
+      "prior_green_handoff": "abed1e45468979e6268c63447afd1b1a22979cd7",
+      "run_id": 49703396635,
+      "job_id": 153105997325,
+      "status": "in_progress",
+      "conclusion": null,
+      "case": "test_pg_reverse_vs_fulfillment_observed_lock",
+      "parameters": [
+        "cancel",
+        "fulfill"
+      ],
+      "expected": {
+        "postgres_pass": 13,
+        "sqlite_pass": 11,
+        "sqlite_skipped": 2,
+        "chromium": "V1 regression"
+      },
+      "scope": "Two real PostgreSQL transactions using independent backend PIDs, observed wait via pg_blocking_pids, forced winner each direction, 200 vs 409 and durable stock/reversal ledger, restart replay. Synthetic group authority only; no H02 real adapter, no global cross-module lock ordering claimed.",
+      "artifact": "NOT_OBSERVED",
+      "claude_request": 7757122607
     }
   },
   "v1_tested_sha": "f257808545588dec20609a17e03612dcfbc41be4",
