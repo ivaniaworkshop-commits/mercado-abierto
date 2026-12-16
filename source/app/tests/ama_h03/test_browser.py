@@ -165,3 +165,75 @@ def test_browser_remediation_queue(tmp_path):
             assert s.execute(select(ledger)).all()==[]
     finally:
         server.should_exit=True;thread.join(10);app.state.engine.dispose()
+
+
+def test_browser_session_mode_authority_and_csrf(tmp_path):
+    from rio_pey_codi.ama_h03 import wishes
+    app=make_app(f"sqlite:///{tmp_path/'session-browser.db'}",ui_mode="session")
+    sock=socket.socket();sock.bind(("127.0.0.1",0))
+    port=sock.getsockname()[1]
+    server=uvicorn.Server(uvicorn.Config(app,log_level="warning"))
+    thread=threading.Thread(target=lambda:server.run(sockets=[sock]),daemon=True);thread.start()
+    deadline=time.monotonic()+10
+    while not server.started and time.monotonic()<deadline:time.sleep(.05)
+    assert server.started
+    base=f"http://127.0.0.1:{port}"
+    def session(browser, role_id):
+        sid,(principal,csrf)=next((k,v) for k,v in app.state.session_tokens.items() if v[0]["user_id"]==role_id)
+        context=browser.new_context()
+        context.add_cookies([{"name":"h03_fixture_session","value":sid,"url":base,"httpOnly":True,"sameSite":"Strict"}])
+        return context,csrf
+    def click(page,selector,expected):
+        page.locator("#output").evaluate("(e)=>e.textContent=''")
+        page.locator(selector).click()
+        expect(page.locator("#output")).to_contain_text(expected)
+        return json.loads(page.locator("#output").inner_text())
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            guest=browser.new_context()
+            g=guest.new_page();g.goto(base+"/h03/")
+            expect(g.locator("#session-status")).to_contain_text("Invitado")
+            expect(g.locator("#actor")).to_be_hidden()
+            expect(g.locator("#remediation-panel")).to_be_hidden()
+            assert click(g,"#list",'"items": []')["items"]==[]
+            fake={"X-H03-Test-Actor":"test-operator","X-H03-Test-CSRF":"test-only"}
+            assert guest.request.post(base+"/api/ama/v1/wish/ops/remediation/scan",headers=fake,data={}).status==401
+            owner,csrf=session(browser,"test-buyer-a")
+            page=owner.new_page()
+            requests=[]
+            page.on("request",lambda r:requests.append(r.all_headers()) if "/api/ama/v1/wish/" in r.url and r.method=="POST" else None)
+            page.goto(base+"/h03/")
+            expect(page.locator("#session-status")).to_contain_text("BUYER")
+            expect(page.locator("#actor")).to_be_hidden()
+            expect(page.locator("#remediation-owner")).to_be_visible()
+            expect(page.locator("#remediation-ops")).to_be_hidden()
+            page.locator("#actor").evaluate("(e)=>{e.value='test-operator';e.dispatchEvent(new Event('change'))}")
+            expect(page.locator("#remediation-ops")).to_be_hidden()
+            page.locator("#consent").check()
+            page.locator('meta[name="csrf-token"]').evaluate("(e)=>e.remove()")
+            click(page,"#draft","403 csrf_token_required")
+            assert requests==[]
+            assert owner.request.post(base+"/api/ama/v1/wish/ops/remediation/scan",headers=fake,data={}).status==403
+            assert owner.request.post(base+"/api/ama/v1/wish/ops/remediation/scan",headers={**fake,"X-CSRF-Token":csrf},data={}).status==403
+            page.reload();expect(page.locator("#session-status")).to_contain_text("BUYER")
+            page.locator("#consent").check()
+            draft=click(page,"#draft","PRIVATE")
+            assert len(requests)==1
+            assert requests[0]["x-csrf-token"]==csrf
+            assert "x-h03-test-actor" not in requests[0] and "x-h03-test-csrf" not in requests[0]
+            page.reload();expect(page.locator("#session-status")).to_contain_text("BUYER")
+            assert click(page,"#own",draft["wish_id"])["items"][0]["wish_id"]==draft["wish_id"]
+            operator,_=session(browser,"test-operator")
+            ops=operator.new_page();ops.goto(base+"/h03/")
+            expect(ops.locator("#session-status")).to_contain_text("OPERATOR")
+            expect(ops.locator("#remediation-ops")).to_be_visible()
+            expect(ops.locator("#remediation-owner")).to_be_hidden()
+            assert click(ops,"#remediation-scan",'"created": 0')["created"]==0
+            browser.close()
+        with app.state.factory() as db:
+            rows=db.execute(select(wishes)).mappings().all()
+            assert len(rows)==1 and rows[0]["owner_id"]=="test-buyer-a"
+            assert db.execute(select(ledger)).all()==[]
+    finally:
+        server.should_exit=True;thread.join(10);app.state.engine.dispose()
