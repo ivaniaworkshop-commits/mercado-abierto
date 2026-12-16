@@ -1,0 +1,32 @@
+name: AMA H04 isolated RFQ
+on:
+  push:
+    branches: [ama/parallel-c-r001/h04]
+permissions:
+  contents: read
+jobs:
+  h04:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e 'source/app[test]' playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: HTTP and browser F2E
+        working-directory: source/app
+        run: |
+          set -o pipefail
+          mkdir -p ../../h04-evidence
+          python -m pytest tests/ama_h04 -q --junitxml=../../h04-evidence/junit.xml | tee ../../h04-evidence/test.log
+      - if: always()
+        run: |
+          git rev-parse HEAD > h04-evidence/head.txt
+          cd h04-evidence && sha256sum *.txt *.xml *.log > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h04-f2e
+          path: h04-evidence/
