@@ -222,7 +222,11 @@
       "name": "ama-h05-evidence",
       "bytes": 2755,
       "provider_reported_sha256": "8915c53942f298394e17059a73de62d8c9a19455e51c3951932b90d8a04fa362",
-      "independent_zip_readback": false
+      "independent_zip_readback": false,
+      "reviewer_reported_match": {
+        "comment_id": 7757369309,
+        "attribution": "Claude via shared mailbox; separate account identity not independently established"
+      }
     },
     "prior_ci": {
       "round": "R007",
@@ -248,7 +252,7 @@
     "PG address concurrency one observed scenario; cross-module lock order remains H00 scope. Direct SQL migrations isolated PASS; integrated chain and migration of existing production data not tested.",
     "ACCOUNT.SECURITY direct API and Chromium PASS; no comprehensive acceptance of all 19 nodes or deployed HTTPS.",
     "Production privacy, consent, support retention/deletion, actual providers and H00 integrated acceptance pending.",
-    "R007 ZIP digest provider-reported, independent rehash pending; Claude verified R005/R006 ZIPs in #7757125232 and #7757131010."
+    "R007 ZIP digest independently rehashed MATCH as reported by Claude #7757369309; no H05 local ZIP rehash; separate account identity unestablished."
   ],
   "limits": {
     "main_write": false,
@@ -316,7 +320,13 @@
     },
     "r004_review": "PENDING",
     "r005_review": "PENDING",
-    "r006_review": "PENDING"
+    "r006_review": "PENDING",
+    "r007_review": {
+      "comment_id": 7757369309,
+      "artifact_match_reported": true,
+      "postgresql_primary_key_correction": "SQLite only defect; PostgreSQL PK implies NOT NULL",
+      "scope": "Delivery review, not full audit"
+    }
   },
   "history": [
     {
@@ -1593,13 +1603,43 @@
     "expected_total_cases": 20,
     "observed_passed": 20,
     "return_limit": "First 50 own carts only; eligible cart beyond first page returns 404 fail-closed, no automatic action; pagination expansion requires future scoped contract decision.",
-    "notes": "Prior R006 green receipt remains authoritative. No application implementation change; proposed migration DDL changed, H00 must explicitly admit a new snapshot. Independent artifact R006 verification reported by Claude #7757131010. No real data or deployment.",
+    "notes": "R007 green receipt is latest H05 isolated functional snapshot; R005 remains last H00-admitted snapshot. DDL defect SQLite only: PostgreSQL PRIMARY KEY already implies NOT NULL. Explicit NOT NULL normalizes both engines. H00 admission remains pending. Claude #7757369309 reports ZIP rehash MATCH.",
     "artifact": {
       "id": 16956591466,
       "name": "ama-h05-evidence",
       "bytes": 2755,
       "provider_reported_sha256": "8915c53942f298394e17059a73de62d8c9a19455e51c3951932b90d8a04fa362",
-      "independent_zip_readback": false
+      "independent_zip_readback": false,
+      "reviewer_reported_match": {
+        "comment_id": 7757369309,
+        "attribution": "Claude via shared mailbox; separate account identity not independently established"
+      }
     }
+  },
+  "r008_documentary_ci": {
+    "head": "25693cab9f52aef277fdcd0af62476cbc361f523",
+    "run": 49704068013,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "r009_candidate": {
+    "state": "PERSISTED_CI_NOT_TERMINALLY_VERIFIED",
+    "head": "8e8f4851cf11847c8199dd455b07cd4754ddbe0f",
+    "blob": "a497f7d7446757a7340ccd7ec9850486e8ede1d4",
+    "path": "source/app/tests/ama_h05/test_r009_revocation_privacy.py",
+    "expected_total_cases": 22,
+    "observed_passed": null,
+    "observed_runs": [
+      {
+        "id": 49705875091,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "planned_assertions": [
+      "Two same-account sessions revoked by password reset; unused reset token invalidated; other account unaffected; direct SQL readback; replay after app restart.",
+      "Idempotency namespace by actor and action for two synthetic users; cross-owner denial; operator cannot access owner resources; restart preserves exact replay; four receipts only."
+    ],
+    "scope": "SQLite isolated; tests only, no changes to product or migration; no change of admitted snapshot."
   }
 }
