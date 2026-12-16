@@ -47,7 +47,7 @@ event.listen(ledger, "after_create", DDL(
     "CREATE TRIGGER ama_h03_ledger_no_delete BEFORE DELETE ON ama_h03_ledger BEGIN SELECT RAISE(ABORT, 'append_only'); END"
 ).execute_if(dialect="sqlite"))
 event.listen(ledger, "after_create", DDL(
-    "CREATE OR REPLACE FUNCTION ama_h03_ledger_immutable() RETURNS trigger LANGUAGE plpgsql AS $ BEGIN RAISE EXCEPTION 'append_only'; END; $"
+    "CREATE OR REPLACE FUNCTION ama_h03_ledger_immutable() RETURNS trigger LANGUAGE plpgsql AS $h03$ BEGIN RAISE EXCEPTION 'append_only'; END; $h03$"
 ).execute_if(dialect="postgresql"))
 event.listen(ledger, "after_create", DDL(
     "CREATE TRIGGER ama_h03_ledger_immutable BEFORE UPDATE OR DELETE ON ama_h03_ledger FOR EACH ROW EXECUTE FUNCTION ama_h03_ledger_immutable()"
