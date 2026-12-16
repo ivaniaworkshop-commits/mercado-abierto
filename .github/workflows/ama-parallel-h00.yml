@@ -185,9 +185,26 @@ jobs:
       - run: python -m pip install -e 'source/app[test]' playwright
       - run: python -m playwright install --with-deps chromium
       - name: Composed Chromium trajectories with real AccountService
-        run: python -m pytest -q source/app/tests/ama_h00/test_browser_composed.py --junitxml=h00-browser.xml
+        timeout-minutes: 8
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p h00-browser-evidence
+          git rev-parse HEAD > h00-browser-evidence/HEAD
+          result=0
+          for case in account_cart_checkout_and_cancel rfq_to_account_awarded_price seller_catalog_to_authenticated_buyer wish_obligation_blocks_checkout_real_session; do
+            echo "::group::Chromium case $case"
+            set +e
+            timeout --signal=TERM --kill-after=8s 90s python -u -m pytest -vv -s --tb=short -o faulthandler_timeout=25 "source/app/tests/ama_h00/test_browser_composed.py::test_browser_$case" --junitxml="h00-browser-evidence/$case.xml" 2>&1 | tee "h00-browser-evidence/$case.log"
+            statuses=("${PIPESTATUS[@]}")
+            set -e
+            printf '%s\t%s\t%s\n' "$case" "${statuses[0]}" "${statuses[1]}" >> h00-browser-evidence/results.tsv
+            if [[ "${statuses[0]}" != 0 || "${statuses[1]}" != 0 ]]; then result=1; fi
+            echo "::endgroup::"
+          done
+          exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: h00-browser-evidence
-          path: h00-browser.xml
+          path: h00-browser-evidence/

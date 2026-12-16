@@ -7,6 +7,8 @@ import time
 from datetime import datetime, timedelta, timezone
 import uvicorn
 from playwright.sync_api import sync_playwright, expect
+
+expect.set_options(timeout=8000)
 from sqlalchemy import insert, update, select
 from h00_smoke_app import make_smoke_app
 from rio_pey_codi import ama_h01 as h01
@@ -40,6 +42,9 @@ def form(page,identifier,fields):
     f.locator("button").first.click()
 
 def onboard(page,base,mail,email):
+    page.set_default_timeout(8000)
+    page.set_default_navigation_timeout(10000)
+    print("browser synthetic onboarding start",flush=True)
     page.goto(base+"/ama/h05/")
     expect(page.locator("#status")).to_have_text("Inicia sesión para consultar tu cuenta")
     form(page,"signup",{"email":email,"password":"fixture-only-passphrase","business_name":"Negocio ficticio"})
@@ -47,12 +52,16 @@ def onboard(page,base,mail,email):
     token=next(x["token"] for x in mail.outbox if x["email"]==email and x["kind"]=="verify")
     form(page,"verify",{"token":token})
     expect(page.locator("#status")).to_have_text("Cuenta autenticada")
+    print("browser synthetic onboarding complete",flush=True)
     return json.loads(page.locator("#result").inner_text())
 
 def click_wait(page,selector,path,status=200,method="POST"):
-    with page.expect_response(lambda r:r.url.split("?")[0].endswith(path) and r.request.method==method) as resp:
+    # No response body, token or cookie emitted to diagnostics.
+    print(f"browser action {method} {selector}",flush=True)
+    with page.expect_response(lambda r:r.url.split("?")[0].endswith(path) and r.request.method==method,timeout=10000) as resp:
         page.locator(selector).click()
     result=resp.value
+    print(f"browser response {method} {selector}: {result.status}",flush=True)
     assert result.status==status,(path,result.status,result.text())
     return result.json()
 
