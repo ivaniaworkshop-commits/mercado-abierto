@@ -449,10 +449,15 @@ def test_reconcile_foreign_order_denied_and_return_stays_hold(env):
             case_id=case_id,amount_minor=25))
         s.execute(insert(cases).values(id=case_id,wish_id=w,kind="EXCESS",state="OPEN",
             detail={"amount_minor":25,"decision":"HOLD","policy":"R005A.DELTA06"}))
+        for kind,amount in [("RESERVED",100),("CONFIRMED",100),("EXCESS_UNAPPLIED",25)]:
+            s.execute(insert(ledger).values(id=uuid4().hex,wish_id=w,contribution_id=cid,actor_id=B,
+                offer_id="test-offer-a",kind=kind,amount_minor=amount,created_at="2026-12-15T00:00:00+00:00"))
+        before=[dict(x) for x in s.execute(select(ledger).order_by(ledger.c.id)).mappings()]
     assert get(c,f"/{w}/reconcile?order_id=test-order-a",B).status_code==403
     q=get(c,f"/{w}/reconcile?order_id=test-order-a",A)
     assert q.status_code==200 and q.json()["execution"]=="DENY_REAL"
     assert q.json()["order"]=={"order_id":"test-order-a","state":"DRAFT","revision":1}
+    assert q.json()["funding"]=={"pending_minor":0,"confirmed_minor":100,"unapplied_minor":25,"has_open_case":True}
     app.state.fixture["order"]["owner_id"]=B
     assert get(c,f"/{w}/reconcile?order_id=test-order-a",A).status_code==404
     body={"expected_revision":rev,"case_id":case_id,"decision":"RETURN_REQUESTED","amount_minor":25,"consent":True}
@@ -464,6 +469,6 @@ def test_reconcile_foreign_order_denied_and_return_stays_hold(env):
     assert q.json()["review"]["bank_settlement"]=="NOT_VERIFIED"
     assert post(c,f"/{w}/excess-review",body,B,"return-hold").json()==q.json()
     with app.state.factory() as s:
-        assert s.execute(select(ledger)).all()==[]
+        assert [dict(x) for x in s.execute(select(ledger).order_by(ledger.c.id)).mappings()]==before
         row=s.execute(select(cases).where(cases.c.id==case_id)).mappings().one()
         assert row["state"]=="OPEN" and row["detail"]["execution"]=="HOLD"
