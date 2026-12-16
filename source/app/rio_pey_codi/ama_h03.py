@@ -138,6 +138,39 @@ def safe_text(value):
         fail(422,"unsafe_public_text")
     return value.strip()
 
+# Until H00 privacy review, public output is limited to exact synthetic literals.
+# A classifier PASS is not permission to publish user-authored text.
+_TEST_PUBLIC_TEXT = {
+    "title": ("Deseo de ejemplo",),
+    "story": ("Lectura ficticia", "Proyecto de lectura de ejemplo", "Texto borrador no visible"),
+    "note": ("", "Nota ficticia"),
+}
+_TEST_OFFER_NAMES = {"test-offer-a": "Producto ficticio A", "test-offer-b": "Producto ficticio B"}
+
+def require_fixture_public_snapshot(snap):
+    """Fail closed for new and previously stored snapshots, including read ports."""
+    if not isinstance(snap, dict) or set(snap) != {
+        "wish_id", "title", "story", "beneficiary", "lines", "target_minor", "cart_revision"
+    }:
+        fail(409, "privacy_review_required")
+    if (not isinstance(snap["wish_id"], str) or not re.fullmatch(r"[0-9a-f]{32}", snap["wish_id"])
+        or snap["title"] not in _TEST_PUBLIC_TEXT["title"]
+        or snap["story"] not in _TEST_PUBLIC_TEXT["story"]
+        or snap["beneficiary"] not in ("self", "other")
+        or type(snap["target_minor"]) is not int or type(snap["cart_revision"]) is not int
+        or not isinstance(snap["lines"], list) or not snap["lines"]):
+        fail(409, "privacy_review_required")
+    for line in snap["lines"]:
+        if not isinstance(line, dict) or set(line) != {
+            "offer_id", "name", "qty", "price_minor", "offer_revision", "note"
+        }:
+            fail(409, "privacy_review_required")
+        if (not isinstance(line["offer_id"], str) or line["offer_id"] not in _TEST_OFFER_NAMES
+            or line["name"] != _TEST_OFFER_NAMES[line["offer_id"]]
+            or line["note"] not in _TEST_PUBLIC_TEXT["note"]
+            or any(type(line[k]) is not int for k in ("qty", "price_minor", "offer_revision"))):
+            fail(409, "privacy_review_required")
+
 class Body(BaseModel):
     model_config = ConfigDict(extra="forbid")
 class Draft(Body):
@@ -279,6 +312,7 @@ def build_router(*, ports, principal_dependency):
         pub = one(s, publications, publications.c.id == w["publication_id"])
         if not pub: fail(503, "publication_missing")
         x = dict(pub["snapshot"])
+        require_fixture_public_snapshot(x)
         x.pop("cart_revision",None)
         x.update(publication_id=pub["id"],revision=w["revision"],state=w["state"],funding=obligations(s,w["id"]))
         return x
@@ -338,6 +372,7 @@ def build_router(*, ports, principal_dependency):
                 fail(409,"obligations_require_reconciliation")
             snap=snapshot(s,p,w)
             if body.preview_token!=digest([w["revision"],snap]): fail(409,"preview_changed")
+            require_fixture_public_snapshot(snap)
             pid=uuid4().hex
             s.execute(insert(publications).values(id=pid,wish_id=wid,snapshot=snap))
             n=move(s,w,state="PUBLISHED_TEST",publication_id=pid)
@@ -533,6 +568,7 @@ def build_read_ports(*, session_factory):
             else:
                 pub=one(uow,publications,publications.c.id==w["publication_id"])
                 if not pub:fail(503,"publication_missing")
+                require_fixture_public_snapshot(pub["snapshot"])
                 snap={k:v for k,v in pub["snapshot"].items() if k!="cart_revision"}
                 items.append(snap | {"publication_id":pub["id"],"revision":w["revision"],"state":w["state"]})
         return {"items":items[:limit],"next_cursor":items[limit-1]["wish_id"] if len(items)>limit else None}
