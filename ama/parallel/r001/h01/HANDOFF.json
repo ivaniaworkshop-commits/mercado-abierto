@@ -3,7 +3,7 @@
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
   "head": "0fc85aa99395a88a000d09a6fb31a147fb1d67b4",
-  "state": "V2_ISOLATED_CI_PASS_WIRE_AND_COMPOSITION_PENDING",
+  "state": "V2_RATIFIED_WIRE_HARDENING_PERSISTED_CI_PENDING",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -177,7 +177,7 @@
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
     "local_png_decoder": "Pillow verify PASS; HTTP and Chromium image naturalWidth assertion PASS in functional_run"
   },
-  "head_semantics": "Exact v2 green CI; later HANDOFF only. V1 selected separately by H00. V2 requires trusted wire ratification and independent review before composition.",
+  "head_semantics": "head/tested_sha still identify previous green v2 0fc85aa9; wire-hardening candidate is a functional delta not admissible as documentation-only. H00 selects exact green snapshot explicitly.",
   "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "sha256_at_candidate": {
     ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
@@ -191,7 +191,8 @@
     "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
   },
   "residues": [
-    "V2 isolated green, pending independent Claude review, H00/H02 trusted adapter ratification, migration and integrated cancellation; no new H01 Claude response at mailbox cut 372 comments.",
+    "Wire ratified H00 #7756996365; authoritative H02 adapter, shared lock ordering, real composed rollback/replay/races, migration, independent Claude review still pending.",
+    "New wire-hardening candidate requires its own green CI; previous V2 receipt preserved.",
     "No exhaustive node coverage; fixture order/cash, no live cross-module adapter or bank settlement; browser unauthorized reports denied at orders-first step, direct cash negatives covered by API.",
     "Expanded suite Claude independent review and H00 admission pending.",
     "H00 admission and integrated F2E pending; independent review of this reconciliation delta pending",
@@ -457,8 +458,15 @@
     "output": "{state:REVERSED,order_id,group_id,reservation_id,lines}",
     "adapter_proposal": {
       "shape": "catalog_ports(clock, reverse_authorize=callback); callback(principal,normalized_request,uow) -> exactly {authorized:true,actor,order_id,group_id,reservation_id,lines}",
-      "status": "PENDING_H00_RATIFICATION; H00 #7756969139 announced intention, not terminal approval",
-      "requirements": "trusted same-UOW order/group authorization, ownership, expected revision, eligible unfulfilled allocation, and historical exact replay; missing ->503; no raw endpoint"
+      "status": "RATIFIED_WITH_GUARDS_FOR_SANDBOX",
+      "requirements": "trusted same-UOW order/group authorization, ownership, expected revision, eligible unfulfilled allocation, and historical exact replay; missing ->503; no raw endpoint",
+      "ratification": {
+        "commit": "dd29587b2acec09941584b7023e9d2036ad53d1f",
+        "blob": "494b5c676f27e35667bab67318307f7043c6feba",
+        "path": "docs/ama/parallel/r001/CONTRACT.v2.REVERSE_WIRE.json",
+        "comment": 7756996365,
+        "integrated_state": "CONTRACT_ONLY; integrated implementation pending"
+      }
     },
     "migration": "seventh table ama_h01_reversal, composite PK order_id/group_id and reservation index/FK, no shared Alembic edit",
     "expected_cases_per_db": 9,
@@ -575,7 +583,28 @@
         "f2e_log": "PASS"
       }
     },
-    "admission": "CI_PASS_REVIEW_PENDING_WIRE_RATIFICATION"
+    "admission": "PRIOR_GREEN_CI_PRESERVED; WIRE_RATIFIED; NEW_CANDIDATE_CI_PENDING",
+    "wire_hardening": {
+      "candidate_sha": "37e04d310e1d2b90d0bbeef294c8772827b20f20",
+      "prior_green_sha": "0fc85aa99395a88a000d09a6fb31a147fb1d67b4",
+      "run_id": 49702199746,
+      "job_id": 153101999576,
+      "status": "in_progress",
+      "conclusion": null,
+      "expected_cases_per_db": 11,
+      "expected_not_observed": true,
+      "new_cases": [
+        "test_reverse_adapter_alias_and_strict_receipt",
+        "test_reverse_durable_group_fixture_atomic_replay_and_fulfillment"
+      ],
+      "scope": "Defensive deep copy, immutable canonical JSON comparison, strict receipt types; test-only durable authority table, same-UOW rollback of group and stock, restart replay, changed allocation and fulfilled group deny; no actual H02 adapter, no concurrent fulfillment race",
+      "changed_paths": [
+        "source/app/rio_pey_codi/ama_h01.py",
+        "source/app/tests/ama_h01/test_h01.py",
+        "ama/parallel/r001/h01/README.md"
+      ],
+      "artifact": "NOT_OBSERVED"
+    }
   },
   "v1_tested_sha": "f257808545588dec20609a17e03612dcfbc41be4",
   "sha256_at_v1_tested": {
