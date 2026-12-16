@@ -1,0 +1,357 @@
+{
+  "schema": "AMA_R020B_CI_EVIDENCE/1",
+  "state": "PRIVACY_IN_PROGRESS",
+  "executed_commit": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+  "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+  "run_id": 49685708724,
+  "attempt": 1,
+  "provenance": "docs/ama/rounds/AMA_DEMO_R020B_PROVENANCE_CORRECTION.json",
+  "historical_pass": 447,
+  "historical_total": 447,
+  "privacy_pass": null,
+  "privacy_total": 224,
+  "unit": null,
+  "evidence": [
+    {
+      "batch": "regression-a",
+      "job_id": 153046333145,
+      "conclusion": "success",
+      "verified": true,
+      "receipt": {
+        "batch": "regression-a",
+        "passed": 122,
+        "total": 122,
+        "head": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+        "run_id": "49685708724",
+        "attempt": "1",
+        "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+        "receipt_sha256": "90cd3204ad1971c201e3778a1363e899183cc97c7dcfb7e0f317e6ea8bbe8923"
+      },
+      "unit": null,
+      "content_manifest_sha256": "db94086e9161cfac05488191d4211eb6db48c1d3d85bc5d4859fa9826239ce41",
+      "content_files": [
+        {
+          "sha256": "7c882a1025d55637d41fa175ad4e56f54fa7d090cff81915915e8d1ebad24b83",
+          "path": "./CI_RECEIPT.json"
+        },
+        {
+          "sha256": "2dbf7aa85b392b56668a3ef62969a9254b53965867f75056cfd35005a8b1af78",
+          "path": "./HEAD.txt"
+        },
+        {
+          "sha256": "c8db1598008ccc93b5544745624a9196c64b78f951e2e7c060fac42b411e6834",
+          "path": "./R005_TEST/AMA_R005_TESTS.json"
+        },
+        {
+          "sha256": "6ca5769daaff8591b254edf03f9d72fd0a8f5badd1939b8b66326cf221838e51",
+          "path": "./R005_TEST/ama_r005_mobile.png"
+        },
+        {
+          "sha256": "acf69175dc3546a328b337d85b69b21961599dd70829281eee4f5377d07bc591",
+          "path": "./R006_TEST/AMA_R006_TESTS.json"
+        },
+        {
+          "sha256": "4524bf48d92d01c54126ecfb99c77fd4fd6b56a69921107017d8a248063c21ac",
+          "path": "./R007_TEST/AMA_R007_TESTS.json"
+        },
+        {
+          "sha256": "78fb433841f6147cc7a735c7a3dd37ffdca5e4428538484d231147acf9b5eb79",
+          "path": "./R008_TEST/AMA_R008_TESTS.json"
+        },
+        {
+          "sha256": "90cd3204ad1971c201e3778a1363e899183cc97c7dcfb7e0f317e6ea8bbe8923",
+          "path": "./REPLAY.json"
+        }
+      ],
+      "artifact": {
+        "id": 16948936022,
+        "digest": "sha256:ae05045c631075844dd7388ce49ec8b252235a297b12e589046cd3632c1dcc6f",
+        "expires_at": "2027-03-16T00:41:06Z"
+      }
+    },
+    {
+      "batch": "regression-e",
+      "job_id": 153046333305,
+      "conclusion": "success",
+      "verified": true,
+      "receipt": {
+        "batch": "regression-e",
+        "passed": 28,
+        "total": 28,
+        "head": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+        "run_id": "49685708724",
+        "attempt": "1",
+        "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+        "receipt_sha256": "c082b5365aba11506c7c95e7ef345455c680c33e1985edfce3abcbf01fc42384"
+      },
+      "unit": null,
+      "content_manifest_sha256": "7aa07fc655a0c789c7377592c497059e703386c4c39a93cdc4326d746ac05895",
+      "content_files": [
+        {
+          "sha256": "4b262fdaf655947edd3503ae1f0ba07c2432d39a40688cc6ff8d5d8eeb286a1e",
+          "path": "./AMA_R018_R019.patch"
+        },
+        {
+          "sha256": "1181538a8f1fb98a1db032fb2514bcb0913c12fd6927a6108e1edd1095916095",
+          "path": "./AMA_R019_RED_GREEN.json"
+        },
+        {
+          "sha256": "c082b5365aba11506c7c95e7ef345455c680c33e1985edfce3abcbf01fc42384",
+          "path": "./AMA_R019_TESTS.json"
+        },
+        {
+          "sha256": "04749e1882a8b503f6c32aa6966f5d3397e434479df7a05fdca84421e52e33c3",
+          "path": "./CI_RECEIPT.json"
+        },
+        {
+          "sha256": "2dbf7aa85b392b56668a3ef62969a9254b53965867f75056cfd35005a8b1af78",
+          "path": "./HEAD.txt"
+        }
+      ],
+      "artifact": {
+        "id": 16948203208,
+        "digest": "sha256:9b72caad75098ecaae87e6a9adfa5fc087e5bee39d7f61b68b90d8242ef6e05d",
+        "expires_at": "2027-03-16T00:41:06Z"
+      }
+    },
+    {
+      "batch": "regression-c",
+      "job_id": 153046333357,
+      "conclusion": "success",
+      "verified": true,
+      "receipt": {
+        "batch": "regression-c",
+        "passed": 92,
+        "total": 92,
+        "head": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+        "run_id": "49685708724",
+        "attempt": "1",
+        "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+        "receipt_sha256": "c33b97373981218d1b26f135b381e4d7b0b5612de8724e00e21e8d550b68dac6"
+      },
+      "unit": null,
+      "content_manifest_sha256": "2794d4d5b60f480e6fed6697a6be842a179b93a4d65983b66902e0cc65b2d483",
+      "content_files": [
+        {
+          "sha256": "11878fce3410f70f203d21c7b96a53211ab2f322e2c92a9d73da3a5610de92ea",
+          "path": "./CI_RECEIPT.json"
+        },
+        {
+          "sha256": "2dbf7aa85b392b56668a3ef62969a9254b53965867f75056cfd35005a8b1af78",
+          "path": "./HEAD.txt"
+        },
+        {
+          "sha256": "bb4de148357b633a50feecb9e6d1dceb9744f52c9d3bd6631d3d2c967f9dd07f",
+          "path": "./R013_TEST/AMA_R012_R013.patch"
+        },
+        {
+          "sha256": "fead7815c4d55fa474650f77616316eed7c9cdeceb39072773e445ea3fdde3a5",
+          "path": "./R013_TEST/AMA_R013_RED_GREEN.json"
+        },
+        {
+          "sha256": "e64420bc70bf4c2b96ce6cacd1d1c8beb352bdd16a73d60c1e8f51e2bbeac3b4",
+          "path": "./R013_TEST/AMA_R013_TESTS.json"
+        },
+        {
+          "sha256": "be1545c7775f5ff87e7a6b71e5605a8e82f80704259de2d2c6e78ab61eddb086",
+          "path": "./R014_TEST/AMA_R013_R014.patch"
+        },
+        {
+          "sha256": "b6924714505016ee0fe0c3543420e957ed929c1fac6b44dde44feb3d94650bb8",
+          "path": "./R014_TEST/AMA_R014_RED_GREEN.json"
+        },
+        {
+          "sha256": "b121656af721785fe385554485148f68174f2063683537dffaba9debe5eb83c1",
+          "path": "./R014_TEST/AMA_R014_TESTS.json"
+        },
+        {
+          "sha256": "4a2384d10d434292de0b41ea88c1165ca9f634361fdbbd9aabd4148db65777a3",
+          "path": "./R015_TEST/AMA_R014_R015.patch"
+        },
+        {
+          "sha256": "577359c93e7e8aa52759001de8df7adc0fd71af92059043118b20ccdab1dcc3b",
+          "path": "./R015_TEST/AMA_R015_RED_GREEN.json"
+        },
+        {
+          "sha256": "1300bea7dc3b706cf65ada20117991d378b42697975e149071e103cf3490b497",
+          "path": "./R015_TEST/AMA_R015_SELLER_MOBILE.png"
+        },
+        {
+          "sha256": "9302510be44ef45c43abc4d9ae00a4a0838b1d8ba65bd407246ef04ddd81f705",
+          "path": "./R015_TEST/AMA_R015_TESTS.json"
+        },
+        {
+          "sha256": "c33b97373981218d1b26f135b381e4d7b0b5612de8724e00e21e8d550b68dac6",
+          "path": "./REPLAY.json"
+        }
+      ],
+      "artifact": {
+        "id": 16948395603,
+        "digest": "sha256:f372d66d6c4dd53adb2dab7561e4f417388cfe9c000d185b1d541d2aca9aaacd",
+        "expires_at": "2027-03-16T00:41:06Z"
+      }
+    },
+    {
+      "batch": "regression-b",
+      "job_id": 153046333419,
+      "conclusion": "success",
+      "verified": true,
+      "receipt": {
+        "batch": "regression-b",
+        "passed": 109,
+        "total": 109,
+        "head": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+        "run_id": "49685708724",
+        "attempt": "1",
+        "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+        "receipt_sha256": "4a18f92e35b2bf547d75dc4b5c2f56279a2c7f4dac8ed76344ff8a69d34297ce"
+      },
+      "unit": null,
+      "content_manifest_sha256": "115d5147d82afeff0ae82c05a0f278223856e3efefa674abe2de6e9cf0b71f2f",
+      "content_files": [
+        {
+          "sha256": "034bd38c15d4f3407950f251288c6fd3aa58892a688ff7310c28172cb65ca277",
+          "path": "./CI_RECEIPT.json"
+        },
+        {
+          "sha256": "2dbf7aa85b392b56668a3ef62969a9254b53965867f75056cfd35005a8b1af78",
+          "path": "./HEAD.txt"
+        },
+        {
+          "sha256": "814b40019ed36ef69e244cbcacd26cd430f3b6da6efef8a238f771c8c16d9ae0",
+          "path": "./R009_TEST/AMA_R009_HOME_MOBILE.png"
+        },
+        {
+          "sha256": "a7b13cc67af6b3f6c69824e6fd119f7709b21b26ee0a7411efc26420fff1a381",
+          "path": "./R009_TEST/AMA_R009_TESTS.json"
+        },
+        {
+          "sha256": "c3e7a3c06378c7da15fed6486351670b50f49041d536505ae4dc365659367d89",
+          "path": "./R010_TEST/AMA_R010_CATALOG_MOBILE.png"
+        },
+        {
+          "sha256": "0202cc6caf67a4cd1e6d28be9dade866308a62b4507f7968ed53574741a42fc1",
+          "path": "./R010_TEST/AMA_R010_TESTS.json"
+        },
+        {
+          "sha256": "ef95c33189949d62d875775a327d28c561547591d6ce5a55ca5521f2c5cea81f",
+          "path": "./R011_TEST/AMA_R011_PRODUCT_MOBILE.png"
+        },
+        {
+          "sha256": "2ecbd3ebdf28e21fd40a4f95c4b79af62448b125d0e98e53bdeb14fa91e61241",
+          "path": "./R011_TEST/AMA_R011_TESTS.json"
+        },
+        {
+          "sha256": "ef2ac50942a3e5d7c02bf8d4a91836bd4f36e961090390441930f2d4aa787586",
+          "path": "./R012_TEST/AMA_R012_SELECTOR_MOBILE.png"
+        },
+        {
+          "sha256": "41dbbf599b15c394858a74674544b3c69373932dcb871b80bf995a5161d430b2",
+          "path": "./R012_TEST/AMA_R012_TESTS.json"
+        },
+        {
+          "sha256": "4a18f92e35b2bf547d75dc4b5c2f56279a2c7f4dac8ed76344ff8a69d34297ce",
+          "path": "./REPLAY.json"
+        }
+      ],
+      "artifact": {
+        "id": 16947154462,
+        "digest": "sha256:fdb3dc86a813b12d1835a98fc7c642892493057560b879722aee0983ef8d571a",
+        "expires_at": "2027-03-16T00:41:06Z"
+      }
+    },
+    {
+      "batch": "regression-d",
+      "job_id": 153046333556,
+      "conclusion": "success",
+      "verified": true,
+      "receipt": {
+        "batch": "regression-d",
+        "passed": 96,
+        "total": 96,
+        "head": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+        "run_id": "49685708724",
+        "attempt": "1",
+        "source_sha256": "a02a59da20c532175be010d3f9b499ddb6381167fa0902d7e1a13572efa8f9bd",
+        "receipt_sha256": "7287b8c40e0a7c93fdddfe4eb68038cce2034373cebb75ab03a7e1ffe8d8fdfd"
+      },
+      "unit": null,
+      "content_manifest_sha256": "bfc338b25d48f642189a197b3082f9b502bd625c76e49b8c56161c6531fd12cf",
+      "content_files": [
+        {
+          "sha256": "3c63afb409085060212df54d3180208e0059439f567649407301707973e8c816",
+          "path": "./CI_RECEIPT.json"
+        },
+        {
+          "sha256": "2dbf7aa85b392b56668a3ef62969a9254b53965867f75056cfd35005a8b1af78",
+          "path": "./HEAD.txt"
+        },
+        {
+          "sha256": "5b1801c2d914666f071fca7509eeafbb0037e0808e5801b3477cda2ee91ce190",
+          "path": "./R016_TEST/AMA_R015_R016.patch"
+        },
+        {
+          "sha256": "913b10d2886ec6c57518aaa17dbbf7f29d52986bc9239b765dd97225bb0c222d",
+          "path": "./R016_TEST/AMA_R016_RED_GREEN.json"
+        },
+        {
+          "sha256": "e77f5208db99e062d75feb91ca4c0831ca215007097c1302172f93d4b89f56b1",
+          "path": "./R016_TEST/AMA_R016_TESTS.json"
+        },
+        {
+          "sha256": "5a2538de98b37333d788bd8afeeefbf854e5d3131c68cccab5db7cd2d21b126f",
+          "path": "./R017_TEST/AMA_R016_R017.patch"
+        },
+        {
+          "sha256": "7f29e988b4f1149097b877ab996c132dafe873f65f2fea43c185ace4f93aa17c",
+          "path": "./R017_TEST/AMA_R017_RED_GREEN.json"
+        },
+        {
+          "sha256": "70dbc4001777c195cdde97a087f2dc829c99ae668c87f2b6dddaa2e041529e27",
+          "path": "./R017_TEST/AMA_R017_TESTS.json"
+        },
+        {
+          "sha256": "cb37ebd9f80d8a7370a58ca36834fea810320c4566cb449444f393bf90474946",
+          "path": "./R018_TEST/AMA_R017_R018.patch"
+        },
+        {
+          "sha256": "9ed8e42b9208d2a9437ec3b493244fca56cbeb0eb4bf0e2774552d59d8f48135",
+          "path": "./R018_TEST/AMA_R018_RED_GREEN.json"
+        },
+        {
+          "sha256": "e4610c6035257a675180a164556d7f8d62b7be6722275d9235596e0367766d95",
+          "path": "./R018_TEST/AMA_R018_TESTS.json"
+        },
+        {
+          "sha256": "7287b8c40e0a7c93fdddfe4eb68038cce2034373cebb75ab03a7e1ffe8d8fdfd",
+          "path": "./REPLAY.json"
+        }
+      ],
+      "artifact": {
+        "id": 16948622100,
+        "digest": "sha256:01be9525fce34bc479e11676594b98dd330f1fe1beb96fc65d06c502b56d2bfd",
+        "expires_at": "2027-03-16T00:41:06Z"
+      }
+    }
+  ],
+  "remaining": [
+    {
+      "job": "R020 privacy",
+      "id": 153046333338,
+      "status": "in_progress"
+    }
+  ],
+  "comparison": {
+    "scope": "Direct in-session V8 eval of classifier extracted from exact commits, not browser integration",
+    "prior_commit": "79bbf472b30320cfc97f5376053b8db43c806536",
+    "candidate_commit": "577f24fa9450801c16e153fabb0715bb7b8f13e7",
+    "prior_3_long_runs": "3/3 false negatives",
+    "candidate_3_long_runs": "3/3 correct rejects",
+    "three_unicode_accepts": "both 3/3"
+  },
+  "limitations": [
+    "No independent download/byte-level verification of ZIP; CI computed and verified per-file content hashes before upload and artifact metadata was checked.",
+    "Prior unit observation 58/58 retired from acceptance; replacement unit suite must be observed in CI.",
+    "No main change, merge, deployment or comprehensive PII guarantee. Promotion HOLD until Claude reviews."
+  ]
+}
