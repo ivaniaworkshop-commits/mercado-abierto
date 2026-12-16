@@ -1,0 +1,67 @@
+{
+  "schema": "AMA_PARALLEL_START_RECEIPT/1",
+  "state": "BRANCHES_READY_WORKERS_NOT_STARTED",
+  "functional_baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+  "shared_contract_commit": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "coordinator_branch": "ama/parallel-c-r001/h00",
+  "workers": [
+    {
+      "id": "H01",
+      "branch": "ama/parallel-c-r001/h01",
+      "head": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+      "readback": "PASS",
+      "dependencies": [],
+      "status": "READY_NOT_STARTED"
+    },
+    {
+      "id": "H02",
+      "branch": "ama/parallel-c-r001/h02",
+      "head": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+      "readback": "PASS",
+      "dependencies": [],
+      "status": "READY_NOT_STARTED"
+    },
+    {
+      "id": "H03",
+      "branch": "ama/parallel-c-r001/h03",
+      "head": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+      "readback": "PASS",
+      "dependencies": [],
+      "status": "READY_NOT_STARTED"
+    },
+    {
+      "id": "H04",
+      "branch": "ama/parallel-c-r001/h04",
+      "head": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+      "readback": "PASS",
+      "dependencies": [],
+      "status": "READY_NOT_STARTED"
+    },
+    {
+      "id": "H05",
+      "branch": "ama/parallel-c-r001/h05",
+      "head": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+      "readback": "PASS",
+      "dependencies": [],
+      "status": "READY_NOT_STARTED"
+    }
+  ],
+  "paths_verified": 11,
+  "inventory": {
+    "nodes": 103,
+    "unique_nodes": 103,
+    "transitions": 46,
+    "guards": 26,
+    "baseline_files": 437,
+    "assignment_coverage": 103,
+    "unassigned_nodes": 0,
+    "cross_module_transitions": 15
+  },
+  "policy": {
+    "real_operations": "DENY",
+    "main": "NO_WRITE",
+    "promotion": "HOLD",
+    "workers": "independent sandbox; only coordinator writes shared paths"
+  },
+  "limits": "Branch creation does not open chats or execute workers. Static inventory coverage is not production functional accreditation. Backend snapshot modules require per-worker audit and live verification remains separate."
+}
