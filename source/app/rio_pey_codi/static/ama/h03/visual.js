@@ -47,7 +47,8 @@
   let rows=[],cursor=null,query="",marketLoaded=false,marketEpoch=0,entries=[],selectedDetail=null;
   const clear=(id,msg)=>{$(id).replaceChildren(el("p","empty",msg));};
   function renderExamples(){const cat=$("category").value;$("examples").replaceChildren(...examples.filter(r=>cat==="all"||category(r)===cat).map(r=>card(r,{example:true}))); }
-  function resetSelection(){selectedDetail=null;clear("detail-card","Selecciona una publicación para ver sus detalles.");clear("preview-card","Solicita una vista previa al motor.");clear("contribution-status","Sin aportación seleccionada.");}
+  function renderDestinations(lines=[]){const field=$("offer"),old=field.value;field.replaceChildren(new Option("Carrito",""),...lines.map(l=>new Option(l.name,l.offer_id)));if([...field.options].some(o=>o.value===old))field.value=old;}
+  function resetSelection(){selectedDetail=null;renderDestinations();clear("detail-card","Selecciona una publicación para ver sus detalles.");clear("preview-card","Solicita una vista previa al motor.");clear("contribution-status","Sin aportación seleccionada.");}
   function renderMarket(){
     const cat=$("category").value,filtered=rows.filter(r=>cat==="all"||category(r)===cat);
     $("results").replaceChildren(...filtered.map(r=>card(r,{onOpen:()=>{
@@ -65,7 +66,7 @@
       const a=el("article","card"),body=el("div","card-content");a.append(body);body.append(tag(r.state),el("h3","",r.draft?.title||"Deseo propio"),el("p","hint","Revisión "+r.revision+" · consulta privada"));
       funding(body,r.funding,null);const b=el("button","", "Seleccionar borrador propio");b.onclick=()=>{
         contextEpoch++;clearRemediation();invalidate();resetSelection();$("wish").value=r.wish_id;revision=r.revision;
-        if(r.draft){$("title").value=r.draft.title||"";$("story").value=r.draft.story||"";$("beneficiary").value=r.draft.beneficiary||"self";$("note").value=r.draft.notes?.["test-offer-a"]||"";$("consent").checked=!!r.draft.consent;}
+        if(r.draft){$("title").value=r.draft.title||"";$("story").value=r.draft.story||"";$("beneficiary").value=r.draft.beneficiary||"self";$("note").value=r.draft.notes?.["test-offer-a"]||"";$("note-b").value=r.draft.notes?.["test-offer-b"]||"";$("consent").checked=!!r.draft.consent;}
         // The own DTO has no cart_id; never infer it from a wish.
         $("cart").value="";$("cart").placeholder="Introduce el ID del carrito original";
         $("editor").scrollIntoView({block:"start"});
@@ -105,7 +106,7 @@
           return;
         }
         if(id==="list"){rows=Array.isArray(x.items)?x.items:[];cursor=x.next_cursor;query=$("search").value;marketEpoch++;marketLoaded=true;renderMarket();}
-        if(id==="detail"){selectedDetail=x;$("detail-card").replaceChildren(card(x,{detail:true}));}
+        if(id==="detail"){selectedDetail=x;renderDestinations(x.lines||[]);$("detail-card").replaceChildren(card(x,{detail:true}));}
         if(id==="draft"){clear("preview-card","Borrador guardado. Solicita nueva vista previa.");$("cart").placeholder="";}
         if(id==="preview"&&x.snapshot){if(editAt!==editorEpoch){invalidatePreview();}else $("preview-card").replaceChildren(card(x.snapshot,{detail:true,preview:true}));}
         if(id==="publish"){clear("preview-card","Publicación confirmada por el motor. Actualiza el mercado para verla.");rows=[];cursor=null;marketLoaded=false;renderMarket();}
@@ -116,6 +117,8 @@
       }finally{busy=false;}
     };
   }
+  // Use the existing client request/authorization adapter; omit blank notes so a B-only cart does not inherit an invalid A key.
+  bind("draft",async()=>{clearRemediation();invalidate();const notes={};for(const [id,offer] of [["note","test-offer-a"],["note-b","test-offer-b"]]){const value=$(id).value;if(value.trim())notes[offer]=value;}const x=await api("/draft",{expected_revision:revision,cart_id:$("cart").value,title:$("title").value,story:$("story").value,beneficiary:$("beneficiary").value,consent:$("consent").checked,notes});$("wish").value=x.wish_id;return x;});
   ["draft","preview","publish","withdraw","own","list","detail","review","pay","receipt","report","observe-excess","review-excess","return-excess","reconcile","dismiss","moderate","cases"].forEach(wrap);
   $("category").addEventListener("change",()=>{renderMarket();renderExamples();});
   $("next-page").onclick=async()=>{
@@ -128,13 +131,13 @@
   $("amount").addEventListener("input",moneySummary);
   for(const b of document.querySelectorAll("[data-amount]"))b.onclick=()=>{$("amount").value=b.dataset.amount;moneySummary();};
   function invalidatePreview(){editorEpoch++;token=null;$("publish").disabled=true;clear("preview-card","Campos modificados. Guarda el borrador y solicita otra vista previa.");}
-  for(const id of ["cart","title","story","beneficiary","note","consent"]){
+  for(const id of ["cart","title","story","beneficiary","note","note-b","consent"]){
     $(id).addEventListener("input",()=>{if(id==="beneficiary")$("consent").checked=false;invalidatePreview();});
   }
   for(const b of document.querySelectorAll("[data-story]"))b.onclick=()=>{$("story").value=b.dataset.story;invalidatePreview();};
   $("sample-note").onclick=()=>{$("note").value="Nota ficticia";invalidatePreview();};
   $("wish").addEventListener("input",()=>{resetSelection();$("receipt-id").value="";});
-  $("actor").addEventListener("change",()=>{if(!fixtureMode)return;marketEpoch++;rows=[];cursor=null;marketLoaded=false;entries=[];resetSelection();$("receipt-id").value="";$("wish").value="";$("cart").value="test-cart-a";$("title").value="Deseo de ejemplo";$("story").value="Proyecto de lectura de ejemplo";$("beneficiary").value="self";$("note").value="";$("consent").checked=false;$("activity").replaceChildren(el("p","","Sin eventos de esta sesión."));clear("owner-cards","Consulta privada de la identidad actual.");renderMarket();});
+  $("actor").addEventListener("change",()=>{if(!fixtureMode)return;marketEpoch++;rows=[];cursor=null;marketLoaded=false;entries=[];resetSelection();$("receipt-id").value="";$("wish").value="";$("cart").value="test-cart-a";$("title").value="Deseo de ejemplo";$("story").value="Proyecto de lectura de ejemplo";$("beneficiary").value="self";$("note").value="";$("note-b").value="";$("consent").checked=false;$("activity").replaceChildren(el("p","","Sin eventos de esta sesión."));clear("owner-cards","Consulta privada de la identidad actual.");renderMarket();});
   $("lookup-receipt").onclick=async()=>{
     if(busy)return;const id=$("receipt-id").value.trim(),wish=wid();if(!id||!wish){$("contribution-status").append(el("p","hint","Selecciona un deseo e introduce el ID de tu contribución."));return;}
     busy=true;const epoch=contextEpoch,actor=currentActor();
