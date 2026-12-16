@@ -1,0 +1,203 @@
+{
+  "schema": "AMA_PARALLEL_HANDOFF/1",
+  "module": "H05",
+  "branch": "ama/parallel-c-r001/h05",
+  "base_functional": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "head": "4fd16c1860275fb2fd632d39faa176bcddb94cf8",
+  "head_semantics": "Immutable implementation head tested in CI; subsequent HANDOFF-only commit records this receipt; its own SHA cannot be included self-referentially.",
+  "state": "PASS_ISOLATED_WITH_INTEGRATION_RESIDUES",
+  "frozen_sources": {
+    "prompt": "61ba5e7d066d7045f7290288ff21cc178420d175",
+    "inventory": "804f74a08dfd3846d1f6d7070df93176ac3fd93b",
+    "contract": "5a86ce1649cad706ce9b08ed392be8aad5235f2c",
+    "fixtures": "c238c4a16da8c6465a7c76d347bddcdc5e99ae5e"
+  },
+  "changed_files": [
+    {
+      "path": ".github/workflows/ama-parallel-h05.yml",
+      "git_blob_sha": "ae00338d8071d91ddbe59734dda866363d5e3511",
+      "bytes": 1902,
+      "sha256": "a7af19a02c258224a0fe9531214b9a43aa6ddefbcbf6998ea438ef3a1901c8fa"
+    },
+    {
+      "path": "ama/parallel/r001/h05/README.md",
+      "git_blob_sha": "3d12bdb01ff1f18c9078e15dc75a6feddb0ba1b3",
+      "bytes": 2328,
+      "sha256": "8ced901cfd46e497f496684fe6f6e74582f1ad7b1a5c301e36a5c53522067a3a"
+    },
+    {
+      "path": "ama/parallel/r001/h05/migrations/001_down.sql",
+      "git_blob_sha": "2c9002490b04fe58bac93699dbb778d2445bd9de",
+      "bytes": 161,
+      "sha256": "77c64e1a3ab5e36f073b816722803c74f29c14f3310f88df961d8b5bc14f5a74"
+    },
+    {
+      "path": "ama/parallel/r001/h05/migrations/001_up.sql",
+      "git_blob_sha": "1feeeef67bf82c858edd4b3d0fab17d63fd6f3e7",
+      "bytes": 849,
+      "sha256": "ff99bb74f430071729b4f941911ba24bf57803296e44bfbf1d2e70e0c763703a"
+    },
+    {
+      "path": "source/app/rio_pey_codi/ama_h05.py",
+      "git_blob_sha": "6e253546d55db3999fdf8cee5e891540d69db015",
+      "bytes": 12258,
+      "sha256": "589c491655c03dcd564439fd6f1c1dfaba5474f0984ea75150199060539b1be4"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/account.js",
+      "git_blob_sha": "3fbe55ad4b3777cbf5d697c1f3f2c8a10ad66415",
+      "bytes": 3925,
+      "sha256": "960777db57dcb4dc679b42d0087a5acdc9fe2889c2fe6318f06bb541025a21dc"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/index.html",
+      "git_blob_sha": "b0f949fa512060262512f74c8a69a88d671da58b",
+      "bytes": 4218,
+      "sha256": "5c6e5ae5a266ae0d5c4e40d73cc4921b6bf1c89b11fa159d2a6e049a6bdc49a4"
+    },
+    {
+      "path": "source/app/rio_pey_codi/static/ama/h05/style.css",
+      "git_blob_sha": "fc1040dbf961b38059fa020ca0b1212c50b9a85a",
+      "bytes": 780,
+      "sha256": "92a6396a8593784a2dedb9e1a22630c3096e9d41d61489c460543ee1ae379238"
+    },
+    {
+      "path": "source/app/tests/ama_h05/harness.py",
+      "git_blob_sha": "15089987164cd4bc79960590a414b6f1cf3c462b",
+      "bytes": 2450,
+      "sha256": "eadee940dc071a9a8559ff8c69d1c788cc2b6e1e36530d8c2a907b9fa58ae51a"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_account.py",
+      "git_blob_sha": "db13573b9386bbe255ee9ee20ce805e7f54f7645",
+      "bytes": 7847,
+      "sha256": "eda16dfee52601671a2020e2414c8d85613bd5d28005c95984fecd48bb7821f5"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_browser.py",
+      "git_blob_sha": "748902b26359944e895f6a7d037291731aac62b4",
+      "bytes": 4334,
+      "sha256": "83f99d28c04bfbdbdbb8c8409b4da66c7dce5fd182c225dd65becf043fdf5dbe"
+    }
+  ],
+  "changed_file_count": 11,
+  "scope_check": {
+    "ahead": 16,
+    "behind": 0,
+    "all_paths_exclusive": true,
+    "shared_files_changed": false
+  },
+  "api": {
+    "prefix": "/api/ama/v1/account",
+    "entrypoint": "rio_pey_codi.ama_h05.build_router(*, ports, principal_dependency)",
+    "identity_principal": "make_principal_dependency(accounts, grants=trusted_server_callback)(request, requires_csrf=...)",
+    "dependency": "ports['account.service'] = existing AccountService; principal must be bound to same instance",
+    "auth_existing": [
+      "POST /v1/auth/signup",
+      "POST /v1/auth/verify-email",
+      "POST /v1/auth/login",
+      "GET /v1/auth/me",
+      "POST /v1/auth/resend-verification",
+      "POST /v1/auth/reset-request",
+      "POST /v1/auth/reset-confirm",
+      "POST /v1/auth/logout"
+    ],
+    "account": [
+      "GET /principal",
+      "GET /profile",
+      "GET /security",
+      "GET /addresses",
+      "POST /addresses",
+      "PUT /addresses/{identifier}",
+      "DELETE /addresses/{identifier}",
+      "GET /carts",
+      "GET /orders",
+      "GET /orders/{identifier}",
+      "GET /wishes",
+      "GET /rfqs",
+      "POST /return",
+      "GET /help",
+      "GET /support",
+      "POST /support",
+      "GET /ops"
+    ],
+    "read_ports": [
+      "orders.list",
+      "orders.get",
+      "wishes.list",
+      "rfq.list"
+    ],
+    "proposed_port": "carts.list (not in frozen contract; absent => 503)",
+    "security": "verified server cookie, CSRF for mutation, no browser identity, role grant intersected with membership; independent OPERATOR, no implicit SELLER; revision and actor/action/idempotency digest"
+  },
+  "database": {
+    "tables": [
+      "ama_h05_address",
+      "ama_h05_ticket",
+      "ama_h05_receipt"
+    ],
+    "migrations": [
+      "ama/parallel/r001/h05/migrations/001_up.sql",
+      "ama/parallel/r001/h05/migrations/001_down.sql"
+    ],
+    "test_db": "temporary file SQLite; real AccountService tables plus H05 metadata; restart tested; SQL proposals not applied to production or validated on PostgreSQL"
+  },
+  "ui": {
+    "mount": "/ama/h05/",
+    "harness": "source/app/tests/ama_h05/harness.py",
+    "instructions": "ama/parallel/r001/h05/README.md",
+    "click_path": "signup -> verify using memory mail -> own profile -> address/orders/carts/wishes/RFQs/support -> logout; return selection symbolic, no automatic action"
+  },
+  "tests": {
+    "command": "cd source/app && python -m pytest -q tests/ama_h05 --junitxml=../../h05-evidence/junit.xml",
+    "installation": "python -m pip install -e '.[test]' playwright; python -m playwright install --with-deps chromium",
+    "status": "COMPLETED_SUCCESS_OBSERVED",
+    "passed": 4,
+    "failed": 0,
+    "warning_count": 1,
+    "seconds": 6.75,
+    "warning": "Starlette TestClient httpx deprecation (not a failed assertion)",
+    "run": 49694144226,
+    "job": 153075036969,
+    "artifact": {
+      "id": 16951108133,
+      "name": "ama-h05-evidence",
+      "bytes": 2051,
+      "provider_reported_sha256": "c6462d0ddd4627a3918e6a94ac24f4494461af8fed1cc3a3ba706b143eb3c612",
+      "independent_zip_readback": false
+    },
+    "prior_ci": {
+      "run": 49693998750,
+      "job": 153074552237,
+      "status": "FAILED_BEFORE_TESTS",
+      "cause": "shallow checkout missing base, exit 128",
+      "fix": "fetch-depth: 100"
+    },
+    "coverage": [
+      "Real signup, unverified login denial, one-time verification, two distinct merchant memberships, forged identity headers denied, owner resources and cross-owner 404, CSRF missing/wrong, stale revision, idempotent replay and conflict, address delete, symbolic return, support, explicit grants, expiry, logout/replay, password reset/revocation, persistence",
+      "Two independent Chromium browser contexts, UI signup and verify, address create, own/cross order, safe cart return, support, reload, HTTP server restart and persistent DB, logout isolation",
+      "Fixture principal injection rejected; fixture aliases only in tests"
+    ]
+  },
+  "risks": [
+    "Frozen cart list port absent; proposed extension needs H00 reconciliation; no cross-thread dependency for test harness.",
+    "Live external mail, actual accounts, production data, deployments, payments, PostgreSQL concurrency and integrated cross-module adapters NOT_OBSERVED.",
+    "Read-port projections depend on trusted adapters; integrated ownership and allowlists need independent review.",
+    "Operator grant policy source and persistence belong to H00; test toggles server-side grant, not independent production identity.",
+    "Full retention, support deletion/consent and production privacy policy remain open; address deletion and minimal write receipts implemented.",
+    "H00 must mount UI, register router and migrations, enforce no-store for all auth/errors, and map safe symbolic return into shared shell. Manual memory email only in in-process harness; no HTTP debug outbox.",
+    "Browser test does not independently exercise all 19 nodes or every negative path; API tests supply additional coverage. Do not equate 4 pytest cases with 19 node-specific passes."
+  ],
+  "limits": {
+    "main_write": false,
+    "production": false,
+    "real_data": false,
+    "real_payment": false,
+    "real_provider": false,
+    "independent_review": "PENDING_CLAUDE",
+    "cross_thread_dependency": false
+  },
+  "node_count": 19,
+  "node_status": "IMPLEMENTATION_PRESENT_WITH_PARTIAL_PER_NODE_EVIDENCE; integrated acceptance pending"
+}
