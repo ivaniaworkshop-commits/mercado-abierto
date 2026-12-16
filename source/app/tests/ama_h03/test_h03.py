@@ -472,3 +472,82 @@ def test_reconcile_foreign_order_denied_and_return_stays_hold(env):
         assert [dict(x) for x in s.execute(select(ledger).order_by(ledger.c.id)).mappings()]==before
         row=s.execute(select(cases).where(cases.c.id==case_id)).mappings().one()
         assert row["state"]=="OPEN" and row["detail"]["execution"]=="HOLD"
+
+
+# R007: operator-owned discovery; no writes from public reads/export.
+def test_remediation_queue_review_correction_revalidate_restart(env):
+    from sqlalchemy import update
+    from rio_pey_codi.ama_h03 import remediation,wishes,build_read_ports
+    app,c,url=env
+    w,rev=publish(c)
+    secret="Texto sintetico no revisado para cola"
+    with app.state.factory.begin() as s:
+        old=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
+        s.execute(update(publications).where(publications.c.id==old["id"]).values(snapshot={**old["snapshot"],"story":secret}))
+    assert get(c,"/list",B).json()["items"]==[]
+    with app.state.factory() as s:
+        assert build_read_ports(session_factory=app.state.factory)["wishes.list"]({},{"scope":"public"},s)["items"]==[]
+        assert s.execute(select(remediation)).all()==[]
+    assert get(c,"/ops/remediation",B).status_code==403
+    assert post(c,"/ops/remediation/scan",{},B).status_code==403
+    assert post(c,"/ops/remediation/scan",{},O,"scan").json()["created"]==1
+    assert post(c,"/ops/remediation/scan",{},O,"scan").json()["created"]==1
+    assert post(c,"/ops/remediation/scan",{},O,"scan2").json()["created"]==0
+    q=get(c,"/ops/remediation",O)
+    assert q.status_code==200 and secret not in q.text
+    row=q.json()["items"][0]; rid=row["id"]
+    assert row["state"]=="OPEN" and row["reason"]=="privacy_review_required"
+    assert get(c,f"/{w}/remediation",B).status_code==403
+    assert get(c,f"/{w}/remediation",A).json()["items"]==[row]
+    review=f"/{w}/remediation/{rid}/review"; revalidate=f"/{w}/remediation/{rid}/revalidate"
+    assert post(c,review,{"expected_revision":rev},A).status_code==403
+    assert post(c,revalidate,{"expected_revision":rev},A).status_code==409
+    x=post(c,review,{"expected_revision":rev},O,"review")
+    assert x.status_code==200,x.text
+    assert post(c,review,{"expected_revision":rev},O,"review").json()==x.json()
+    n=x.json()["revision"]
+    assert post(c,revalidate,{"expected_revision":n},B).status_code==403
+    assert post(c,revalidate,{"expected_revision":n},A).status_code==409
+    d=draft(c,expected_revision=n,story="Proyecto de lectura de ejemplo").json()
+    n2=d["revision"]
+    p=get(c,f"/{w}/preview").json()
+    assert post(c,f"/{w}/publish",dict(expected_revision=n2,preview_token=p["preview_token"],confirm=True)).status_code==409
+    assert post(c,revalidate,{"expected_revision":n},A).status_code==409
+    restarted=make_app(url)
+    try:
+        with TestClient(restarted) as rc:
+            assert get(rc,f"/{w}/remediation",A).json()["items"][0]["state"]=="CORRECTED"
+            v=post(rc,revalidate,{"expected_revision":n2},A,"revalidate")
+            assert v.status_code==200,v.text
+            assert post(rc,revalidate,{"expected_revision":n2},A,"revalidate").json()==v.json()
+            assert get(rc,f"/{w}",B).status_code==404
+            assert get(rc,"/list",B).json()["items"]==[]
+            p=get(rc,f"/{w}/preview").json()
+            assert post(rc,f"/{w}/publish",dict(expected_revision=p["revision"],preview_token=p["preview_token"],confirm=True)).status_code==200
+            assert get(rc,f"/{w}",B).json()["story"]=="Proyecto de lectura de ejemplo"
+        with restarted.state.factory() as s:
+            assert len(s.execute(select(publications)).all())==2
+            assert s.execute(select(ledger)).all()==[]
+            assert s.execute(select(remediation.c.state)).scalar_one()=="RESOLVED"
+    finally:
+        restarted.state.engine.dispose()
+
+def test_remediation_funded_case_holds_without_ledger_change(env):
+    from sqlalchemy import update
+    from rio_pey_codi.ama_h03 import remediation
+    app,c,_=env
+    w,rev=publish(c)
+    reserved=post(c,f"/{w}/review",{"expected_revision":rev,"amount_minor":1},B).json()
+    with app.state.factory.begin() as s:
+        old=s.execute(select(publications).where(publications.c.wish_id==w)).mappings().one()
+        s.execute(update(publications).where(publications.c.id==old["id"]).values(snapshot={**old["snapshot"],"story":"Texto sintetico no aprobado"}))
+        before=[dict(x) for x in s.execute(select(ledger)).mappings()]
+    assert post(c,"/ops/remediation/scan",{},O).json()["created"]==1
+    rid=get(c,"/ops/remediation",O).json()["items"][0]["id"]
+    x=post(c,f"/{w}/remediation/{rid}/review",{"expected_revision":reserved["revision"]},O).json()
+    d=draft(c,expected_revision=x["revision"],story="Proyecto de lectura de ejemplo").json()
+    v=post(c,f"/{w}/remediation/{rid}/revalidate",{"expected_revision":d["revision"]},A)
+    assert v.status_code==409 and v.json()["detail"]=="obligations_require_reconciliation"
+    with app.state.factory() as s:
+        assert [dict(x) for x in s.execute(select(ledger)).mappings()]==before
+        assert s.execute(select(remediation.c.state)).scalar_one()=="CORRECTED"
