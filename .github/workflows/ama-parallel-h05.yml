@@ -8,6 +8,20 @@ jobs:
   h05:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: h05_test
+          POSTGRES_PASSWORD: h05_test_local_only
+          POSTGRES_DB: ama_h05_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd 'pg_isready -U h05_test -d ama_h05_test'
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,8 +46,11 @@ jobs:
               assert re.fullmatch(r'(source/app/rio_pey_codi/ama_h05[^/]*\.py|source/app/rio_pey_codi/static/ama/h05/.+|source/app/tests/ama_h05/.+|ama/parallel/r001/h05/.+|\.github/workflows/ama-parallel-h05\.yml)',p),p
           PY
           while IFS= read -r path; do sha256sum "$path"; done < h05-evidence/changed-files.txt > h05-evidence/SHA256SUMS.txt
+          sha256sum -c h05-evidence/SHA256SUMS.txt
           git rev-parse HEAD > h05-evidence/commit.txt
-      - name: Execute real AccountService and two-browser F2E
+      - name: Execute real AccountService, PostgreSQL and two-browser F2E
+        env:
+          H05_TEST_DATABASE_URL: postgresql+psycopg://h05_test:h05_test_local_only@127.0.0.1:${{ job.services.postgres.ports[5432] }}/ama_h05_test
         working-directory: source/app
         shell: bash
         run: |
