@@ -7,7 +7,7 @@ import hashlib
 import json
 import uuid
 from typing import Literal
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import Column, Integer, String, Text, select, text
 from sqlalchemy.orm import DeclarativeBase
@@ -63,11 +63,18 @@ class ReturnInput(Strict):
     target: Literal["ACCOUNT", "CART", "DELIVERY", "WISH"]
     cart_id: str | None = Field(default=None, max_length=128)
 
-def make_principal_dependency(accounts: AccountService, *, grants=None):
+def make_principal_dependency(accounts: AccountService, *, grants=None, allow_insecure_loopback_test=False):
     """Trusted server grants callback is optional; absence grants BUYER only.
     Merchant membership is not commercial onboarding. Never accept roles from request.
     """
+    if accounts.cookie_secure is not True and allow_insecure_loopback_test is not True:
+        raise ValueError("H05 requires Secure session cookies outside explicit loopback tests")
     def principal(request: Request, requires_csrf: bool | None = None):
+        if accounts.cookie_secure is not True:
+            loopback = {"127.0.0.1", "::1", "localhost"}
+            if (allow_insecure_loopback_test is not True or request.url.hostname not in loopback
+                    or request.client is None or request.client.host not in loopback):
+                raise HTTPException(403, "Insecure session configuration denied")
         csrf = request.method not in {"GET", "HEAD", "OPTIONS"} or bool(requires_csrf)
         info = accounts.session(request, csrf=csrf)
         if not info["verified"]:
@@ -83,6 +90,7 @@ def make_principal_dependency(accounts: AccountService, *, grants=None):
         return {"user_id": info["id"], "roles": roles, "merchant_ids": allowed,
                 "is_authenticated": True}
     principal.account_service = accounts
+    principal.allow_insecure_loopback_test = allow_insecure_loopback_test is True
     return principal
 
 def build_router(*, ports, principal_dependency):
@@ -91,6 +99,8 @@ def build_router(*, ports, principal_dependency):
     sessions = accounts.Session
     if getattr(principal_dependency, 'account_service', None) is not accounts:
         raise ValueError('H05 requires the actual AccountService principal factory')
+    if accounts.cookie_secure is not True and getattr(principal_dependency, 'allow_insecure_loopback_test', False) is not True:
+        raise ValueError('H05 requires Secure session cookies')
     def no_store(response: Response):
         response.headers['Cache-Control'] = 'no-store'
     router = APIRouter(prefix=PREFIX, dependencies=[Depends(no_store)])
@@ -146,7 +156,27 @@ def build_router(*, ports, principal_dependency):
         adapter = ports.get(name)
         if adapter is None:
             raise HTTPException(503, "Dependency unavailable")
-        return adapter(p, payload, None)
+        # CONTRACT v2: H05 owns the read unit of work; adapters must not commit.
+        with sessions() as db:
+            return adapter(p, payload, db)
+
+    def cart_page(p, cursor=None, limit=50):
+        data = call_port("carts.list", p, {"scope": "own", "cursor": cursor, "limit": limit})
+        fields = ("cart_id", "name", "state", "revision", "line_count", "updated_at")
+        if (not isinstance(data, dict) or not isinstance(data.get("items"), list)
+                or "next_cursor" not in data or (data["next_cursor"] is not None and not isinstance(data["next_cursor"], str))
+                or len(data["items"]) > limit):
+            raise HTTPException(503, "Cart projection unavailable")
+        items = []
+        for row in data["items"]:
+            if (not isinstance(row, dict) or not all(k in row for k in fields)
+                    or not all(isinstance(row[k], str) for k in ("cart_id", "name", "state"))
+                    or type(row["revision"]) is not int or row["revision"] < 1
+                    or type(row["line_count"]) is not int or row["line_count"] < 0
+                    or type(row["updated_at"]) not in (str, int)):
+                raise HTTPException(503, "Cart projection unavailable")
+            items.append({k: row[k] for k in fields})
+        return {"items": items, "next_cursor": data["next_cursor"]}
 
     @router.get("/principal")
     def principal(p=Depends(principal_dependency)):
@@ -223,9 +253,8 @@ def build_router(*, ports, principal_dependency):
         return call_port("rfq.list", p, {"scope": "own", "cursor": None, "limit": 50})
 
     @router.get("/carts")
-    def carts(p=Depends(principal_dependency)):
-        # carts.list is an explicit proposed extension, absent from frozen ports.
-        return call_port("carts.list", p, {"scope": "own", "cursor": None, "limit": 50})
+    def carts(p=Depends(principal_dependency), cursor: str | None = Query(default=None, min_length=1, max_length=256), limit: int = Query(default=50, ge=1, le=100)):
+        return cart_page(p, cursor, limit)
 
     @router.post("/return")
     def safe_return(body: ReturnInput, p=Depends(principal_dependency)):
@@ -233,7 +262,7 @@ def build_router(*, ports, principal_dependency):
         if body.target != "ACCOUNT":
             if not body.cart_id:
                 raise HTTPException(422, "Cart required")
-            data = call_port("carts.list", p, {"scope": "own", "cursor": None, "limit": 50})
+            data = cart_page(p)
             if not any(r.get("cart_id") == body.cart_id for r in data.get("items", [])):
                 raise HTTPException(404, "Cart not found")
         elif body.cart_id is not None:
