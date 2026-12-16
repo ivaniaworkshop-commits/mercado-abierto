@@ -38,7 +38,7 @@ def test_visual_market_editor_and_mobile(tmp_path):
             owner.locator("#category").select_option("Papelería")
             expect(owner.locator("#examples .card")).to_have_count(1)
             owner.locator("#category").select_option("all")
-            owner.screenshot(path=str(evidence/"01-market-desktop.png"),full_page=False)
+            owner.locator("#publicaciones").screenshot(path=str(evidence/"01-market-desktop.png"))
             owner.locator("#consent").check()
             draft=click(owner,"#draft","PRIVATE")
             click(owner,"#preview","preview_token")
@@ -69,7 +69,7 @@ def test_visual_market_editor_and_mobile(tmp_path):
             assert click(payer,"#pay","NOT_VERIFIED")["state"]=="CONFIRMED"
             expect(payer.locator("#contribution-status")).to_contain_text("exclusivamente simulada")
             click(payer,"#detail","confirmed_minor")
-            expect(payer.locator("#detail-card")).to_contain_text("Confirmado")
+            expect(payer.locator("#detail-card")).to_contain_text("confirmado simulado")
             click(payer,"#receipt","SIMULATED_ONLY")
             payer.locator("#ficha").screenshot(path=str(evidence/"04-mobile-confirmed-simulation.png"))
             assert not errors,errors
