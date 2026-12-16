@@ -1,0 +1,84 @@
+{
+  "schema": "AMA_H00_ADMISSION_RECEIPT/1",
+  "checks": [
+    {
+      "name": "valid",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "name": "wrong branch",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "wrong base",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "behind",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "unpinned",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "receipt-only verified",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "name": "truncated",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "shared",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "foreign",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "rename escape",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "missing handoff",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "traversal",
+      "expected": false,
+      "observed": false
+    },
+    {
+      "name": "unknown worker",
+      "expected": false,
+      "observed": false
+    }
+  ],
+  "counts": {
+    "nodes": 103,
+    "unique_nodes": 103,
+    "transitions": 46,
+    "guards": 26,
+    "cross": 15,
+    "ports": 15
+  },
+  "execution": "JavaScript function executed in connector orchestration sandbox; Node CLI generated, not run",
+  "scope": "Synthetic structural screen only; no worker admitted, no integrated F2E",
+  "limitations": [
+    "complete_compare and receipt_only_delta_verified are external evidence obligations, not inferred",
+    "No CI, runtime, signatures, or migration validation by gate"
+  ]
+}
