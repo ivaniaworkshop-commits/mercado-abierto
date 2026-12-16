@@ -1,0 +1,117 @@
+{
+  "schema": "AMA_H00_ADMISSION_R002/1",
+  "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
+  "contract_v2_commit": "d7494df971da9eb5e26632020b34d9dc8785531f",
+  "scope": "Pinned v1 isolated evidence, not current branch head or v2 implementation or integration",
+  "method": "H00 queried run and compare API directly in two batches, executed equivalent predicates of admission-v2.mjs in JS orchestration isolate; no worker-supplied booleans; Node CLI not executed.",
+  "snapshots": [
+    {
+      "worker": "H01",
+      "tested": "05117266e9ea2ffaa79a3380a94a957364de10c3",
+      "snapshot": "91339433a1d6be1a2571f70b69354aa3088ab5d0",
+      "current_observed_at_gate": "9eb75cad196f4c080cfacad600768c5b4c1fef9d",
+      "run": 49695427840,
+      "review_comment": 7756715683,
+      "files": 9,
+      "checks": {
+        "ci_exact_success": true,
+        "base_ancestry": true,
+        "exclusive_paths": true,
+        "documentary_delta_only": true,
+        "snapshot_current_ancestry": true
+      },
+      "status": "ISOLATED_EVIDENCE_ADMITTED"
+    },
+    {
+      "worker": "H02",
+      "tested": "3020d362043773d3fec94bd9257e1036decfc3e8",
+      "snapshot": "28cf55b505819f2a9c8e107ed4bb1da6b44f7fc0",
+      "current_observed_at_gate": "0338c86fd4568921704c786a507755a17f63640b",
+      "run": 49694224603,
+      "review_comment": 7756716254,
+      "files": 9,
+      "checks": {
+        "ci_exact_success": true,
+        "base_ancestry": true,
+        "exclusive_paths": true,
+        "documentary_delta_only": true,
+        "snapshot_current_ancestry": true
+      },
+      "status": "ISOLATED_EVIDENCE_ADMITTED"
+    },
+    {
+      "worker": "H03",
+      "tested": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+      "snapshot": "5765c5e42f7c80d811c76daf6aa9b4df5b3e954c",
+      "current_observed_at_gate": "7794ce27b0df69ae2831a9a6bbf0a5cae8e9403f",
+      "run": 49697016276,
+      "review_comment": 7756716800,
+      "files": 12,
+      "checks": {
+        "ci_exact_success": true,
+        "base_ancestry": true,
+        "exclusive_paths": true,
+        "documentary_delta_only": true,
+        "snapshot_current_ancestry": true
+      },
+      "status": "ISOLATED_EVIDENCE_ADMITTED"
+    },
+    {
+      "worker": "H04",
+      "tested": "ee2fbaf9d93adcb21fd9015bcce60c2113376155",
+      "snapshot": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1",
+      "current_observed_at_gate": "ff43476dd7a51fcc5213be5527ebd8a6adf24be1",
+      "run": 49697120655,
+      "review_comment": 7756717365,
+      "files": 11,
+      "checks": {
+        "ci_exact_success": true,
+        "base_ancestry": true,
+        "exclusive_paths": true,
+        "documentary_delta_only": true,
+        "snapshot_current_ancestry": true
+      },
+      "status": "ISOLATED_EVIDENCE_ADMITTED"
+    },
+    {
+      "worker": "H05",
+      "tested": "8e410a78980045fa3e5c2518fa13a0ccb7f32e44",
+      "snapshot": "0a923d7f4b37b6a900d22e92580a90edfa005529",
+      "current_observed_at_gate": "49bcb7e9907f12ebbac78aff65109d68588cb2d4",
+      "run": 49697005868,
+      "review_comment": 7756717940,
+      "files": 12,
+      "checks": {
+        "ci_exact_success": true,
+        "base_ancestry": true,
+        "exclusive_paths": true,
+        "documentary_delta_only": true,
+        "snapshot_current_ancestry": true
+      },
+      "status": "ISOLATED_EVIDENCE_ADMITTED"
+    }
+  ],
+  "newer_runs_observed_green": [
+    {
+      "worker": "H01",
+      "run": 49700279425,
+      "sha": "f257808545588dec20609a17e03612dcfbc41be4"
+    },
+    {
+      "worker": "H02",
+      "run": 49700291609,
+      "sha": "9d834ef64cec76fa309c3efc3320c1b26bedfc5c"
+    },
+    {
+      "worker": "H03",
+      "run": 49700297089,
+      "sha": "54a330107cc01f0a8512af1397270ef271e0d6cf"
+    }
+  ],
+  "notes": [
+    "Newer runs not yet admitted/reviewed in this receipt.",
+    "Claude comments attributed, independent reviewer identity not cryptographically verified.",
+    "Artifact bytes not independently rehashed by H00.",
+    "No modules merged or wired; v2 implementation pending."
+  ]
+}
