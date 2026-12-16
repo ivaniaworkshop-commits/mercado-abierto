@@ -580,3 +580,48 @@ def test_remediation_missing_publication_scan_race_and_invalid_correction(env):
         assert s.execute(select(remediation.c.state)).scalar_one()=="CORRECTED"
         assert s.execute(select(wishes.c.state)).scalar_one()=="PUBLISHED_TEST"
         assert s.execute(select(ledger)).all()==[]
+
+def test_direct_remediation_migration_pg():
+    """Real SQL 001 -> 002 -> guarded down -> reapply; distinct schema, fixed CI DSN only."""
+    from pathlib import Path
+    import psycopg
+    from psycopg import sql
+    url=os.environ.get("H03_TEST_DATABASE_URL")
+    if not url:
+        pytest.skip("PG fixture only; direct migration is not SQLite")
+    assert url=="postgresql+psycopg://h03:h03_fixture_only@127.0.0.1:5432/h03_test", "non-fixture DSN denied"
+    schema="h03_migration_"+uuid.uuid4().hex
+    folder=Path(__file__).resolve().parents[4]/"ama/parallel/r001/h03/migrations"
+    conn=psycopg.connect("postgresql://h03:h03_fixture_only@127.0.0.1:5432/h03_test",autocommit=True)
+    try:
+        conn.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
+        conn.execute(sql.SQL("SET search_path TO {}").format(sql.Identifier(schema)))
+        assert conn.execute("SELECT current_schema()").fetchone()==(schema,)
+        conn.execute((folder/"001_postgres.sql").read_text())
+        conn.execute("INSERT INTO ama_h03_wishes VALUES ('fixture-wish','fixture-cart','fixture-owner',1,'PRIVATE','{}',NULL)")
+        conn.execute("INSERT INTO ama_h03_ledger VALUES ('l','fixture-wish','c','fixture-owner','o','PENDING',1,'fixture')")
+        baseline=conn.execute("SELECT * FROM ama_h03_wishes").fetchall(),conn.execute("SELECT * FROM ama_h03_ledger").fetchall()
+        up=(folder/"002_remediation_postgres.sql").read_text()
+        down=(folder/"002_remediation_postgres_down.sql").read_text()
+        assert conn.execute("SELECT to_regclass('ama_h03_remediation')").fetchone()==(None,)
+        conn.execute(up)
+        columns=conn.execute("SELECT column_name,is_nullable FROM information_schema.columns WHERE table_schema=%s AND table_name='ama_h03_remediation' ORDER BY ordinal_position",(schema,)).fetchall()
+        assert columns==[(k,"NO") for k in ("id","wish_id","publication_ref","reason","state")]+[(k,"YES") for k in ("reviewed_revision","corrected_revision","resolved_revision")]
+        conn.execute(down)
+        assert conn.execute("SELECT to_regclass('ama_h03_remediation')").fetchone()==(None,)
+        conn.execute(up)
+        conn.execute("INSERT INTO ama_h03_remediation(id,wish_id,publication_ref,reason,state) VALUES ('r','fixture-wish','ref','publication_missing','OPEN')")
+        with pytest.raises(psycopg.errors.RaiseException,match="remediation_evidence_retained"):
+            conn.execute(down)
+        conn.execute("ROLLBACK")
+        assert conn.execute("SELECT state FROM ama_h03_remediation").fetchall()==[("OPEN",)]
+        with pytest.raises(psycopg.errors.UniqueViolation):
+            conn.execute("INSERT INTO ama_h03_remediation(id,wish_id,publication_ref,reason,state) VALUES ('r','fixture-wish','ref','publication_missing','OPEN')")
+        with pytest.raises(psycopg.errors.RaiseException,match="append_only"):
+            conn.execute("UPDATE ama_h03_ledger SET amount_minor=2")
+        assert (conn.execute("SELECT * FROM ama_h03_wishes").fetchall(),conn.execute("SELECT * FROM ama_h03_ledger").fetchall())==baseline
+    finally:
+        conn.execute("ROLLBACK")
+        conn.execute("RESET search_path")
+        conn.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(schema)))
+        conn.close()

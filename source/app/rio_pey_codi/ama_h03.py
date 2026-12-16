@@ -400,13 +400,16 @@ def build_router(*, ports, principal_dependency):
     @router.get("/ops/remediation")
     def remediation_queue(p=Depends(principal_dependency)):
         operator(p)
-        return read(lambda s:{"items":[dict(x) for x in s.execute(select(remediation).order_by(remediation.c.id)).mappings()]})
+        return read(lambda s:{"items":[dict(x) for x in s.execute(
+            select(remediation,wishes.c.revision.label("wish_revision")).select_from(
+                remediation.outerjoin(wishes,remediation.c.wish_id==wishes.c.id)).order_by(remediation.c.id)).mappings()]})
 
     @router.get("/{wid}/remediation")
     def owner_remediation(wid:str,p=Depends(principal_dependency)):
         def work(s):
             w=get(s,wid);owner(w,actor(p))
-            return {"items":[dict(x) for x in s.execute(select(remediation).where(remediation.c.wish_id==wid).order_by(remediation.c.id)).mappings()]}
+            return {"items":[{**dict(x),"wish_revision":w["revision"]} for x in s.execute(
+                select(remediation).where(remediation.c.wish_id==wid).order_by(remediation.c.id)).mappings()]}
         return read(work)
 
     def get_remediation(s,w,rid):

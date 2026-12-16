@@ -103,6 +103,7 @@ def confirmed_order(a,sa):
 def test_actual_h01_h02_cancel_vs_processing(cancel_first):
     gate=OrderedGate()
     app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True,pg_gate_probe=gate)
+    schema=app.state.h00_test_schema
     try:
         with TestClient(app,base_url="https://testserver") as a, TestClient(app,base_url="https://testserver") as b:
             sa,sb=sign(a,mail,"h00-race-buyer"),sign(b,mail,"h00-race-seller")
@@ -127,8 +128,25 @@ def test_actual_h01_h02_cancel_vs_processing(cancel_first):
             if cancel_first:
                 assert ok(a.post(path,json=cancel,headers=head(sa,"cancel-race")))==first.json()
                 assert stock(a)["stock_available"]==5
+            expected=first.json()
     finally:
         close()
+    # Recreate application/engine against the same committed database, no seed writes.
+    resumed,_,stop=make_smoke_app(enable_checkout=True,pg_test=True,resume_schema=schema)
+    try:
+        with TestClient(resumed,base_url="https://testserver") as a:
+            fresh=ok(a.post("/v1/auth/login",json={"email":"h00-race-buyer@example.com","password":"fixture-only-passphrase"}))
+            assert ok(a.get(A+"/orders/"+order["order_id"]))==final
+            if cancel_first:
+                assert ok(a.post(path,json=cancel,headers=head(fresh,"cancel-race")))==expected
+            else:
+                assert a.post(path,json={**cancel,"expected_revision":final["revision"]},headers=head(fresh,"post-restart-deny")).status_code==409
+            assert stock(a)["stock_available"]==(5 if cancel_first else 3)
+            with resumed.state.h00_test_sessions() as db:
+                assert len(db.execute(select(h01.reversals)).all())==int(cancel_first)
+                assert len(db.execute(select(h02.receipts).where(h02.receipts.c.key=="cancel-race")).all())==int(cancel_first)
+    finally:
+        stop()
 
 @pytest.mark.parametrize("contribution_first",[True,False])
 def test_actual_h02_h03_checkout_vs_contribution(contribution_first):

@@ -124,7 +124,7 @@ jobs:
           - worker: h04
             python: '3.12'
             db_user: h04
-            db_password: h04_fixture_only
+            db_password: h04
             db_name: h04_test
             command: |
               cd source/app
