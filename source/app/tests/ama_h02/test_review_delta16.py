@@ -157,3 +157,73 @@ def test_bulk_two_and_existing_filters_real_http(app):
             browser.close()
     finally:
         server.should_exit=True;thread.join(5);sock.close()
+
+
+@pytest.mark.skipif(os.getenv("AMA_H02_BROWSER")!="1",reason="requires installed Chromium")
+@pytest.mark.parametrize("initial_is_target",[False,True],ids=["different-cart","same-cart"])
+def test_cart_load_generation_forced_out_of_order(app,initial_is_target):
+    """Hold the actual first GET response until newer selection and checks are visible."""
+    from playwright.sync_api import sync_playwright, expect
+    import json
+    import uvicorn
+    third_offer(app)
+    a=login(app)
+    x=edit(a,three_lines(a),"info",name="Origen carrera")
+    y=post(a,"/carts",{"name":"Destino carrera"})
+    initial=x if initial_is_target else y
+    baseline=inventory(a)
+    sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1];sock.listen()
+    server=uvicorn.Server(uvicorn.Config(app,log_level="warning"))
+    thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True);thread.start()
+    try:
+        for _ in range(100):
+            if server.started: break
+            time.sleep(.05)
+        assert server.started
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            page=browser.new_context().new_page()
+            page.set_default_timeout(8000)
+            page.add_init_script("sessionStorage.setItem('h02-active:test-buyer-a',"+json.dumps(initial["id"])+")")
+            held=[]
+            def intercept(route):
+                if route.request.method=="GET" and not held:
+                    response=route.fetch(timeout=8000)
+                    assert response.status==200
+                    assert response.json()["id"]==initial["id"]
+                    held.append((route,response))
+                else:
+                    route.continue_()
+            page.route("**"+PREFIX+"/carts/"+initial["id"],intercept)
+            page.goto(f"http://127.0.0.1:{port}/")
+            page.get_by_test_id("login").click()
+            picker=page.get_by_test_id("cart-select")
+            expect(picker.locator("option")).to_have_count(2)
+            expect(picker).to_have_value(initial["id"])
+            # Pump the event loop until the first real HTTP response is held.
+            # This is an event condition, not a delay chosen to hide the race.
+            with page.expect_event("console",predicate=lambda m:m.text.startswith("H02 cart applied "),timeout=8000):
+                if initial_is_target:
+                    page.locator("#reload").click()
+                else:
+                    picker.select_option(x["id"])
+            assert len(held)==1
+            expect(page.locator("#cart h3")).to_have_text("Origen carrera · OPEN")
+            for i in IDS[:2]:
+                page.locator(f'#cart input[data-offer="{i}"]').check()
+            expect(page.locator("#cart input[data-offer]:checked")).to_have_count(2)
+            # Release unchanged old response after the latest load and selection.
+            with page.expect_event("console",predicate=lambda m:m.text.startswith("H02 cart stale ") and m.text.endswith(initial["id"]),timeout=8000):
+                route,response=held[0]
+                route.fulfill(response=response)
+            expect(picker).to_have_value(x["id"])
+            expect(page.locator("#cart h3")).to_have_text("Origen carrera · OPEN")
+            expect(page.locator("#cart input[data-offer]:checked")).to_have_count(2)
+            for i in IDS[:2]:
+                expect(page.locator(f'#cart input[data-offer="{i}"]')).to_be_checked()
+            expect(page.locator(f'#cart input[data-offer="{IDS[2]}"]')).not_to_be_checked()
+            assert page.evaluate("sessionStorage.getItem('h02-active:test-buyer-a')")==x["id"]
+            assert fetch(a,x)==x and fetch(a,y)==y and inventory(a)==baseline
+            browser.close()
+    finally:
+        server.should_exit=True;thread.join(5);sock.close()
