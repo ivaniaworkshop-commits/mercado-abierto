@@ -1,0 +1,400 @@
+"""AMA H03 isolated sandbox. No real settlement, account or external provider."""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+from uuid import uuid4
+from datetime import datetime, timezone
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Header, HTTPException
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
+from sqlalchemy import (MetaData, Table, Column, String, Integer, BigInteger,
+                        JSON, select, insert, update, text)
+from sqlalchemy.exc import SQLAlchemyError
+
+PREFIX = "/api/ama/v1/wish"
+metadata = MetaData()
+lock = Table("ama_h03_lock", metadata, Column("id", Integer, primary_key=True))
+wishes = Table("ama_h03_wishes", metadata,
+    Column("id", String(80), primary_key=True),
+    Column("cart_id", String(80), nullable=False, unique=True),
+    Column("owner_id", String(80), nullable=False),
+    Column("revision", Integer, nullable=False),
+    Column("state", String(24), nullable=False),
+    Column("draft", JSON, nullable=False),
+    Column("publication_id", String(80)))
+publications = Table("ama_h03_publications", metadata,
+    Column("id", String(80), primary_key=True),
+    Column("wish_id", String(80), nullable=False),
+    Column("snapshot", JSON, nullable=False))
+ledger = Table("ama_h03_ledger", metadata,
+    Column("id", String(80), primary_key=True),
+    Column("wish_id", String(80), nullable=False),
+    Column("contribution_id", String(80), nullable=False),
+    Column("actor_id", String(80), nullable=False),
+    Column("offer_id", String(80), nullable=False),
+    Column("kind", String(24), nullable=False),
+    Column("amount_minor", BigInteger, nullable=False),
+    Column("created_at", String(40), nullable=False))
+contributions = Table("ama_h03_contributions", metadata,
+    Column("id", String(80), primary_key=True),
+    Column("wish_id", String(80), nullable=False),
+    Column("actor_id", String(80), nullable=False),
+    Column("publication_id", String(80), nullable=False),
+    Column("amount_minor", BigInteger, nullable=False),
+    Column("allocation", JSON, nullable=False),
+    Column("state", String(24), nullable=False),
+    Column("simulation_id", String(80)))
+cases = Table("ama_h03_cases", metadata,
+    Column("id", String(80), primary_key=True),
+    Column("wish_id", String(80), nullable=False),
+    Column("kind", String(24), nullable=False),
+    Column("state", String(24), nullable=False),
+    Column("detail", JSON, nullable=False))
+idem = Table("ama_h03_idempotency", metadata,
+    Column("actor_id", String(80), primary_key=True),
+    Column("action", String(120), primary_key=True),
+    Column("key", String(100), primary_key=True),
+    Column("digest", String(64), nullable=False),
+    Column("response", JSON, nullable=False))
+
+def fail(code, reason):
+    raise HTTPException(code, reason)
+
+def digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()).hexdigest()
+
+def one(s, table, predicate):
+    return s.execute(select(table).where(predicate)).mappings().first()
+
+def principal_value(p, field, default=None):
+    return p.get(field, default) if isinstance(p, dict) else getattr(p, field, default)
+
+def actor(p):
+    uid = principal_value(p, "user_id")
+    if not principal_value(p, "is_authenticated", False) or not uid:
+        fail(401, "session_required")
+    return uid
+
+def operator(p):
+    uid = actor(p)
+    if "OPERATOR" not in principal_value(p, "roles", []):
+        fail(403, "operator_required")
+    return uid
+
+def safe_text(value):
+    # Conservative sandbox filter; not a claim of exhaustive PII detection.
+    s = unicodedata.normalize("NFKC", value)
+    s = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in s)
+    if any(unicodedata.category(c) in {"Cf", "Cc"} for c in s):
+        fail(422, "unsafe_public_text")
+    if re.search(r"@|https?://|(?i:\b(?:tel[eé]fono|tel|celular|whatsapp|contacto|domicilio|direcci[oó]n|curp|rfc)\b)", s):
+        fail(422, "possible_pii")
+    if re.search(r"(?i:\b[A-Z]{4}\d{6}[A-Z]{6}[A-Z0-9]\d\b)", s):
+        fail(422, "possible_pii")
+    if any(sum(c.isdigit() for c in m.group()) >= 10 for m in re.finditer(r"\d+(?:[\s./()\-–—]+\d+)*", s)):
+        fail(422, "possible_pii")
+    return value.strip()
+
+class Body(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+class Draft(Body):
+    expected_revision: StrictInt = Field(ge=0)
+    cart_id: str = Field(min_length=1, max_length=80)
+    title: str = Field(min_length=1, max_length=120)
+    story: str = Field(min_length=1, max_length=500)
+    beneficiary: Literal["self", "other"]
+    consent: StrictBool
+    notes: dict[str, str] = Field(default_factory=dict)
+class Publish(Body):
+    expected_revision: StrictInt = Field(ge=1)
+    preview_token: str
+    confirm: Literal[True]
+class Revision(Body):
+    expected_revision: StrictInt = Field(ge=1)
+class Review(Revision):
+    amount_minor: StrictInt = Field(gt=0, le=10**12)
+    offer_id: str | None = None
+class Payment(Revision):
+    contribution_id: str
+    confirm: Literal[True]
+class Report(Revision):
+    reason: Literal["PRIVACY", "MISLEADING", "OTHER"]
+class Moderate(Revision):
+    case_id: str
+    decision: Literal["DISMISS", "WITHDRAW"]
+
+def build_router(*, ports, principal_dependency):
+    """H00 supplies h03.session_factory, h03.mode=TEST_ONLY, h03.cart_snapshot.
+    principal_dependency is server-owned; must enforce CSRF for mutations.
+    No fixture authentication or schema initialization in the production router.
+    """
+    router = APIRouter(prefix=PREFIX)
+    def factory():
+        if ports.get("h03.mode") != "TEST_ONLY" or not callable(ports.get("h03.session_factory")):
+            fail(503, "sandbox_gate_closed")
+        return ports["h03.session_factory"]
+    def call(name, p, payload, s):
+        fn = ports.get(name)
+        if not callable(fn):
+            fail(503, "dependency_unavailable")
+        result = fn(p, payload, s)
+        if not isinstance(result, dict):
+            fail(503, "invalid_dependency_response")
+        return result
+    def read(fn):
+        with factory()() as s:
+            return fn(s)
+    def mutate(p, action, key, payload, fn):
+        uid = actor(p)
+        if not key or len(key) > 100:
+            fail(422, "idempotency_key_required")
+        fingerprint = digest(payload)
+        try:
+            with factory().begin() as s:
+                if s.bind.dialect.name == "sqlite":
+                    s.execute(text("BEGIN IMMEDIATE"))
+                if s.execute(select(lock).where(lock.c.id == 1).with_for_update()).first() is None:
+                    fail(503, "migration_required")
+                old = one(s, idem, (idem.c.actor_id == uid) & (idem.c.action == action) & (idem.c.key == key))
+                if old:
+                    if old["digest"] != fingerprint:
+                        fail(409, "idempotency_payload_mismatch")
+                    return old["response"]
+                result = fn(s, uid)
+                s.execute(insert(idem).values(actor_id=uid, action=action, key=key, digest=fingerprint, response=result))
+                return result
+        except SQLAlchemyError:
+            fail(503, "transaction_unavailable")
+    def get(s, wid):
+        w = one(s, wishes, wishes.c.id == wid)
+        if not w:
+            fail(404, "wish_unavailable")
+        return w
+    def owner(w, uid):
+        if w["owner_id"] != uid:
+            fail(403, "owner_required")
+    def rev(w, expected):
+        if w["revision"] != expected:
+            fail(409, "stale_revision")
+    def move(s, w, **values):
+        values["revision"] = w["revision"] + 1
+        s.execute(update(wishes).where(wishes.c.id == w["id"]).values(**values))
+        return values["revision"]
+    def balances(s, wid):
+        amounts = {}
+        for e in s.execute(select(ledger).where(ledger.c.wish_id == wid)).mappings():
+            a = amounts.setdefault(e["offer_id"], {"pending_minor":0, "confirmed_minor":0, "unapplied_minor":0})
+            kind, n = e["kind"], e["amount_minor"]
+            if kind == "RESERVED": a["pending_minor"] += n
+            elif kind == "CONFIRMED": a["pending_minor"] -= n; a["confirmed_minor"] += n
+            elif kind == "UNAPPLIED": a["pending_minor"] -= n; a["unapplied_minor"] += n
+        return amounts
+    def obligations(s, wid):
+        rows = balances(s, wid).values()
+        result = {k:sum(a[k] for a in rows) for k in ("pending_minor","confirmed_minor","unapplied_minor")}
+        result["has_open_case"] = s.execute(select(cases.c.id).where((cases.c.wish_id == wid) & (cases.c.state == "OPEN"))).first() is not None
+        return result
+    def snapshot(s, p, w):
+        d = w["draft"]
+        for v in [d["title"],d["story"],*d["notes"].values()]:
+            if len(v) > 500: fail(422, "public_text_length")
+            safe_text(v)
+        if not d["title"].strip() or not d["story"].strip() or not d["consent"]:
+            fail(422, "explicit_consent_and_story_required")
+        cart = call("h03.cart_snapshot", p, {"cart_id":w["cart_id"]}, s)
+        if cart.get("owner_id") != w["owner_id"] or not cart.get("lines"):
+            fail(403, "cart_owner_or_lines_required")
+        lines = []
+        for line in cart["lines"]:
+            o = call("catalog.get_offer", p, {"offer_id":line["offer_id"]}, s)
+            q, price = line["qty"], o.get("price_minor")
+            if type(q) is not int or not 0 < q <= 1000 or type(price) is not int or not 0 < price <= 10**9:
+                fail(422, "invalid_catalog_amount")
+            if not o.get("published") or o.get("stock_available",0) < q or o.get("revision") != line["expected_revision"]:
+                fail(409, "catalog_changed")
+            lines.append({"offer_id":o["offer_id"],"name":safe_text(o["name"]), "qty":q,"price_minor":price,
+                          "offer_revision":o["revision"],"note":d["notes"].get(o["offer_id"],"")})
+        if len({x["offer_id"] for x in lines}) != len(lines) or set(d["notes"]) - {x["offer_id"] for x in lines}:
+            fail(422, "invalid_lines_or_notes")
+        return {"wish_id":w["id"],"title":d["title"].strip(),"story":d["story"].strip(),
+                "beneficiary":d["beneficiary"],"lines":lines,
+                "target_minor":sum(x["qty"]*x["price_minor"] for x in lines),"cart_revision":cart["revision"]}
+    def public(s, w):
+        if w["state"] != "PUBLISHED_TEST" or not w["publication_id"]:
+            fail(404, "wish_unavailable")
+        pub = one(s, publications, publications.c.id == w["publication_id"])
+        if not pub: fail(503, "publication_missing")
+        x = dict(pub["snapshot"])
+        x.pop("cart_revision",None)
+        x.update(publication_id=pub["id"],revision=w["revision"],state=w["state"],funding=obligations(s,w["id"]))
+        return x
+    def check_live(s, p, snap):
+        for line in snap["lines"]:
+            o = call("catalog.get_offer",p,{"offer_id":line["offer_id"]},s)
+            if not o.get("published") or o.get("revision") != line["offer_revision"] or o.get("price_minor") != line["price_minor"] or o.get("stock_available",0) < line["qty"]:
+                fail(409,"catalog_changed_reconciliation_required")
+    def event(s, c, kind):
+        for offer, n in c["allocation"].items():
+            s.execute(insert(ledger).values(id=uuid4().hex,wish_id=c["wish_id"],contribution_id=c["id"],
+                 actor_id=c["actor_id"],offer_id=offer,kind=kind,amount_minor=n,
+                 created_at=datetime.now(timezone.utc).isoformat()))
+    def withdraw(s,w):
+        for c in s.execute(select(contributions).where((contributions.c.wish_id==w["id"]) & (contributions.c.state=="PENDING"))).mappings().all():
+            event(s,c,"UNAPPLIED")
+            s.execute(update(contributions).where(contributions.c.id==c["id"]).values(state="UNAPPLIED"))
+        ob=obligations(s,w["id"])
+        if any(ob[k] for k in ("pending_minor","confirmed_minor","unapplied_minor")):
+            s.execute(insert(cases).values(id=uuid4().hex,wish_id=w["id"],kind="WITHDRAWAL",state="OPEN",detail=ob))
+        return move(s,w,state="PRIVATE",publication_id=None)
+    @router.post("/draft")
+    def draft(body:Draft,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        data=body.model_dump()
+        def work(s,uid):
+            cart=call("h03.cart_snapshot",p,{"cart_id":body.cart_id},s)
+            if cart.get("owner_id")!=uid: fail(403,"cart_owner_required")
+            w=one(s,wishes,wishes.c.cart_id==body.cart_id)
+            d={k:data[k] for k in ("title","story","beneficiary","consent","notes")}
+            if w:
+                owner(w,uid);rev(w,body.expected_revision)
+                if w["draft"]["beneficiary"] != d["beneficiary"] and d["consent"]:
+                    fail(409,"change_beneficiary_then_reattest")
+                n=move(s,w,draft=d)
+                return {"wish_id":w["id"],"revision":n,"state":w["state"]}
+            if body.expected_revision != 0: fail(409,"stale_revision")
+            wid=uuid4().hex
+            s.execute(insert(wishes).values(id=wid,cart_id=body.cart_id,owner_id=uid,revision=1,state="PRIVATE",draft=d))
+            return {"wish_id":wid,"revision":1,"state":"PRIVATE"}
+        return mutate(p,"draft",key,data,work)
+    @router.get("/{wid}/preview")
+    def preview(wid:str,p=Depends(principal_dependency)):
+        def work(s):
+            w=get(s,wid);owner(w,actor(p))
+            ob=obligations(s,wid)
+            if ob["has_open_case"] or any(ob[k] for k in ("pending_minor","confirmed_minor","unapplied_minor")):
+                fail(409,"obligations_require_reconciliation")
+            snap=snapshot(s,p,w)
+            return {"snapshot":snap,"revision":w["revision"],"preview_token":digest([w["revision"],snap])}
+        return read(work)
+    @router.post("/{wid}/publish")
+    def publish(wid:str,body:Publish,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        def work(s,uid):
+            w=get(s,wid);owner(w,uid);rev(w,body.expected_revision)
+            ob=obligations(s,wid)
+            if ob["has_open_case"] or any(ob[k] for k in ("pending_minor","confirmed_minor","unapplied_minor")):
+                fail(409,"obligations_require_reconciliation")
+            snap=snapshot(s,p,w)
+            if body.preview_token!=digest([w["revision"],snap]): fail(409,"preview_changed")
+            pid=uuid4().hex
+            s.execute(insert(publications).values(id=pid,wish_id=wid,snapshot=snap))
+            n=move(s,w,state="PUBLISHED_TEST",publication_id=pid)
+            return {"wish_id":wid,"publication_id":pid,"revision":n,"state":"PUBLISHED_TEST"}
+        return mutate(p,"publish:"+wid,key,body.model_dump(),work)
+    @router.get("/list")
+    def list_wishes(scope:Literal["public","own"]="public",query:str="",cursor:str|None=None,limit:int=20,p=Depends(principal_dependency)):
+        if not 1<=limit<=100: fail(422,"invalid_limit")
+        def work(s):
+            stmt=select(wishes).order_by(wishes.c.id)
+            stmt=stmt.where(wishes.c.owner_id==actor(p)) if scope=="own" else stmt.where(wishes.c.state=="PUBLISHED_TEST")
+            if cursor: stmt=stmt.where(wishes.c.id>cursor)
+            out=[]
+            for w in s.execute(stmt).mappings():
+                a={"wish_id":w["id"],"state":w["state"],"revision":w["revision"],"draft":w["draft"],"funding":obligations(s,w["id"])} if scope=="own" else public(s,w)
+                if query.casefold() in json.dumps(a,ensure_ascii=False).casefold(): out.append(a)
+                if len(out)>limit: break
+            return {"items":out[:limit],"next_cursor":out[limit-1]["wish_id"] if len(out)>limit else None}
+        return read(work)
+    @router.get("/obligations/{cart_id}")
+    def cart_obligations(cart_id:str,p=Depends(principal_dependency)):
+        def work(s):
+            w=one(s,wishes,wishes.c.cart_id==cart_id)
+            if not w: fail(404,"unknown_obligations")
+            owner(w,actor(p));return obligations(s,w["id"])
+        return read(work)
+    @router.get("/{wid}")
+    def detail(wid:str,p=Depends(principal_dependency)):
+        return read(lambda s:public(s,get(s,wid)))
+    @router.post("/{wid}/review")
+    def review(wid:str,body:Review,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        def work(s,uid):
+            w=get(s,wid);rev(w,body.expected_revision)
+            snap=public(s,w);check_live(s,p,snap)
+            if snap["funding"]["has_open_case"]: fail(409,"open_case")
+            b=balances(s,wid);remaining=body.amount_minor;allocation={}
+            for line in snap["lines"]:
+                oid=line["offer_id"]
+                if body.offer_id is not None and oid!=body.offer_id: continue
+                a=b.get(oid,{})
+                capacity=line["qty"]*line["price_minor"]-a.get("pending_minor",0)-a.get("confirmed_minor",0)
+                n=min(max(0,capacity),remaining)
+                if n: allocation[oid]=n;remaining-=n
+            if remaining: fail(409,"insufficient_available_balance")
+            cid=uuid4().hex
+            c={"id":cid,"wish_id":wid,"actor_id":uid,"publication_id":w["publication_id"],
+               "amount_minor":body.amount_minor,"allocation":allocation,"state":"PENDING"}
+            s.execute(insert(contributions).values(**c));event(s,c,"RESERVED")
+            n=move(s,w)
+            return {"contribution_id":cid,"revision":n,"state":"PENDING","amount_minor":body.amount_minor,
+                    "allocation":allocation,"mode":"SIMULATED_ONLY"}
+        return mutate(p,"review:"+wid,key,body.model_dump(),work)
+    @router.post("/{wid}/pay")
+    def pay(wid:str,body:Payment,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        def work(s,uid):
+            w=get(s,wid);rev(w,body.expected_revision)
+            c=one(s,contributions,contributions.c.id==body.contribution_id)
+            if not c or c["wish_id"]!=wid or c["actor_id"]!=uid: fail(404,"contribution_unavailable")
+            if c["state"]!="PENDING" or c["publication_id"]!=w["publication_id"]: fail(409,"contribution_not_pending")
+            snap=public(s,w);check_live(s,p,snap)
+            if snap["funding"]["has_open_case"]: fail(409,"open_case")
+            receipt=call("payment.simulate",p,{"subject_type":"CONTRIBUTION","subject_id":c["id"],
+                "amount_minor":c["amount_minor"],"operation_id":c["id"]},s)
+            if receipt.get("state")!="SIMULATED_ONLY" or receipt.get("bank_settlement")!="NOT_VERIFIED" or not receipt.get("simulation_id"):
+                fail(503,"simulation_contract_denied")
+            event(s,c,"CONFIRMED")
+            s.execute(update(contributions).where(contributions.c.id==c["id"]).values(state="CONFIRMED",simulation_id=receipt["simulation_id"]))
+            n=move(s,w)
+            return {"contribution_id":c["id"],"revision":n,"state":"CONFIRMED","mode":"SIMULATED_ONLY",
+                    "bank_settlement":"NOT_VERIFIED","simulation_id":receipt["simulation_id"],"amount_minor":c["amount_minor"]}
+        return mutate(p,"pay:"+wid,key,body.model_dump(),work)
+    @router.get("/{wid}/receipt/{cid}")
+    def receipt(wid:str,cid:str,p=Depends(principal_dependency)):
+        def work(s):
+            c=one(s,contributions,contributions.c.id==cid)
+            if not c or c["wish_id"]!=wid or c["actor_id"]!=actor(p): fail(404,"contribution_unavailable")
+            return {k:c[k] for k in ("id","state","amount_minor","allocation","simulation_id")} | {"mode":"SIMULATED_ONLY","bank_settlement":"NOT_VERIFIED"}
+        return read(work)
+    @router.post("/{wid}/withdraw")
+    def withdrawal(wid:str,body:Revision,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        def work(s,uid):
+            w=get(s,wid);owner(w,uid);rev(w,body.expected_revision)
+            if w["state"]!="PUBLISHED_TEST": fail(409,"not_published")
+            n=withdraw(s,w)
+            return {"wish_id":wid,"revision":n,"state":"PRIVATE","funding":obligations(s,wid)}
+        return mutate(p,"withdraw:"+wid,key,body.model_dump(),work)
+    @router.post("/{wid}/report")
+    def report(wid:str,body:Report,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        def work(s,uid):
+            w=get(s,wid);rev(w,body.expected_revision);public(s,w)
+            cid=uuid4().hex
+            s.execute(insert(cases).values(id=cid,wish_id=wid,kind="REPORT",state="OPEN",detail={"reason":body.reason}))
+            return {"case_id":cid,"revision":move(s,w),"state":"OPEN"}
+        return mutate(p,"report:"+wid,key,body.model_dump(),work)
+    @router.get("/ops/cases")
+    def ops_cases(p=Depends(principal_dependency)):
+        operator(p)
+        return read(lambda s:{"items":[dict(x) for x in s.execute(select(cases)).mappings()]})
+    @router.post("/{wid}/moderate")
+    def moderate(wid:str,body:Moderate,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        operator(p)
+        def work(s,uid):
+            w=get(s,wid);rev(w,body.expected_revision)
+            c=one(s,cases,cases.c.id==body.case_id)
+            if not c or c["wish_id"]!=wid or c["kind"]!="REPORT" or c["state"]!="OPEN": fail(409,"case_unavailable")
+            s.execute(update(cases).where(cases.c.id==c["id"]).values(state=body.decision))
+            n=withdraw(s,w) if body.decision=="WITHDRAW" and w["state"]=="PUBLISHED_TEST" else move(s,w)
+            return {"case_id":c["id"],"revision":n,"state":body.decision}
+        return mutate(p,"moderate:"+wid,key,body.model_dump(),work)
+    return router
