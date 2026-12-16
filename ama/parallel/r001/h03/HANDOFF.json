@@ -6,8 +6,8 @@
   "branch": "ama/parallel-c-r001/h03",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
-  "head_semantics": "Exact source/test snapshot; the following HANDOFF-only commit is the metadata envelope, avoiding self-reference.",
+  "head": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+  "head_semantics": "Candidate source/test snapshot, not independently accepted; metadata-only envelope follows. Consult tests.latest and live CI before admission.",
   "prompt_blob": "9a85e97d582e0dd173e7e8a6406ecb36e3ec7247",
   "files": [
     {
@@ -30,9 +30,9 @@
     },
     {
       "path": "source/app/rio_pey_codi/ama_h03.py",
-      "git_blob": "0da493e0c0ab9fc1f1e9895edcea1ffa12aa6aff",
-      "bytes": 31757,
-      "sha256": "0e0f7dfd1b34f68f72c19eb8ae51d6bb4a106663df503623c54ab9be9b187e2e"
+      "git_blob": "94a3ed3ddc74f9665317ada9965ec235f51bd541",
+      "bytes": 33759,
+      "sha256": "e39130d571a1071a9389257fded41cfcc502408ca6682a81f7563c2610f4f62e"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
@@ -42,9 +42,9 @@
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h03/index.html",
-      "git_blob": "a9c40c3c604da21687eb43fda73c37bce779f8ce",
-      "bytes": 4292,
-      "sha256": "62f34aad302fb4ebf36b3f0e835a049edb32a1e92bc8c2fef4175e8d60b37c78"
+      "git_blob": "9c5ceb97e313ab2c7f226a423b7f449d0c99d204",
+      "bytes": 4437,
+      "sha256": "78fc3c08b1babf1d85ff12d7f86a1b9ea89fa16ae8859588a592e7a44c267595"
     },
     {
       "path": "source/app/tests/ama_h03/__init__.py",
@@ -66,9 +66,9 @@
     },
     {
       "path": "source/app/tests/ama_h03/test_h03.py",
-      "git_blob": "6646a727a2392f8b3787c70e41d1357625b09618",
-      "bytes": 6637,
-      "sha256": "74fa1691d10115cec629cca3374129da93e901bbdb7850f6e7e47b101018576b"
+      "git_blob": "7535735f8beda597c57d6306196f314ee5e754fa",
+      "bytes": 9476,
+      "sha256": "526123860e2cf0e3c7bd615d6301da66d772cd9f676e5b39e88869ddc0e9aa0a"
     },
     {
       "path": "source/app/tests/ama_h03/test_policy.py",
@@ -78,7 +78,7 @@
     }
   ],
   "readback": {
-    "method": "GitHub base64 bytes SHA256, self-tested against abc; Git blob returned by GitHub; 11 additive paths only",
+    "method": "Recomputed SHA-256 from GitHub base64 bytes for 3 modified paths, retained R001 records for unchanged paths.",
     "shared_files_changed": 0
   },
   "assigned_nodes": [
@@ -192,6 +192,23 @@
       }
     ],
     "latest": {
+      "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+      "run_id": 49697016276,
+      "job_id": 153084696367,
+      "status": "in_progress",
+      "conclusion": null,
+      "expected_additional_cases_per_engine": 5,
+      "observed_counts": null
+    },
+    "regression": {
+      "run": 49694098782,
+      "job": 153074883315,
+      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
+      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
+      "verified_corrected_run": 49694279032
+    },
+    "count_note": "Checks repeat between engines; not unique requirements.",
+    "previous_latest": {
       "commit": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
       "run_id": 49694400238,
       "job_id": 153075897612,
@@ -233,14 +250,23 @@
         }
       ]
     },
-    "regression": {
-      "run": 49694098782,
-      "job": 153074883315,
-      "cause": "PostgreSQL trigger body delimiter collapsed during JS string replacement",
-      "fix": "692b2fc655e263e4fd40ca49aa35761d85fe9c65",
-      "verified_corrected_run": 49694279032
-    },
-    "count_note": "Checks repeat between engines; not unique requirements."
+    "round_r002_runs": [
+      {
+        "commit": "40489b5576f003847828a93ae3178385f3a51d76",
+        "run_id": 49696971565,
+        "status": "in_progress"
+      },
+      {
+        "commit": "b95b89b53d9512d8a54109e0693fb37aea412bb1",
+        "run_id": 49697001305,
+        "status": "in_progress"
+      },
+      {
+        "commit": "c023771ed3a7f6d45e0407280fe93e00e19f9466",
+        "run_id": 49697016276,
+        "status": "in_progress"
+      }
+    ]
   },
   "risks_and_residues": [
     "Sandbox only. Actual identity/consent, real money, provider, production, shared integration LIVE_NOT_OBSERVED.",
@@ -248,10 +274,25 @@
     "Preview token deterministic content digest, not signed consent nor proof preview was issued.",
     "Classifier reproduces 64 frozen pure cases in observed CI; not comprehensive personal-data detection. Server authorization/PII redaction require independent review.",
     "Reservations have no expiry or cancel endpoint; withdrawal preserves synthetic obligations. No funded republication until obligations reconciled.",
-    "Namespace global lock prioritizes correctness; no scale benchmark. SQL migration proposal not directly exercised; no independent Claude review yet.",
+    "Namespace global lock prioritizes correctness; no scale benchmark. SQL migration proposal not directly exercised; Claude delivery review of R001 received; line-by-line audit and R002 review pending.",
     "Cart adapter and session factory additions require H00 integration; no cross-worker import. Owner authorization, CSRF and package-data registration must be wired by H00.",
-    "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed."
+    "H03 read ports and reconciliation fixture orders.get tested; real provider and cross-module live behavior not observed.",
+    "R002 fail-closed public snapshot guard intentionally rejects unreviewed text including catalog names. Existing incompatible snapshots cause 409 on public list/detail/port; owner withdrawal remains available. Only exact fixture literals allowed, not a general privacy approval or integrated H00 policy. No automatic content remediation. R002 CI pending at this cut."
   ],
   "promotion": "DENY_MAIN_PRODUCTION_REAL_PAYMENTS",
-  "next": "H00 review allowlist, exact code SHA, migration, port wiring and independent Claude review; no other worker branch needed."
+  "next": "Observe CI terminal for exact R002 SHA, reconcile intermediate runs and artifact, independent Claude/H00 review; H00 owns contract v2, integration and privacy review. Admission HOLD until exact candidate CI green.",
+  "round": "R002_PRIVACY_CONTRAST",
+  "supersedes": {
+    "head": "d13454f6ab0361f39a6e8dd67301d1a959cc6a4b",
+    "handoff_blob": "ee2f993ed93dfbb4984f6cdb29c86070acfb8bac",
+    "handoff_commit": "be1c38aacb0372936f97b8ba8b207ead28e5cbe7"
+  },
+  "review": {
+    "source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756249638",
+    "scope": "independent delivery review of R001, not code audit",
+    "result": "delivery verified; privacy and financial HOLD retained",
+    "contract_v2_owner": "H00",
+    "contract_source": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756247893",
+    "response": "Only exact synthetic literal templates permitted in public projection; private preview not approval; revalidate persisted snapshot at HTTP and exported public list; no new payment flow; no contract patch."
+  }
 }
