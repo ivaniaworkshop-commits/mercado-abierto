@@ -197,3 +197,57 @@ def test_pg_group_reverse_race_and_restart(monkeypatch):
     restarted=login(make_app(url))
     assert restarted.get(PREFIX+"/orders/"+order["order_id"]).json()==last
     assert stocks(restarted)==initial
+
+
+@pytest.mark.skipif(os.getenv("AMA_H02_BROWSER")!="1",reason="requires installed Chromium")
+def test_browser_explicit_group_cancel_and_reload(app):
+    import socket
+    import threading
+    import time
+    import uvicorn
+    from playwright.sync_api import sync_playwright, expect
+    a=login(app);initial=stocks(a);order=create_order(app,a)
+    group_a=cancel_body(order,"test-merchant-a")["group_id"]
+    group_b=cancel_body(order,"test-merchant-b")["group_id"]
+    sock=socket.socket();sock.bind(("127.0.0.1",0));port=sock.getsockname()[1];sock.listen()
+    server=uvicorn.Server(uvicorn.Config(app,log_level="warning"))
+    thread=threading.Thread(target=server.run,kwargs={"sockets":[sock]},daemon=True);thread.start()
+    try:
+        for _ in range(100):
+            if server.started:break
+            time.sleep(.05)
+        assert server.started
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            page=browser.new_context().new_page()
+            page.on("dialog",lambda d:d.accept())
+            page.goto(f"http://127.0.0.1:{port}/")
+            page.get_by_test_id("login").click()
+            expect(page.locator("#identity")).to_contain_text("test-buyer-a")
+            expect(page.get_by_test_id("status")).to_have_text("OK")
+            page.locator("#orders").click()
+            page.locator("#orderSelect").select_option(order["order_id"])
+            page.locator("#orderDetail").click()
+            expect(page.locator("#cancelGroup option")).to_have_count(3)
+            page.locator("#cancelDraft").click()
+            expect(page.get_by_test_id("status")).to_have_text("Elige grupo elegible")
+            assert stocks(a)==[n-1 for n in initial]
+            page.locator("#cancelGroup").select_option(group_a)
+            page.locator("#cancelDraft").click()
+            expect(page.get_by_test_id("receipt")).to_contain_text("MIXED_SIMULATED")
+            expect(page.locator("#cancelGroup option")).to_have_count(2)
+            assert stocks(a)==[initial[0],initial[1]-1]
+            page.reload()
+            expect(page.locator("#identity")).to_contain_text("test-buyer-a")
+            page.locator("#orders").click()
+            page.locator("#orderSelect").select_option(order["order_id"])
+            page.locator("#orderDetail").click()
+            expect(page.locator("#cancelGroup option")).to_have_count(2)
+            page.locator("#cancelGroup").select_option(group_b)
+            page.locator("#cancelDraft").click()
+            expect(page.get_by_test_id("receipt")).to_contain_text('"state": "CANCELLED"')
+            expect(page.locator("#cancelGroup option")).to_have_count(1)
+            assert stocks(a)==initial
+            browser.close()
+    finally:
+        server.should_exit=True;thread.join(5);sock.close()
