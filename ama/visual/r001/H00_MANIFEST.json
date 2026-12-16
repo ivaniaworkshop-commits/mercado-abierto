@@ -1,0 +1,48 @@
+{
+  "schema": "AMA_VISUAL_H00_R001/1",
+  "base": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
+  "mode": "DEMO_LOCAL_ONLY",
+  "modules": [
+    {
+      "id": "seller",
+      "ref": "84fcfab44cc371214b83ea1bbd4ddfd3e91fcdfa",
+      "path": "source/app/rio_pey_codi/static/ama/h01/visual.html",
+      "mode": "DEMO_PREVIEW",
+      "adaptation": "sandbox=false"
+    },
+    {
+      "id": "buyer",
+      "ref": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
+      "path": "ama/demo/r020/index.html",
+      "mode": "LEGACY_R020_PROVISIONAL",
+      "adaptation": "none"
+    },
+    {
+      "id": "wish",
+      "ref": "db30cb60224072e71da1949a3e6c5f1dfba1a77a",
+      "path": "ama/demo/visual-r001/h03/preview.html",
+      "mode": "DEMO_PREVIEW",
+      "adaptation": "none"
+    },
+    {
+      "id": "rfq",
+      "ref": "25838df5196761bd591fa54b43d98281bd106dee",
+      "path": "source/app/rio_pey_codi/static/ama/h04/visual.html",
+      "mode": "DEMO_PREVIEW",
+      "adaptation": "preview=true"
+    },
+    {
+      "id": "account",
+      "ref": "c28108fb0e6a9aeb6005d3719cba011411d4ade3",
+      "path": "ama/visual/r001/h05/index.html",
+      "mode": "DEMO_PREVIEW",
+      "adaptation": "none"
+    }
+  ],
+  "limitations": [
+    "Independent module state, no shared cart/identity yet",
+    "H02 visual pending",
+    "No browser runtime verified by H00",
+    "No backend, production, payment"
+  ]
+}
