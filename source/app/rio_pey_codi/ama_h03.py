@@ -12,7 +12,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt
 from sqlalchemy import (MetaData, Table, Column, String, Integer, BigInteger,
-                        JSON, select, insert, update, text)
+                        JSON, select, insert, update, text, event, DDL)
 from sqlalchemy.exc import SQLAlchemyError
 
 PREFIX = "/api/ama/v1/wish"
@@ -39,6 +39,19 @@ ledger = Table("ama_h03_ledger", metadata,
     Column("kind", String(24), nullable=False),
     Column("amount_minor", BigInteger, nullable=False),
     Column("created_at", String(40), nullable=False))
+# Enforce append-only ledger on databases created by the isolated harness.
+event.listen(ledger, "after_create", DDL(
+    "CREATE TRIGGER ama_h03_ledger_no_update BEFORE UPDATE ON ama_h03_ledger BEGIN SELECT RAISE(ABORT, 'append_only'); END"
+).execute_if(dialect="sqlite"))
+event.listen(ledger, "after_create", DDL(
+    "CREATE TRIGGER ama_h03_ledger_no_delete BEFORE DELETE ON ama_h03_ledger BEGIN SELECT RAISE(ABORT, 'append_only'); END"
+).execute_if(dialect="sqlite"))
+event.listen(ledger, "after_create", DDL(
+    "CREATE OR REPLACE FUNCTION ama_h03_ledger_immutable() RETURNS trigger LANGUAGE plpgsql AS $ BEGIN RAISE EXCEPTION 'append_only'; END; $"
+).execute_if(dialect="postgresql"))
+event.listen(ledger, "after_create", DDL(
+    "CREATE TRIGGER ama_h03_ledger_immutable BEFORE UPDATE OR DELETE ON ama_h03_ledger FOR EACH ROW EXECUTE FUNCTION ama_h03_ledger_immutable()"
+).execute_if(dialect="postgresql"))
 contributions = Table("ama_h03_contributions", metadata,
     Column("id", String(80), primary_key=True),
     Column("wish_id", String(80), nullable=False),
@@ -54,6 +67,12 @@ cases = Table("ama_h03_cases", metadata,
     Column("kind", String(24), nullable=False),
     Column("state", String(24), nullable=False),
     Column("detail", JSON, nullable=False))
+excess_movements = Table("ama_h03_excess_movements", metadata,
+    Column("movement_id", String(80), primary_key=True),
+    Column("wish_id", String(80), nullable=False),
+    Column("source_contribution_id", String(80), nullable=False),
+    Column("case_id", String(80), nullable=False, unique=True),
+    Column("amount_minor", BigInteger, nullable=False))
 idem = Table("ama_h03_idempotency", metadata,
     Column("actor_id", String(80), primary_key=True),
     Column("action", String(120), primary_key=True),
@@ -143,6 +162,16 @@ class Payment(Revision):
     confirm: Literal[True]
 class Report(Revision):
     reason: Literal["PRIVACY", "MISLEADING", "OTHER"]
+class ExcessObservation(Revision):
+    movement_id: str = Field(min_length=1,max_length=80,pattern=r"^sim-[a-zA-Z0-9-]+$")
+    contribution_id: str
+    amount_minor: StrictInt = Field(gt=0,le=10**12)
+class ExcessDecision(Revision):
+    case_id: str
+    decision: Literal["RETURN_REQUESTED","HOLD","REVIEW_REASSIGNMENT"]
+    target_offer_id: str|None = None
+    amount_minor: StrictInt = Field(gt=0,le=10**12)
+    consent: StrictBool
 class Moderate(Revision):
     case_id: str
     decision: Literal["DISMISS", "WITHDRAW"]
@@ -212,6 +241,7 @@ def build_router(*, ports, principal_dependency):
             if kind == "RESERVED": a["pending_minor"] += n
             elif kind == "CONFIRMED": a["pending_minor"] -= n; a["confirmed_minor"] += n
             elif kind == "UNAPPLIED": a["pending_minor"] -= n; a["unapplied_minor"] += n
+            elif kind == "EXCESS_UNAPPLIED": a["unapplied_minor"] += n
         return amounts
     def obligations(s, wid):
         rows = balances(s, wid).values()
@@ -417,6 +447,46 @@ def build_router(*, ports, principal_dependency):
             n=withdraw(s,w) if body.decision=="WITHDRAW" and w["state"]=="PUBLISHED_TEST" else move(s,w)
             return {"case_id":c["id"],"revision":n,"state":body.decision}
         return mutate(p,"moderate:"+wid,key,body.model_dump(),work)
+    @router.post("/{wid}/excess")
+    def observe_excess(wid:str,body:ExcessObservation,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        operator(p)
+        def work(s,uid):
+            w=get(s,wid);rev(w,body.expected_revision)
+            c=one(s,contributions,contributions.c.id==body.contribution_id)
+            if not c or c["wish_id"]!=wid or c["state"]!="CONFIRMED": fail(409,"confirmed_simulation_required")
+            if one(s,excess_movements,excess_movements.c.movement_id==body.movement_id): fail(409,"movement_already_observed")
+            if body.movement_id==c["simulation_id"]: fail(409,"not_distinct_movement")
+            case_id=uuid4().hex
+            s.execute(insert(excess_movements).values(movement_id=body.movement_id,wish_id=wid,source_contribution_id=c["id"],case_id=case_id,amount_minor=body.amount_minor))
+            # Attribute to source contribution for reconciliation only; never available for spending.
+            source_offer=next(iter(c["allocation"]))
+            s.execute(insert(ledger).values(id=uuid4().hex,wish_id=wid,contribution_id=c["id"],actor_id=c["actor_id"],offer_id=source_offer,
+                kind="EXCESS_UNAPPLIED",amount_minor=body.amount_minor,created_at=datetime.now(timezone.utc).isoformat()))
+            s.execute(insert(cases).values(id=case_id,wish_id=wid,kind="EXCESS",state="OPEN",detail={"amount_minor":body.amount_minor,"policy":"R005A.DELTA06","decision":"HOLD","bank_settlement":"NOT_VERIFIED"}))
+            return {"case_id":case_id,"revision":move(s,w),"state":"OPEN","unapplied_minor":body.amount_minor,"mode":"SIMULATED_ONLY"}
+        return mutate(p,"excess:"+wid,key,body.model_dump(),work)
+    @router.post("/{wid}/excess-review")
+    def excess_review(wid:str,body:ExcessDecision,p=Depends(principal_dependency),key:str|None=Header(None,alias="Idempotency-Key")):
+        def work(s,uid):
+            w=get(s,wid);rev(w,body.expected_revision)
+            e=one(s,excess_movements,excess_movements.c.case_id==body.case_id)
+            if not e or e["wish_id"]!=wid: fail(404,"case_unavailable")
+            c=one(s,contributions,contributions.c.id==e["source_contribution_id"])
+            if c["actor_id"]!=uid: fail(403,"payer_required")
+            if body.amount_minor>e["amount_minor"]:fail(409,"amount_exceeds_unapplied")
+            d={"amount_minor":e["amount_minor"],"requested_minor":body.amount_minor,"policy":"R005A.DELTA06",
+               "decision":body.decision,"consent":body.consent,"bank_settlement":"NOT_VERIFIED","execution":"HOLD"}
+            if body.decision=="REVIEW_REASSIGNMENT":
+                if not body.consent or not body.target_offer_id:fail(422,"explicit_destination_consent_required")
+                o=call("catalog.get_offer",p,{"offer_id":body.target_offer_id},s)
+                if not o.get("published") or o.get("stock_available",0)<1:fail(409,"target_unavailable")
+                d.update(target_offer_id=o["offer_id"],target_revision=o["revision"],target_price_minor=o["price_minor"],
+                         reason="provider_and_other_authorizations_not_accredited",alternative="RETURN_REQUESTED")
+            elif body.decision=="RETURN_REQUESTED" and not body.consent:
+                fail(422,"explicit_return_consent_required")
+            s.execute(update(cases).where(cases.c.id==body.case_id).values(detail=d))
+            return {"case_id":body.case_id,"revision":move(s,w),"state":"OPEN","review":d,"mode":"SIMULATED_ONLY"}
+        return mutate(p,"excess-review:"+wid,key,body.model_dump(),work)
     @router.get("/{wid}/reconcile")
     def reconcile_view(wid:str,order_id:str|None=None,p=Depends(principal_dependency)):
         def work(s):
@@ -446,6 +516,7 @@ def build_read_ports(*, session_factory):
             if e["kind"]=="RESERVED": amounts["pending_minor"]+=n
             elif e["kind"]=="CONFIRMED": amounts["pending_minor"]-=n;amounts["confirmed_minor"]+=n
             elif e["kind"]=="UNAPPLIED": amounts["pending_minor"]-=n;amounts["unapplied_minor"]+=n
+            elif e["kind"]=="EXCESS_UNAPPLIED": amounts["unapplied_minor"]+=n
         amounts["has_open_case"]=uow.execute(select(cases.c.id).where((cases.c.wish_id==w["id"]) & (cases.c.state=="OPEN"))).first() is not None
         return amounts
     def list_port(principal,payload,uow):
