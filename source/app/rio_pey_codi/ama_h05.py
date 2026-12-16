@@ -7,7 +7,7 @@ import hashlib
 import json
 import uuid
 from typing import Literal
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import Column, Integer, String, Text, select, text
 from sqlalchemy.orm import DeclarativeBase
@@ -52,6 +52,9 @@ class AddressInput(Strict):
 class AddressChange(AddressInput):
     expected_revision: int = Field(ge=1)
 
+class Revision(Strict):
+    expected_revision: int = Field(ge=1)
+
 class SupportInput(Strict):
     category: Literal["ACCOUNT", "ORDER", "PRIVACY", "OTHER"]
     message: str = Field(min_length=1, max_length=500)
@@ -79,13 +82,18 @@ def make_principal_dependency(accounts: AccountService, *, grants=None):
             roles, allowed = ["OPERATOR"], []
         return {"user_id": info["id"], "roles": roles, "merchant_ids": allowed,
                 "is_authenticated": True}
+    principal.account_service = accounts
     return principal
 
 def build_router(*, ports, principal_dependency):
     # H00 injects the existing AccountService and SQLAlchemy session factory.
     accounts = ports["account.service"]
     sessions = accounts.Session
-    router = APIRouter(prefix=PREFIX)
+    if getattr(principal_dependency, 'account_service', None) is not accounts:
+        raise ValueError('H05 requires the actual AccountService principal factory')
+    def no_store(response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+    router = APIRouter(prefix=PREFIX, dependencies=[Depends(no_store)])
 
     def actor(p):
         if not p.get("is_authenticated") or not p.get("user_id"):
@@ -173,7 +181,7 @@ def build_router(*, ports, principal_dependency):
             row = Address(id=uuid.uuid4().hex, owner_id=owner, label=body.label,
                           destination=body.destination, revision=1)
             db.add(row)
-            return address_view(row)
+            return {"address_id": row.id, "revision": row.revision}
         return write(request, p, "address:create", body.model_dump(), op)
 
     @router.put("/addresses/{identifier}")
@@ -184,8 +192,19 @@ def build_router(*, ports, principal_dependency):
                 raise HTTPException(409, "Stale revision")
             row.label, row.destination = body.label, body.destination
             row.revision += 1
-            return address_view(row)
+            return {"address_id": row.id, "revision": row.revision}
         return write(request, p, "address:update:" + identifier, body.model_dump(), op)
+
+    @router.delete("/addresses/{identifier}")
+    def delete_address(identifier: str, body: Revision, request: Request, p=Depends(principal_dependency)):
+        def op(db, owner):
+            row = own_address(db, owner, identifier)
+            if row.revision != body.expected_revision:
+                raise HTTPException(409, "Stale revision")
+            result = {"address_id": row.id, "state": "DELETED"}
+            db.delete(row)
+            return result
+        return write(request, p, "address:delete:" + identifier, body.model_dump(), op)
 
     @router.get("/orders")
     def orders(p=Depends(principal_dependency)):
