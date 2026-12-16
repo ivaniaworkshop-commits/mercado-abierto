@@ -1,8 +1,8 @@
 """R020 replay: R019 v2 dispatcher with candidate path/hash changes only; original runners unchanged."""
 from pathlib import Path
-import argparse,hashlib,json,sys,subprocess
+import argparse,hashlib,json,sys,subprocess,os
 HERE=Path(__file__).resolve().parent.parent/'r019'/'reproducibility_v2'
-EXPECTED='c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca'
+EXPECTED=os.environ['AMA_EXPECTED_SHA256']
 
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def require(condition,message):

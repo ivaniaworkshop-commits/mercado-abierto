@@ -1,5 +1,5 @@
 {
-  "schema": "AMA_PUBLISH_ACCEPTANCE_R020/4",
+  "schema": "AMA_PUBLISH_ACCEPTANCE_R020/5",
   "base_commit": "abd541e5aa57d7a76d520650f457a28eb2e76a60",
   "source": "ama/demo/r019/index.html",
   "scope": "local CART.EDIT.PUBLISH only; synthetic examples",
@@ -8,12 +8,13 @@
   "rules": [
     "Normalize only a transient inspection string (NFKC, Unicode decimal digits to ASCII, common dash and slash variants, whitespace); preserve original draft and publication bytes except existing trim semantics.",
     "Reject email and CURP-like patterns independently of numeric exceptions.",
-    "Reject national 10-digit telephone-shaped tokens and 12-digit tokens beginning 52, with or without +; recognize compact, spaces, points, slashes, dashes, parentheses and grouped pairs. Also inspect contiguous subgroups in numeric runs.",
+    "Reject any unmasked numeric run containing ten or more digits, including a contiguous subgroup inside a longer compact or separated run. This is a conservative shape rule, not allocation validation; labelled exceptions remain scoped.",
     "An explicit contact/telephone label adjacent to a folio or numeric candidate overrides the folio exception. A folio masks one contiguous numeric token or letter-containing hyphenated identifier only, never a spaced telephone or a later number.",
     "ISBN label masks only immediately following ISBN-10/13 shape; dates mask ISO and DD/MM/YYYY tokens. Prices mask only explicit currency-marked amounts (currency symbol or suffix pesos/MXN). Do not exempt contact-labelled numbers.",
     "Five two-digit groups with no context are ambiguous and rejected; explicit 'Cantidades:' with five two-digit groups or individually unit-labelled numbers is allowed. A ten-digit currency-marked price is allowed; another telephone in the field remains rejected.",
     "Preview and confirmation independently inspect title, effective story and every selected public note. On failure clear token, remove preview and report field/category only; preserve draft, prior public snapshot, inventory, contributions and orders. Never scan private notes.",
-    "No claim of comprehensive PII absence, authenticated identity, production moderation, or external publication. Unknown and obfuscated formats remain a heuristic limitation."
+    "No claim of comprehensive PII absence, authenticated identity, production moderation, or external publication. Unknown and obfuscated formats remain a heuristic limitation.",
+    "Reject notice must exactly equal the fixed localized field/category template (no raw, normalized, partial or additional text); preserve non-ASCII accepted draft and publication strings byte-for-byte except existing trim semantics."
   ],
   "additional_cases": [
     {
@@ -99,10 +100,46 @@
       "name": "price_then_phone",
       "synthetic": "Precio $1234567890 MXN. 00/1234/5678",
       "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "long_compact_11",
+      "synthetic": "00123456789",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "long_compact_13",
+      "synthetic": "0001234567890",
+      "category": "telephone"
+    },
+    {
+      "expect": "reject",
+      "name": "long_grouped_subgroup",
+      "synthetic": "00123 456789",
+      "category": "telephone"
+    },
+    {
+      "expect": "accept",
+      "name": "unicode_fullwidth_text",
+      "synthetic": "Ｍａｔｅｒｉａｌ para ３ personas",
+      "category": ""
+    },
+    {
+      "expect": "accept",
+      "name": "unicode_decomposed_text",
+      "synthetic": "Café para el taller",
+      "category": ""
+    },
+    {
+      "expect": "accept",
+      "name": "unicode_labelled_folio",
+      "synthetic": "Ｆｏｌｉｏ： ００１２３４５６７８.",
+      "category": ""
     }
   ],
   "previous_cases": 144,
-  "additional_browser_cases": 56,
-  "total_browser_cases": 200,
-  "closure": "all browser privacy cases + 447 prior checks independently pass on exact HTML; no external requests or errors; readback; no promotion until all inherited gates satisfied"
+  "additional_browser_cases": 80,
+  "total_browser_cases": 224,
+  "closure": "224 browser privacy checks + 447 historical checks + separately reported classifier/notice unit checks on exact HTML; source and runner hashes, file content manifest and receipt readback; no promotion until independent review."
 }

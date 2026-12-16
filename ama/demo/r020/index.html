@@ -87,8 +87,9 @@ function r20Category(value){
   s=s.replace(/[$€£]\s*\d(?:[\d,.]*\d)?(?:\s*(?:MXN|pesos)\b)?|\b\d+(?:[,.]\d+)*\s*(?:MXN|pesos)\b/giu,mask);
   s=s.replace(/\bcantidades\s*:\s*\d{2}(?: +\d{2}){4}(?!\d| +\d)/giu,mask);
   for(const m of s.matchAll(/\+?\(?\d+(?:[ .\/()\-]+\d+)*/gu)){
-    const groups=m[0].match(/\d+/g)||[];
-    for(let i=0;i<groups.length;i++){let digits='';for(let j=i;j<groups.length&&digits.length<12;j++){digits+=groups[j];if(digits.length===10||digits.length===12&&digits.startsWith('52'))return 'telephone'}}
+    const digits=(m[0].match(/\d+/g)||[]).join('');
+    // Every unmasked run of ten or more digits contains a ten-digit subgroup.
+    if(digits.length>=10)return 'telephone';
   }
   return null;
 }

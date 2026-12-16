@@ -1,4 +1,4 @@
-name: AMA R020 exact candidate acceptance
+name: AMA R020B exact candidate acceptance
 on:
   push:
     branches: [ama/r020-publication-privacy]
@@ -19,7 +19,7 @@ jobs:
         batch: [privacy, regression-a, regression-b, regression-c, regression-d, regression-e]
     env:
       BATCH: ${{ matrix.batch }}
-      EXPECTED: c00ddc192974ba70f1aa1631d15494ee2d97a41c49768d5be6310fbdbfc71fca
+      EXPECTED_BLOB: cc64e13a4375055ed18bdc4ac5b7a54603ba02d5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -43,10 +43,14 @@ jobs:
           set -euo pipefail
           mkdir -p ci-r020
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          echo "$EXPECTED  ama/demo/r020/index.html" | sha256sum -c -
+          test "$(git hash-object ama/demo/r020/index.html)" = "$EXPECTED_BLOB"
+          export EXPECTED="$(sha256sum ama/demo/r020/index.html | cut -d " " -f1)"
+          export AMA_EXPECTED_SHA256="$EXPECTED"
+          echo "R020B_SOURCE_SHA256 $EXPECTED"
+          sha256sum ama/demo/r020/PUBLISH_PRIVACY_GATE.py ama/demo/r020/notice_guard.py ama/demo/r020/CLASSIFIER_UNIT_RUNNER.py ama/demo/r020/AMA_PUBLISH_ACCEPTANCE_R020.json ama/demo/r020/run_regressions.py ama/demo/r019/AMA_R019_TEST_RUNNER.py .github/workflows/ama-r020-acceptance.yml
           printf '%s\n' "$GITHUB_SHA" > ci-r020/HEAD.txt
           case "$BATCH" in
-            privacy) python ama/demo/r020/PUBLISH_PRIVACY_GATE.py ama/demo/r020/index.html ci-r020/privacy.json ;;
+            privacy) python ama/demo/r020/CLASSIFIER_UNIT_RUNNER.py ama/demo/r020/index.html ci-r020/unit.json && python ama/demo/r020/PUBLISH_PRIVACY_GATE.py ama/demo/r020/index.html ci-r020/privacy.json ;;
             regression-a) python ama/demo/r020/run_regressions.py . ci-r020 --suites R005_TEST R006_TEST R007_TEST R008_TEST --suite-timeout 300 ;;
             regression-b) python ama/demo/r020/run_regressions.py . ci-r020 --suites R009_TEST R010_TEST R011_TEST R012_TEST --suite-timeout 300 ;;
             regression-c) python ama/demo/r020/run_regressions.py . ci-r020 --suites R013_TEST R014_TEST R015_TEST --suite-timeout 300 ;;
@@ -60,7 +64,7 @@ jobs:
           batch=os.environ['BATCH']; expected=os.environ['EXPECTED']
           path=out/('privacy.json' if batch=='privacy' else 'AMA_R019_TESTS.json' if batch=='regression-e' else 'REPLAY.json')
           r=json.loads(path.read_text())
-          total={'privacy':200,'regression-a':122,'regression-b':109,'regression-c':92,'regression-d':96,'regression-e':28}[batch]
+          total={'privacy':224,'regression-a':122,'regression-b':109,'regression-c':92,'regression-d':96,'regression-e':28}[batch]
           assert r['source_sha256']==expected
           assert r['passed']==total,(batch,r['passed'],total)
           if 'tests' in r:
@@ -75,6 +79,16 @@ jobs:
           (out/'CI_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
           print('R020_VERIFIED_RECEIPT '+json.dumps(receipt),flush=True)
           PY
+      - name: Hash evidence contents (including on failure)
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p ci-r020
+          cd ci-r020
+          find . -type f ! -name CONTENT_SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > CONTENT_SHA256SUMS.txt
+          cat CONTENT_SHA256SUMS.txt
+          sha256sum -c CONTENT_SHA256SUMS.txt
+          sha256sum CONTENT_SHA256SUMS.txt
       - name: Retain evidence
         if: always()
         uses: actions/upload-artifact@v4

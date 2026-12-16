@@ -2,6 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import argparse, hashlib, json, os, re, sys
+from notice_guard import valid_notice
 p=argparse.ArgumentParser();p.add_argument('html',type=Path);p.add_argument('output',type=Path);p.add_argument('--expect-baseline',type=Path);a=p.parse_args()
 raw=a.html.read_bytes();digest=hashlib.sha256(raw).hexdigest();results=[];errors=[];requests=[]
 # Non-routable synthetic examples: zero subscriber digits, invalid domains, invented CURP-like patterns.
@@ -33,9 +34,9 @@ with sync_playwright() as pw:
  def safe_publish(pg):act(pg,'publish');act(pg,'r6-confirm')
  def no_public(pg):return not ev(pg,'cart().public') and ev(pg,'(cart().publications||[]).length')==0
  def action_message(pg,field,cat,value):
-  msg=notice(pg);return bool(re.search(FIELDS[field][1],msg,re.I) and re.search(CATEGORIES[cat],msg,re.I) and value not in msg)
+  return valid_notice(notice(pg),field,cat)
  def reject_case(field,cat,variant,value,sensitive=None):
-  ctx,pg=setup();setfield(pg,field,value);before=state(pg);act(pg,'publish');pre=(not preview(pg) and not token(pg));msg=action_message(pg,field,cat,sensitive or value);unchanged=state(pg)==before;draft=getfield(pg,field)==value;forge(pg);add(f'reject/{field}/{cat}/{variant}',no_preview_or_token=pre,actionable_without_echo=msg,unchanged_after_preview=unchanged,private_draft_retained=draft,confirmation_no_public=no_public(pg),unchanged_after_confirm=state(pg)==before,draft_after_confirm=getfield(pg,field)==value);ctx.close()
+  ctx,pg=setup();setfield(pg,field,value);before=state(pg);act(pg,'publish');pre=(not preview(pg) and not token(pg));msg=action_message(pg,field,cat,sensitive or value);unchanged=state(pg)==before;draft=getfield(pg,field)==value;forge(pg);add(f'reject/{field}/{cat}/{variant}',no_preview_or_token=pre,actionable_without_echo=msg,unchanged_after_preview=unchanged,private_draft_retained=draft,confirmation_no_public=no_public(pg),unchanged_after_confirm=state(pg)==before,confirm_notice_without_echo=action_message(pg,field,cat,sensitive or value),draft_after_confirm=getfield(pg,field)==value);ctx.close()
  def accept_case(field,variant,value):
   ctx,pg=setup();setfield(pg,field,value);before=ev(pg,'JSON.stringify([S.catalog,S.orders,S.receipts,cart().paid,cart().lines])');act(pg,'publish');pre=preview(pg) and token(pg)
   if pg.locator('[data-act="r6-confirm"]').count():act(pg,'r6-confirm')
