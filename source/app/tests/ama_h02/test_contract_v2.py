@@ -223,7 +223,8 @@ def test_pg_group_reverse_race_and_restart(monkeypatch):
     assert sorted(r.status_code for r in responses)==[200,409]
     last=next(r.json() for r in responses if r.status_code==200)
     assert last["state"]=="CANCELLED" and stocks(a)==initial
-    url=str(app.state.engine.url);app.state.engine.dispose()
+    # Reuse the explicit disposable DSN; SQLAlchemy str(URL) redacts password.
+    url=os.environ["AMA_H02_PG"];app.state.engine.dispose()
     restarted=login(make_app(url))
     assert restarted.get(PREFIX+"/orders/"+order["order_id"]).json()==last
     assert stocks(restarted)==initial
