@@ -583,5 +583,66 @@
       "Independent review and integration H00 pending. Existing R006 evidence retained in tests.latest. No real data, payment, provider, deploy or main."
     ],
     "next": "H00 review exact candidate; Claude independently verify artifact and contrast implementation; UI and direct migration remain unverified; no promotion."
+  },
+  "candidate_r008": {
+    "commit": "46e540459bc994a04bedfd815cdaec4ea69f68ce",
+    "parent": "bd6cfba11356f4b588407dbabfa1d3b3b421c665",
+    "state": "PERSISTED_CI_PENDING",
+    "files": [
+      {
+        "path": ".github/workflows/ama-parallel-h03.yml",
+        "git_blob": "55ed5b20a75fb03281c797853a01e53b89ced2b6",
+        "bytes": 1794
+      },
+      {
+        "path": "ama/parallel/r001/h03/migrations/002_remediation_postgres_down.sql",
+        "git_blob": "92b08ad541b7281a4c438a1cb5f07bb9f0525633",
+        "bytes": 345
+      },
+      {
+        "path": "source/app/rio_pey_codi/ama_h03.py",
+        "git_blob": "8af65e63d73989a7096689941837053a5c5d47e2",
+        "bytes": 40821
+      },
+      {
+        "path": "source/app/rio_pey_codi/static/ama/h03/app.js",
+        "git_blob": "6c73765cbb627c8a8e1ea0f8ee55da21039ef91e",
+        "bytes": 6770
+      },
+      {
+        "path": "source/app/rio_pey_codi/static/ama/h03/index.html",
+        "git_blob": "b87354ebb98fc64965b8c7bc822f5edfc2e4b10c",
+        "bytes": 5257
+      },
+      {
+        "path": "source/app/tests/ama_h03/test_browser.py",
+        "git_blob": "e7fbff306383ebcdbd5d05be1192788e1058be0d",
+        "bytes": 9230
+      },
+      {
+        "path": "source/app/tests/ama_h03/test_h03.py",
+        "git_blob": "f25586b5c87735153dde087452d544e9e7960cd5",
+        "bytes": 35022
+      }
+    ],
+    "run_id": 49706035238,
+    "observed_jobs": [
+      {
+        "id": 153114790376,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "scope": "Seven authorized paths; 14 total paths versus frozen base, 43 ahead/0 behind before documentation; exact commit/branch readback of seven base64 payloads and blobs.",
+    "changes": [
+      "Authorized queue read returns technical wish_revision only, so operator can CAS without reading incompatible snapshot.",
+      "Role-specific queue UI: scan, select, review, owner correction, reload/revalidate and separate explicit preview/publish. Browser scenario with three contexts, synthetic corrupted snapshot and no ledger writes.",
+      "Direct PostgreSQL 001/002 up/down/reapply in unique schema, fixed loopback DSN, retained queue evidence blocks down, append-only ledger and prior rows preserved. Migration SQL included in CI hash manifest."
+    ],
+    "expected": "97 SQLite passes + 1 PG-only skip; 95 PostgreSQL passes; 192 checks if terminal green. No new PASS claimed before CI.",
+    "residues": [
+      "Independent R007 ZIP rehash pending; Claude R006 ZIP match attributed #7757369041.",
+      "R008 CI and hashes pending; H00 admission and composition owned by H00. No main/production/real data/payment."
+    ]
   }
 }
