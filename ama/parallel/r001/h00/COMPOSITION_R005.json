@@ -1,0 +1,34 @@
+{
+  "schema": "AMA_H00_COMPOSITION_R005/1",
+  "baseline": {
+    "commit": "ccb2a00f867842dcf8bd7019b4e8b4a17c77fe37",
+    "run": 49701557975,
+    "job": 153099887158,
+    "conclusion": "success",
+    "tests": 2,
+    "ui_wheel_entries": 5,
+    "artifact": {
+      "id": 16954969295,
+      "bytes": 398,
+      "github_digest": "sha256:de0cccf896886100b86d8af75a6b72d506274f12db7e323433303ca848564282"
+    },
+    "artifact_bytes_not_rehashed": true
+  },
+  "delta": "Test-only sequential CART path using real H01/H02/H03/H05 code. Synthetic logistics; payment simulation closed. Missing-wish bridge confirms owned cart and checks orphan ledger/cases/contributions/excess; no arbitrary 404 conversion. H03 wish creation/RFQ draft still closed. New tests not yet observed. No PG or browser claim.",
+  "worker_green_not_admitted": [
+    {
+      "h": "H01",
+      "run": 49701474091,
+      "sha": "0fc85aa99395a88a000d09a6fb31a147fb1d67b4"
+    },
+    {
+      "h": "H03",
+      "run": 49701377242,
+      "sha": "a6202ad33d4354dde7edd2e4afbda0998d094ff2"
+    }
+  ],
+  "residues": [
+    "Setuptools emits namespace warnings although wheel 5/5; full asset and installed wheel checks pending.",
+    "V2 worker adoption, H00 common migration, cross-worker PG locking, real browser paths and 103-node acceptance remain open."
+  ]
+}

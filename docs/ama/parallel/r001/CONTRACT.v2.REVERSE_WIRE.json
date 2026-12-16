@@ -1,0 +1,13 @@
+{
+  "schema": "AMA_PARALLEL_CONTRACT/2-REVERSE-WIRE/1",
+  "base": "d7494df971da9eb5e26632020b34d9dc8785531f",
+  "source_comment": 7756957374,
+  "decision": "RATIFIED_WITH_GUARDS_FOR_SANDBOX",
+  "shape": "catalog_ports(clock, reverse_authorize=callback); callback(principal, normalized_request, uow) -> {authorized:true,actor,order_id,group_id,reservation_id,lines} where lines canonical sorted by offer_id",
+  "authority": [
+    "Callback is trusted H00 adapter to authoritative H02 rows, not echo of input. H02 owns row lock, original consumption mapping, group eligibility and expected revision; principal must match original reservation actor. Validate historical replay only against durable committed reversal and cancellation genealogy; no fresh credit on fulfilled/cancelled group or changed payload.",
+    "H01 validates immutable original consumption and cumulative bound; H02 cancellation and H01 reversal atomic in same caller-owned uow. Missing callback 503, deny 403; no raw restock route.",
+    "Do not claim PG concurrency or refund. Need shared lock ordering, replay after committed cancellation, rollback between modules, races with fulfillment and other group reversal, and restart evidence."
+  ],
+  "state": "CONTRACT_ONLY; integrated implementation pending"
+}
