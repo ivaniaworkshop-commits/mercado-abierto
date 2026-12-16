@@ -1,10 +1,13 @@
 """TEST-ONLY isolated fixture server. Run on loopback, never expose publicly."""
 import json
 import os
+import secrets
 from pathlib import Path
 from copy import deepcopy
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.staticfiles import StaticFiles
+from fastapi.responses import HTMLResponse
+from html import escape
 from sqlalchemy import create_engine, insert, select
 from sqlalchemy.orm import sessionmaker
 from rio_pey_codi.ama_h03 import build_router, metadata, lock
@@ -13,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[4]
 FIXTURES = json.loads((ROOT / "docs/ama/parallel/r001/FIXTURES.json").read_text())
 UI = ROOT / "source/app/rio_pey_codi/static/ama/h03"
 
-def make_app(url, fixture=None):
+def make_app(url, fixture=None, *, ui_mode="fixture"):
+    if ui_mode not in {"fixture", "session"}:
+        raise ValueError("unknown test UI mode")
     fixture = deepcopy(FIXTURES if fixture is None else fixture)
     if fixture.get("mode") != "TEST_ONLY":
         raise ValueError("fixture required")
@@ -25,7 +30,20 @@ def make_app(url, fixture=None):
     factory = sessionmaker(engine)
     principals = {p["user_id"]:p for p in fixture["principals"]}
     guest = principals[None]
+    # Only the isolated harness can issue these synthetic session credentials.
+    session_tokens = {secrets.token_urlsafe(24): (p, secrets.token_urlsafe(24))
+                      for p in fixture["principals"] if p["is_authenticated"]}
     def principal(request:Request):
+        if ui_mode == "session":
+            entry = session_tokens.get(request.cookies.get("h03_fixture_session"))
+            if entry is None:
+                if request.method == "GET" and request.url.path == "/api/ama/v1/wish/list":
+                    return guest
+                raise HTTPException(401, "fixture_session_required")
+            p, csrf = entry
+            if request.method not in {"GET", "HEAD", "OPTIONS"} and request.headers.get("X-CSRF-Token") != csrf:
+                raise HTTPException(403, "fixture_session_csrf_required")
+            return p
         uid = request.headers.get("X-H03-Test-Actor")
         if uid is not None and uid not in principals:
             raise HTTPException(401,"unknown_fixture_actor")
@@ -54,6 +72,20 @@ def make_app(url, fixture=None):
     app.include_router(build_router(ports={"h03.mode":"TEST_ONLY","h03.session_factory":factory,
         "h03.cart_snapshot":cart,"catalog.get_offer":offer,"orders.get":order,"payment.simulate":simulate},
         principal_dependency=principal))
+    app.state.session_tokens = session_tokens
+    @app.get("/api/ama/v1/account/principal")
+    def account_principal(request: Request):
+        if ui_mode != "session":
+            raise HTTPException(404, "not_session_fixture")
+        return principal(request)
+    @app.get("/h03/", response_class=HTMLResponse)
+    @app.get("/h03/index.html", response_class=HTMLResponse)
+    def page(request: Request):
+        source = (UI / "index.html").read_text(encoding="utf-8")
+        entry = session_tokens.get(request.cookies.get("h03_fixture_session"))
+        marker = '<meta name="h03-fixture-mode" content="test-only">' if ui_mode == "fixture" else (
+            '<meta name="csrf-token" content="' + escape(entry[1], quote=True) + '">' if entry else "")
+        return HTMLResponse(source.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + marker, 1), headers={"Cache-Control": "no-store"})
     app.mount("/h03",StaticFiles(directory=UI,html=True),name="h03")
     return app
 
