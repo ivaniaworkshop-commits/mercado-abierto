@@ -1,5 +1,5 @@
 {
-  "schema": "AMA_VISUAL_H00_R003/1",
+  "schema": "AMA_VISUAL_H00_R004/1",
   "base": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
   "mode": "DEMO_LOCAL_ONLY",
   "modules": [
@@ -43,9 +43,62 @@
   "limitations": [
     "Independent module state; no shared cart/identity",
     "No backend/production/payment",
-    "R003 static browser smoke not yet observed"
+    "R004 browser smoke pending",
+    "No video produced; guide only; screenshots not manually inspected"
   ],
-  "parent": "c39ecba1dcf74cf2d8e6e19d6b1dc96f4a3142a5",
-  "delta": "Replace provisional R020 with dedicated H02 offline preview; all five new visual engines integrated. R002 failed CI 49722167843 due to legacy History.replaceState on about:srcdoc; interim patch ac9c73567eee60966354aa50abacedba617a3e77 superseded by new buyer.",
-  "composition_commit": "6a0b86a29532e219022a6b8c40bf2ba4aeb5c8dd"
+  "parent": "bd1c0d9003da1568d8d411d7b08c505162c0c1ba",
+  "delta": "Shared theme injected in H00 at srcdoc render time, original embedded engines preserved byte-for-byte as JSON source. Manual presentation guide with five module scenes; timing is suggested, not recorded.",
+  "composition_commit": "ee73512749c9a4c8db28345c5a6206289e8700bd",
+  "test_commit": "a04b58a5d7009cf639de0eac80990452210bbfb2",
+  "prior_visual_evidence": {
+    "round": "R003",
+    "run_id": 49722656640,
+    "job_id": 153169700678,
+    "conclusion": "success",
+    "viewports": [
+      1440,
+      390
+    ],
+    "screenshots": 12,
+    "artifact_id": 16963714796,
+    "bytes": 2245746,
+    "sha256_reported": "0a3f562804ee09503ca0744067f8b807991d018223e5e5554f45487f7253b99d",
+    "independent_rehash": "NOT_PERFORMED"
+  },
+  "presentation": {
+    "duration_seconds": 85,
+    "manual": true,
+    "segments": [
+      [
+        "home",
+        0,
+        8
+      ],
+      [
+        "buyer",
+        8,
+        26
+      ],
+      [
+        "seller",
+        26,
+        41
+      ],
+      [
+        "wish",
+        41,
+        58
+      ],
+      [
+        "rfq",
+        58,
+        73
+      ],
+      [
+        "account",
+        73,
+        85
+      ]
+    ]
+  }
 }
