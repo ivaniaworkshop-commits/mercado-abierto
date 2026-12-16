@@ -2,13 +2,13 @@
   "schema": "AMA_PARALLEL_HANDOFF/1",
   "module": "H04",
   "domain": "rfq",
-  "status": "ISOLATED_V2_CANDIDATE_CI_PASS_WIRE_RATIFICATION_AND_INTEGRATION_PENDING",
+  "status": "ISOLATED_V2_RATIFIED_WIRE_CI_PASS_INTEGRATION_PENDING",
   "repository": "ivaniaworkshop-commits/mercado-abierto",
   "branch": "ama/parallel-c-r001/h04",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "baseline_functional": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
-  "head": "2937aa0205def2f22cc2885243def7639e20a080",
-  "head_semantics": "Exact CI-tested R004 v2 candidate; documentary successor changes HANDOFF only. R002 final preserved at ff43476dd7a51fcc5213be5527ebd8a6adf24be1.",
+  "head": "1d52e966e708f0f5e918f03b102f23313f32692f",
+  "head_semantics": "Exact CI-tested R005; successor HANDOFF only. R004 preserved at 4698a5902424d24d8cae942b65b831cb9c3cca83.",
   "source_blobs": {
     "prompt": "64cec44d72ee3546c1af72da4739f652efe5bc20",
     "contract": "5a86ce1649cad706ce9b08ed392be8aad5235f2c",
@@ -30,7 +30,7 @@
     "SELL.QUOTES.OFFER"
   ],
   "node_count": 12,
-  "node_coverage_scope": "12 frozen node IDs traced in README. 14 executed pytest cases (including 5 parametrized response mismatch cases); not 14 unique requirements or 12 individually certified nodes.",
+  "node_coverage_scope": "12 frozen IDs traced; 16 collected cases from 12 functions including parameterization; not unique requirements or individual node certification.",
   "files": [
     {
       "path": ".github/workflows/ama-parallel-h04.yml",
@@ -40,9 +40,9 @@
     },
     {
       "path": "ama/parallel/r001/h04/README.md",
-      "git_blob": "11618e3283eed5d21449215350e17f63d0f48326",
-      "bytes": 5204,
-      "sha256": "d4b0b4915b5868372c3d31d3ad1b829c814ff702ee3322a3345f1395163f7ae4"
+      "git_blob": "ad3eba015966f9db29681c60b1e2453d5a44884a",
+      "bytes": 5800,
+      "sha256": "157d9fcf364baf0150c8d0bca3283059a0e715e231ec24f8a80cc934553e5bda"
     },
     {
       "path": "ama/parallel/r001/h04/migrations/001.sql",
@@ -52,9 +52,9 @@
     },
     {
       "path": "source/app/rio_pey_codi/ama_h04.py",
-      "git_blob": "81171bd8dbd3508717560a5dd19de084f486db16",
-      "bytes": 18740,
-      "sha256": "5ea488bd87d9b2d8a8f9d1ddc656c79161f12d57428fb854215993af8b0958dd"
+      "git_blob": "feb8dbe96304b5a9f73fdba1c16e16cc9a136417",
+      "bytes": 18991,
+      "sha256": "50cb76b140afdfbf751b16ae56759253c9cf2a6cdc593021cdc214d82b130b51"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h04/index.html",
@@ -70,9 +70,9 @@
     },
     {
       "path": "source/app/tests/ama_h04/harness.py",
-      "git_blob": "05b4c5e363c599180d49c072c5fe852458c23e94",
-      "bytes": 4030,
-      "sha256": "c881f82e7497b5dd3c2cfd40bc793e674421d3ba47e641459372a3eae54796ba"
+      "git_blob": "8dfd2fc04c5d448181a321f92841cb8181ce7475",
+      "bytes": 4175,
+      "sha256": "bf89724a8c80c2b3e4246ac70563493fd208df15acd77362d73736fca0fb1882"
     },
     {
       "path": "source/app/tests/ama_h04/test_browser.py",
@@ -82,9 +82,9 @@
     },
     {
       "path": "source/app/tests/ama_h04/test_http.py",
-      "git_blob": "b5b71068ca13526d3fa5f80fec3f8775fe34c03f",
-      "bytes": 12048,
-      "sha256": "0e056d5daa6f01ca940fd2eace6870d01e654bd21795485dece802dccb9e3005"
+      "git_blob": "101910b8ff8e28ff60913203cbdb5041237171ac",
+      "bytes": 14363,
+      "sha256": "57512bbb654f334c7f8283ffb21760dbb6f1d0cf124785032baf1cf4bd942609"
     },
     {
       "path": "source/app/tests/ama_h04/test_pg.py",
@@ -168,19 +168,19 @@
       "conclusion": "success"
     },
     "final": {
-      "commit": "2937aa0205def2f22cc2885243def7639e20a080",
-      "run_id": 49700953737,
-      "job_id": 153097890322,
-      "artifact_id": 16954989065,
-      "artifact_bytes": 1405,
-      "artifact_sha256": "c3d8532e031d73cec6edf089feb7bcd0e90b34db1c57195b030b549fe7f1941c",
-      "passed": 14,
+      "commit": "1d52e966e708f0f5e918f03b102f23313f32692f",
+      "run_id": 49701738782,
+      "job_id": 153100487026,
+      "artifact_id": 16954623313,
+      "artifact_bytes": 1448,
+      "artifact_sha256": "f8f04dae0cefadc36e91ef82840df88d0cfd77f63565ef525ada7afad3525808",
+      "passed": 16,
       "failed": 0,
       "skipped": 0,
       "warnings": 1,
-      "seconds": 4.47,
+      "seconds": 4.87,
       "conclusion": "success",
-      "observed_at_utc": "2026-12-16T02:24:10Z",
+      "observed_at_utc": "2026-12-16T02:29:08Z",
       "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
       "receipt_files": [
         "head.txt",
@@ -188,7 +188,7 @@
         "test.log",
         "SHA256SUMS.txt"
       ],
-      "artifact_verification": "GitHub API digest, size and upload log observed; ZIP independent download/recalculation not observed for R004."
+      "artifact_verification": "GitHub API digest, size and upload log observed; ZIP independent recalculation not observed for R005."
     },
     "cases": [
       "test_vertical: seller A/B, comparison, clarification, explicit award, same-key replay/mismatch, competing loser, cancel denied after award, restart and fulfillment",
@@ -200,9 +200,11 @@
       "test_expiry_read_projection_and_cursor: boundary before/exact deadline, public filtering before limit, own/detail EXPIRED, private projection, exported frozen port with same synthetic clock, denied award, untouched stored body and zero orders, restart readback.",
       "test_v2_negotiated_price_snapshot_and_restart: price differs from catalog, merchandise/logistics total, injected HTTP price rejected, other buyer denied, exact replay/changed payload, one order and matching snapshot, restart.",
       "test_v2_adapter_mismatch_rolls_back (five modes v1, total, snapshot, currency, award): 503 and rollback staged RFQ/order/receipt; retry same key succeeds.",
-      "test_shared_clock_missing_fails_closed: list/detail/mutation 503, state unchanged, retry after restoring clock succeeds."
+      "test_shared_clock_missing_fails_closed: list/detail/mutation 503, state unchanged, retry after restoring clock succeeds.",
+      "test_wire_canonical_multiline_snapshot: reversed quote line order, canonical order in award and order, exact merchandise and commercial total.",
+      "test_wire_adapter_cannot_mutate_authoritative_snapshot: nested revision mutation through payload alias rejected, complete rollback, same-key retry."
     ],
-    "count_semantics": "14 collected pytest cases at exact R004 commit; prior 4/6/7/7 counts are historical and not summed.",
+    "count_semantics": "16 collected pytest cases, 12 distinct functions; historical counts not summed.",
     "r001_final": {
       "commit": "7aceb9f8bd5194d9f97c3bae9f77814f8341d01d",
       "run_id": 49694058401,
@@ -263,6 +265,29 @@
         "SHA256SUMS.txt"
       ],
       "artifact_verification": "Artifact ID, size, digest and successful upload/log observed; ZIP not independently downloaded/rehashed."
+    },
+    "r004_final": {
+      "commit": "2937aa0205def2f22cc2885243def7639e20a080",
+      "run_id": 49700953737,
+      "job_id": 153097890322,
+      "artifact_id": 16954989065,
+      "artifact_bytes": 1405,
+      "artifact_sha256": "c3d8532e031d73cec6edf089feb7bcd0e90b34db1c57195b030b549fe7f1941c",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "seconds": 4.47,
+      "conclusion": "success",
+      "observed_at_utc": "2026-12-16T02:24:10Z",
+      "warning": "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead.",
+      "receipt_files": [
+        "head.txt",
+        "junit.xml",
+        "test.log",
+        "SHA256SUMS.txt"
+      ],
+      "artifact_verification": "GitHub API digest, size and upload log observed; ZIP independent download/recalculation not observed for R004."
     }
   },
   "limits": [
@@ -273,19 +298,19 @@
     "Read-time expiry visibility corrected; no timer/live refresh until re-query; persisted OPEN and exact historical receipts intentionally unchanged. Quote-specific validity remains mutation-guarded; R002 focuses RFQ deadline.",
     "No shared migration or root/package registration; H00 owns composition.",
     "One dependency warning; versions not pinned by this module beyond project constraints; H00 review.",
-    "R004 v2 candidate preserves quote merchandise price through fixture with exact snapshot; H02 accepts proposed wire; H00 ratification and trusted integrated adapter/authorization still pending.",
     "EXPIRED is derived at query time; shared clock required, no default clock fallback; actual H00 composition not observed.",
-    "No migration of historical V1 award data to V2 asserted; H00 must preserve or explicitly reconcile legacy records."
+    "No migration of historical V1 award data to V2 asserted; H00 must preserve or explicitly reconcile legacy records.",
+    "Ratified wire implemented and verified against local fixture; real H02 adapter, cross-module UOW/lock order and integrated F2E not observed. R005 independent review and ZIP verification pending."
   ],
-  "next": "H00 ratifies wire, composes trusted H02 adapter and single shared clock, verifies integrated rollback/provenance and F2E. Claude independently reviews R004 candidate. No promotion.",
-  "round": "R004",
+  "next": "H00 admit exact R005 snapshot and compose trusted H02 adapter, shared clock and UOW; verify integrated RFQ pricing/rollback and legacy records. Claude contrast R005. No promotion.",
+  "round": "R005",
   "node_test_trace": {
     "path": "ama/parallel/r001/h04/README.md",
     "heading": "Matriz nodo → prueba",
     "nodes": 12,
-    "pytest_functions": 10,
-    "semantics": "14 collected pytest cases, including five variants from a single parameterized function; 10 distinct test functions, not 14 requirements",
-    "pytest_cases": 14
+    "pytest_functions": 12,
+    "semantics": "16 cases, 12 test functions, not unique requirements",
+    "pytest_cases": 16
   },
   "review": {
     "source_comment_id": 7756250310,
@@ -307,7 +332,13 @@
     "authorization_comment": 7756846423,
     "wire_proposal_comment": 7756856370,
     "h02_candidate_agreement": 7756880308,
-    "wire_ratification_h00": "NOT_OBSERVED",
+    "wire_ratification_h00": {
+      "status": "RATIFIED_FOR_SANDBOX",
+      "commit": "ccb2a00f867842dcf8bd7019b4e8b4a17c77fe37",
+      "path": "docs/ama/parallel/r001/CONTRACT.v2.WIRE.json",
+      "blob": "a7b6eb5907cb68eff10e79065f67921200ec5550",
+      "comment": 7756957146
+    },
     "snapshot_fields": [
       "award_id",
       "award_revision",
@@ -317,11 +348,12 @@
       "quote_total_minor",
       "lines"
     ],
-    "quote_total_minor": "Merchandise only (candidate interpretation); logistics and full commercial total separate in H04 award",
+    "quote_total_minor": "Merchandise only, exact sum of line totals; logistics and total separate (ratified)",
     "award_id": "operation_id",
     "award_revision": "resulting RFQ revision",
     "quote_id": "quote proposal ID, not catalog offer ID",
-    "staging": "same caller-owned transaction after CAS; H00 trusted adapter checks provenance; no commit before matching draft; rollback on discrepancy"
+    "staging": "same caller-owned transaction after CAS; H00 trusted adapter checks provenance; no commit before matching draft; rollback on discrepancy",
+    "ordering": "Canonical unique offer_id ordering; source quote order preserved; expected snapshot hash captured before adapter call, independent deep copy of adapter input"
   },
   "review_r003": {
     "source_comment_id": 7756717365,
