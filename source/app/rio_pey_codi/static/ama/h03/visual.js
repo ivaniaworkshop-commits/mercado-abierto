@@ -13,7 +13,7 @@
     const paths=cat==="Papelería"?'<rect x="44" y="29" width="128" height="109" rx="9" fill="#fff5d8" transform="rotate(-9 108 83)"/><path d="M58 42L151 28M64 58L156 44M69 74L160 60M73 90L164 76" stroke="#8aaba7" stroke-width="3"/><path d="M181 17L197 30L121 125L100 136L105 113Z" fill="#df9a43"/><path d="M181 17L197 30L206 19L190 6Z" fill="#0c8069"/>':cat==="Juguetes"?'<rect x="45" y="70" width="68" height="64" rx="10" fill="#e6b35d"/><rect x="112" y="48" width="73" height="86" rx="10" fill="#087c5c"/><circle cx="79" cy="70" r="15" fill="#f5d594"/><circle cx="145" cy="48" r="19" fill="#55b59a"/><path d="M63 102H95M79 86V118" stroke="#fff4d3" stroke-width="8" stroke-linecap="round"/><circle cx="148" cy="94" r="11" fill="#d4efe1"/>':'<path d="M54 41H108Q128 41 128 61V131Q108 111 54 114Z" fill="#fff6d9"/><path d="M202 41H148Q128 41 128 61V131Q148 111 202 114Z" fill="#e4f3ec"/><path d="M69 60H108M69 74H108M148 60H187M148 74H187" stroke="#74988b" stroke-width="4" stroke-linecap="round"/><path d="M128 62V131" stroke="#087c5c" stroke-width="5"/>';
     // Fixed local artwork only. No user data is interpolated into markup.
     n.innerHTML='<svg aria-hidden="true" viewBox="0 0 250 150"><ellipse cx="125" cy="137" rx="100" ry="9" fill="#41765b" opacity=".16"/>'+paths+'</svg>';
-    n.append(el("small","", "Ilustración"));return n;
+    n.append(el("small","", "Foto ilustrativa · IA"));return n;
   };
   function funding(parent,f,target){
     if(!f||![f.pending_minor,f.confirmed_minor,f.unapplied_minor].every(valid)){parent.append(el("p","hint","El motor no informó saldos para esta vista."));return;}
