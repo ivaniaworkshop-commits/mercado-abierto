@@ -4,7 +4,7 @@
   "round": "C R001",
   "branch": "ama/parallel-c-r001/h02",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-  "head": "195cec7bf358e3ace42d1dde0b6174a653565279",
+  "head": "633971b21c0dadabbf678436ff25937b0e67e4e2",
   "head_semantics": "Immutable implementation HEAD tested by CI. The report-only child commit cannot embed its own hash; coordinator receives its exact SHA separately via readback/buzon.",
   "functional_baseline": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "source_anchors": {
@@ -15,7 +15,7 @@
     "CONTRACT.v2.WIRE.json": "a7b6eb5907cb68eff10e79065f67921200ec5550",
     "CONTRACT.v2.REVERSE_WIRE.json": "494b5c676f27e35667bab67318307f7043c6feba"
   },
-  "status": "PASS_ISOLATED_CONTRACT_V2_RATIFIED_WIRE; READY_FOR_H00_INDEPENDENT_REVIEW; INTEGRATION_PENDING; NOT_PRODUCTION_READY",
+  "status": "PASS_ISOLATED_DELTA_AB; READY_FOR_H00_INDEPENDENT_REVIEW; NEW_PIN_INTEGRATION_PENDING; NOT_PRODUCTION_READY",
   "scope": {
     "assigned_nodes": 41,
     "guards": 8,
@@ -27,61 +27,67 @@
       "path": "source/app/rio_pey_codi/ama_h02.py",
       "git_blob": "98956378204ff1d624935ac48d9cedf85990a149",
       "sha256": "8ca31afc3a27001be324504adc9d1519c44943ec181f5fd61aa57c5ec231e805",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "source/app/rio_pey_codi/static/ama/h02/index.html",
       "git_blob": "13db24ff1468553a785a62563e27043b2b47042d",
       "sha256": "d4ffd93ee5d0e7d9cddfd70e93f5293e434cb079691339329e68708b8d8312db",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "source/app/tests/ama_h02/harness.py",
       "git_blob": "13acdcb17d200ab614d698b2f441573a9756a0be",
       "sha256": "418ef07f1d9f47630f37abb8e9ced23c76c488d051c3b57bfa8f0c75778a4ba3",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "source/app/tests/ama_h02/test_browser.py",
       "git_blob": "348a49ee3f4b08687ad4a9815066e6eb78879003",
       "sha256": "801ff5038bff534e1b2d0ab0d6c425601e0d73b7bd6213a1f537a938de0ed8ec",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "source/app/tests/ama_h02/test_buyer.py",
       "git_blob": "3780b5f3c5a5023ee4dcd1ecd22d0a746e403186",
       "sha256": "b467d5230838b4e800a38bd377f760472b7fdc7fb44efc6e5371973e453d15c6",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "ama/parallel/r001/h02/migrations/001.sql",
       "git_blob": "eba0c3319116e6814820a21b33388f7e0eedd320",
       "sha256": "c37338789f2597f8f6120acf1bdcb725ddb0b397385247b8fcd92843cc532c2d",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": ".github/workflows/ama-parallel-h02.yml",
       "git_blob": "08f45558e081ac633a717fccea7b38a8f476885f",
       "sha256": "0efe0503593531c62e47c2b70709ebc59eb76f6d0ad2d3ac44747c3185d9c56c",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "source/app/tests/ama_h02/test_review_delta03.py",
       "git_blob": "1ff2199d808fc3d644ba6184ee70770312af1e67",
       "sha256": "ee48b5c362fbeef244b38c7bdc3f17db63284b04b5fd10b72c360322760bafed",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "source/app/tests/ama_h02/test_review_delta04.py",
       "git_blob": "b76084fa7c14889cab37e02aae36888f0c3e3bbc",
       "sha256": "abbc7d84e2e50638b2586e0eaea676f3ba149753af8c37ccac6a51c752e573b5",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
     },
     {
       "path": "source/app/tests/ama_h02/test_contract_v2.py",
       "git_blob": "ab628e82da2800e17313936d1629fdd4439d8a9c",
       "sha256": "43ff999ff8f150c27b9211156249cd9a5c41e89e33448da42ff034d80c834e88",
-      "sha256_source": "CI job 153102125700 stdout; checkout exact tested head"
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head; digest unchanged from prior run"
+    },
+    {
+      "path": "source/app/tests/ama_h02/test_review_delta16.py",
+      "git_blob": "b293ceaa86f58f3c49370532c24f100f021d5cd8",
+      "sha256": "26ee219bdd2788213806341bad5b26531fa3afb4ed0d757228229c878d312e18",
+      "sha256_source": "CI job 153134291457 stdout; checkout exact tested head"
     }
   ],
   "report_files": [
@@ -176,28 +182,28 @@
   "ci": {
     "event": "push",
     "workflow": ".github/workflows/ama-parallel-h02.yml",
-    "head": "195cec7bf358e3ace42d1dde0b6174a653565279",
-    "run_id": 49702237815,
-    "job_id": 153102125700,
+    "head": "633971b21c0dadabbf678436ff25937b0e67e4e2",
+    "run_id": 49711924718,
+    "job_id": 153134291457,
     "status": "completed",
     "conclusion": "success",
-    "tests": 26,
-    "passed": 26,
+    "tests": 29,
+    "passed": 29,
     "failed": 0,
     "skipped": 0,
     "warnings": 1,
-    "duration_seconds": 15.95,
+    "duration_seconds": 11.74,
     "runner": "GitHub Actions with Chromium + isolated PostgreSQL 16 service + SQLite file DB",
     "artifact": {
-      "id": 16956050923,
+      "id": 16960237641,
       "name": "h02-isolated-test-receipts",
-      "bytes": 2457,
-      "sha256": "6344cdefd69152429f06f2983d791f11e7ce020dbf1b9c4c7fde930908631371",
-      "digest_source": "GitHub artifact API; ZIP not independently downloaded/rehashed in H02"
+      "bytes": 2565,
+      "sha256": "5a983388e40abee92de277e61c09c5347be7cc0a8f4a876b5fa7f9f646c7b86e",
+      "digest_source": "GitHub API and CI stdout match; ZIP not independently downloaded/rehashed by H02"
     },
     "receipts": {
-      "h02-junit.xml": "9dee758ee1c0184296b4588d3fcb41da6fef8dbb366c3ad3796604cb50a7a88e",
-      "h02-tests.txt": "0c2d21e9a3fc0cb68e896ff79f42d11e645cf0e15072b19c5d44752200420d2a"
+      "h02-junit.xml": "ee8395ae13780aa9e4423443978973700ce65f80870b24b124fc2608dadcc002",
+      "h02-tests.txt": "b89620cffe313982bbb4374f484d65bd806331907dae4859ba3fc64239f2b208"
     },
     "history": [
       {
@@ -320,6 +326,33 @@
         "conclusion": "failure",
         "test": "test_pg_group_reverse_race_and_restart",
         "cause": "SQLAlchemy str(engine.url) masks PG password, restart DSN rejected by fixture-only allowlist; correction reuses explicit AMA_H02_PG disposable DSN without weakening guard. Superseded, not summed."
+      },
+      {
+        "event": "push",
+        "workflow": ".github/workflows/ama-parallel-h02.yml",
+        "head": "195cec7bf358e3ace42d1dde0b6174a653565279",
+        "run_id": 49702237815,
+        "job_id": 153102125700,
+        "status": "completed",
+        "conclusion": "success",
+        "tests": 26,
+        "passed": 26,
+        "failed": 0,
+        "skipped": 0,
+        "warnings": 1,
+        "duration_seconds": 15.95,
+        "runner": "GitHub Actions with Chromium + isolated PostgreSQL 16 service + SQLite file DB",
+        "artifact": {
+          "id": 16956050923,
+          "name": "h02-isolated-test-receipts",
+          "bytes": 2457,
+          "sha256": "6344cdefd69152429f06f2983d791f11e7ce020dbf1b9c4c7fde930908631371",
+          "digest_source": "GitHub artifact API; ZIP not independently downloaded/rehashed in H02"
+        },
+        "receipts": {
+          "h02-junit.xml": "9dee758ee1c0184296b4588d3fcb41da6fef8dbb366c3ad3796604cb50a7a88e",
+          "h02-tests.txt": "0c2d21e9a3fc0cb68e896ff79f42d11e645cf0e15072b19c5d44752200420d2a"
+        }
       }
     ]
   },
@@ -334,7 +367,8 @@
     "Unknown obligations/port deny; explicit sandbox/simulation gate; CSRF negative",
     "Delta03: real HTTP Chromium select/move/remove/reload/second buyer; isolated SQLite removal and atomic subset move incl authorization, stale, replay, forced rollback, restart and stock invariance. Prior PostgreSQL stock/replay race regression remains in same green run; PostgreSQL move race not targeted.",
     "Delta04: exact metadata/budget limits, buyer notes and seller projection privacy, positive quantities, server-authoritative explicit save, 30-entry history and selected clear, two frozen offer cursor pages and exact DTO, delivery/pickup and changed-quote rollback, Chromium editor/reload. 20 green tests including preceding suite.",
-    "Delta05: six v2 tests cover RFQ negotiated price vs catalog, tampered award/actor/total/alias/expiry denial and caller rollback, own cart projection+pagination+legacy timestamp, exact group stock reversal and historical replay, processing/payment/forged allocation denial, PG concurrent exact/distinct keys and rollback/restart, Chromium explicit cancellation of two groups and reload. 26 green tests, v1 regressions included."
+    "Delta05: six v2 tests cover RFQ negotiated price vs catalog, tampered award/actor/total/alias/expiry denial and caller rollback, own cart projection+pagination+legacy timestamp, exact group stock reversal and historical replay, processing/payment/forged allocation denial, PG concurrent exact/distinct keys and rollback/restart, Chromium explicit cancellation of two groups and reload. 26 green tests, v1 regressions included.",
+    "Delta16/17: 29 PASS including 3 new synthetic A/B tests; multiple selected lines, filters and isolation, SQLite rollback/replay/restart, real HTTP Chromium reload. No product or shared fixture/contract change."
   ],
   "residues": [
     "Actual H01/H03/H04/H05 adapters and integrated shared uow, principal/CSRF, award authority, reverse_authorize and lock ordering unobserved in H02; H00 owns composition; no integrated PASS claimed.",
@@ -352,8 +386,8 @@
     "round": "C R001 review delta 05/06",
     "source_comment_id": 7756716254,
     "inventory_ref": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-    "tested_head": "195cec7bf358e3ace42d1dde0b6174a653565279",
-    "run_id": 49702237815,
+    "tested_head": "633971b21c0dadabbf678436ff25937b0e67e4e2",
+    "run_id": 49711924718,
     "test_source_path_prefix": "source/app/tests/ama_h02/",
     "test_aliases": {
       "B": "test_browser.py::test_browser_real_http",
@@ -381,7 +415,10 @@
       "V2R": "test_contract_v2.py::test_group_reverse_exact_and_rollback",
       "V2N": "test_contract_v2.py::test_reverse_denies_processing_paid_and_forged_allocation",
       "V2P": "test_contract_v2.py::test_pg_group_reverse_race_and_restart",
-      "V2B": "test_contract_v2.py::test_browser_explicit_group_cancel_and_reload"
+      "V2B": "test_contract_v2.py::test_browser_explicit_group_cancel_and_reload",
+      "D16A": "test_review_delta16.py::test_bulk_two_selected_rollback_replay_and_restart",
+      "D16B": "test_review_delta16.py::test_existing_cart_filters_owner_only_and_restart",
+      "D16C": "test_review_delta16.py::test_bulk_two_and_existing_filters_real_http"
     },
     "classification": {
       "DIRECT": "Specific observable assertion or exercised vertical path for a scoped node behavior, not full node certification.",
@@ -389,14 +426,14 @@
       "NONE": "No targeted assertion found in the 11 previously executed tests; not a claim code is absent."
     },
     "counts": {
-      "DIRECT": 33,
-      "PARTIAL": 8,
+      "DIRECT": 34,
+      "PARTIAL": 7,
       "NONE": 0
     },
     "node_count": 41,
-    "unique_tests": 26,
-    "new_tests_executed": 6,
-    "method": "Preserved previous 41-node inventory; re-audited all 13 promotions from Delta04 per Claude #7757123212. Ten retained with direct assertion anchors; three compound nodes conservatively returned to PARTIAL. V2 obligations tracked separately; no inflation from new tests.",
+    "unique_tests": 29,
+    "new_tests_executed": 3,
+    "method": "Preserved previous 41-node inventory; re-audited all 13 promotions from Delta04 per Claude #7757123212. Ten retained with direct assertion anchors; three compound nodes conservatively returned to PARTIAL. V2 obligations tracked separately; no inflation from new tests. Delta16/17 authorized A/B: only promote the directly tested bulk principal behavior; retain compound list partial for public projection/search. No full certification.",
     "nodes": [
       {
         "id": "BUY",
@@ -475,10 +512,12 @@
         "status": "PARTIAL",
         "tests": [
           "V",
-          "L"
+          "L",
+          "D16B",
+          "D16C"
         ],
-        "evidence": "Different buyer empty; archived filter returns expected cart.",
-        "residue": "All/private/public filters and UI search not individually asserted; public cart absent."
+        "evidence": "Different buyer empty; archived filter returns expected cart. API and Chromium exact ALL/PRIVATE/ARCHIVED membership, PUBLIC empty, deleted excluded in API, independent second buyer, API owner denial and restart.",
+        "residue": "Public projection/publication and UI cart search not implemented; PUBLIC empty does not prove public-cart behavior."
       },
       {
         "id": "CART.NEW",
@@ -682,14 +721,16 @@
       {
         "id": "CART.EDIT.BULK",
         "label": "Selección múltiple y organización",
-        "status": "PARTIAL",
+        "status": "DIRECT",
         "tests": [
           "G",
           "X",
-          "D4F"
+          "D4F",
+          "D16A",
+          "D16C"
         ],
-        "evidence": "Copy/merge, subset move and selected clear exercised via API/UI.",
-        "residue": "Multiple simultaneously selected distinct lines not specifically tested."
+        "evidence": "Copy/merge, subset move and selected clear exercised via API/UI. Two distinct simultaneously selected lines among three moved in Chromium and API, third retained; invalid selection/foreign/stale/confirmation rejected, rollback after target write, replay, source/target revision/history, stock invariance and recreated SQLite app readback.",
+        "residue": "PostgreSQL bulk race not specifically tested; no complete node certification."
       },
       {
         "id": "CART.EDIT.MOVE",
@@ -994,6 +1035,29 @@
       "scope": "synthetic sandbox fixture only",
       "integration": "NOT_OBSERVED",
       "admission": "H00_PENDING",
+      "independent_review": "REQUESTED"
+    },
+    "delta16_17": {
+      "authorization_comment_id": 7758197566,
+      "candidate_comment_id": 7758352634,
+      "status": "PASS_ISOLATED_HANDOFF_READY",
+      "previous_tested_head": "195cec7bf358e3ace42d1dde0b6174a653565279",
+      "previous_report_head": "1c46bab5911ffac5099ac4a1c83d893eefcf3dc5",
+      "ci_run": 49711924718,
+      "tests_added": 3,
+      "product_changes": false,
+      "prior_counts": {
+        "DIRECT": 33,
+        "PARTIAL": 8,
+        "NONE": 0
+      },
+      "new_counts": {
+        "DIRECT": 34,
+        "PARTIAL": 7,
+        "NONE": 0
+      },
+      "admission": "H00_PENDING",
+      "integration": "NEW_PIN_NOT_OBSERVED; prior pin composed R014 run 49710221651 9/9; historical residues retained as prior scoped claims",
       "independent_review": "REQUESTED"
     }
   }
