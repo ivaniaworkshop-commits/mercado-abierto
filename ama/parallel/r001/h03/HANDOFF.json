@@ -450,5 +450,87 @@
       "r006": "NOT_YET_ADMITTED"
     },
     "residual": "Diagnostic warning is not a durable moderation queue. Propose H00 assign H03 owner for restricted remediation queue, dedup by wish/publication/reason, explicit operator review, owner correction, revision-safe revalidation; no automatic publication or external disclosure. Do not modify shared contract or implement queue until H00 ratifies semantics."
+  },
+  "candidate_r007": {
+    "authority": {
+      "coordinator_comment": 7757215530,
+      "confirmation_comment": 7757260677,
+      "scope": "H03 restricted remediation sandbox only"
+    },
+    "base_handoff": "8412a868ffa7e64313a77ac9ed1d22dbb8fea720",
+    "head": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
+    "state": "CANDIDATE_PERSISTED_CI_NOT_TERMINAL",
+    "admitted_snapshot_unchanged": "a6202ad33d4354dde7edd2e4afbda0998d094ff2",
+    "files": [
+      {
+        "path": "source/app/rio_pey_codi/ama_h03.py",
+        "git_blob": "9a40d1f1d7c8d4836185cac6ca0dbf64e58bdfa1",
+        "sha256": "PENDING_CI_OR_INDEPENDENT_REHASH"
+      },
+      {
+        "path": "source/app/tests/ama_h03/test_h03.py",
+        "git_blob": "ceab7847f1929fd8b1f505764bf26b326bc1963e",
+        "sha256": "PENDING_CI_OR_INDEPENDENT_REHASH"
+      },
+      {
+        "path": "ama/parallel/r001/h03/migrations/002_remediation_postgres.sql",
+        "git_blob": "96442ca89d06ce5e31b9f5cfae651930dfa4a7e8",
+        "sha256": "PENDING_CI_OR_INDEPENDENT_REHASH"
+      }
+    ],
+    "allowed_paths": 13,
+    "shared_files_changed": 0,
+    "runs": [
+      {
+        "commit": "f2f168e1dc19445f8d41ef7431f856c6ea4998c6",
+        "run": 49704122157,
+        "status": "in_progress",
+        "note": "superseded by replay route binding and additional test"
+      },
+      {
+        "commit": "f8ff76e85790b6f558f50a2cdcfd2f6480a14b60",
+        "run": 49704182835,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "new_api": {
+      "post": [
+        "/ops/remediation/scan",
+        "/{wid}/remediation/{rid}/review",
+        "/{wid}/remediation/{rid}/revalidate"
+      ],
+      "get": [
+        "/ops/remediation",
+        "/{wid}/remediation"
+      ],
+      "existing_draft": "marks reviewed records CORRECTED at exact revision",
+      "existing_publish": "blocks unresolved records and incompatible live snapshots"
+    },
+    "db": {
+      "new_table": "ama_h03_remediation",
+      "migration": "ama/parallel/r001/h03/migrations/002_remediation_postgres.sql",
+      "migration_status": "PROPOSAL; not applied directly"
+    },
+    "semantics": [
+      "Operator-only explicit scan; no mutation on public HTTP GET or exported reads; dedup SHA256 of wish technical ID, hashed publication pointer and fixed reason; invalid nontechnical wish ID counted unrouteable, not copied into queue.",
+      "OPEN -> REVIEWED -> CORRECTED via owner draft -> RESOLVED by explicit owner revalidation; CAS through existing serialized mutation and revision check; no automatic publication; old publication preserved.",
+      "Funded/open-case records remain HOLD, no new financial or ledger writes; future publication requires ordinary explicit preview and confirmation."
+    ],
+    "tests": {
+      "new_cases_per_engine": 3,
+      "expected_total_if_all_pass": 190,
+      "status": "NOT_OBSERVED",
+      "cases": [
+        "operator/owner authorization, no public or read-port writes, scan/review replay, stale revision, restart, manual republish",
+        "funded case HOLD with unchanged ledger",
+        "missing publication, concurrent scan deduplication, invalid correction denial"
+      ]
+    },
+    "residues": [
+      "No UI for new queue yet; API only. Explicit scan is full-table sandbox operation, no scheduling or throughput claim. Invalid technical IDs require separate repair. Direct migration application and browser F2E queue unverified.",
+      "Independent review and integration H00 pending. Existing R006 evidence retained in tests.latest. No real data, payment, provider, deploy or main."
+    ],
+    "next": "Observe exact candidate terminal CI, fix failures if any, rehash artifacts/changed files, complete handoff and report H00/Claude; no unilateral composition."
   }
 }
