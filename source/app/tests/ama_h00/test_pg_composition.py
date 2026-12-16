@@ -237,6 +237,7 @@ def test_reversal_replay_after_application_and_engine_recreation():
 def test_consolidated_sql_chain_and_guarded_reapply():
     from pathlib import Path
     from sqlalchemy.exc import DBAPIError
+    from psycopg import Error as PsycopgError
     from h00_migrations import STEPS, DOWN, guard, sql_file, assert_schema, apply_chain
     root=Path(__file__).resolve().parents[4]
     app,mail,close=make_smoke_app(enable_checkout=True,pg_test=True,pg_sql_migrations=True)
@@ -264,7 +265,7 @@ def test_consolidated_sql_chain_and_guarded_reapply():
                 assert assert_schema(conn)==24
                 assert conn.exec_driver_sql("SELECT * FROM ama_h03_ledger ORDER BY id").fetchall()==baseline
                 conn.exec_driver_sql("INSERT INTO ama_h03_remediation(id,wish_id,publication_ref,reason,state) VALUES ('fixture-row',%s,'fixture-ref','publication_missing','OPEN')",(wish["wish_id"],))
-            with pytest.raises(DBAPIError,match="remediation_evidence_retained"):
+            with pytest.raises((DBAPIError,PsycopgError),match="remediation_evidence_retained"):
                 with engine.begin() as conn: sql_file(conn,root,DOWN)
             with pytest.raises(DBAPIError,match="append_only"):
                 with engine.begin() as conn: conn.exec_driver_sql("UPDATE ama_h03_ledger SET amount_minor=2")
