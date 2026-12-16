@@ -3,7 +3,7 @@
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
   "branch": "ama/parallel-c-r001/h01",
   "head": "05117266e9ea2ffaa79a3380a94a957364de10c3",
-  "state": "FUNCTIONAL_PASS_OBSERVED_EVIDENCE_CI_REVALIDATION_PENDING",
+  "state": "ISOLATED_FUNCTIONAL_CI_PASS_READY_FOR_H00_REVIEW_NOT_PROMOTED",
   "api": "/api/ama/v1/seller",
   "ports": [
     "catalog.get_offer",
@@ -54,9 +54,47 @@
       "commit": "05117266e9ea2ffaa79a3380a94a957364de10c3",
       "run_id": 49695427840,
       "job_id": 153079363314,
-      "status": "in_progress",
-      "conclusion": null,
-      "artifact": "not yet observed"
+      "status": "completed",
+      "conclusion": "success",
+      "sqlite": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay"
+        ]
+      },
+      "postgres": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "cases": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay"
+        ]
+      },
+      "chromium": {
+        "script": "f2e.py",
+        "result": "PASS",
+        "scope": "create/edit/public guest+buyer/cross-owner/restart/withdrawal"
+      },
+      "source_manifest": {
+        "result": "PASS",
+        "files": 9,
+        "verification": "CI sha256sum -c; ZIP manifest readback; individual source bytes not independently rehashed in this round"
+      },
+      "artifact": {
+        "id": 16953550183,
+        "bytes": 2255,
+        "sha256": "2d863177bc5c3dbd889b05d2e0a9140a678d18448728e69db74ac10c8762d1e9",
+        "local_zip_sha256": "MATCH",
+        "zip_integrity": "PASS",
+        "head_readback": "05117266e9ea2ffaa79a3380a94a957364de10c3",
+        "junit_readback": "PASS 2+2; same two cases on distinct DB engines",
+        "f2e_log_readback": "PASS",
+        "manifest_readback": "9 paths"
+      }
     }
   },
   "risks": [
@@ -86,7 +124,7 @@
     "sha256": "ef9b32af0da76a9943a490d5343cef221651d437da40eae6a363a1e55f0a7b25",
     "local_png_decoder": "Pillow verify PASS; HTTP and Chromium image naturalWidth assertion PASS in functional_run"
   },
-  "head_semantics": "CI configuration candidate; functional source unchanged from 101ecb3f7c79c358f29f638d83b1fb9bc3512ac3. Subsequent handoff-only commit not executable code change.",
+  "head_semantics": "head is exact CI-tested commit, not later documentation HEAD. Functional source unchanged since 101ecb3; subsequent changes only HANDOFF. H00 must independently consult GitHub CI and compare ancestry.",
   "functional_base": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "sha256_at_candidate": {
     ".github/workflows/ama-parallel-h01.yml": "fcc1eeba9fbb768b012f7f4ebb00d2b821807ec501f03b9e776219648ec85873",
@@ -100,13 +138,117 @@
     "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
   },
   "residues": [
-    "Corrected CI full terminal result and source manifest artifact not yet verified; functional evidence already observed",
-    "Independent Claude review pending",
+    "H00 admission and integrated F2E pending; independent review of this reconciliation delta pending",
+    "No exhaustive node coverage; gaps per node_test_trace (especially store info and orders/cash UI)",
     "H00 authenticated session/CSRF and shared router/migration integration",
     "R020 classifier parity not implemented; conservative subset",
     "Fixture photo only, no arbitrary uploads",
     "R013 buyer-side reconciliation not owned by H01",
     "No background expiry sweep; release/reserve lazy expiry, conservative held stock until cleanup",
     "Migration is metadata-based proposal, not integrated Alembic"
-  ]
+  ],
+  "functional_code_commit": "101ecb3f7c79c358f29f638d83b1fb9bc3512ac3",
+  "tested_sha": "05117266e9ea2ffaa79a3380a94a957364de10c3",
+  "sha256_at_tested": {
+    ".github/workflows/ama-parallel-h01.yml": "95ed24e49b825779839f3d8c7a4a9d80e3ae5ca9cc6f1a38e759e814fca14bd1",
+    "ama/parallel/r001/h01/HANDOFF.json": "665ad18f1d18dccfe0344387ef89ddb955b391da67c55998e3a443e97b2c27e1",
+    "ama/parallel/r001/h01/README.md": "152201df4adbf9bb29ed96904071211d0b3b7777ab19ec2e55ac76d4c554dd86",
+    "ama/parallel/r001/h01/migrations/README.md": "2271110e9268faa721d44409859af216f4ffacf8480a1dbf947cc0d0e234d508",
+    "source/app/rio_pey_codi/ama_h01.py": "9d5b5531a1eaad71d38c2d73d18ccbca96949f418e3edd6cf085496e3a16aa2f",
+    "source/app/rio_pey_codi/static/ama/h01/index.html": "1b4d109a75e4863b59fe1c7282d6f5e99a131e2d35906463119eebff2b660e91",
+    "source/app/tests/ama_h01/f2e.py": "2d5ea9a519b1affc04d7b11cb268af0789503cccdcbd68409d9366fe651832d0",
+    "source/app/tests/ama_h01/harness.py": "84503f7265ae5f7ab41bcfd2d1017f3829182ceaba671b67edce4e7f9caf4f15",
+    "source/app/tests/ama_h01/test_h01.py": "6532f017097e9e94de777c234b87e824b0390d0ee4e8b7c5f720ef91edbcc1de"
+  },
+  "hash_semantics": "sha256_at_tested records historical CI manifest, including historical HANDOFF bytes, not this self-referential document",
+  "review": {
+    "reviewer": "Claude",
+    "scope": "independent delivery/CI review, not full source audit",
+    "comments": [
+      7756248483,
+      7756260986
+    ],
+    "status": "RECONCILED_BY_H01_PENDING_REVIEW_OF_DELTA"
+  },
+  "node_test_trace": {
+    "scope": "Assertions actually executed; touched does not imply full node coverage; pytest cases repeated on SQLite and PostgreSQL, F2E Chromium SQLite only",
+    "nodes": [
+      {
+        "node": "SELL",
+        "tests": [
+          "f2e.py"
+        ],
+        "asserted_and_limits": "UI opened and seller flow exercised; no exhaustive navigation/auth test"
+      },
+      {
+        "node": "SELL.ACTIVATE",
+        "tests": [
+          "f2e.py"
+        ],
+        "asserted_and_limits": "PUT store and success notice; no dedicated negative activation test"
+      },
+      {
+        "node": "SELL.STORE",
+        "tests": [
+          "f2e.py"
+        ],
+        "asserted_and_limits": "save store and load own inventory; not all admin paths"
+      },
+      {
+        "node": "SELL.STORE.INFO",
+        "tests": [
+          "f2e.py"
+        ],
+        "asserted_and_limits": "form name/description submitted and mine loaded; no explicit field-value/version roundtrip assertion"
+      },
+      {
+        "node": "SELL.CATALOG",
+        "tests": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "inventory read, stock, history, reserve concurrency, restart; not every field/path"
+      },
+      {
+        "node": "SELL.CATALOG.NEW",
+        "tests": [
+          "test_api_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "201, guest 401, foreign 403, fractional price 422, replay/conflict, raster hash/render; not every input permutation"
+      },
+      {
+        "node": "SELL.CATALOG.EDIT",
+        "tests": [
+          "test_api_and_restart",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "owner edit, stale revision, cross-owner 403, history, withdrawal; not all edit combinations"
+      },
+      {
+        "node": "SELL.ORDERS",
+        "tests": [
+          "test_api_and_restart"
+        ],
+        "asserted_and_limits": "foreign merchant B fixture list empty; seller A positive list and UI report not asserted"
+      },
+      {
+        "node": "SELL.CASH",
+        "tests": [
+          "test_api_and_restart"
+        ],
+        "asserted_and_limits": "seller A draft_value_minor=25100; UI and negative/other totals not asserted"
+      },
+      {
+        "node": "SELL.MARKET",
+        "tests": [
+          "test_api_and_restart",
+          "test_ports_atomic_concurrent_and_replay",
+          "f2e.py"
+        ],
+        "asserted_and_limits": "public projection, image, guest/buyer, stock, withdraw 404 and list exclusion; privacy classifier parity not proven"
+      }
+    ]
+  }
 }
