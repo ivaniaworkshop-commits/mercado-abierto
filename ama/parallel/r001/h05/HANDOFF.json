@@ -4,9 +4,9 @@
   "branch": "ama/parallel-c-r001/h05",
   "base_functional": "f81eded0059a3170922c12fbaebcd980c5a2e02c",
   "base": "a94779d8820ab8a8e8741e0ea96b7d50ac17f51a",
-  "head": "09e72a4dbf09931ea49b2b865a87cf31ce45ce5b",
-  "head_semantics": "Immutable v2 WIRE-aligned implementation and test snapshot with green CI; subsequent HANDOFF-only commit records the receipt.",
-  "state": "V2_WIRE_PASS_ISOLATED_WITH_INTEGRATION_RESIDUES",
+  "head": "8c8bbdfc4ba4d24f82e24f31023b26bd00020d88",
+  "head_semantics": "Immutable R006 test snapshot with observed green CI; subsequent HANDOFF-only commit records receipt. Functional application code identical to R005.",
+  "state": "V2_WIRE_PASS_ISOLATED_WITH_PG_ADDRESS_CONCURRENCY_EVIDENCE",
   "frozen_sources": {
     "prompt": "61ba5e7d066d7045f7290288ff21cc178420d175",
     "inventory": "804f74a08dfd3846d1f6d7070df93176ac3fd93b",
@@ -97,21 +97,25 @@
       "git_blob_sha": "2bccdca93e9572c133fd5a44df207227ea466c0b",
       "bytes": 7609,
       "sha256": "ccbcc12048bfb4c1793958c13aa90a13dcb897fe278b36229fde66af8be6a1ba"
+    },
+    {
+      "path": "source/app/tests/ama_h05/test_pg_concurrency.py",
+      "git_blob_sha": "0c81e2163283e93d36d85cf9b9203574d0a7e6c9",
+      "bytes": 3348,
+      "sha256": "fb941e59527c3501d6ff4ad731a8d32a4bcbf20f601e09afd2986236b58441d3"
     }
   ],
-  "changed_file_count": 12,
+  "changed_file_count": 13,
   "scope_check": {
-    "ahead": 32,
+    "ahead": 34,
     "behind": 0,
     "all_paths_exclusive": true,
     "shared_files_changed": false,
-    "total_paths_including_handoff": 13,
-    "r005_delta_paths": [
-      "ama/parallel/r001/h05/README.md",
-      "source/app/rio_pey_codi/ama_h05.py",
-      "source/app/tests/ama_h05/test_contract_v2.py"
+    "total_paths_including_handoff": 14,
+    "r006_delta_paths": [
+      "source/app/tests/ama_h05/test_pg_concurrency.py"
     ],
-    "unchanged_manifest_files": 9
+    "functional_files_modified": 0
   },
   "api": {
     "prefix": "/api/ama/v1/account",
@@ -197,37 +201,23 @@
     "command": "cd source/app && python -m pytest -q tests/ama_h05 --junitxml=../../h05-evidence/junit.xml",
     "installation": "python -m pip install -e '.[test]' playwright; python -m playwright install --with-deps chromium",
     "status": "COMPLETED_SUCCESS_OBSERVED",
-    "passed": 15,
+    "passed": 16,
     "failed": 0,
     "warning_count": 1,
-    "seconds": 9.96,
+    "seconds": 9.97,
     "warning": "Starlette TestClient httpx deprecation (not a failed assertion)",
-    "run": 49701767439,
-    "job": 153100582712,
+    "run": 49702240665,
+    "job": 153102135662,
     "artifact": {
-      "id": 16955179316,
+      "id": 16955467262,
       "name": "ama-h05-evidence",
-      "bytes": 2520,
-      "provider_reported_sha256": "f0ac243ba50f90f1f7c83893cec41429e5cb3dc2664a48f8424912a09a62d101",
+      "bytes": 2606,
+      "provider_reported_sha256": "eccd704869c2d854104403fc6b1bb21c3b3065215bfabd70088e93b92d63057c",
       "independent_zip_readback": false
     },
     "prior_ci": {
-      "round": "R005",
-      "runs": [
-        {
-          "run": 49701720864,
-          "job": 153100426012,
-          "conclusion": "success",
-          "passed": 13
-        },
-        {
-          "run": 49701748238,
-          "job": 153100518826,
-          "conclusion": "success",
-          "passed": 15,
-          "seconds": 11.97
-        }
-      ]
+      "round": "R006",
+      "runs": []
     },
     "coverage": [
       "Real signup, unverified login denial, one-time verification, two distinct merchant memberships, forged identity headers denied, owner resources and cross-owner 404, CSRF missing/wrong, stale revision, idempotent replay and conflict, address delete, symbolic return, support, explicit grants, expiry, logout/replay, password reset/revocation, persistence",
@@ -235,7 +225,8 @@
       "Fixture principal injection rejected; fixture aliases only in tests",
       "R002 targeted pytest: grant-only foreign seller denied; non-boolean operator rejected; expired reset replay rejects without mutation; CSRF bound to session even for same user; cookie policy verify/login/logout in HTTP and HTTPS-configured TestClient; missing carts.list 503",
       "R004 v2 cart projection pagination/own isolation/anonymous denial/missing adapter 503/non-null UOW closed after materialization; secure config fail-closed and explicit loopback exception; PostgreSQL 16 replay/isolation/restart",
-      "R005 WIRE historical null preservation, UTC strings preserved exactly, eleven invalid projections rejected; five read-port UOWs non-null, correct bind, distinct per endpoint and closed after response."
+      "R005 WIRE historical null preservation, UTC strings preserved exactly, eleven invalid projections rejected; five read-port UOWs non-null, correct bind, distinct per endpoint and closed after response.",
+      "R006 PostgreSQL concurrent address creation exact replay (two sessions same synthetic owner, one row/receipt); competing edits at same expected revision (one 200, one 409); winner replay, persisted revision and receipt count verified."
     ],
     "skipped": 0
   },
@@ -244,10 +235,10 @@
     "Secure config gate rejects insecure H05 principal initialization; actual shared auth router config and deployed TLS/browser cookie semantics are H00 responsibility. Local HTTP exception explicit only.",
     "All read ports use caller session; trusted adapters must not commit or open separate sessions; no integrated UOW verification.",
     "WIRE requires RFC3339 UTC or null; H05 rejects other values without fallback. H02 historical/null persistence and actual timestamp producer not observed. Safe return checks first 50 owned results only; otherwise fail closed.",
-    "PostgreSQL isolated persistence and replay PASS; no direct SQL migration execution or PG concurrent write certification.",
-    "15 cases approved; direct ACCOUNT.SECURITY endpoint assertion and expanded browser evidence remain pending; not certification of 19 nodes.",
+    "PostgreSQL isolated persistence/replay and two concurrent address operations PASS in one test run; broader cross-module lock order, repeated schedules, other write combinations and direct SQL migration execution remain unverified.",
+    "16 cases approved; direct ACCOUNT.SECURITY endpoint assertion and expanded browser evidence remain pending; not certification of 19 nodes.",
     "Production privacy, consent, support retention/deletion, actual providers, H00 composition and independent audit remain pending.",
-    "Artifact digest reported by GitHub; no independent ZIP recalculation for R005."
+    "Artifact digest reported by GitHub; no independent ZIP recalculation for R006."
   ],
   "limits": {
     "main_write": false,
@@ -255,11 +246,11 @@
     "real_data": false,
     "real_payment": false,
     "real_provider": false,
-    "independent_review": "R001_R002_DELIVERY_REVIEW_RECEIVED_R004_R005_REVIEW_PENDING",
+    "independent_review": "R001_R002_DELIVERY_REVIEW_RECEIVED_R004_R005_R006_REVIEW_PENDING",
     "cross_thread_dependency": false
   },
   "node_count": 19,
-  "node_status": "V2_WIRE_LOCAL_PASS; direct ACCOUNT.SECURITY and integrated acceptance pending",
+  "node_status": "V2_WIRE_LOCAL_PASS; PG address concurrency observed; direct ACCOUNT.SECURITY and integrated acceptance pending",
   "claude_review": {
     "source_comment": 7756250924,
     "source_url": "https://github.com/ivaniaworkshop-commits/rio/issues/387#issuecomment-7756250924",
@@ -314,7 +305,8 @@
       "scope": "Delivery and six regression tests; not full audit"
     },
     "r004_review": "PENDING",
-    "r005_review": "PENDING"
+    "r005_review": "PENDING",
+    "r006_review": "PENDING"
   },
   "history": [
     {
@@ -1016,14 +1008,208 @@
       "wire_commit": "ccb2a00f867842dcf8bd7019b4e8b4a17c77fe37",
       "tested_head": "09e72a4dbf09931ea49b2b865a87cf31ce45ce5b",
       "run": 49701767439
+    },
+    {
+      "round": "R006",
+      "type": "PG_ADDRESS_CONCURRENCY_EVIDENCE",
+      "prior_r005_snapshot": {
+        "head": "09e72a4dbf09931ea49b2b865a87cf31ce45ce5b",
+        "state": "V2_WIRE_PASS_ISOLATED_WITH_INTEGRATION_RESIDUES",
+        "tests": {
+          "command": "cd source/app && python -m pytest -q tests/ama_h05 --junitxml=../../h05-evidence/junit.xml",
+          "installation": "python -m pip install -e '.[test]' playwright; python -m playwright install --with-deps chromium",
+          "status": "COMPLETED_SUCCESS_OBSERVED",
+          "passed": 15,
+          "failed": 0,
+          "warning_count": 1,
+          "seconds": 9.96,
+          "warning": "Starlette TestClient httpx deprecation (not a failed assertion)",
+          "run": 49701767439,
+          "job": 153100582712,
+          "artifact": {
+            "id": 16955179316,
+            "name": "ama-h05-evidence",
+            "bytes": 2520,
+            "provider_reported_sha256": "f0ac243ba50f90f1f7c83893cec41429e5cb3dc2664a48f8424912a09a62d101",
+            "independent_zip_readback": false
+          },
+          "prior_ci": {
+            "round": "R005",
+            "runs": [
+              {
+                "run": 49701720864,
+                "job": 153100426012,
+                "conclusion": "success",
+                "passed": 13
+              },
+              {
+                "run": 49701748238,
+                "job": 153100518826,
+                "conclusion": "success",
+                "passed": 15,
+                "seconds": 11.97
+              }
+            ]
+          },
+          "coverage": [
+            "Real signup, unverified login denial, one-time verification, two distinct merchant memberships, forged identity headers denied, owner resources and cross-owner 404, CSRF missing/wrong, stale revision, idempotent replay and conflict, address delete, symbolic return, support, explicit grants, expiry, logout/replay, password reset/revocation, persistence",
+            "Two independent Chromium browser contexts, UI signup and verify, address create, own/cross order, safe cart return, support, reload, HTTP server restart and persistent DB, logout isolation",
+            "Fixture principal injection rejected; fixture aliases only in tests",
+            "R002 targeted pytest: grant-only foreign seller denied; non-boolean operator rejected; expired reset replay rejects without mutation; CSRF bound to session even for same user; cookie policy verify/login/logout in HTTP and HTTPS-configured TestClient; missing carts.list 503",
+            "R004 v2 cart projection pagination/own isolation/anonymous denial/missing adapter 503/non-null UOW closed after materialization; secure config fail-closed and explicit loopback exception; PostgreSQL 16 replay/isolation/restart",
+            "R005 WIRE historical null preservation, UTC strings preserved exactly, eleven invalid projections rejected; five read-port UOWs non-null, correct bind, distinct per endpoint and closed after response."
+          ],
+          "skipped": 0
+        },
+        "scope_check": {
+          "ahead": 32,
+          "behind": 0,
+          "all_paths_exclusive": true,
+          "shared_files_changed": false,
+          "total_paths_including_handoff": 13,
+          "r005_delta_paths": [
+            "ama/parallel/r001/h05/README.md",
+            "source/app/rio_pey_codi/ama_h05.py",
+            "source/app/tests/ama_h05/test_contract_v2.py"
+          ],
+          "unchanged_manifest_files": 9
+        },
+        "changed_files": [
+          {
+            "path": ".github/workflows/ama-parallel-h05.yml",
+            "git_blob_sha": "a5fa0e7b252cf6e7a8b54bc9ab8f757a766b10b9",
+            "bytes": 2495,
+            "sha256": "c96fd6aee04778751eca9ee76417c4e6e91d4db3cdfa227f5ee8aba3aa871dca"
+          },
+          {
+            "path": "ama/parallel/r001/h05/README.md",
+            "git_blob_sha": "67917893a5526aac5ead21ed64b339d9d2f8f9f4",
+            "bytes": 4661,
+            "sha256": "09f4c476956debde207ea4b0df0efa9c13478e8a9dd57572b723628a5653e88f"
+          },
+          {
+            "path": "ama/parallel/r001/h05/migrations/001_down.sql",
+            "git_blob_sha": "2c9002490b04fe58bac93699dbb778d2445bd9de",
+            "bytes": 161,
+            "sha256": "77c64e1a3ab5e36f073b816722803c74f29c14f3310f88df961d8b5bc14f5a74"
+          },
+          {
+            "path": "ama/parallel/r001/h05/migrations/001_up.sql",
+            "git_blob_sha": "1feeeef67bf82c858edd4b3d0fab17d63fd6f3e7",
+            "bytes": 849,
+            "sha256": "ff99bb74f430071729b4f941911ba24bf57803296e44bfbf1d2e70e0c763703a"
+          },
+          {
+            "path": "source/app/rio_pey_codi/ama_h05.py",
+            "git_blob_sha": "b60b0c8c3a210321acd72d17fbc0fb6f0b7aa3a2",
+            "bytes": 15119,
+            "sha256": "b1899d183960f63c7760097aaf9b5d452fbc6851f7de5f2159a05fe7a9df3443"
+          },
+          {
+            "path": "source/app/rio_pey_codi/static/ama/h05/account.js",
+            "git_blob_sha": "3fbe55ad4b3777cbf5d697c1f3f2c8a10ad66415",
+            "bytes": 3925,
+            "sha256": "960777db57dcb4dc679b42d0087a5acdc9fe2889c2fe6318f06bb541025a21dc"
+          },
+          {
+            "path": "source/app/rio_pey_codi/static/ama/h05/index.html",
+            "git_blob_sha": "b0f949fa512060262512f74c8a69a88d671da58b",
+            "bytes": 4218,
+            "sha256": "5c6e5ae5a266ae0d5c4e40d73cc4921b6bf1c89b11fa159d2a6e049a6bdc49a4"
+          },
+          {
+            "path": "source/app/rio_pey_codi/static/ama/h05/style.css",
+            "git_blob_sha": "fc1040dbf961b38059fa020ca0b1212c50b9a85a",
+            "bytes": 780,
+            "sha256": "92a6396a8593784a2dedb9e1a22630c3096e9d41d61489c460543ee1ae379238"
+          },
+          {
+            "path": "source/app/tests/ama_h05/harness.py",
+            "git_blob_sha": "c2b388ab3aa3987fead4af2c5147880be1ffeca8",
+            "bytes": 3883,
+            "sha256": "8cf7b5a438785e0662620ccdff37de967c23b9d7c3e1722a8ee1ed64f7e8fe3d"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_account.py",
+            "git_blob_sha": "e134fe214bd63c39b4d4d9238d31c25a2baabbd6",
+            "bytes": 15633,
+            "sha256": "d15d4250e6808b8ed3a4f6b8ef45828dfec2bbf6b358419a1d03cfa6f5782961"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_browser.py",
+            "git_blob_sha": "748902b26359944e895f6a7d037291731aac62b4",
+            "bytes": 4334,
+            "sha256": "83f99d28c04bfbdbdbb8c8409b4da66c7dce5fd182c225dd65becf043fdf5dbe"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_contract_v2.py",
+            "git_blob_sha": "2bccdca93e9572c133fd5a44df207227ea466c0b",
+            "bytes": 7609,
+            "sha256": "ccbcc12048bfb4c1793958c13aa90a13dcb897fe278b36229fde66af8be6a1ba"
+          },
+          {
+            "path": "source/app/tests/ama_h05/test_pg_concurrency.py",
+            "git_blob_sha": "0c81e2163283e93d36d85cf9b9203574d0a7e6c9",
+            "bytes": 3348,
+            "sha256": "fb941e59527c3501d6ff4ad731a8d32a4bcbf20f601e09afd2986236b58441d3"
+          }
+        ],
+        "risks": [
+          "H02 own-only projection and actual adapter cursor semantics are trusted composition inputs; fixture-only proof in H05. No real adapter integration observed.",
+          "Secure config gate rejects insecure H05 principal initialization; actual shared auth router config and deployed TLS/browser cookie semantics are H00 responsibility. Local HTTP exception explicit only.",
+          "All read ports use caller session; trusted adapters must not commit or open separate sessions; no integrated UOW verification.",
+          "WIRE requires RFC3339 UTC or null; H05 rejects other values without fallback. H02 historical/null persistence and actual timestamp producer not observed. Safe return checks first 50 owned results only; otherwise fail closed.",
+          "PostgreSQL isolated persistence and replay PASS; no direct SQL migration execution or PG concurrent write certification.",
+          "15 cases approved; direct ACCOUNT.SECURITY endpoint assertion and expanded browser evidence remain pending; not certification of 19 nodes.",
+          "Production privacy, consent, support retention/deletion, actual providers, H00 composition and independent audit remain pending.",
+          "Artifact digest reported by GitHub; no independent ZIP recalculation for R005."
+        ],
+        "integration_acceptance_candidate": {
+          "owner": "H00",
+          "status": "H05_V2_WIRE_LOCAL_PASS_INTEGRATION_PENDING",
+          "requirement": "Set shared AccountService cookie_secure=True outside explicit loopback tests; wire trusted H02 carts.list and other read ports using same UOW; app-wide no-store; actual HTTPS and integration acceptance pending.",
+          "source_comment": 7756846423,
+          "wire_source_comment": 7756957146
+        }
+      },
+      "previous_final_head": "d32a87a5e1c75e5644a92cc7192c3d301839f335",
+      "previous_final_head_ci": {
+        "run": 49702018890,
+        "job": 153101431734,
+        "conclusion": "success",
+        "passed": 15,
+        "seconds": 15.01,
+        "artifact": {
+          "id": 16954309367,
+          "bytes": 2521,
+          "provider_reported_sha256": "30498ab130c6cc90bae759624f424b2f4fc871088485a0afa9f151137cc899d1"
+        }
+      },
+      "tested_head": "8c8bbdfc4ba4d24f82e24f31023b26bd00020d88",
+      "run": 49702240665
     }
   ],
   "integration_acceptance_candidate": {
     "owner": "H00",
-    "status": "H05_V2_WIRE_LOCAL_PASS_INTEGRATION_PENDING",
+    "status": "R005_ADMITTED_FOR_CANDIDATE_COMPOSITION_R006_TEST_DELTA_PENDING_REVIEW",
     "requirement": "Set shared AccountService cookie_secure=True outside explicit loopback tests; wire trusted H02 carts.list and other read ports using same UOW; app-wide no-store; actual HTTPS and integration acceptance pending.",
     "source_comment": 7756846423,
-    "wire_source_comment": 7756957146
+    "wire_source_comment": 7756957146,
+    "h00_manifest": {
+      "commit": "e2ec5f22f9ce9f051f8dbbb6525e3099a23a598e",
+      "blob": "cdbdaf536dea07210c075fb78d9b2781f91084bb",
+      "path": "ama/parallel/r001/h00/COMPOSITION_R006.json",
+      "mailbox_comment": 7757051395,
+      "selected_h05_snapshot": "d32a87a5e1c75e5644a92cc7192c3d301839f335",
+      "selected_h05_tested_sha": "09e72a4dbf09931ea49b2b865a87cf31ce45ce5b",
+      "selected_files": 12,
+      "workflow_excluded": true,
+      "composition_ci": {
+        "run": 49702269969,
+        "conclusion": "success",
+        "scope": "API-reported conclusion; not full integrated acceptance or log review by H05"
+      }
+    }
   },
   "node_evidence_matrix": {
     "semantics": "Mapping of observed R002 cases to node behavior, not comprehensive requirement coverage. API means direct HTTP through TestClient; BROWSER means Chromium local HTTP. None means no dedicated endpoint/UI assertion in the observed suite.",
@@ -1185,6 +1371,13 @@
         "ACCOUNT.RFQS",
         "API",
         "test_wire_account_read_ports_receive_endpoint_uow"
+      ]
+    ],
+    "r006_additions": [
+      [
+        "ACCOUNT.ADDRESS",
+        "API + PG concurrent",
+        "test_pg_concurrent_address_revision_and_idempotency"
       ]
     ]
   }
