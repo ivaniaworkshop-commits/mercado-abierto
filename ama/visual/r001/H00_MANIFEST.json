@@ -1,5 +1,5 @@
 {
-  "schema": "AMA_VISUAL_H00_R001/1",
+  "schema": "AMA_VISUAL_H00_R002/1",
   "base": "4e8ea1c8bf1c0730bd49cc44600c8c28d9156ab7",
   "mode": "DEMO_LOCAL_ONLY",
   "modules": [
@@ -19,14 +19,14 @@
     },
     {
       "id": "wish",
-      "ref": "db30cb60224072e71da1949a3e6c5f1dfba1a77a",
+      "ref": "540b004d9ff9dda105fe851ffb284d9f4e874f50",
       "path": "ama/demo/visual-r001/h03/preview.html",
       "mode": "DEMO_PREVIEW",
       "adaptation": "none"
     },
     {
       "id": "rfq",
-      "ref": "25838df5196761bd591fa54b43d98281bd106dee",
+      "ref": "5e7f665339c7783d35a845ddaa6f309fea367831",
       "path": "source/app/rio_pey_codi/static/ama/h04/visual.html",
       "mode": "DEMO_PREVIEW",
       "adaptation": "preview=true"
@@ -36,13 +36,15 @@
       "ref": "c28108fb0e6a9aeb6005d3719cba011411d4ade3",
       "path": "ama/visual/r001/h05/index.html",
       "mode": "DEMO_PREVIEW",
-      "adaptation": "none"
+      "adaptation": "navigation-only postMessage after DEMO session selection; source window/type/target allowlist at shell; no identity transfer"
     }
   ],
   "limitations": [
-    "Independent module state, no shared cart/identity yet",
-    "H02 visual pending",
-    "No browser runtime verified by H00",
-    "No backend, production, payment"
-  ]
+    "Independent module state; no shared cart/identity",
+    "H02 new UI still depends on API; explicit offline preview requested #7759721852",
+    "No backend/production/payment",
+    "Static visual Chromium smoke pending"
+  ],
+  "parent": "31959b874476672cff6075efa307d117719b108b",
+  "delta": "Presentation tour controls and mode, refreshed H03 and H04, corrected account navigation on selected DEMO profile; buyer still R020 until worker offline variant"
 }
