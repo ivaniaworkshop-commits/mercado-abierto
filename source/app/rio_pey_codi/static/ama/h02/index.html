@@ -4,14 +4,14 @@
 <style>body{font:16px system-ui;max-width:900px;margin:auto;padding:20px;background:#f5f7fa;color:#172235}section{background:white;margin:14px 0;padding:18px;border:1px solid #dbe2ea;border-radius:12px}button,input,select{font:inherit;padding:9px;margin:4px;max-width:95%}button{cursor:pointer}button:disabled{cursor:not-allowed}label{display:block}pre{white-space:pre-wrap;overflow-wrap:anywhere}#status{color:#8c3700}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}</style>
 <h1>Mercado Abierto · Comprador</h1><p>Entorno aislado. Solo productos, identidades, entrega y cobros simulados.</p>
 <section id="fixture" hidden><h2>Sesión de prueba</h2><select id="who"><option>test-buyer-a</option><option>test-buyer-b</option></select><button data-testid="login" id="login">Entrar en fixture</button><span id="identity"></span></section>
-<section><h2>Catálogo</h2><input id="search" placeholder="Buscar producto" data-testid="search"><select id="category"><option value="">Todas</option><option>Juguetes</option><option>Papelería</option></select><button id="find" data-testid="find">Buscar</button><button id="nextPage">Siguiente página</button><label>Orden <select id="catalogOrder"><option value="name">Nombre</option><option value="price_minor">Precio</option></select></label><div id="products"></div></section>
-<section><h2>Mis carritos</h2><label>Nombre <input id="cartName" value="Mi compra"></label><button id="new" data-testid="new-cart">Crear carrito</button><select id="cartFilter"><option value="ALL">Todos</option><option value="PRIVATE">Privados</option><option value="PUBLIC">Públicos</option><option value="ARCHIVED">Archivados</option></select><select id="cartSelect" data-testid="cart-select"></select><button id="reload">Abrir</button><div id="cart"></div><label>Notas <input id="notes"></label><label>Presupuesto en centavos <input id="budget" type="number" min="0" value="0"></label><button id="saveInfo">Guardar datos</button><button id="reprice">Actualizar precios</button><button id="clear">Vaciar con confirmación</button><button id="archive">Archivar / reabrir</button><button id="delete">Eliminar</button><button id="duplicate">Duplicar privado</button><label>Destino para selección <select id="target"></select></label><button id="copy">Copiar selección</button><button id="move">Mover selección</button><button id="merge">Combinar carritos</button><button id="clearSelected">Quitar selección</button><label>Ordenar líneas <select id="lineSort"><option value="name">Nombre</option><option value="merchant_id">Vendedor</option><option value="category">Categoría</option></select></label><button id="sort">Ordenar</button><details><summary>Historial</summary><select id="history"></select><button id="restore">Restaurar líneas</button></details></section>
+<section><h2>Catálogo</h2><input id="search" placeholder="Buscar producto" data-testid="search"><select id="category"><option value="">Todas</option><option>Juguetes</option><option>Papelería</option></select><button id="find" data-testid="find">Buscar</button><button id="nextPage">Siguiente página</button><label>Orden <select id="catalogOrder"><option value="name">Nombre</option><option value="price_minor">Precio</option></select></label><div id="products"></div><section id="addChoice" hidden><h3>Elegir carrito y cantidad</h3><p id="addProduct"></p><label>Carrito privado de destino <select id="addTarget"></select></label><label>Cantidad <input id="addQty" type="number" min="1" step="1" value="1"></label><button id="addConfirm">Confirmar alta</button><button id="addCancel">Cancelar</button></section></section>
+<section><h2>Mis carritos</h2><label>Nombre <input id="cartName" value="Mi compra"></label><button id="new" data-testid="new-cart">Crear carrito</button><select id="cartFilter"><option value="ALL">Todos</option><option value="PRIVATE">Privados</option><option value="PUBLIC">Públicos</option><option value="ARCHIVED">Archivados</option></select><input id="cartSearch" maxlength="120" aria-label="Buscar mis carritos" placeholder="Buscar por nombre"><button id="cartFind">Aplicar búsqueda</button><select id="cartSelect" data-testid="cart-select"></select><button id="reload">Abrir</button><div id="cart"></div><p id="cartSummary" aria-live="polite"></p><label>Notas <input id="notes"></label><label>Presupuesto en centavos <input id="budget" type="number" min="0" value="0"></label><button id="saveInfo">Guardar datos</button><button id="reprice">Actualizar precios</button><button id="clear">Vaciar con confirmación</button><button id="archive">Archivar / reabrir</button><button id="delete">Eliminar</button><button id="duplicate">Duplicar privado</button><label>Destino para selección <select id="target"></select></label><button id="copy">Copiar selección</button><button id="move">Mover selección</button><button id="merge">Combinar carritos</button><button id="clearSelected">Quitar selección</button><label>Ordenar líneas <select id="lineSort"><option value="name">Nombre</option><option value="merchant_id">Vendedor</option><option value="category">Categoría</option></select></label><button id="sort">Ordenar</button><details><summary>Historial</summary><select id="history"></select><button id="restore">Restaurar líneas</button></details></section>
 <section><h2>Revisión y pedido</h2><label>Entrega <select id="mode"><option value="">Elegir</option><option>PICKUP</option><option>DELIVERY</option></select></label><button id="quote" data-testid="quote">Cotizar</button><pre id="review"></pre><label><input id="accept" type="checkbox">Acepto el total y entrega simulada</label><button id="confirm" data-testid="confirm">Confirmar pedido simulado</button><button id="pay" data-testid="pay">Simular pago (no bancario)</button><button id="orders">Mis pedidos</button><select id="orderSelect" aria-label="Elegir pedido"></select><button id="orderDetail">Ver detalle / seguimiento</button><label>Grupo a cancelar <select id="cancelGroup" aria-label="Grupo a cancelar"><option value="">Elegir grupo</option></select></label><button id="cancelDraft">Cancelar grupo elegible</button><p>Solo borradores o grupos confirmados sin pago ni procesamiento. No hay reembolso ni cancelación real.</p><pre id="receipt" data-testid="receipt"></pre></section>
 <p id="status" role="status" data-testid="status"></p>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), prefix="/api/ama/v1/buyer";
-let active=null, reviewed=null, order=null, identity=null, fixture=false, guestSelection=[], allCarts=[], cursor=null, nextCursor=null;
+let active=null, reviewed=null, order=null, identity=null, fixture=false, guestSelection=[], allCarts=[], cursor=null, nextCursor=null, addIntent=null;
 const selected=()=>Array.from(document.querySelectorAll("#cart input[data-offer]:checked")).map(x=>x.dataset.offer);
 function status(msg){$("status").textContent=msg}
 function showOrder(value){
@@ -20,8 +20,8 @@ function showOrder(value){
  for(const g of value.groups||[]){const eligible=g.state==="DRAFT"||(g.state==="CONFIRMED_SIMULATED"&&value.payment==="NOT_ATTEMPTED");if(eligible){const opt=node($("cancelGroup"),"option",g.merchant_id+" · "+g.state);opt.value=g.group_id}}
  $("cancelGroup").value="";
 }
-async function request(path,body,fixturePath=false){
- const headers={};if(body!==undefined){headers["Content-Type"]="application/json";headers["Idempotency-Key"]=crypto.randomUUID();if(fixture)headers["X-Fixture-CSRF"]="h02-test-only";const csrf=document.querySelector('meta[name="csrf-token"]');if(csrf)headers["X-CSRF-Token"]=csrf.content}
+async function request(path,body,fixturePath=false,key=null){
+ const headers={};if(body!==undefined){headers["Content-Type"]="application/json";headers["Idempotency-Key"]=key||crypto.randomUUID();if(fixture)headers["X-Fixture-CSRF"]="h02-test-only";const csrf=document.querySelector('meta[name="csrf-token"]');if(csrf)headers["X-CSRF-Token"]=csrf.content}
  const r=await fetch((fixturePath?"":prefix)+path,{method:body===undefined?"GET":"POST",headers,body:body===undefined?undefined:JSON.stringify(body),credentials:"same-origin"});
  const data=await r.json();if(!r.ok)throw Error(typeof data.detail==="string"?data.detail:r.status);return data;
 }
@@ -35,24 +35,54 @@ async function catalog(){
  $("products").replaceChildren();
  for(const p of data.items){let d=node($("products"),"div","");node(d,"strong",p.name+" · $"+(p.price_minor/100).toFixed(2));node(d,"p",p.description+" · "+p.stock_available+" disponibles · "+p.merchant_id);
  d.append(button("Ficha",async()=>{const x=await request("/catalog/"+encodeURIComponent(p.offer_id));status(x.name+" · "+x.unit+" · "+x.description)}));
- d.append(button("Añadir",async()=>{if(!identity){guestSelection.push(p);status("Selección local pendiente de sesión");return}if(!active)await newCart();await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision})},"add-"+p.offer_id))}
+ d.append(button("Añadir",async()=>{if(!identity){guestSelection.push(p);status("Selección local pendiente de sesión");return}if(!active)await newCart();await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision})},"add-"+p.offer_id));d.append(button("Elegir carrito y cantidad",()=>chooseDestination(p),"choose-"+p.offer_id))}
 }
+function closeChoice(){addIntent=null;$("addChoice").hidden=true;$("addTarget").replaceChildren();$("addProduct").textContent=""}
+async function chooseDestination(p){
+ closeChoice();if(!identity)throw Error("Inicia sesión para elegir destino");
+ const choices=(await request("/carts?state=PRIVATE")).filter(c=>c.state==="OPEN");
+ if(!choices.length)throw Error("Crea un carrito privado abierto");
+ addIntent={offer:p,choices,owner:identity,key:null,payload:null};
+ for(const c of choices){const o=node($("addTarget"),"option",c.name);o.value=c.id}
+ if(active&&choices.some(c=>c.id===active.id))$("addTarget").value=active.id;
+ $("addProduct").textContent=p.name;$("addQty").value="1";$("addQty").max=String(p.stock_available);$("addChoice").hidden=false
+}
+$("addCancel").onclick=closeChoice;
+$("addConfirm").onclick=guard(async()=>{
+ const intent=addIntent;if(!intent||intent.owner!==identity)throw Error("Selección no vigente");
+ const c=intent.choices.find(c=>c.id===$("addTarget").value),qty=Number($("addQty").value);
+ if(!c||!Number.isSafeInteger(qty)||qty<1||qty>intent.offer.stock_available)throw Error("Cantidad o destino inválido");
+ const body={op:"add",offer_id:intent.offer.offer_id,qty,offer_revision:intent.offer.revision,expected_revision:c.revision,explicit_destination:true,confirm:true};
+ const signature=JSON.stringify([c.id,body]);
+ if(intent.payload!==signature){intent.payload=signature;intent.key=crypto.randomUUID()}
+ $("addConfirm").disabled=true;
+ try{
+  const result=await request("/carts/"+c.id+"/edit",body,false,intent.key);
+  if(active?.id===c.id){active=result;reviewed=null;$("review").textContent="";renderCart()}
+  allCarts=allCarts.map(x=>x.id===c.id?result:x);closeChoice()
+ }finally{$("addConfirm").disabled=false}
+});
+function summary(c){
+ const lines=c?.lines||[],units=lines.reduce((n,l)=>n+BigInt(l.qty),0n),subtotal=lines.reduce((n,l)=>n+BigInt(l.qty)*BigInt(l.price_minor),0n);
+ $("cartSummary").textContent="Líneas: "+lines.length+" · Unidades: "+units+" · Subtotal: "+subtotal+" centavos (sin entrega)";
+}
+
 async function carts(){
- allCarts=await request("/carts");const filter=$("cartFilter").value;const xs=allCarts.filter(x=>filter==="ALL"||x.state===filter||x.visibility===filter);$("cartSelect").replaceChildren();$("target").replaceChildren();
+ allCarts=await request("/carts");const params=new URLSearchParams({state:$("cartFilter").value,q:$("cartSearch").value});const xs=await request("/carts?"+params);$("cartSelect").replaceChildren();$("target").replaceChildren();
  for(const c of xs){const opt=node($("cartSelect"),"option",c.name+" · "+c.state);opt.value=c.id}
  const remembered=active?.id||sessionStorage.getItem("h02-active:"+identity);if(remembered&&xs.some(x=>x.id===remembered))$("cartSelect").value=remembered;
  for(const c of allCarts.filter(c=>c.state==="OPEN")){const opt=node($("target"),"option",c.name);opt.value=c.id}
- if(xs.length){active=await request("/carts/"+$("cartSelect").value);renderCart()}else{active=null;$("cart").replaceChildren()}
+ if(xs.length){active=await request("/carts/"+$("cartSelect").value);renderCart()}else{active=null;reviewed=null;$("cart").replaceChildren();$("history").replaceChildren();$("notes").value="";$("budget").value="0";$("review").textContent="";summary(null)}
 }
 async function newCart(){active=await request("/carts",{name:$("cartName").value});await carts()}
 async function edit(b){if(!active)throw Error("Elige carrito");active=await request("/carts/"+active.id+"/edit",{expected_revision:active.revision,...b});reviewed=null;$("review").textContent="";renderCart()}
 function renderCart(){
  $("cart").replaceChildren();node($("cart"),"h3",active.name+" · "+active.state);sessionStorage.setItem("h02-active:"+identity,active.id);$("cartName").value=active.name;
  $("history").replaceChildren();active.history.forEach((v,i)=>{const opt=node($("history"),"option","Versión "+(i+1)+" · "+v.name+" · "+v.lines.length+" líneas");opt.value=i});
- $("notes").value=active.notes;$("budget").value=active.budget_minor;
+ $("notes").value=active.notes;$("budget").value=active.budget_minor;summary(active);
  for(const l of active.lines){let d=node($("cart"),"div",l.name+" × "+l.qty+" · "+l.price_minor+" centavos ");let check=document.createElement("input");check.type="checkbox";check.dataset.offer=l.offer_id;check.setAttribute("aria-label","Seleccionar "+l.name);d.append(check);let qty=document.createElement("input");qty.type="number";qty.min=1;qty.value=l.qty;qty.setAttribute("aria-label","Cantidad de "+l.name);d.append(qty,button("Cambiar cantidad",()=>edit({op:"qty",offer_id:l.offer_id,qty:Number(qty.value)})));let note=document.createElement("input");note.value=l.note;note.setAttribute("aria-label","Nota de "+l.name);d.append(note,button("Guardar nota",()=>edit({op:"line_note",offer_id:l.offer_id,note:note.value})));let repl=document.createElement("input");repl.placeholder="ID oferta alternativa";d.append(repl,button("Sustituir",async()=>{const p=await request("/catalog/"+encodeURIComponent(repl.value));if(window.confirm("¿Sustituir por "+p.name+"?"))await edit({op:"replace",offer_id:l.offer_id,replacement_id:p.offer_id,offer_revision:p.revision,confirm:true})}));d.append(button("+",()=>edit({op:"qty",offer_id:l.offer_id,qty:l.qty+1})));d.append(button("−",()=>edit(l.qty===1?{op:"remove",offer_id:l.offer_id}:{op:"qty",offer_id:l.offer_id,qty:l.qty-1})));d.append(button("Quitar",()=>edit({op:"remove",offer_id:l.offer_id})))}
 }
-$("find").onclick=guard(async()=>{cursor=null;await catalog()});$("nextPage").onclick=guard(async()=>{cursor=nextCursor;await catalog()});$("catalogOrder").onchange=guard(catalog);$("cartFilter").onchange=guard(carts);$("new").onclick=guard(newCart);$("reload").onclick=guard(async()=>{active=await request("/carts/"+$("cartSelect").value);renderCart()});
+$("find").onclick=guard(async()=>{cursor=null;await catalog()});$("nextPage").onclick=guard(async()=>{cursor=nextCursor;await catalog()});$("catalogOrder").onchange=guard(catalog);$("cartFilter").onchange=guard(carts);$("cartFind").onclick=guard(carts);$("new").onclick=guard(newCart);$("reload").onclick=guard(async()=>{active=await request("/carts/"+$("cartSelect").value);renderCart()});
 $("cartSelect").onchange=$("reload").onclick;
 $("saveInfo").onclick=guard(()=>edit({op:"info",name:$("cartName").value,notes:$("notes").value,budget_minor:Number($("budget").value)}));
 $("reprice").onclick=guard(()=>edit({op:"reprice"}));
@@ -70,6 +100,6 @@ $("pay").onclick=guard(async()=>{if(!order)throw Error("Elige pedido");showOrder
 $("orders").onclick=guard(async()=>{const result=await request("/orders");$("orderSelect").replaceChildren();for(const o of result.items){const option=node($("orderSelect"),"option",o.state+" · "+o.order_id);option.value=o.order_id}$("receipt").textContent=JSON.stringify(result,null,2)});
 $("orderDetail").onclick=guard(async()=>{const id=$("orderSelect").value;if(!id)throw Error("Selecciona pedido");showOrder(await request("/orders/"+id))});
 $("cancelDraft").onclick=guard(async()=>{if(!order)throw Error("Elige pedido");const id=$("cancelGroup").value;if(!id)throw Error("Elige grupo elegible");if(!window.confirm("¿Cancelar exclusivamente este grupo?"))return;showOrder(await request("/orders/"+order.order_id+"/transition",{group_id:id,expected_revision:order.revision,next_state:"CANCELLED"}));await catalog()});
-$("login").onclick=guard(async()=>{let previous=identity;identity=(await request("/fixture/session/"+$("who").value,{},true)).user_id;$("identity").textContent=identity;if(previous&&previous!==identity){active=null;order=null;reviewed=null;guestSelection=[];$("cancelGroup").replaceChildren();$("receipt").textContent="";$("review").textContent=""}await carts();if(guestSelection.length){if(!active)await newCart();for(const p of guestSelection)await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision});guestSelection=[]}});
+$("login").onclick=guard(async()=>{let previous=identity;identity=(await request("/fixture/session/"+$("who").value,{},true)).user_id;$("identity").textContent=identity;if(previous&&previous!==identity){closeChoice();$("cartSearch").value="";$("cartFilter").value="ALL";active=null;order=null;reviewed=null;guestSelection=[];$("cancelGroup").replaceChildren();$("receipt").textContent="";$("review").textContent=""}await carts();if(guestSelection.length){if(!active)await newCart();for(const p of guestSelection)await edit({op:"add",offer_id:p.offer_id,qty:1,offer_revision:p.revision});guestSelection=[]}});
 (async()=>{try{const r=await fetch("/fixture/session");if(r.ok){fixture=true;$("fixture").hidden=false;identity=(await r.json()).user_id;$("identity").textContent=identity||"Visitante";if(identity)await carts()}else{identity=(await request("/session")).user_id;if(identity)await carts()}}catch(e){}try{await catalog()}catch(e){status(e.message)}})();
 </script></html>
